@@ -8,13 +8,16 @@ import type {
   TierNumber,
 } from '../types/grammar';
 
+const DATA_VERSION = '2026-12-02-en-sync-v2';
+
 let indexPromise: Promise<CurriculumIndex> | null = null;
 let rulesPromise: Promise<ArabicRulesCatalog> | null = null;
 const tierPromises = new Map<TierNumber, Promise<TierData>>();
 const tierCache = new Map<TierNumber, TierData>();
 
 async function fetchJsonStrict<T>(url: string, label: string): Promise<T> {
-  const res = await fetch(url, { cache: 'default' });
+  const versionedUrl = `${url}${url.includes('?') ? '&' : '?'}v=${DATA_VERSION}`;
+  const res = await fetch(versionedUrl, { cache: 'default' });
   if (!res.ok) {
     throw new Error(`${label} could not be loaded (HTTP ${res.status}).`);
   }
