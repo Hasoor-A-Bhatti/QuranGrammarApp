@@ -107,7 +107,6 @@ export function VerseLessonView({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [autoFollowInspector, setAutoFollowInspector] = useState(true);
-  const [showWordMeanings, setShowWordMeanings] = useState(true);
 
   // Load target verse
   useEffect(() => {
@@ -531,45 +530,26 @@ export function VerseLessonView({
             </div>
           </div>
 
-          {/* Word Meanings Interlinear Toggle + Font Scale */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {verse.wordTranslations && verse.wordTranslations.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowWordMeanings((v) => !v)}
-                aria-pressed={showWordMeanings}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                  showWordMeanings
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'glass-control text-slate-700'
-                }`}
-                title="Show English meaning directly beneath each Arabic word"
-              >
-                <Languages className="h-3.5 w-3.5" />
-                {showWordMeanings ? 'Word-by-Word ON' : 'Flowing Script'}
-              </button>
-            )}
-
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
-                Script Size:
-              </span>
-              <div className="glass-pill inline-flex items-center rounded-xl p-0.5">
-                {FONT_SCALES.map((scale) => (
-                  <button
-                    key={scale}
-                    type="button"
-                    onClick={() => setArabicFontScale(scale)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
-                      arabicFontScale === scale
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {scale}
-                  </button>
-                ))}
-              </div>
+          {/* Font Scale */}
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              Script Size:
+            </span>
+            <div className="glass-pill inline-flex items-center rounded-xl p-0.5">
+              {FONT_SCALES.map((scale) => (
+                <button
+                  key={scale}
+                  type="button"
+                  onClick={() => setArabicFontScale(scale)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
+                    arabicFontScale === scale
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {scale}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -610,9 +590,6 @@ export function VerseLessonView({
             interactive
             selectedWordIndex={selectedWord?.index ?? 0}
             onSelectWord={handleSelectWord}
-            wordTranslations={verse.wordTranslations}
-            wordTransliterations={verse.wordTransliterations}
-            showInterlinear={showWordMeanings}
             activeSpokenWordIdx={syncState.activeSpokenWordIdx}
             isAudioSyncActive={isAudioSyncActive}
             isAudioPlaying={isPlaying}
