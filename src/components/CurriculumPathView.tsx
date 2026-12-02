@@ -153,7 +153,8 @@ export function CurriculumPathView({
           String(verse.rank) === rawQ ||
           verse.surahName.toLowerCase().includes(lowerQ) ||
           verse.surahArabicName.includes(rawQ) ||
-          verse.arabicText.includes(rawQ);
+          verse.arabicText.includes(rawQ) ||
+          Boolean(verse.translationEn && verse.translationEn.toLowerCase().includes(lowerQ));
         if (matchesMeta) return true;
 
         if (normArabicQ && normalizeArabicForSearch(verse.arabicText).includes(normArabicQ)) {
@@ -531,14 +532,19 @@ export function CurriculumPathView({
                   </div>
                 </div>
 
-                {/* Arabic Verse Preview */}
-                <div className="py-2">
+                {/* Arabic Verse Preview + English Meaning */}
+                <div className="py-2 space-y-1.5">
                   <ArabicTextRenderer
                     text={verse.arabicText}
                     fontScale="M"
                     highlightMode="clean"
                     align="right"
                   />
+                  {verse.translationEn && (
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed line-clamp-2">
+                      {verse.translationEn}
+                    </p>
+                  )}
                 </div>
 
                 {/* Detected Rules Chips */}

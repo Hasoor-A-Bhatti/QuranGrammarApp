@@ -9,6 +9,7 @@ import {
   ChevronRight,
   ExternalLink,
   Gauge,
+  Languages,
   Loader2,
   Pause,
   Play,
@@ -106,6 +107,7 @@ export function VerseLessonView({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [autoFollowInspector, setAutoFollowInspector] = useState(true);
+  const [showWordMeanings, setShowWordMeanings] = useState(true);
 
   // Load target verse
   useEffect(() => {
@@ -529,26 +531,45 @@ export function VerseLessonView({
             </div>
           </div>
 
-          {/* Font Scale */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
-              Script Size:
-            </span>
-            <div className="glass-pill inline-flex items-center rounded-xl p-0.5">
-              {FONT_SCALES.map((scale) => (
-                <button
-                  key={scale}
-                  type="button"
-                  onClick={() => setArabicFontScale(scale)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
-                    arabicFontScale === scale
-                      ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {scale}
-                </button>
-              ))}
+          {/* Word Meanings Interlinear Toggle + Font Scale */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {verse.wordTranslations && verse.wordTranslations.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowWordMeanings((v) => !v)}
+                aria-pressed={showWordMeanings}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  showWordMeanings
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'glass-control text-slate-700'
+                }`}
+                title="Show English meaning directly beneath each Arabic word"
+              >
+                <Languages className="h-3.5 w-3.5" />
+                {showWordMeanings ? 'Word-by-Word ON' : 'Flowing Script'}
+              </button>
+            )}
+
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+                Script Size:
+              </span>
+              <div className="glass-pill inline-flex items-center rounded-xl p-0.5">
+                {FONT_SCALES.map((scale) => (
+                  <button
+                    key={scale}
+                    type="button"
+                    onClick={() => setArabicFontScale(scale)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
+                      arabicFontScale === scale
+                        ? 'bg-emerald-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {scale}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -559,7 +580,7 @@ export function VerseLessonView({
             <span>
               {isPlaying
                 ? 'Live word sync active — tap any word to jump recitation & inspect'
-                : 'Tap any Arabic word below to inspect its letters & harakat'}
+                : 'Tap any Arabic word below to inspect its meaning, letters & harakat'}
             </span>
             <div className="flex items-center gap-2">
               {isAudioSyncActive && (
@@ -589,6 +610,9 @@ export function VerseLessonView({
             interactive
             selectedWordIndex={selectedWord?.index ?? 0}
             onSelectWord={handleSelectWord}
+            wordTranslations={verse.wordTranslations}
+            wordTransliterations={verse.wordTransliterations}
+            showInterlinear={showWordMeanings}
             activeSpokenWordIdx={syncState.activeSpokenWordIdx}
             isAudioSyncActive={isAudioSyncActive}
             isAudioPlaying={isPlaying}
@@ -597,6 +621,95 @@ export function VerseLessonView({
             align="right"
           />
         </div>
+
+        {/* Synchronized English Translation Panel */}
+        {(verse.translationEn || (verse.wordTranslations && verse.wordTranslations.length > 0)) && (
+          <div className="rounded-3xl bg-white/75 p-4 sm:p-5 ring-1 ring-slate-900/[0.07] space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                <Languages className="h-3.5 w-3.5" />
+                Synced English Translation
+              </div>
+              {syncState.activeSpokenWordIdx !== null &&
+                syncState.activeSpokenWordIdx >= 1 &&
+                verse.wordTranslations?.[syncState.activeSpokenWordIdx - 1] && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900 ring-1 ring-emerald-500/35">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    {verse.wordTranslations[syncState.activeSpokenWordIdx - 1]}
+                  </span>
+                )}
+            </div>
+
+            {/* Live Word-by-Word English Phrase Flow (LTR, synced 1-to-1 with Arabic audio) */}
+            {verse.wordTranslations && verse.wordTranslations.length > 0 && (
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1.5 leading-relaxed">
+                {analyzedWords
+                  .filter((w) => w.spokenWordIndex !== null)
+                  .map((word) => {
+                    const spokenIdx = word.spokenWordIndex as number;
+                    const phrase = verse.wordTranslations?.[spokenIdx - 1];
+                    if (!phrase) return null;
+
+                    const isSelectedWord = selectedWord?.index === word.index;
+                    const isCurrentSpoken =
+                      isAudioSyncActive &&
+                      syncState.activeSpokenWordIdx !== null &&
+                      syncState.activeSpokenWordIdx === spokenIdx;
+                    const isPastSpoken =
+                      isAudioSyncActive &&
+                      syncState.activeSpokenWordIdx !== null &&
+                      spokenIdx < syncState.activeSpokenWordIdx;
+                    const isUpcomingSpoken =
+                      isAudioSyncActive &&
+                      syncState.activeSpokenWordIdx !== null &&
+                      !isCurrentSpoken &&
+                      !isPastSpoken;
+
+                    let phraseCls = 'text-slate-800 hover:bg-slate-900/[0.06]';
+                    if (isCurrentSpoken) {
+                      phraseCls = syncState.isRepeatingPhrase
+                        ? 'bg-amber-500/22 text-amber-950 font-extrabold ring-1 ring-amber-500/60 shadow-xs scale-[1.03]'
+                        : 'bg-emerald-500/22 text-emerald-950 font-extrabold ring-1 ring-emerald-500/60 shadow-xs scale-[1.03]';
+                    } else if (isSelectedWord) {
+                      phraseCls = isAudioSyncActive
+                        ? 'bg-white text-slate-900 font-bold ring-1 ring-slate-900/25'
+                        : 'bg-emerald-500/14 text-emerald-950 font-bold ring-1 ring-emerald-500/40';
+                    }
+
+                    return (
+                      <button
+                        key={`en-${word.index}`}
+                        type="button"
+                        onClick={() => handleSelectWord(word)}
+                        title={
+                          verse.wordTransliterations?.[spokenIdx - 1]
+                            ? `${word.text} (${verse.wordTransliterations[spokenIdx - 1]})`
+                            : word.text
+                        }
+                        className={`inline-flex items-center rounded-lg px-2 py-0.5 text-sm font-medium transition-all duration-150 cursor-pointer ${phraseCls} ${
+                          isUpcomingSpoken && !isSelectedWord ? 'opacity-45' : 'opacity-100'
+                        }`}
+                      >
+                        {phrase}
+                      </button>
+                    );
+                  })}
+              </div>
+            )}
+
+            {/* Full Fluent Verse Translation */}
+            {verse.translationEn && (
+              <div className="pt-2.5 border-t border-slate-900/[0.06] space-y-1">
+                <p className="text-sm sm:text-[15px] leading-relaxed font-medium text-slate-700">
+                  &ldquo;{verse.translationEn}&rdquo;
+                </p>
+                <p className="text-[11px] font-semibold text-slate-400">
+                  Full Verse Meaning • Saheeh International &amp; Word-by-Word Gloss
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Recitation Audio Practice Bar */}
         <div className="rounded-2xl bg-white/75 p-3.5 sm:p-4 ring-1 ring-slate-900/[0.08] space-y-2.5">
@@ -763,26 +876,45 @@ export function VerseLessonView({
 
           {/* Selected Word Spotlight Header */}
           <div className="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-900/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {selectedWord.features.length > 0 ? (
-                selectedWord.features.map((f) => (
-                  <span
-                    key={f.label}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                      getColorTheme(f.tone).badge
-                    }`}
-                  >
-                    <span>{f.label}</span>
-                    <span dir="rtl" className="font-arabic text-sm">
-                      {f.arabicLabel}
+            <div className="space-y-2">
+              {selectedWord.spokenWordIndex !== null &&
+                (verse.wordTranslations?.[selectedWord.spokenWordIndex - 1] ||
+                  verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1]) && (
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    {verse.wordTranslations?.[selectedWord.spokenWordIndex - 1] && (
+                      <span className="text-base sm:text-lg font-extrabold text-slate-900">
+                        &ldquo;{verse.wordTranslations[selectedWord.spokenWordIndex - 1]}&rdquo;
+                      </span>
+                    )}
+                    {verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1] && (
+                      <span className="rounded-lg bg-emerald-500/12 px-2 py-0.5 text-xs font-bold italic text-emerald-800">
+                        {verse.wordTransliterations[selectedWord.spokenWordIndex - 1]}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {selectedWord.features.length > 0 ? (
+                  selectedWord.features.map((f) => (
+                    <span
+                      key={f.label}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+                        getColorTheme(f.tone).badge
+                      }`}
+                    >
+                      <span>{f.label}</span>
+                      <span dir="rtl" className="font-arabic text-sm">
+                        {f.arabicLabel}
+                      </span>
                     </span>
+                  ))
+                ) : (
+                  <span className="rounded-full bg-slate-900/[0.06] px-3 py-1 text-xs font-semibold text-slate-600">
+                    Core Arabic letters &amp; basic harakat
                   </span>
-                ))
-              ) : (
-                <span className="rounded-full bg-slate-900/[0.06] px-3 py-1 text-xs font-semibold text-slate-600">
-                  Core Arabic letters &amp; basic harakat
-                </span>
-              )}
+                )}
+              </div>
             </div>
 
             <div

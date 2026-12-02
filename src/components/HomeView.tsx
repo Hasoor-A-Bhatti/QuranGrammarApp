@@ -418,6 +418,11 @@ export function HomeView({
                         <div className="text-[11px] font-medium text-slate-500">
                           {verse.metrics.wordCount} words • Score {verse.complexityScore.toFixed(1)}
                         </div>
+                        {verse.translationEn && (
+                          <div className="mt-0.5 truncate text-xs font-medium text-slate-600">
+                            {verse.translationEn}
+                          </div>
+                        )}
                       </div>
                     </div>
 

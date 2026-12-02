@@ -113,6 +113,9 @@ export interface SortedVerse {
   audioDurationMs?: number;
   segments?: WordSegment[];
   arabicText: string;
+  translationEn?: string;
+  wordTranslations?: string[];
+  wordTransliterations?: string[];
   isBismillah: boolean;
   isRepeatedBismillah: boolean;
   tier: TierNumber;

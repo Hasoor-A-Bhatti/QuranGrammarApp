@@ -1238,7 +1238,7 @@ def analyze_verse(
 
 
 # ---------------------------------------------------------------------------
-# Alafasy Word-Level Audio Sync Segments
+# Alafasy Word-Level Audio Sync Segments & English Translations
 # ---------------------------------------------------------------------------
 
 BISMILLAH_DURATION_MS = 6090
@@ -1248,8 +1248,60 @@ BISMILLAH_SEGMENTS: List[List[int]] = [
     [3, 1409, 2502],
     [4, 2502, 5840],
 ]
+BISMILLAH_TRANSLATION_EN = "In the name of Allāh, the Entirely Merciful, the Especially Merciful."
+BISMILLAH_WORD_TRANSLATIONS = ["In (the) name", "(of) Allah", "the Most Gracious", "the Most Merciful"]
+BISMILLAH_WORD_TRANSLITERATIONS = ["bis'mi", "l-lahi", "l-raḥmāni", "l-raḥīmi"]
 SEGMENT_PAUSE_SIGN_RE = re.compile(r"^[\u06D6-\u06ED\u06DE\u06E9]+$")
 SEGMENT_DIACRITICS_RE = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
+VERSE_NUM_GLOSS_RE = re.compile(r"^\(\d+\)$")
+
+
+def align_word_translations(
+    surah: int,
+    standard_ayah: int,
+    arabic_text: str,
+    raw_tr: Optional[Dict[str, Any]],
+) -> Tuple[str, List[str], List[str]]:
+    """Return (translationEn, wordTranslations, wordTransliterations) aligned 1-to-1 with spoken words."""
+    if standard_ayah == 0:
+        return (
+            BISMILLAH_TRANSLATION_EN,
+            list(BISMILLAH_WORD_TRANSLATIONS),
+            list(BISMILLAH_WORD_TRANSLITERATIONS),
+        )
+
+    spoken = [t for t in arabic_text.split() if not SEGMENT_PAUSE_SIGN_RE.match(t)]
+    spoken_count = len(spoken)
+    if not raw_tr:
+        return "", [], []
+
+    en_full = str(raw_tr.get("en") or "").strip()
+    w_en = [str(x or "").strip() for x in (raw_tr.get("w") or [])]
+    w_tr = [str(x or "").strip() for x in (raw_tr.get("tr") or [])]
+
+    # Fix QDC edge case 2:181 where a trailing verse marker "(181)" was tagged as a word
+    while len(w_en) > spoken_count and VERSE_NUM_GLOSS_RE.match(w_en[-1]):
+        w_en.pop()
+        if len(w_tr) > len(w_en):
+            w_tr.pop()
+
+    # Fix QDC edge case 37:130 where "إِلْ يَاسِينَ" is 2 Uthmani tokens mapped to 1 QDC word
+    if surah == 37 and standard_ayah == 130 and spoken_count == 4 and len(w_en) == 3:
+        w_en = [w_en[0], w_en[1], "Il- (Elijah)", "Yasin (Elijah)"]
+        w_tr = [w_tr[0], w_tr[1], "il", "yāsīna"]
+
+    # Pad or trim defensively if any unexpected discrepancy ever occurs
+    if len(w_en) < spoken_count:
+        w_en.extend([""] * (spoken_count - len(w_en)))
+    elif len(w_en) > spoken_count:
+        w_en = w_en[:spoken_count]
+
+    if len(w_tr) < spoken_count:
+        w_tr.extend([""] * (spoken_count - len(w_tr)))
+    elif len(w_tr) > spoken_count:
+        w_tr = w_tr[:spoken_count]
+
+    return en_full, w_en, w_tr
 
 
 def build_verse_segments(
@@ -1327,6 +1379,12 @@ def build_and_export() -> None:
     if segments_path.exists():
         with open(segments_path, "r", encoding="utf-8") as f:
             segments_chapters = json.load(f).get("chapters", {})
+
+    translations_path = ROOT_DIR / "data" / "source" / "quran-translations-en.json"
+    translations_chapters: Dict[str, Dict[str, Any]] = {}
+    if translations_path.exists():
+        with open(translations_path, "r", encoding="utf-8") as f:
+            translations_chapters = json.load(f).get("chapters", {})
 
     bismillah_text: str = source_data["bismillah"]
     surahs_text: Dict[str, List[str]] = source_data["surahs"]
@@ -1411,8 +1469,9 @@ def build_and_export() -> None:
                     )
                 )
 
-    # Attach word-level Alafasy audio sync segments to every verse
+    # Attach word-level Alafasy audio sync segments & English translations to every verse
     verses_with_segments = 0
+    verses_with_translations = 0
     for v in verses:
         s_num = v["surah"]
         std_ayah = v["standardAyah"]
@@ -1428,6 +1487,20 @@ def build_and_export() -> None:
             v["segments"] = segs
             verses_with_segments += 1
 
+        raw_tr = (
+            None
+            if std_ayah == 0
+            else translations_chapters.get(str(s_num), {}).get(f"{s_num}:{std_ayah}")
+        )
+        en_full, w_en, w_tr = align_word_translations(s_num, std_ayah, v["arabicText"], raw_tr)
+        if en_full:
+            v["translationEn"] = en_full
+            verses_with_translations += 1
+        if w_en:
+            v["wordTranslations"] = w_en
+        if w_tr:
+            v["wordTransliterations"] = w_tr
+
     # Verify exact Alislam.org verse count invariant
     total_verses = len(verses)
     repeated_bismillahs = sum(1 for v in verses if v["isRepeatedBismillah"])
@@ -1436,6 +1509,7 @@ def build_and_export() -> None:
     assert repeated_bismillahs == 112, f"Expected 112 repeated Bismillahs, got {repeated_bismillahs}"
     assert unique_verses == 6236, f"Expected 6236 unique verses, got {unique_verses}"
     print(f"Attached Alafasy word timing segments to {verses_with_segments}/{total_verses} verses.")
+    print(f"Attached English verse + word-by-word translations to {verses_with_translations}/{total_verses} verses.")
 
     # Deterministic sort from easiest to hardest
     # Tie-breaker puts canonical 1:1 Bismillah before the 112 repeated Bismillahs
