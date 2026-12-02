@@ -1,12 +1,14 @@
-import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
+import { AlertCircle, Loader2, LogOut, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CurriculumPathView } from './components/CurriculumPathView';
 import { HomeView } from './components/HomeView';
+import { LoginView } from './components/LoginView';
 import { MobileNav } from './components/MobileNav';
 import { ProgressView } from './components/ProgressView';
 import { RulesLexiconView } from './components/RulesLexiconView';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import { VerseLessonView } from './components/VerseLessonView';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { LearningProvider } from './context/LearningContext';
 import { fetchArabicRules, fetchCurriculumIndex } from './data/curriculumService';
 import type {
@@ -123,6 +125,7 @@ function buildPathHash(tier: TierNumber, filters?: { rule?: string | null; surah
 }
 
 function AppShell() {
+  const { user, signOut } = useAuth();
   const [curriculumIndex, setCurriculumIndex] = useState<CurriculumIndex | null>(null);
   const [rulesCatalog, setRulesCatalog] = useState<ArabicRulesCatalog | null>(null);
   const [loading, setLoading] = useState(true);
@@ -271,6 +274,38 @@ function AppShell() {
           ref={mainScrollRef}
           className="relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:m-3 lg:rounded-3xl lg:glass-panel lg:ring-1 lg:ring-slate-900/[0.08] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-6"
         >
+          {/* Compact Mobile Account Bar */}
+          {user && (
+            <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-2.5 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] bg-[#eef2f7]/80 backdrop-blur-xl border-b border-slate-900/[0.06]">
+              <div className="flex items-center gap-2 min-w-0">
+                {user.picture ? (
+                  <img
+                    src={user.picture}
+                    alt={user.name}
+                    referrerPolicy="no-referrer"
+                    className="h-7 w-7 shrink-0 rounded-full object-cover ring-2 ring-white shadow-xs"
+                  />
+                ) : (
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-extrabold text-white">
+                    {user.name.slice(0, 1).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="truncate text-xs font-extrabold text-slate-900">{user.name}</div>
+                  <div className="truncate text-[10px] font-medium text-slate-500">{user.email}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={signOut}
+                className="glass-control inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:text-rose-700 transition cursor-pointer shrink-0"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sign out
+              </button>
+            </div>
+          )}
+
           {/* Defensive Banner if data JSONs are still being generated or unreachable */}
           {dataWarnings.length > 0 && (
             <div className="mx-4 sm:mx-6 mt-4 rounded-2xl bg-amber-50/90 px-4 py-3 ring-1 ring-amber-300/60 flex flex-wrap items-center justify-between gap-3">
@@ -360,10 +395,24 @@ function AppShell() {
   );
 }
 
-export default function App() {
+function AuthenticatedApp() {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <LoginView />;
+  }
+
   return (
-    <LearningProvider>
+    <LearningProvider key={user.sub} userId={user.sub}>
       <AppShell />
     </LearningProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AuthenticatedApp />
+    </AuthProvider>
   );
 }

@@ -4,8 +4,10 @@ import {
   Compass,
   GraduationCap,
   Home,
+  LogOut,
   Sparkles,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
 import { getTierTheme } from '../utils/theme';
@@ -36,6 +38,7 @@ export function Sidebar({
   onSelectTab,
   onSelectTier,
 }: SidebarProps) {
+  const { user, signOut } = useAuth();
   const { completedByTier, showRepeatedBismillah, completedVerseKeys } = useLearning();
 
   const navItems: { id: Exclude<NavTab, 'verse'>; label: string; icon: typeof Home }[] = [
@@ -185,6 +188,37 @@ export function Sidebar({
           })}
         </div>
       </div>
+
+      {/* Signed-in Google Profile Card */}
+      {user && (
+        <div className="glass-panel rounded-3xl p-3 ring-1 ring-slate-900/[0.08] flex items-center gap-2.5">
+          {user.picture ? (
+            <img
+              src={user.picture}
+              alt={user.name}
+              referrerPolicy="no-referrer"
+              className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-white shadow-xs"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-extrabold text-white shadow-xs">
+              {user.name.slice(0, 1).toUpperCase()}
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-xs font-extrabold text-slate-900">{user.name}</div>
+            <div className="truncate text-[11px] font-medium text-slate-500">{user.email}</div>
+          </div>
+          <button
+            type="button"
+            onClick={signOut}
+            aria-label="Sign out"
+            title="Sign out"
+            className="glass-control flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-600 hover:text-rose-700 transition cursor-pointer"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

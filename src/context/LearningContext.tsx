@@ -16,7 +16,11 @@ import type {
   VerseSnapshot,
 } from '../types/grammar';
 
-const STORAGE_KEY = 'qawaid_learning_progress_v1';
+const STORAGE_KEY_PREFIX = 'qawaid_learning_progress_v1';
+
+function getStorageKey(userId?: string): string {
+  return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : STORAGE_KEY_PREFIX;
+}
 
 const DEFAULT_PROGRESS: LearnerProgress = {
   completedVerseKeys: [],
@@ -30,10 +34,10 @@ const DEFAULT_PROGRESS: LearnerProgress = {
   verseSnapshots: {},
 };
 
-function loadInitialProgress(): LearnerProgress {
+function loadInitialProgress(storageKey: string): LearnerProgress {
   if (typeof window === 'undefined') return DEFAULT_PROGRESS;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<LearnerProgress>;
     return {
@@ -110,16 +114,25 @@ interface LearningContextValue extends LearnerProgress {
 
 const LearningContext = createContext<LearningContextValue | null>(null);
 
-export function LearningProvider({ children }: { children: ReactNode }) {
-  const [progress, setProgress] = useState<LearnerProgress>(loadInitialProgress);
+export function LearningProvider({
+  userId,
+  children,
+}: {
+  userId?: string;
+  children: ReactNode;
+}) {
+  const storageKey = getStorageKey(userId);
+  const [progress, setProgress] = useState<LearnerProgress>(() =>
+    loadInitialProgress(storageKey)
+  );
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      window.localStorage.setItem(storageKey, JSON.stringify(progress));
     } catch {
       // Ignore storage quota errors cleanly
     }
-  }, [progress]);
+  }, [progress, storageKey]);
 
   const toggleVerseCompleted = useCallback((verse: SortedVerse) => {
     setProgress((prev) => {
