@@ -2,13 +2,12 @@ import {
   Award,
   BookOpen,
   Compass,
-  GraduationCap,
   Home,
-  Sparkles,
 } from 'lucide-react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
 import { getTierTheme } from '../utils/theme';
+import { BrandMark } from './BrandMark';
 
 export type NavTab = 'home' | 'path' | 'rules' | 'progress' | 'verse';
 
@@ -20,13 +19,22 @@ interface SidebarProps {
   onSelectTier: (tier: TierNumber) => void;
 }
 
-const FALLBACK_TIERS: { tier: TierNumber; title: string; arabicTitle: string; range: string }[] = [
-  { tier: 1, title: 'Reading & Harakat', arabicTitle: 'الحروف والحركات', range: '0–18' },
-  { tier: 2, title: 'Word Decoding', arabicTitle: 'القراءة والوصل', range: '18–32' },
-  { tier: 3, title: 'Core Tajweed', arabicTitle: 'أحكام التجويد', range: '32–48' },
-  { tier: 4, title: 'Waqf & Cadence', arabicTitle: 'الوقف والابتداء', range: '48–64' },
-  { tier: 5, title: 'Morphology (Sarf)', arabicTitle: 'الصرف والتراكيب', range: '64–80' },
-  { tier: 6, title: 'Advanced Syntax', arabicTitle: 'النحو والآيات الطوال', range: '80–100' },
+const ROMAN_STAGE: Record<TierNumber, string> = {
+  1: 'I',
+  2: 'II',
+  3: 'III',
+  4: 'IV',
+  5: 'V',
+  6: 'VI',
+};
+
+const FALLBACK_TIERS: { tier: TierNumber; title: string; arabicTitle: string }[] = [
+  { tier: 1, title: 'Reading & Harakat', arabicTitle: 'الحروف والحركات' },
+  { tier: 2, title: 'Word Decoding', arabicTitle: 'القراءة والوصل' },
+  { tier: 3, title: 'Core Tajweed', arabicTitle: 'أحكام التجويد' },
+  { tier: 4, title: 'Waqf & Cadence', arabicTitle: 'الوقف والابتداء' },
+  { tier: 5, title: 'Morphology (Sarf)', arabicTitle: 'الصرف والتراكيب' },
+  { tier: 6, title: 'Advanced Syntax', arabicTitle: 'النحو والآيات الطوال' },
 ];
 
 export function Sidebar({
@@ -39,40 +47,57 @@ export function Sidebar({
   const { completedByTier, showRepeatedBismillah, completedVerseKeys } = useLearning();
 
   const navItems: { id: Exclude<NavTab, 'verse'>; label: string; icon: typeof Home }[] = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'path', label: 'Learning Path', icon: Compass },
-    { id: 'rules', label: 'Rules & Lexicon', icon: BookOpen },
-    { id: 'progress', label: 'My Progress', icon: Award },
+    { id: 'home', label: 'Study Desk', icon: Home },
+    { id: 'path', label: 'Reading Path', icon: Compass },
+    { id: 'rules', label: 'Rules & Script', icon: BookOpen },
+    { id: 'progress', label: 'Journal', icon: Award },
   ];
 
+  const tierList =
+    tiers.length > 0
+      ? tiers
+      : FALLBACK_TIERS.map((f) => ({
+          tier: f.tier,
+          slug: `tier-${f.tier}`,
+          title: f.title,
+          arabicTitle: f.arabicTitle,
+          description: '',
+          colorToken: undefined,
+          minScore: 0,
+          maxScore: 0,
+          verseCount: 0,
+          uniqueVerseCount: 0,
+          rankStart: 0,
+          rankEnd: 0,
+          dataPath: '',
+        }));
+
   return (
-    <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-3 p-3 pr-0 pb-3 select-none">
-      {/* Brand + Main Nav */}
-      <div className="glass-panel rounded-3xl p-4 ring-1 ring-slate-900/[0.08]">
+    <aside className="hidden lg:flex lg:w-[272px] xl:w-[292px] shrink-0 flex-col gap-3 p-3 select-none">
+      {/* Editorial Brand + Primary Navigation */}
+      <div className="glass-panel rounded-[26px] p-4">
         <button
           type="button"
           onClick={() => onSelectTab('home')}
           className="mb-4 flex w-full items-center gap-3 text-left group cursor-pointer"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25">
-            <Sparkles className="h-5 w-5" />
-          </div>
+          <BrandMark className="h-10 w-10" />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
-              <span className="text-base font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
+              <span className="font-display text-lg font-semibold tracking-tight text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
                 Qawa&apos;id
               </span>
-              <span dir="rtl" className="font-arabic text-sm font-bold text-emerald-700/80">
+              <span dir="rtl" lang="ar" className="font-arabic text-base text-[#1e4d3b]/80">
                 قَوَاعِد
               </span>
             </div>
-            <div className="text-[11px] font-medium text-slate-500">
-              Quranic Arabic &amp; Grammar
+            <div className="text-[11px] font-medium text-stone-500">
+              Quranic Arabic Atelier
             </div>
           </div>
         </button>
 
-        <nav className="space-y-1" aria-label="Primary navigation">
+        <nav className="space-y-0.5" aria-label="Primary navigation">
           {navItems.map(({ id, label, icon: Icon }) => {
             const active =
               activeTab === id || (activeTab === 'verse' && id === 'path');
@@ -82,13 +107,13 @@ export function Sidebar({
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onSelectTab(id)}
-                className={`flex w-full items-center gap-3.5 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
+                className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-white/90 text-slate-900 shadow-sm ring-1 ring-slate-900/[0.08]'
-                    : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
+                    ? 'bg-[#faf7f0]/95 text-stone-900 font-semibold shadow-xs ring-1 ring-stone-900/[0.08]'
+                    : 'text-stone-600 hover:bg-[#faf7f0]/55 hover:text-stone-900'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${active ? 'text-emerald-600' : ''}`} />
+                <Icon className={`h-[18px] w-[18px] ${active ? 'text-[#1e4d3b]' : 'text-stone-400'}`} />
                 <span>{label}</span>
               </button>
             );
@@ -96,37 +121,19 @@ export function Sidebar({
         </nav>
       </div>
 
-      {/* 6-Tier Quick Jump Shelf */}
-      <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-3xl ring-1 ring-slate-900/[0.08]">
-        <div className="flex items-center justify-between px-4 pt-4 pb-2.5">
-          <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-            <GraduationCap className="h-3.5 w-3.5 text-emerald-600" />
-            6-Tier Curriculum
+      {/* Six-Stage Curriculum Ladder */}
+      <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-[26px]">
+        <div className="flex items-baseline justify-between px-4 pt-4 pb-2.5 border-b border-stone-900/[0.06]">
+          <span className="font-display text-sm font-medium text-stone-800">
+            Curriculum Stages
           </span>
-          <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-            {completedVerseKeys.length} studied
+          <span className="text-[11px] font-semibold text-[#1e4d3b] tabular-nums">
+            {completedVerseKeys.length} read
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain px-2.5 pb-3 space-y-1.5">
-          {(tiers.length > 0
-            ? tiers
-            : FALLBACK_TIERS.map((f) => ({
-                tier: f.tier,
-                slug: `tier-${f.tier}`,
-                title: f.title,
-                arabicTitle: f.arabicTitle,
-                description: '',
-                colorToken: undefined,
-                minScore: 0,
-                maxScore: 0,
-                verseCount: 0,
-                uniqueVerseCount: 0,
-                rankStart: 0,
-                rankEnd: 0,
-                dataPath: '',
-              }))
-          ).map((t) => {
+        <div className="flex-1 overflow-y-auto overscroll-contain p-2 space-y-1">
+          {tierList.map((t) => {
             const theme = getTierTheme(t.tier, t.colorToken);
             const totalForTier = showRepeatedBismillah
               ? t.verseCount
@@ -141,42 +148,42 @@ export function Sidebar({
                 key={t.tier}
                 type="button"
                 onClick={() => onSelectTier(t.tier)}
-                className={`group flex w-full flex-col gap-1.5 rounded-2xl p-2.5 text-left transition-all cursor-pointer ${
+                className={`group flex w-full flex-col gap-1.5 rounded-2xl px-3 py-2.5 text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-white/95 shadow-sm ring-1 ring-slate-900/[0.09]'
-                    : 'hover:bg-white/65'
+                    ? 'bg-[#faf7f0]/95 shadow-xs ring-1 ring-stone-900/[0.09]'
+                    : 'hover:bg-[#faf7f0]/60'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold shadow-xs ${theme.iconBg}`}
+                  <span
+                    className={`font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ${theme.badge}`}
                   >
-                    T{t.tier}
-                  </div>
+                    {ROMAN_STAGE[t.tier]}
+                  </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-bold text-slate-900">
+                    <div className="truncate text-[13px] font-semibold text-stone-900">
                       {t.title}
                     </div>
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-                      <span>
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500">
+                      <span className="tabular-nums">
                         {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
                       </span>
-                      <span dir="rtl" className="font-arabic text-xs text-slate-600">
+                      <span dir="rtl" lang="ar" className="font-arabic text-xs text-stone-600">
                         {t.arabicTitle}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Mini completion bar */}
-                <div className="flex items-center gap-2 pl-10">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/[0.07]">
+                {/* Hairline mastery progress */}
+                <div className="flex items-center gap-2 pl-9">
+                  <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-900/[0.08]">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-[10px] font-bold text-slate-500 tabular-nums w-7 text-right">
+                  <span className="text-[10px] font-medium text-stone-400 tabular-nums w-7 text-right">
                     {pct}%
                   </span>
                 </div>

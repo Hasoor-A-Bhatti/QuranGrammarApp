@@ -1,10 +1,10 @@
 {
-  "name": "Qawa'id — Quranic Arabic & Grammar Studio",
+  "name": "Qawa'id — Quranic Arabic & Grammar Atelier",
   "short_name": "Qawa'id",
-  "description": "Learn to read Arabic and master Quranic grammar progressively from foundational Harakat to advanced Nahw across all 6,348 verses.",
+  "description": "Learn to read Arabic and master Quranic grammar progressively across all 6,348 verses.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eef2f7",
-  "theme_color": "#eef2f7",
-  "orientation": "portrait-primary"
+  "background_color": "#f3eee5",
+  "theme_color": "#f3eee5",
+  "icons": []
 }
