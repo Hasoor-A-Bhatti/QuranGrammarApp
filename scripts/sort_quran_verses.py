@@ -1,0 +1,1630 @@
+#!/usr/bin/env python3
+"""
+QuranGrammar — Deterministic Quranic Verse Complexity Pipeline
+===============================================================
+Analyzes and sorts ALL 6,348 verses of the Holy Quran (Alislam.org verse
+numbering convention: 6,236 base verses + 112 Bismillah prefix verses)
+from least grammatically & phonetically complicated to most complicated.
+
+Inputs:
+  - data/source/quran-uthmani.json
+  - scripts/surah_metadata.py
+
+Outputs:
+  - data/sorted-verses-full.json
+  - public/data/curriculum-index.json
+  - public/data/tiers/tier-1.json .. tier-6.json
+
+Standard library only (Python 3.9+). Fully deterministic.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+# Ensure scripts/ is importable regardless of cwd
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from surah_metadata import SURAHS  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Authoritative Constants & Unicode Character Classes (Uthmani Mushaf)
+# ---------------------------------------------------------------------------
+
+VERSION = "1.0.0"
+SOURCE_LABEL = "Alislam.org verse numbering + Uthmani Quranic script"
+
+# Diacritics / combining marks present in quran-uthmani.json
+FATHATAN = "\u064b"
+DAMMATAN = "\u064c"
+KASRATAN = "\u064d"
+FATHAH = "\u064e"
+DAMMAH = "\u064f"
+KASRAH = "\u0650"
+SHADDAH = "\u0651"
+SUKUN = "\u0652"
+MADDAH = "\u0653"
+HAMZA_ABOVE = "\u0654"
+DAGGER_ALIF = "\u0670"
+HAMZAT_WASL = "\u0671"
+
+# Uthmani silent/annotation marks
+SMALL_HIGH_ROUNDED_ZERO = "\u06df"
+SMALL_HIGH_RECT_ZERO = "\u06e0"
+SMALL_HIGH_MEEM = "\u06e2"
+SMALL_LOW_MEEM = "\u06ed"
+SMALL_WAW = "\u06e5"
+SMALL_YEH = "\u06e6"
+RARE_UTHMANI_MARKS = frozenset({
+    "\u06dc",  # small high seen (saktah / sad-seen)
+    "\u06e3",  # small low seen
+    "\u06e8",  # small high noon
+    "\u06ea",  # empty centre low stop (imalah: مجرىها)
+    "\u06eb",  # empty centre high stop (ishmam: تأمنا)
+    "\u06ec",  # rounded high stop with filled centre (tas-hil: ءاعجمى)
+})
+
+# Waqf & Quranic Structural Marks
+WAQF_WASL_AWLA = "\u06d6"   # ۖ
+WAQF_WAQF_AWLA = "\u06d7"   # ۗ
+WAQF_LAZIM = "\u06d8"       # ۘ
+WAQF_MAMNU = "\u06d9"       # ۙ
+WAQF_JAIZ = "\u06da"        # ۚ
+WAQF_MUANAQAH = "\u06db"    # ۛ
+WAQF_RUB_HIZB = "\u06de"    # ۞
+WAQF_SAJDAH = "\u06e9"      # ۩
+
+ALL_PAUSE_MARKS = frozenset({
+    WAQF_WASL_AWLA,
+    WAQF_WAQF_AWLA,
+    WAQF_LAZIM,
+    WAQF_MAMNU,
+    WAQF_JAIZ,
+    WAQF_MUANAQAH,
+    WAQF_SAJDAH,
+    WAQF_RUB_HIZB,
+})
+
+# Core Arabic letters (including Hamzat al-Wasl and Hamza seats)
+ARABIC_LETTER_RE = re.compile(r"[\u0621-\u063a\u0641-\u064a\u0671]")
+HAMZA_SEATS = frozenset({"ء", "أ", "إ", "ؤ", "ئ", HAMZA_ABOVE})
+DIACRITIC_SET = frozenset({
+    FATHATAN, DAMMATAN, KASRATAN,
+    FATHAH, DAMMAH, KASRAH,
+    SHADDAH, SUKUN, MADDAH, HAMZA_ABOVE, DAGGER_ALIF,
+    SMALL_HIGH_ROUNDED_ZERO, SMALL_HIGH_RECT_ZERO,
+    SMALL_HIGH_MEEM, SMALL_LOW_MEEM,
+    SMALL_WAW, SMALL_YEH,
+}) | RARE_UTHMANI_MARKS
+
+VOWEL_OR_SUKUN_SET = frozenset({
+    FATHATAN, DAMMATAN, KASRATAN,
+    FATHAH, DAMMAH, KASRAH,
+    SUKUN, SHADDAH, DAGGER_ALIF,
+})
+
+TANWIN_SET = frozenset({FATHATAN, DAMMATAN, KASRATAN})
+
+# Phonological Letter Sets for Tajweed
+SUN_LETTERS = frozenset(list("تثدذرزسشصضطظلن"))
+MOON_LETTERS = frozenset(list("ءأإؤئبجحخعغفقكمهوي"))
+QALQALAH_LETTERS = frozenset(list("قطبجد"))
+IZHAR_LETTERS = frozenset(list("ءأإؤئهعحغخ"))
+IDGHAM_LETTERS = frozenset(list("يرملون"))
+IQLAB_LETTERS = frozenset({"ب"})
+IKHFA_LETTERS = frozenset(list("تثجدذزسشصضطظفقك"))
+
+# All 30 Quranic verses containing Huruf Muqatta'at (standard surah, standardAyah)
+# across 29 Surahs (Surah 42 Ash-Shura has two consecutive Muqatta'at verses: 42:1 & 42:2)
+MUQATTAAT_VERSES: Set[Tuple[int, int]] = {
+    (2, 1), (3, 1), (7, 1), (10, 1), (11, 1), (12, 1), (13, 1), (14, 1),
+    (15, 1), (19, 1), (20, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1),
+    (31, 1), (32, 1), (36, 1), (38, 1), (40, 1), (41, 1), (42, 1), (42, 2),
+    (43, 1), (44, 1), (45, 1), (46, 1), (50, 1), (68, 1),
+}
+
+# Standalone Muqatta'at (entire verse is disjointed letters only)
+STANDALONE_MUQATTAAT: Set[Tuple[int, int]] = {
+    (2, 1), (3, 1), (7, 1), (19, 1), (20, 1), (26, 1), (28, 1), (29, 1),
+    (30, 1), (31, 1), (32, 1), (36, 1), (40, 1), (41, 1), (42, 1), (42, 2),
+    (43, 1), (44, 1), (45, 1), (46, 1),
+}
+
+# Tier Definitions (exact match with docs/ARCHITECTURE.md Section 2 & 4B)
+TIERS_CONFIG = [
+    {
+        "tier": 1,
+        "slug": "foundations",
+        "title": "Reading & Harakat Foundations",
+        "arabicTitle": "الحروف والحركات",
+        "description": "Very short verses focusing on core Arabic letters, short vowels (fathah, kasrah, dammah), sukun, and basic tanwin.",
+        "colorToken": "emerald",
+        "minScore": 0,
+        "maxScore": 18,
+    },
+    {
+        "tier": 2,
+        "slug": "fluency",
+        "title": "Word Decoding & Joining",
+        "arabicTitle": "القراءة والوصل",
+        "description": "Short verses introducing shaddah, hamzat al-wasl, sun and moon lam assimilation, and natural long vowels.",
+        "colorToken": "sky",
+        "minScore": 18,
+        "maxScore": 32,
+    },
+    {
+        "tier": 3,
+        "slug": "tajweed",
+        "title": "Core Tajweed & Articulation",
+        "arabicTitle": "أحكام التجويد",
+        "description": "Verses rich in qalqalah, ghunnah, nun sakinah & tanwin rules (izhar, idgham, iqlab, ikhfa), mim sakinah, extended madd, and disjointed opening letters.",
+        "colorToken": "amber",
+        "minScore": 32,
+        "maxScore": 48,
+    },
+    {
+        "tier": 4,
+        "slug": "waqf",
+        "title": "Punctuation, Waqf & Cadence",
+        "arabicTitle": "الوقف والابتداء",
+        "description": "Medium-length verses introducing Quranic pause signs (ۖ ۗ ۚ ۙ ۘ ۛ), breath phrasing, and multi-clause recitation flow.",
+        "colorToken": "violet",
+        "minScore": 48,
+        "maxScore": 64,
+    },
+    {
+        "tier": 5,
+        "slug": "morphology",
+        "title": "Morphology (Sarf) & Structures",
+        "arabicTitle": "الصرف والتراكيب",
+        "description": "Longer verses featuring derived verb forms (II–X), sound & broken plurals, dense attached pronouns, and layered prepositional and idafah chains.",
+        "colorToken": "rose",
+        "minScore": 64,
+        "maxScore": 80,
+    },
+    {
+        "tier": 6,
+        "slug": "syntax",
+        "title": "Advanced Syntax (Nahw) & Passages",
+        "arabicTitle": "النحو والآيات الطوال",
+        "description": "Complex legal, theological, and narrative passages with nested conditional, relative, and exception clauses and rich rhetorical architecture.",
+        "colorToken": "teal",
+        "minScore": 80,
+        "maxScore": 100,
+    },
+]
+
+# Scoring dimension weights (sum = 1.00)
+SCORING_WEIGHTS = {
+    "reading": 0.24,
+    "tajweed": 0.22,
+    "waqf": 0.12,
+    "morphology": 0.20,
+    "syntax": 0.22,
+}
+
+# Canonical order for detectedRuleIds (41 canonical rules from docs/ARCHITECTURE.md Section 3)
+CANONICAL_RULE_ORDER = [
+    # harakat (9)
+    "harakah_fathah",
+    "harakah_kasrah",
+    "harakah_dammah",
+    "harakah_sukun",
+    "harakah_shaddah",
+    "harakah_tanwin",
+    "harakah_dagger_alif",
+    "harakah_hamzat_wasl",
+    "harakah_maddah",
+    # tajweed (11)
+    "tajweed_lam_shamsiyyah",
+    "tajweed_lam_qamariyyah",
+    "tajweed_qalqalah",
+    "tajweed_ghunnah",
+    "tajweed_idgham",
+    "tajweed_ikhfa",
+    "tajweed_iqlab",
+    "tajweed_izhar",
+    "tajweed_madd_tabii",
+    "tajweed_madd_farai",
+    "tajweed_muqattaat",
+    # waqf (8)
+    "waqf_lazim",
+    "waqf_mamnu",
+    "waqf_jaiz",
+    "waqf_wasl_awla",
+    "waqf_waqf_awla",
+    "waqf_muanaqah",
+    "waqf_sajdah",
+    "waqf_rub_hizb",
+    # sarf (5)
+    "sarf_definite_al",
+    "sarf_attached_pronouns",
+    "sarf_sound_plural",
+    "sarf_verb_prefix_imperfect",
+    "sarf_derived_forms",
+    # nahw (8)
+    "nahw_prepositions",
+    "nahw_inna_sisters",
+    "nahw_relative_pronouns",
+    "nahw_demonstratives",
+    "nahw_conditional",
+    "nahw_negation",
+    "nahw_vocative",
+    "nahw_exception",
+]
+
+
+# ---------------------------------------------------------------------------
+# Helpers for Arabic Tokenization & Stripping
+# ---------------------------------------------------------------------------
+
+STRIP_DIACRITICS_RE = re.compile(
+    r"[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]"
+)
+
+
+def strip_marks(word: str) -> str:
+    """Return base Arabic letters of a word (retaining hamzat al-wasl & hamza seats)."""
+    return STRIP_DIACRITICS_RE.sub("", word)
+
+
+def normalize_skeleton(word: str) -> str:
+    """Normalize hamzat al-wasl to bare alif and strip all diacritics for lexical matching."""
+    return strip_marks(word).replace(HAMZAT_WASL, "ا")
+
+
+def split_letter_clusters(word: str) -> List[Tuple[str, str]]:
+    """
+    Split an Arabic word into a sequence of (base_letter, trailing_marks) tuples.
+    Non-letter characters at the start are ignored.
+    """
+    clusters: List[Tuple[str, str]] = []
+    cur_letter: Optional[str] = None
+    cur_marks: List[str] = []
+    for ch in word:
+        if ARABIC_LETTER_RE.match(ch):
+            if cur_letter is not None:
+                clusters.append((cur_letter, "".join(cur_marks)))
+            cur_letter = ch
+            cur_marks = []
+        else:
+            if cur_letter is not None:
+                cur_marks.append(ch)
+    if cur_letter is not None:
+        clusters.append((cur_letter, "".join(cur_marks)))
+    return clusters
+
+
+def extract_words_and_tokens(text: str) -> Tuple[List[str], List[str]]:
+    """
+    Return (arabic_words, raw_tokens) where arabic_words excludes standalone
+    waqf/sajdah/rub-hizb/saktah symbol tokens.
+    """
+    raw_tokens = text.split()
+    words = [tok for tok in raw_tokens if ARABIC_LETTER_RE.search(tok)]
+    return words, raw_tokens
+
+
+# ---------------------------------------------------------------------------
+# Precompiled Linguistic Regexes (Calibrated to quran-uthmani.json)
+# ---------------------------------------------------------------------------
+
+# Definite Lam Qamariyyah & Shamsiyyah
+RE_LAM_QAMARIYYAH = re.compile(
+    r"(?:^|[وفبكل][\u064e\u0650\u0651]?)(?:ٱلْ|لِ?لْ|لِّلْ)["
+    + "".join(MOON_LETTERS) + r"ا]"
+)
+RE_LAM_SHAMSIYYAH = re.compile(
+    r"(?:^|[وفبكل][\u064e\u0650\u0651]?)(?:(?:ٱل|لِل|لِّل)["
+    + "".join(SUN_LETTERS) + r"]\u0651|ٱل\u0651[ذتلي]|لِ?ل\u0651[ذتلي])"
+)
+# Exclude relative pronouns from noun definite_al count
+RELATIVE_SKELETONS = frozenset({
+    "الذى", "التى", "الذين", "الذان", "الذين", "الى", "التى", "اللتان", "اللتين",
+    "والذى", "والتى", "والذين", "فالذى", "فالتى", "فالذين",
+    "بالذى", "بالتى", "بالذين", "للذى", "للتى", "للذين", "كالذى", "كالتى", "كالذين",
+    "الـى", "الائى", "الاتى", "الاءى", "اللاى", "اللاتى",
+})
+
+# Definite article (word-level)
+RE_DEFINITE_WORD = re.compile(
+    r"^(?:[وفبكل][\u064e\u0650\u0651]?)?(?:ٱل|لِل|لِّل)"
+)
+
+# Attached pronouns (carefully avoiding short 2-3 letter roots like مَلِكِ, إِلَٰهِ, ٱللَّهِ)
+ATTACHED_PRONOUN_EXCLUDE = frozenset({
+    "الله", "لله", "بالله", "والله", "فالله", "تالله",
+    "اله", "الها", "الهى", "الاله", "ملك", "الملك", "فلك", "الفلك",
+    "ذلك", "تلك", "هنالك", "اولئك", "هؤلاء", "كذلك", "وذلك", "فذلك", "بذلك", "لذلك",
+    "تبارك", "الملائكه", "ملائكه", "سلك", "هلك", "يملك", "تملك", "نملك", "املك",
+    "انا", "بنا", "لنا",  # handled explicitly below for true pronoun prepositions
+    "ادنى", "اعلى", "اغنى", "اشقى", "اتقى", "ابقى", "اسنى", "اولى", "اخرى",
+    "معنى", "مغنى", "مثنى", "الدنيا", "العليا", "الحسنى", "الكبرى", "الصغرى",
+    "موسى", "عيسى", "يحيى", "قرى", "القرى", "هدى", "الهدى", "ضحى", "الضحى",
+    "سجى", "قلى", "يرضى", "يخشى", "يسعى", "تزكى", "تصلى", "تغشى", "يتلى",
+    "وجه", "الوجه", "كره", "سفه", "تيه", "فواكه", "الفاكهه", "شبه", "متشابه",
+    "المشرك", "الشرك", "الدرك", "ضنك", "افك", "سك", "مسك", "شك", "فك",
+})
+
+RE_ATTACHED_PRONOUN_MULTI = re.compile(
+    r"(?:"
+    r"هُمَا|هِمَا|هُمُ|هُمْ|هُم|هِمُ|هِمْ|هِم|هُنَّ|هِنَّ|"
+    r"كُمَا|كُمُ|كُمْ|كُم|كُنَّ|"
+    r"هَا|نَا|نِى|نِىٓ|هُۥ|هِۦ"
+    r")[\u0653]?$"
+)
+RE_ATTACHED_PRONOUN_SING = re.compile(
+    r"(?:"
+    r"(?:[\u064e\u064f\u0650\u0652\u0670\u0627\u0648\u0649\u064a])(?:هُ|هِ|كَ|كِ)"
+    r")[\u0653]?$"
+)
+# Explicit preposition + pronoun forms (always attached pronouns!)
+PREP_WITH_PRONOUN_RE = re.compile(
+    r"^(?:[وف])?(?:فِيهِ|فِيهَا|فِيهِمْ|فِيهِم|فِيهِنَّ|فِيكُمْ|فِيكُم|فِينَا|فِىَّ|"
+    r"مِنْهُ|مِنْهَا|مِنْهُمْ|مِنْهُم|مِنْهُنَّ|مِنكَ|مِنكِ|مِنكُمْ|مِنكُم|مِنَّا|مِنِّى|"
+    r"إِلَيْهِ|إِلَيْهَا|إِلَيْهِمْ|إِلَيْهِم|إِلَيْكَ|إِلَيْكُمْ|إِلَيْكُم|إِلَيْنَا|إِلَىَّ|"
+    r"عَلَيْهِ|عَلَيْهَا|عَلَيْهِمْ|عَلَيْهِم|عَلَيْهِنَّ|عَلَيْكَ|عَلَيْكُمْ|عَلَيْكُم|عَلَيْنَا|عَلَىَّ|"
+    r"عَنْهُ|عَنْهَا|عَنْهُمْ|عَنْهُم|عَنكَ|عَنكُمْ|عَنكُم|عَنَّا|"
+    r"لَهُ|لَهَا|لَهُمْ|لَهُم|لَهُنَّ|لَكَ|لَكِ|لَكُمْ|لَكُم|لَكُنَّ|لَنَا|لِى|"
+    r"بِهِ|بِهَا|بِهِمْ|بِهِم|بِهِنَّ|بِكَ|بِكِ|بِكُمْ|بِكُم|بِنَا|بِى|"
+    r"مَعَهُ|مَعَهَا|مَعَهُمْ|مَعَهُم|مَعَكَ|مَعَكُمْ|مَعَكُم|مَعَنَا|مَعِى|"
+    r"عِندَهُ|عِندَهَا|عِندَهُمْ|عِندَهُم|عِندَكَ|عِندَكُمْ|عِندَكُم|عِندَنَا|عِندِى|"
+    r"بَيْنَهُ|بَيْنَهُمْ|بَيْنَكُمْ|بَيْنَنَا|بَيْنِى|دُونِهِ|دُونِهِمْ|دُونِكَ|دُونِكُمْ|دُونِى)"
+)
+
+# Sound plurals (nouns/participles — carefully excluding imperfect verbs)
+RE_SOUND_MASC_PLURAL = re.compile(
+    r"(?:ُونَ|ِينَ)$"
+)
+RE_IMPERFECT_VERB_PLURAL = re.compile(
+    r"^(?:[وفلس][\u064e\u0650]?)?[يت][\u064e\u064f]"
+)
+RE_SOUND_FEM_PLURAL = re.compile(
+    r"(?:[\u064e\u0651]ٰت[ٌٍُِۭۢ]?|[\u064e\u0651]ات[ٌٍُِۭۢ]?)$"
+)
+SOUND_FEM_EXCLUDE = frozenset({
+    "مات", "فات", "بات", "ذات", "هيهات", "لات", "شتات", "نبات", "سبات",
+    "فرات", "رفات", "صلوات",  # صلوات IS sound fem plural, keep it!
+}) - {"صلوات"}
+
+# Dual endings (morphology complexity boost)
+RE_DUAL_ENDING = re.compile(r"(?:[\u064e\u0670]انِ|َيْنِ)$")
+
+# Imperfect verb prefixes (y-/t-/n-/a- with verbal morphology)
+IMPERFECT_NOUN_EXCLUDE = frozenset({
+    "يوم", "يومئذ", "يمين", "يتيم", "يسير", "يقين", "يعقوب", "يوسف", "يونس", "يحيى",
+    "يد", "يدى", "يديه", "ايدى", "ايديهم", "نار", "ناس", "نفس", "نور", "نعيم", "نعمه",
+    "نهر", "نهار", "نبى", "نباء", "نذير", "نصير", "نوح", "نطفه", "نجوم", "نجم", "نحل",
+    "نمل", "نخل", "تراب", "توبه", "تقوى", "تورىه", "تابوت", "تجار", "تجاره", "تين",
+    "تحت", "تلك", "تاره", "تسع", "تسعين", "احد", "ارض", "اهل", "امر", "امم", "امه",
+    "اخ", "اخت", "اب", "ام", "ابن", "اسم", "اسماء", "اجر", "اجل", "اثر", "اثم",
+    "اله", "اليم", "امين", "امام", "انسان", "انعام", "انهار", "انفس", "انبياء",
+    "اعين", "ايد", "ارجل", "اذن", "اذان", "الوان", "اصحاب", "اعمال", "اموال",
+    "اولاد", "ازواج", "اقوام", "ابواب", "اشياء", "اطعم", "اعلى", "ادنى", "اكبر",
+    "اصغر", "احسن", "اظلم", "اعلم", "اقرب", "ابعد", "اشد", "اكثر", "اقل", "اول",
+    "اخر", "اخرى", "امثال", "السن", "الباب", "ابصار", "افئده", "اسفل", "اعظم",
+    "ان", "انما", "انا", "انت", "انتم", "انتما", "اذا", "اذ", "الى", "الا", "اما",
+    "او", "ام", "اين", "اى", "ايها", "ايتها", "اولئك", "ايمان", "اسلام", "احسان",
+    "نعم", "نصف", "نحن",
+})
+RE_IMPERFECT_VERB = re.compile(
+    r"^(?:[وفلس][\u064e\u0650]?)?"
+    r"(?:"
+    r"[يتن][\u064e\u064f][^\u064e\u064f\u0650\u064b-\u064d\u0651\s]\u0652"  # يَفْعَل / يُفْعِل / تَفْعَل / نَفْعَل
+    r"|[يتن][\u064e\u064f][^\s]{2,}(?:ُونَ|ِينَ|َانِ|ُوٓ?ا۟?|ُوا|ْ|َ|ُ)$"
+    r"|أَ[^\u064e\u064f\u0650\s]\u0652[^\s]{1,}(?:ُ|َ|ْ|َنَّ)$"  # أَعْبُدُ, أَعْلَمُ, أَسْتَعِينُ
+    r"|أُ[^\u064e\u064f\u0650\s][\u0652\u064e\u0650\u064f][^\s]{1,}(?:ُ|َ|ْ)$"  # أُنزِلَ? wait أُنزِلَ is past passive Form IV, أُقْسِمُ is imperfect
+    r")"
+)
+# Exclude clearly nominal words starting with تَفْعِيل (masdar) or definite article
+RE_MASDAR_TAFEEL = re.compile(r"^(?:[وفبكل][\u064e\u0650]?)?تَ[^\s]\u0652[^\s]ِي[^\s]")
+
+# Derived Verb Forms II–X (both finite verbs and derived participles/masdars)
+RE_FORM_X = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:ٱسْتَ|ٱسْتُ|يَسْتَ|يُسْتَ|تَسْتَ|تُسْتَ|نَسْتَ|أَسْتَ|مُسْتَ)"
+)
+RE_FORM_VIII = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:[ٱيتمناأ][\u064e\u064f\u0650]?[^\s\u064e-\u0652]\u0652?ت[\u064e\u0650\u0651]|[ٱيتمناأ][\u064e\u064f\u0650]?ت\u0651[\u064e\u0650])"
+)
+RE_FORM_VII = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:ٱنفَ|ٱنقَ|ٱنشَ|ٱنطَ|ٱنهَ|ٱنبَ|ٱنكَ|يَنفَ|يَنقَ|يَنشَ|يَنطَ|تَنفَ|تَنقَ|مُنفَ|مُنقَ)"
+)
+RE_FORM_V_VI = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:[يتنم][\u064e\u064f]تَ[^\s][\u064e\u0670\u0627][^\s]\u0651?|تَ[^\s]\u064e[^\s]\u0651[\u064e\u0650]|تَ[^\s]\u064e[ٰا][^\s]\u064e)"
+)
+RE_FORM_IV = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:"
+    r"أَ[^\s\u064e-\u0652][\u0652\u0646][^\s]\u064e"  # أَنْعَمْتَ, أَنزَلَ, أَعْطَيْنَٰكَ, أَرْسَلْنَا
+    r"|أُ[^\s\u064e-\u0652][\u0652\u0646][^\s]\u0650"  # أُنزِلَ, أُحْكِمَتْ
+    r"|[يتنأ]ُ[^\s\u064e-\u0652][\u0652\u0646][^\s]\u0650"  # يُؤْمِنُونَ, يُنفِقُونَ, تُفْسِدُوا۟
+    r"|مُ[^\s\u064e-\u0652][\u0652\u0646][^\s]\u0650"  # مُؤْمِنِينَ, مُسْلِمِينَ, مُفْسِدُونَ
+    r")"
+)
+RE_FORM_II_III = re.compile(
+    r"^(?:[وفبلس][\u064e\u0650]?)?(?:ٱلْ)?(?:"
+    r"[يتنمأ]ُ[^\s\u064e-\u0652]\u064e[^\s\u064e-\u0652]\u0651\u0650"  # يُكَذِّبُ, يُعَلِّمُ, مُكَذِّبِينَ, مُطَفِّفِينَ
+    r"|[يتنمأ]ُ[^\s\u064e-\u0652]\u064e[ٰا][^\s\u064e-\u0652]\u0650"  # يُقَٰتِلُونَ, يُخَٰدِعُونَ, مُنَٰفِقِينَ
+    r"|[^\s\u064e-\u0652]\u064e[^\s\u064e-\u0652]\u0651\u064e[^\s\u064e-\u0652][\u064e\u0652]"  # عَلَّمَ, نَزَّلَ, كَذَّبَ, صَدَّقَ
+    r"|[^\s\u064e-\u0652]\u064f[^\s\u064e-\u0652]\u0651\u0650[^\s\u064e-\u0652][\u064e\u0652]"  # فُصِّلَتْ, سُجِّرَتْ, كُوِّرَتْ
+    r"|تَ[^\s\u064e-\u0652]\u0652?[^\s\u064e-\u0652]ِي[^\s\u064e-\u0652]"  # تَنزِيلُ, تَذْكِير, تَبْدِيل
+    r")"
+)
+
+# Nahw Lexical & Particle Sets / Patterns
+STANDALONE_PREPOSITIONS = frozenset({
+    "فى", "من", "الى", "على", "عن", "حتى", "منذ", "مذ",
+})
+PREFIXED_PREP_RE = re.compile(
+    r"^(?:[وف][\u064e])?(?:بِٱل|بِـٔ|بِإِ|بِأَ|بِمَا|بِغَيْرِ|بِحَقّ|بِإِذْنِ|بِآ|بِءَا|بِرَبِّ|"
+    r"لِلْ|لِّلْ|لِلَّ|لِّلَّ|لِل[تثدذرزسشصضطظلن]\u0651|لِّل[تثدذرزسشصضطظلن]\u0651|"
+    r"كَٱل|كَمَثَلِ|كَذَٰلِكَ|كَأَن)"
+)
+INNA_RE = re.compile(
+    r"^(?:[وفبل][\u064e\u0650]?)?(?:إِنَّ|أَنَّ|كَأَنَّ|لَٰكِنَّ|لَيْتَ|لَعَلَّ|يَٰلَيْتَ)"
+)
+DEMONSTRATIVE_SKELETONS = frozenset({
+    "هذا", "هذه", "هذان", "هذين", "هؤلاء",
+    "ذلك", "ذلكم", "ذلكما", "ذلكن", "تلك", "تلكم", "تلكما",
+    "اولئك", "اولئكم", "هنا", "هنالك", "ههنا",
+    # With prefixes و/ف/ب/ل/ك/أ
+    "وهذا", "وهذه", "وهؤلاء", "فهذا", "فهذه", "بهذا", "بهذه", "لهذا", "لهذه", "اهذا", "اهذه", "اهؤلاء",
+    "وذلك", "فذلك", "بذلك", "لذلك", "كذلك", "وذلكم", "فذلكم", "ذلكم",
+    "وتلك", "فتلك", "بتلك", "لتلك", "واولئك", "فاولئك", "باولئك", "لاولئك",
+})
+CONDITIONAL_INTERROG_RE = re.compile(
+    r"^(?:[وفل][\u064e]?)?(?:"
+    r"إِذَا|إِن(?:$|[\u0652ۢ])|لَئِن|إِمَّا|"
+    r"لَوْ|لَوْلَا|لَوْمَا|مَهْمَا|أَيْنَ|أَيْنَمَا|كَيْفَ|هَلْ|أَيَّانَ|مَتَىٰ|كَمْ|مَاذَا|"
+    r"لِمَاذَا|أَلَمْ|أَلَيْسَ|أَفَلَا|أَوَلَمْ|أَوَلَا|أَفَأَنتَ|أَفَمَن|أَمَّن|بِمَ|فِيمَ|عَمَّ|مِمَّ|"
+    r"أَىُّ|أَىَّ|أَىِّ|أَىُّكُمْ|أَىُّهُمْ"
+    r")"
+)
+CONDITIONAL_MAN_RE = re.compile(r"^(?:[وفل][\u064e]?)?مَن(?:$|[\u0652ۢ])")
+
+NEGATION_RE = re.compile(
+    r"^(?:[وفأ][\u064e]?)?(?:"
+    r"لَا(?:$|ٓ)|لَمْ|لَن(?:$|[\u0652])|لَيْسَ|لَيْسَتْ|لَيْسُوا۟|لَسْتَ|لَسْتُمْ|لَسْتُم|لَسْنَا|لَسْتُ|"
+    r"كَلَّا|غَيْر[َُِ]|لَمَّا"
+    r")"
+)
+# Contextual negative ما (e.g., مَا كَانَ / مَا لَهُمْ / مَآ أَنتَ / مَا يَكُونُ / مَآ أَعْبُدُ)
+NEGATIVE_MA_PHRASE_RE = re.compile(
+    r"(?:^|\s)[وف]?مَآ?\s+(?:كَانَ|كَانُوا۟|كُنتُمْ|كُنتُم|لَهُمْ|لَهُم|لَهُۥ|لَكُمْ|لَكُم|لَكَ|أَنتَ|أَنتُمْ|أَنتُم|هُوَ|هُمْ|هُم|هِىَ|أَنَا۠|نَحْنُ|يَكُونُ|أَعْبُدُ|فَعَلُوا۟|ظَلَمْنَٰهُمْ|قَتَلُوهُ|يَنبَغِى|يُغْنِى)"
+)
+
+VOCATIVE_RE = re.compile(
+    r"^(?:[وف][\u064e])?(?:يَٰ|ٱللَّهُمَّ|رَبَّنَا|رَبِّىٓ?$)"
+)
+EXCEPTION_RE = re.compile(r"^(?:[وف][\u064e])?إِلَّآ?$")
+
+# Clause / coordination markers for syntactic density
+COORD_SUBORD_RE = re.compile(
+    r"^(?:ثُمَّ|أَوْ|بَلْ|حَتَّىٰ|لِكَيْ|كَيْ|إِذْ|إِذًا|لَٰكِن|وَلَٰكِن|أَمْ|فَإِن|وَإِن|فَإِذَا|وَإِذَا|فَلَمَّا|وَلَمَّا)$"
+)
+
+
+# ---------------------------------------------------------------------------
+# Feature Extraction & Rule Detection
+# ---------------------------------------------------------------------------
+
+def detect_nun_tanwin_mim_rules(
+    words: List[str],
+    raw_tokens: List[str],
+    is_muqattaat: bool,
+) -> Dict[str, int]:
+    """
+    Accurately detect Nun Sakinah, Tanwin, and Mim Sakinah Tajweed rules across
+    intra-word and inter-word boundaries (respecting mandatory stops ۘ and
+    prohibiting false detections inside Muqatta'at letter sequences).
+    """
+    counts = {
+        "izhar": 0,
+        "idgham": 0,
+        "iqlab": 0,
+        "ikhfa": 0,
+        "mim_izhar": 0,
+        "mim_idgham": 0,
+        "mim_ikhfa": 0,
+    }
+
+    # Build a stream of (word_index, cluster_index, letter, marks, blocked_after)
+    # where blocked_after is True if separated from the next word by a mandatory stop ۘ
+    # or if it is the end of the verse.
+    # Also skip the first word if the verse is a Muqatta'at verse (disjointed letters).
+    word_blocked_after: List[bool] = []
+    # Map each word to whether a mandatory stop (ۘ) immediately follows it
+    word_positions_in_raw: List[int] = []
+    for idx, tok in enumerate(raw_tokens):
+        if ARABIC_LETTER_RE.search(tok):
+            word_positions_in_raw.append(idx)
+
+    for w_i, raw_i in enumerate(word_positions_in_raw):
+        if w_i == len(word_positions_in_raw) - 1:
+            word_blocked_after.append(True)
+        else:
+            next_raw_i = word_positions_in_raw[w_i + 1]
+            between = "".join(raw_tokens[raw_i + 1 : next_raw_i])
+            # Mandatory stop (ۘ) breaks cross-word tajweed; other pauses like ۖ / ۚ allow joining
+            blocked = WAQF_LAZIM in between
+            word_blocked_after.append(blocked)
+
+    start_word_idx = 1 if is_muqattaat else 0
+    if start_word_idx >= len(words):
+        return counts
+
+    word_clusters = [split_letter_clusters(w) for w in words]
+
+    for w_i in range(start_word_idx, len(words)):
+        clusters = word_clusters[w_i]
+        n_cl = len(clusters)
+        for c_i, (letter, marks) in enumerate(clusters):
+            # Determine next pronounced Arabic consonant within the verse
+            next_letter: Optional[str] = None
+            same_word = True
+
+            # Check if there is a next letter in the same word
+            # Note: after fathatan (ً), a trailing silent ا or ى is orthographic only
+            has_tanwin = any(t in marks for t in TANWIN_SET)
+
+            if c_i + 1 < n_cl:
+                nxt_ch, nxt_mk = clusters[c_i + 1]
+                # Skip orthographic silent alif/alif-maksura after fathatan
+                if has_tanwin and c_i + 1 == n_cl - 1 and nxt_ch in ("ا", "ى") and not any(v in nxt_mk for v in VOWEL_OR_SUKUN_SET):
+                    same_word = False
+                else:
+                    next_letter = nxt_ch
+                    same_word = True
+            else:
+                same_word = False
+
+            if not same_word:
+                if not word_blocked_after[w_i] and w_i + 1 < len(words):
+                    nxt_word_clusters = word_clusters[w_i + 1]
+                    if nxt_word_clusters:
+                        # Skip hamzat al-wasl if followed by consonant?
+                        # Actually if next word starts with ٱ (hamzat al-wasl), on joining
+                        # nun/tanwin takes kasrah (iltiqa al-sakinayn), NOT standard nun-sakinah rule!
+                        first_nxt = nxt_word_clusters[0][0]
+                        if first_nxt != HAMZAT_WASL:
+                            next_letter = first_nxt
+
+            if next_letter is None:
+                continue
+
+            # 1. Tanwin rules (always cross-word)
+            if has_tanwin:
+                if next_letter in IQLAB_LETTERS:
+                    counts["iqlab"] += 1
+                elif next_letter in IDGHAM_LETTERS:
+                    counts["idgham"] += 1
+                elif next_letter in IZHAR_LETTERS:
+                    counts["izhar"] += 1
+                elif next_letter in IKHFA_LETTERS:
+                    counts["ikhfa"] += 1
+                continue
+
+            # 2. Nun Sakinah rules
+            if letter == "ن":
+                has_vowel_or_shaddah = any(
+                    v in marks for v in (FATHAH, DAMMAH, KASRAH, SHADDAH, DAGGER_ALIF)
+                )
+                if not has_vowel_or_shaddah:
+                    has_explicit_sukun = SUKUN in marks
+                    has_iqlab_mark = SMALL_HIGH_MEEM in marks
+                    if has_iqlab_mark or next_letter in IQLAB_LETTERS:
+                        counts["iqlab"] += 1
+                    elif has_explicit_sukun:
+                        # Explicit sukun on nun in Uthmani = Izhar Halqi OR Izhar Mutlaq (دُنْيَا, بُنْيَٰن, قِنْوَان, صِنْوَان)
+                        if next_letter in IZHAR_LETTERS or (same_word and next_letter in ("ي", "و")):
+                            counts["izhar"] += 1
+                    else:
+                        # Bare nun (no vowel, no sukun, no shaddah) = Idgham or Ikhfa
+                        if next_letter in IDGHAM_LETTERS and not same_word:
+                            counts["idgham"] += 1
+                        elif next_letter in IKHFA_LETTERS:
+                            counts["ikhfa"] += 1
+                        elif next_letter in IDGHAM_LETTERS and same_word:
+                            # e.g. rare internal assimilation
+                            counts["idgham"] += 1
+
+            # 3. Mim Sakinah rules
+            elif letter == "م":
+                has_vowel_or_shaddah = any(
+                    v in marks for v in (FATHAH, DAMMAH, KASRAH, SHADDAH, DAGGER_ALIF)
+                )
+                if not has_vowel_or_shaddah:
+                    if next_letter == "م":
+                        counts["mim_idgham"] += 1
+                    elif next_letter == "ب":
+                        counts["mim_ikhfa"] += 1
+                    elif SUKUN in marks:
+                        counts["mim_izhar"] += 1
+
+    return counts
+
+
+def detect_madd_tabii_count(words: List[str], is_muqattaat: bool) -> int:
+    """Count occurrences of natural 2-count elongation (Madd Tabi'i)."""
+    start_idx = 1 if is_muqattaat else 0
+    count = 0
+    for w in words[start_idx:]:
+        clusters = split_letter_clusters(w)
+        n = len(clusters)
+        for i, (ch, mk) in enumerate(clusters):
+            # Dagger alif without maddah = natural madd
+            if DAGGER_ALIF in mk and MADDAH not in mk:
+                count += 1
+            # Small waw / small yeh (madd silah sughra) without maddah
+            if (SMALL_WAW in mk or SMALL_YEH in mk) and MADDAH not in mk:
+                count += 1
+            # Fathah + bare Alif / Alif Maksura (not followed by maddah or silent zero)
+            if i + 1 < n:
+                n_ch, n_mk = clusters[i + 1]
+                n_has_vowel = any(v in n_mk for v in VOWEL_OR_SUKUN_SET)
+                n_has_silent = (SMALL_HIGH_ROUNDED_ZERO in n_mk or SMALL_HIGH_RECT_ZERO in n_mk)
+                n_has_maddah = MADDAH in n_mk
+                if not n_has_vowel and not n_has_silent and not n_has_maddah:
+                    # Also ensure the letter after isn't shaddah (which would be madd lazim)
+                    if FATHAH in mk and n_ch in ("ا", "ى"):
+                        count += 1
+                    elif DAMMAH in mk and n_ch == "و":
+                        count += 1
+                    elif KASRAH in mk and n_ch in ("ي", "ى"):
+                        count += 1
+    return count
+
+
+def clamp(val: float, lo: float = 0.0, hi: float = 100.0) -> float:
+    return max(lo, min(hi, val))
+
+
+def sat_log(x: float, scale: float, max_val: float = 100.0) -> float:
+    """Smooth concave logarithmic saturation: 0 at x=0, approaches max_val cleanly."""
+    if x <= 0:
+        return 0.0
+    return clamp(max_val * (math.log1p(x) / math.log1p(scale)), 0.0, max_val)
+
+
+def sat_pow(x: float, ref: float, power: float = 0.58, max_val: float = 100.0) -> float:
+    """Smooth power-root scale: gentle near x=1, avoids premature ceiling saturation."""
+    if x <= 0:
+        return 0.0
+    return clamp(max_val * ((x / ref) ** power), 0.0, max_val)
+
+
+def analyze_verse(
+    surah: int,
+    standard_ayah: int,
+    alislam_ayah: int,
+    arabic_text: str,
+    is_bismillah: bool,
+    is_repeated_bismillah: bool,
+    surah_name: str,
+    surah_arabic_name: str,
+) -> Dict[str, Any]:
+    """
+    Perform complete 5-dimension linguistic analysis and 41-rule detection
+    on a single Uthmani Quranic verse.
+    """
+    words, raw_tokens = extract_words_and_tokens(arabic_text)
+    word_count = len(words)
+    letters = ARABIC_LETTER_RE.findall(arabic_text)
+    letter_count = len(letters)
+    diacritic_count = sum(1 for c in arabic_text if c in DIACRITIC_SET)
+    avg_word_length = round(letter_count / word_count, 2) if word_count > 0 else 0.0
+
+    is_muqattaat = (surah, standard_ayah) in MUQATTAAT_VERSES
+    is_standalone_muqattaat = (surah, standard_ayah) in STANDALONE_MUQATTAAT
+
+    detected: Set[str] = set()
+
+    # ------------------------------------------------------------------
+    # 1. HARAKAT & READING DIMENSION
+    # ------------------------------------------------------------------
+    fathah_cnt = arabic_text.count(FATHAH)
+    kasrah_cnt = arabic_text.count(KASRAH)
+    dammah_cnt = arabic_text.count(DAMMAH)
+    sukun_cnt = arabic_text.count(SUKUN)
+    shaddah_cnt = arabic_text.count(SHADDAH)
+    tanwin_cnt = sum(arabic_text.count(t) for t in TANWIN_SET)
+    dagger_alif_cnt = arabic_text.count(DAGGER_ALIF)
+    hamzat_wasl_cnt = arabic_text.count(HAMZAT_WASL)
+    maddah_cnt = arabic_text.count(MADDAH)
+    hamza_seat_cnt = sum(1 for c in arabic_text if c in HAMZA_SEATS)
+    silent_zero_cnt = arabic_text.count(SMALL_HIGH_ROUNDED_ZERO) + arabic_text.count(SMALL_HIGH_RECT_ZERO)
+    rare_mark_cnt = sum(1 for c in arabic_text if c in RARE_UTHMANI_MARKS)
+
+    if fathah_cnt > 0:
+        detected.add("harakah_fathah")
+    if kasrah_cnt > 0:
+        detected.add("harakah_kasrah")
+    if dammah_cnt > 0:
+        detected.add("harakah_dammah")
+    if sukun_cnt > 0:
+        detected.add("harakah_sukun")
+    if shaddah_cnt > 0:
+        detected.add("harakah_shaddah")
+    if tanwin_cnt > 0:
+        detected.add("harakah_tanwin")
+    if dagger_alif_cnt > 0:
+        detected.add("harakah_dagger_alif")
+    if hamzat_wasl_cnt > 0:
+        detected.add("harakah_hamzat_wasl")
+    if maddah_cnt > 0:
+        detected.add("harakah_maddah")
+
+    # Reading score (0-100): smooth power-root scaling of words, letters, avg word length, orthography
+    reading_words = sat_pow(word_count, ref=95.0, power=0.48, max_val=44.0)
+    reading_letters = sat_pow(letter_count, ref=410.0, power=0.48, max_val=26.0)
+    reading_avg_len = clamp((avg_word_length - 2.8) * 2.6, 0.0, 10.0)
+    complex_ortho_units = (
+        shaddah_cnt * 0.9
+        + hamzat_wasl_cnt * 0.7
+        + dagger_alif_cnt * 0.8
+        + hamza_seat_cnt * 1.1
+        + tanwin_cnt * 0.7
+        + silent_zero_cnt * 1.2
+        + maddah_cnt * 1.5
+        + rare_mark_cnt * 3.5
+    )
+    reading_ortho = sat_pow(complex_ortho_units, ref=100.0, power=0.50, max_val=20.0)
+    reading_score = clamp(reading_words + reading_letters + reading_avg_len + reading_ortho)
+
+    # ------------------------------------------------------------------
+    # 2. TAJWEED & PHONETIC DIMENSION
+    # ------------------------------------------------------------------
+    lam_shams_cnt = sum(1 for w in words if RE_LAM_SHAMSIYYAH.search(w))
+    lam_qamar_cnt = sum(1 for w in words if RE_LAM_QAMARIYYAH.search(w))
+
+    # Qalqalah: explicit sukun on ق ط ب ج د (Sughra) + verse-final ق ط ب ج د (Kubra on waqf)
+    qalqalah_sughra = 0
+    qalqalah_kubra = 0
+    start_w = 1 if is_muqattaat else 0
+    for w_idx, w in enumerate(words[start_w:], start=start_w):
+        clusters = split_letter_clusters(w)
+        for c_idx, (ch, mk) in enumerate(clusters):
+            if ch in QALQALAH_LETTERS:
+                if SUKUN in mk:
+                    qalqalah_sughra += 1
+                elif w_idx == len(words) - 1 and c_idx == len(clusters) - 1:
+                    # Stopping at end of verse makes the final qalqalah letter sakin (Qalqalah Kubra)
+                    qalqalah_kubra += 1
+                elif (
+                    w_idx == len(words) - 1
+                    and c_idx == len(clusters) - 2
+                    and clusters[-1][0] in ("ا", "ى")
+                    and FATHATAN in mk
+                ):
+                    # Fathatan on qalqalah letter stops on alif (Madd 'Iwad), NOT qalqalah
+                    pass
+
+    qalqalah_cnt = qalqalah_sughra + qalqalah_kubra
+
+    # Ghunnah: نّ or مّ
+    ghunnah_cnt = len(re.findall(r"[نم]\u0651", arabic_text))
+
+    # Nun Sakinah, Tanwin & Mim Sakinah
+    ntm = detect_nun_tanwin_mim_rules(words, raw_tokens, is_muqattaat)
+    izhar_cnt = ntm["izhar"]
+    idgham_cnt = ntm["idgham"] + ntm["mim_idgham"]
+    iqlab_cnt = ntm["iqlab"]
+    ikhfa_cnt = ntm["ikhfa"] + ntm["mim_ikhfa"]
+    mim_shafawi_cnt = ntm["mim_izhar"] + ntm["mim_idgham"] + ntm["mim_ikhfa"]
+
+    # Madd Tabi'i & Madd Far'i
+    madd_tabii_cnt = detect_madd_tabii_count(words, is_muqattaat)
+    madd_farai_cnt = maddah_cnt
+    # Extra weight for Madd Lazim Kalimi (maddah immediately followed by shaddah on next letter, e.g. ٱلضَّآلِّينَ, ٱلْحَآقَّةُ)
+    madd_lazim_kalimi_cnt = len(re.findall(r"\u0653[\u0621-\u064a]\u0651", arabic_text))
+
+    if lam_shams_cnt > 0:
+        detected.add("tajweed_lam_shamsiyyah")
+    if lam_qamar_cnt > 0:
+        detected.add("tajweed_lam_qamariyyah")
+    if qalqalah_cnt > 0:
+        detected.add("tajweed_qalqalah")
+    if ghunnah_cnt > 0:
+        detected.add("tajweed_ghunnah")
+    if idgham_cnt > 0:
+        detected.add("tajweed_idgham")
+    if ikhfa_cnt > 0:
+        detected.add("tajweed_ikhfa")
+    if iqlab_cnt > 0:
+        detected.add("tajweed_iqlab")
+    if izhar_cnt > 0:
+        detected.add("tajweed_izhar")
+    if madd_tabii_cnt > 0:
+        detected.add("tajweed_madd_tabii")
+    if madd_farai_cnt > 0:
+        detected.add("tajweed_madd_farai")
+    if is_muqattaat:
+        detected.add("tajweed_muqattaat")
+        # Standalone Muqatta'at like طه still have 2-count Harfi Madd (طا ها)
+        if madd_farai_cnt == 0:
+            detected.add("tajweed_madd_tabii")
+
+    # Tajweed weighted units (distinguishes easy fluency rules from advanced Tajweed rules)
+    tajweed_units = (
+        lam_qamar_cnt * 0.7
+        + lam_shams_cnt * 0.9
+        + madd_tabii_cnt * 0.45
+        + qalqalah_sughra * 1.8
+        + qalqalah_kubra * 1.3
+        + ghunnah_cnt * 1.9
+        + izhar_cnt * 2.1
+        + idgham_cnt * 2.6
+        + ikhfa_cnt * 2.8
+        + iqlab_cnt * 3.4
+        + ntm["mim_izhar"] * 0.8
+        + ntm["mim_idgham"] * 2.2
+        + ntm["mim_ikhfa"] * 2.5
+        + madd_farai_cnt * 3.0
+        + madd_lazim_kalimi_cnt * 4.5
+        + (5.5 if is_muqattaat else 0.0)
+    )
+    tajweed_rule_variety = sum(
+        1 for r in (
+            "tajweed_lam_shamsiyyah", "tajweed_lam_qamariyyah", "tajweed_qalqalah",
+            "tajweed_ghunnah", "tajweed_idgham", "tajweed_ikhfa", "tajweed_iqlab",
+            "tajweed_izhar", "tajweed_madd_tabii", "tajweed_madd_farai", "tajweed_muqattaat",
+        )
+        if r in detected
+    )
+    # Extra variety credit for core Tier-3 Tajweed rules (Nun/Tanwin/Mim/Madd Far'i/Qalqalah/Ghunnah)
+    advanced_tajweed_types = sum(
+        1 for r in (
+            "tajweed_qalqalah", "tajweed_ghunnah", "tajweed_idgham", "tajweed_ikhfa",
+            "tajweed_iqlab", "tajweed_izhar", "tajweed_madd_farai", "tajweed_muqattaat",
+        )
+        if r in detected
+    )
+    tajweed_score = (
+        sat_pow(tajweed_units, ref=95.0, power=0.47, max_val=70.0)
+        + min(16.0, tajweed_rule_variety * 1.6)
+        + min(14.0, advanced_tajweed_types * 2.4)
+    )
+    tajweed_score = clamp(tajweed_score)
+
+    # Phonetic floor for Muqatta'at (specialized 6-count Madd Lazim Harfi letter recitation)
+    if is_muqattaat:
+        if maddah_cnt > 0:
+            # e.g., الٓمٓ, يسٓ, حمٓ, كٓهيعٓصٓ (6-count Madd Lazim Harfi + hidden idgham/ikhfa between letter names)
+            muq_floor = 54.0 + min(18.0, maddah_cnt * 4.5 + max(0, letter_count - 2) * 1.8)
+            tajweed_score = max(tajweed_score, muq_floor)
+        else:
+            # طه (2-count Madd Tabi'i Harfi: Tā-Hā — still specialized non-literal letter reading)
+            tajweed_score = max(tajweed_score, 42.0)
+
+    # ------------------------------------------------------------------
+    # 3. WAQF & PUNCTUATION DIMENSION
+    # ------------------------------------------------------------------
+    waqf_lazim_cnt = arabic_text.count(WAQF_LAZIM)
+    waqf_mamnu_cnt = arabic_text.count(WAQF_MAMNU)
+    waqf_jaiz_cnt = arabic_text.count(WAQF_JAIZ)
+    waqf_wasl_awla_cnt = arabic_text.count(WAQF_WASL_AWLA)
+    waqf_waqf_awla_cnt = arabic_text.count(WAQF_WAQF_AWLA)
+    waqf_muanaqah_cnt = arabic_text.count(WAQF_MUANAQAH)
+    waqf_sajdah_cnt = arabic_text.count(WAQF_SAJDAH)
+    waqf_rub_hizb_cnt = arabic_text.count(WAQF_RUB_HIZB)
+    # Saktah (standalone ۜ token)
+    saktah_cnt = sum(1 for tok in raw_tokens if tok == "\u06dc")
+
+    if waqf_lazim_cnt > 0:
+        detected.add("waqf_lazim")
+    if waqf_mamnu_cnt > 0:
+        detected.add("waqf_mamnu")
+    if waqf_jaiz_cnt > 0:
+        detected.add("waqf_jaiz")
+    if waqf_wasl_awla_cnt > 0:
+        detected.add("waqf_wasl_awla")
+    if waqf_waqf_awla_cnt > 0:
+        detected.add("waqf_waqf_awla")
+    if waqf_muanaqah_cnt > 0:
+        detected.add("waqf_muanaqah")
+    if waqf_sajdah_cnt > 0:
+        detected.add("waqf_sajdah")
+    if waqf_rub_hizb_cnt > 0:
+        detected.add("waqf_rub_hizb")
+
+    pause_mark_count = (
+        waqf_lazim_cnt
+        + waqf_mamnu_cnt
+        + waqf_jaiz_cnt
+        + waqf_wasl_awla_cnt
+        + waqf_waqf_awla_cnt
+        + (waqf_muanaqah_cnt // 2 if waqf_muanaqah_cnt >= 2 else waqf_muanaqah_cnt)
+        + waqf_sajdah_cnt
+        + waqf_rub_hizb_cnt
+    )
+    waqf_weighted = (
+        waqf_jaiz_cnt * 2.2
+        + waqf_wasl_awla_cnt * 2.4
+        + waqf_waqf_awla_cnt * 2.6
+        + waqf_mamnu_cnt * 3.0
+        + waqf_lazim_cnt * 3.6
+        + (waqf_muanaqah_cnt * 2.2)  # comes in pairs ۛ ... ۛ
+        + waqf_sajdah_cnt * 3.5
+        + waqf_rub_hizb_cnt * 1.4
+        + saktah_cnt * 4.0
+    )
+    waqf_variety = sum(
+        1 for r in (
+            "waqf_lazim", "waqf_mamnu", "waqf_jaiz", "waqf_wasl_awla",
+            "waqf_waqf_awla", "waqf_muanaqah", "waqf_sajdah", "waqf_rub_hizb",
+        )
+        if r in detected
+    )
+    if waqf_weighted > 0:
+        waqf_score = clamp(
+            26.0 + sat_pow(waqf_weighted, ref=32.0, power=0.52, max_val=60.0) + min(14.0, waqf_variety * 4.0)
+        )
+    else:
+        waqf_score = 0.0
+
+    # ------------------------------------------------------------------
+    # 4. MORPHOLOGY (SARF) DIMENSION
+    # ------------------------------------------------------------------
+    definite_al_cnt = 0
+    attached_pronoun_cnt = 0
+    sound_plural_cnt = 0
+    dual_cnt = 0
+    imperfect_verb_cnt = 0
+    derived_form_cnt = 0
+    advanced_derived_cnt = 0  # Forms V-X
+
+    unique_skeletons: Set[str] = set()
+
+    for w in words[start_w:]:
+        skel = normalize_skeleton(w)
+        unique_skeletons.add(skel)
+
+        # Definite article (excluding relative pronouns)
+        if RE_DEFINITE_WORD.search(w) and skel not in RELATIVE_SKELETONS:
+            definite_al_cnt += 1
+
+        # Attached pronouns
+        if PREP_WITH_PRONOUN_RE.search(w):
+            attached_pronoun_cnt += 1
+        elif skel not in ATTACHED_PRONOUN_EXCLUDE and len(skel) >= 3:
+            if RE_ATTACHED_PRONOUN_MULTI.search(w):
+                attached_pronoun_cnt += 1
+            elif len(skel) >= 4 and RE_ATTACHED_PRONOUN_SING.search(w):
+                attached_pronoun_cnt += 1
+
+        # Sound plurals
+        if RE_SOUND_MASC_PLURAL.search(w) and len(skel) >= 5:
+            # Exclude imperfect plural verbs (يُؤْمِنُونَ, تَعْلَمُونَ)
+            if not RE_IMPERFECT_VERB_PLURAL.search(w):
+                sound_plural_cnt += 1
+        elif RE_SOUND_FEM_PLURAL.search(w) and len(skel) >= 4 and skel not in SOUND_FEM_EXCLUDE:
+            sound_plural_cnt += 1
+
+        # Dual forms
+        if RE_DUAL_ENDING.search(w) and len(skel) >= 4:
+            dual_cnt += 1
+
+        # Imperfect verb prefixes
+        if skel not in IMPERFECT_NOUN_EXCLUDE and not RE_DEFINITE_WORD.search(w) and not RE_MASDAR_TAFEEL.search(w):
+            if RE_IMPERFECT_VERB.search(w):
+                imperfect_verb_cnt += 1
+
+        # Derived verb / participle / masdar forms II-X
+        if RE_FORM_X.search(w):
+            derived_form_cnt += 1
+            advanced_derived_cnt += 1
+        elif RE_FORM_VII.search(w) or RE_FORM_V_VI.search(w):
+            derived_form_cnt += 1
+            advanced_derived_cnt += 1
+        elif RE_FORM_VIII.search(w) and len(skel) >= 5 and skel not in RELATIVE_SKELETONS:
+            derived_form_cnt += 1
+            advanced_derived_cnt += 1
+        elif RE_FORM_IV.search(w) and len(skel) >= 4:
+            derived_form_cnt += 1
+        elif RE_FORM_II_III.search(w) and len(skel) >= 4:
+            derived_form_cnt += 1
+
+    if definite_al_cnt > 0:
+        detected.add("sarf_definite_al")
+    if attached_pronoun_cnt > 0:
+        detected.add("sarf_attached_pronouns")
+    if sound_plural_cnt > 0:
+        detected.add("sarf_sound_plural")
+    if imperfect_verb_cnt > 0:
+        detected.add("sarf_verb_prefix_imperfect")
+    if derived_form_cnt > 0:
+        detected.add("sarf_derived_forms")
+
+    sarf_units = (
+        definite_al_cnt * 0.8
+        + attached_pronoun_cnt * 1.8
+        + sound_plural_cnt * 2.2
+        + dual_cnt * 2.4
+        + imperfect_verb_cnt * 2.0
+        + derived_form_cnt * 2.6
+        + advanced_derived_cnt * 1.4
+    )
+    sarf_variety = sum(
+        1 for r in (
+            "sarf_definite_al", "sarf_attached_pronouns", "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect", "sarf_derived_forms",
+        )
+        if r in detected
+    )
+    lexical_diversity = sat_pow(len(unique_skeletons), ref=82.0, power=0.49, max_val=24.0)
+    morph_density = sat_pow(sarf_units, ref=85.0, power=0.49, max_val=58.0)
+    morphology_score = clamp(morph_density + lexical_diversity + min(18.0, sarf_variety * 3.6))
+
+    # ------------------------------------------------------------------
+    # 5. SYNTAX (NAHW) DIMENSION
+    # ------------------------------------------------------------------
+    preposition_cnt = 0
+    inna_cnt = 0
+    relative_cnt = 0
+    demonstrative_cnt = 0
+    conditional_cnt = 0
+    negation_cnt = 0
+    vocative_cnt = 0
+    exception_cnt = 0
+    coord_subord_cnt = 0
+
+    for w in words[start_w:]:
+        skel = normalize_skeleton(w)
+
+        if skel in STANDALONE_PREPOSITIONS or PREP_WITH_PRONOUN_RE.search(w) or PREFIXED_PREP_RE.search(w):
+            preposition_cnt += 1
+        if INNA_RE.search(w):
+            inna_cnt += 1
+        if skel in RELATIVE_SKELETONS:
+            relative_cnt += 1
+        if skel in DEMONSTRATIVE_SKELETONS:
+            demonstrative_cnt += 1
+        if CONDITIONAL_INTERROG_RE.search(w) or CONDITIONAL_MAN_RE.search(w):
+            conditional_cnt += 1
+        if NEGATION_RE.search(w):
+            negation_cnt += 1
+        if VOCATIVE_RE.search(w):
+            vocative_cnt += 1
+        if EXCEPTION_RE.search(w):
+            exception_cnt += 1
+        if COORD_SUBORD_RE.search(w):
+            coord_subord_cnt += 1
+        # Attached coordinating conjunctions وَ / فَ on longer phrases
+        elif len(skel) >= 3 and (w.startswith("وَ") or w.startswith("فَ")) and w not in ("وَيْلٌۭ", "وَيْلٌ", "فَكُّ"):
+            coord_subord_cnt += 0.35
+
+    # Contextual negative ما
+    negation_cnt += len(NEGATIVE_MA_PHRASE_RE.findall(arabic_text))
+
+    if preposition_cnt > 0:
+        detected.add("nahw_prepositions")
+    if inna_cnt > 0:
+        detected.add("nahw_inna_sisters")
+    if relative_cnt > 0:
+        detected.add("nahw_relative_pronouns")
+    if demonstrative_cnt > 0:
+        detected.add("nahw_demonstratives")
+    if conditional_cnt > 0:
+        detected.add("nahw_conditional")
+    if negation_cnt > 0:
+        detected.add("nahw_negation")
+    if vocative_cnt > 0:
+        detected.add("nahw_vocative")
+    if exception_cnt > 0:
+        detected.add("nahw_exception")
+
+    nahw_units = (
+        preposition_cnt * 1.4
+        + inna_cnt * 2.2
+        + relative_cnt * 2.8
+        + demonstrative_cnt * 2.0
+        + conditional_cnt * 3.0
+        + negation_cnt * 2.1
+        + vocative_cnt * 2.2
+        + exception_cnt * 3.2
+        + coord_subord_cnt * 1.1
+    )
+    nahw_variety = sum(
+        1 for r in (
+            "nahw_prepositions", "nahw_inna_sisters", "nahw_relative_pronouns",
+            "nahw_demonstratives", "nahw_conditional", "nahw_negation",
+            "nahw_vocative", "nahw_exception",
+        )
+        if r in detected
+    )
+    # Clause span proxy: multi-word syntactic span + structural depth
+    clause_span = sat_pow(max(0, word_count - 1), ref=90.0, power=0.49, max_val=26.0)
+    syntax_score = clamp(
+        sat_pow(nahw_units, ref=72.0, power=0.49, max_val=50.0)
+        + min(24.0, nahw_variety * 3.6)
+        + clause_span
+    )
+
+    # ------------------------------------------------------------------
+    # COMPOSITE COMPLEXITY SCORE (0 - 100)
+    # ------------------------------------------------------------------
+    raw_composite = (
+        SCORING_WEIGHTS["reading"] * reading_score
+        + SCORING_WEIGHTS["tajweed"] * tajweed_score
+        + SCORING_WEIGHTS["waqf"] * waqf_score
+        + SCORING_WEIGHTS["morphology"] * morphology_score
+        + SCORING_WEIGHTS["syntax"] * syntax_score
+    )
+
+    # Smooth monotonic expansion across [0, 100] anchored so Ayat al-Dayn sits uniquely at 100.0
+    # without ceiling pile-up on shorter verses, and Ayat al-Kursi / Ayat an-Nur enter Tier 6.
+    complexity_score = raw_composite * 1.12
+
+    if is_standalone_muqattaat:
+        # Standalone Muqatta'at require specialized letter-name Tajweed recitation (Tier 2-3, never Tier 1)
+        if maddah_cnt >= 2:
+            # e.g., الٓمٓ, طسٓمٓ, عٓسٓقٓ, الٓمٓصٓ, كٓهيعٓصٓ (multi-letter Madd Lazim Harfi + assimilation)
+            floor = 33.5 + min(7.5, maddah_cnt * 1.8 + max(0, letter_count - 3) * 1.2)
+        elif maddah_cnt == 1:
+            # e.g., يسٓ, حمٓ (single 6-count Madd Lazim Harfi + 2-count Harfi)
+            floor = 28.5
+        else:
+            # طه (2-count Madd Tabi'i Harfi)
+            floor = 24.5
+        complexity_score = max(complexity_score, floor)
+        reading_score = max(reading_score, 18.0 + min(12.0, letter_count * 2.2))
+
+    complexity_score = round(clamp(complexity_score, 0.0, 100.0), 2)
+
+    # Order detectedRuleIds canonically
+    detected_ordered = [r for r in CANONICAL_RULE_ORDER if r in detected]
+
+    # Assign tier (1..6) using exact ARCHITECTURE.md Section 2 thresholds
+    if complexity_score < 18.0:
+        tier = 1
+    elif complexity_score < 32.0:
+        tier = 2
+    elif complexity_score < 48.0:
+        tier = 3
+    elif complexity_score < 64.0:
+        tier = 4
+    elif complexity_score < 80.0:
+        tier = 5
+    else:
+        tier = 6
+
+    alislam_key = f"{surah}:{alislam_ayah}"
+    standard_key = f"{surah}:{standard_ayah}"
+
+    return {
+        "rank": 0,          # populated after sorting
+        "uniqueRank": None, # populated after sorting (1..6236 for unique, None for repeated Bismillah)
+        "surah": surah,
+        "surahName": surah_name,
+        "surahArabicName": surah_arabic_name,
+        "alislamAyah": alislam_ayah,
+        "standardAyah": standard_ayah,
+        "alislamKey": alislam_key,
+        "standardKey": standard_key,
+        "alislamUrl": f"https://www.alislam.org/quran/app/{surah}:{alislam_ayah}",
+        "audioUrl": f"https://everyayah.com/data/Alafasy_128kbps/{surah:03d}{standard_ayah:03d}.mp3",
+        "arabicText": arabic_text,
+        "isBismillah": is_bismillah,
+        "isRepeatedBismillah": is_repeated_bismillah,
+        "tier": tier,
+        "complexityScore": complexity_score,
+        "dimensions": {
+            "reading": round(reading_score, 2),
+            "tajweed": round(tajweed_score, 2),
+            "waqf": round(waqf_score, 2),
+            "morphology": round(morphology_score, 2),
+            "syntax": round(syntax_score, 2),
+        },
+        "metrics": {
+            "wordCount": word_count,
+            "letterCount": letter_count,
+            "diacriticCount": diacritic_count,
+            "avgWordLength": avg_word_length,
+            "pauseMarkCount": pause_mark_count,
+            "ruleCount": len(detected_ordered),
+        },
+        "detectedRuleIds": detected_ordered,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Alafasy Word-Level Audio Sync Segments
+# ---------------------------------------------------------------------------
+
+BISMILLAH_DURATION_MS = 6090
+BISMILLAH_SEGMENTS: List[List[int]] = [
+    [1, 0, 580],
+    [2, 580, 1409],
+    [3, 1409, 2502],
+    [4, 2502, 5840],
+]
+SEGMENT_PAUSE_SIGN_RE = re.compile(r"^[\u06D6-\u06ED\u06DE\u06E9]+$")
+SEGMENT_DIACRITICS_RE = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
+
+
+def build_verse_segments(
+    arabic_text: str,
+    standard_ayah: int,
+    raw_entry: Optional[Dict[str, Any]],
+) -> Tuple[Optional[int], List[List[int]]]:
+    """Return (durationMs, cleaned [spokenWordIdx1Based, startMs, endMs] segments)."""
+    if standard_ayah == 0:
+        return BISMILLAH_DURATION_MS, [list(seg) for seg in BISMILLAH_SEGMENTS]
+
+    if not raw_entry:
+        return None, []
+
+    dur_ms = int(raw_entry.get("durationMs") or 0)
+    raw_segs = raw_entry.get("segments") or []
+    spoken = [t for t in arabic_text.split() if not SEGMENT_PAUSE_SIGN_RE.match(t)]
+    spoken_count = len(spoken)
+
+    if not raw_segs or spoken_count == 0:
+        return (dur_ms if dur_ms > 0 else None), []
+
+    cleaned: List[List[int]] = []
+    for seg in raw_segs:
+        if len(seg) < 3:
+            continue
+        w = max(1, min(spoken_count, int(seg[0])))
+        s_ms = max(0, int(seg[1]))
+        e_ms = max(s_ms, int(seg[2]))
+        if dur_ms > 0:
+            s_ms = min(dur_ms, s_ms)
+            e_ms = max(s_ms, min(dur_ms, e_ms))
+        cleaned.append([w, s_ms, e_ms])
+
+    if not cleaned:
+        return (dur_ms if dur_ms > 0 else None), []
+
+    max_w = max(s[0] for s in cleaned)
+    # Fix rare QDC dataset edge case (e.g., 5:1) where final word index wrapped
+    if max_w == spoken_count - 1 and cleaned[-1][0] < max_w:
+        if len(cleaned) >= 2 and cleaned[-2][0] == max_w:
+            cleaned[-1][0] = spoken_count
+            max_w = spoken_count
+
+    # Interpolate any remaining tail words if QDC segments stopped early
+    if max_w < spoken_count and dur_ms > 0:
+        last_end = cleaned[-1][2]
+        remaining_words = spoken[max_w:]
+        tail_end = max(last_end + 100, int(round(dur_ms * 0.97)))
+        if tail_end > last_end and remaining_words:
+            weights = [max(1.4, float(len(SEGMENT_DIACRITICS_RE.sub("", w)))) for w in remaining_words]
+            total_w = sum(weights)
+            cursor = float(last_end)
+            span = float(tail_end - last_end)
+            for offset, wt in enumerate(weights, start=1):
+                w_start = int(round(cursor))
+                cursor += (wt / total_w) * span
+                w_end = int(round(cursor))
+                cleaned.append([max_w + offset, w_start, max(w_start, w_end)])
+
+    return (dur_ms if dur_ms > 0 else None), cleaned
+
+
+# ---------------------------------------------------------------------------
+# Main Pipeline
+# ---------------------------------------------------------------------------
+
+def build_and_export() -> None:
+    source_path = ROOT_DIR / "data" / "source" / "quran-uthmani.json"
+    with open(source_path, "r", encoding="utf-8") as f:
+        source_data = json.load(f)
+
+    segments_path = ROOT_DIR / "data" / "source" / "alafasy-segments.json"
+    segments_chapters: Dict[str, Dict[str, Any]] = {}
+    if segments_path.exists():
+        with open(segments_path, "r", encoding="utf-8") as f:
+            segments_chapters = json.load(f).get("chapters", {})
+
+    bismillah_text: str = source_data["bismillah"]
+    surahs_text: Dict[str, List[str]] = source_data["surahs"]
+
+    surah_meta_map = {
+        num: {
+            "number": num,
+            "name": name,
+            "arabicName": ar_name,
+            "englishTitle": en_title,
+            "revelationType": rev_type,
+            "standardCount": std_cnt,
+        }
+        for (num, name, ar_name, en_title, rev_type, std_cnt) in SURAHS
+    }
+
+    verses: List[Dict[str, Any]] = []
+
+    for surah_num in range(1, 115):
+        meta = surah_meta_map[surah_num]
+        raw_verses = surahs_text[str(surah_num)]
+        assert len(raw_verses) == meta["standardCount"], (
+            f"Surah {surah_num} count mismatch: {len(raw_verses)} vs {meta['standardCount']}"
+        )
+
+        if surah_num == 1:
+            # Al-Fatihah: 7 verses; Verse 1 is canonical Bismillah
+            for idx, text in enumerate(raw_verses, start=1):
+                verses.append(
+                    analyze_verse(
+                        surah=1,
+                        standard_ayah=idx,
+                        alislam_ayah=idx,
+                        arabic_text=text,
+                        is_bismillah=(idx == 1),
+                        is_repeated_bismillah=False,
+                        surah_name=meta["name"],
+                        surah_arabic_name=meta["arabicName"],
+                    )
+                )
+        elif surah_num == 9:
+            # At-Tawbah: 129 verses; NO Bismillah prefix
+            for idx, text in enumerate(raw_verses, start=1):
+                verses.append(
+                    analyze_verse(
+                        surah=9,
+                        standard_ayah=idx,
+                        alislam_ayah=idx,
+                        arabic_text=text,
+                        is_bismillah=False,
+                        is_repeated_bismillah=False,
+                        surah_name=meta["name"],
+                        surah_arabic_name=meta["arabicName"],
+                    )
+                )
+        else:
+            # Surahs 2-8 and 10-114: Bismillah is Alislam Ayah 1 (standardAyah=0),
+            # shifting all subsequent verses by +1
+            verses.append(
+                analyze_verse(
+                    surah=surah_num,
+                    standard_ayah=0,
+                    alislam_ayah=1,
+                    arabic_text=bismillah_text,
+                    is_bismillah=True,
+                    is_repeated_bismillah=True,
+                    surah_name=meta["name"],
+                    surah_arabic_name=meta["arabicName"],
+                )
+            )
+            for idx, text in enumerate(raw_verses, start=1):
+                verses.append(
+                    analyze_verse(
+                        surah=surah_num,
+                        standard_ayah=idx,
+                        alislam_ayah=idx + 1,
+                        arabic_text=text,
+                        is_bismillah=False,
+                        is_repeated_bismillah=False,
+                        surah_name=meta["name"],
+                        surah_arabic_name=meta["arabicName"],
+                    )
+                )
+
+    # Attach word-level Alafasy audio sync segments to every verse
+    verses_with_segments = 0
+    for v in verses:
+        s_num = v["surah"]
+        std_ayah = v["standardAyah"]
+        raw_entry = (
+            None
+            if std_ayah == 0
+            else segments_chapters.get(str(s_num), {}).get(f"{s_num}:{std_ayah}")
+        )
+        dur_ms, segs = build_verse_segments(v["arabicText"], std_ayah, raw_entry)
+        if dur_ms is not None:
+            v["audioDurationMs"] = dur_ms
+        if segs:
+            v["segments"] = segs
+            verses_with_segments += 1
+
+    # Verify exact Alislam.org verse count invariant
+    total_verses = len(verses)
+    repeated_bismillahs = sum(1 for v in verses if v["isRepeatedBismillah"])
+    unique_verses = total_verses - repeated_bismillahs
+    assert total_verses == 6348, f"Expected 6348 total verses, got {total_verses}"
+    assert repeated_bismillahs == 112, f"Expected 112 repeated Bismillahs, got {repeated_bismillahs}"
+    assert unique_verses == 6236, f"Expected 6236 unique verses, got {unique_verses}"
+    print(f"Attached Alafasy word timing segments to {verses_with_segments}/{total_verses} verses.")
+
+    # Deterministic sort from easiest to hardest
+    # Tie-breaker puts canonical 1:1 Bismillah before the 112 repeated Bismillahs
+    verses.sort(
+        key=lambda v: (
+            v["complexityScore"],
+            v["metrics"]["wordCount"],
+            v["metrics"]["letterCount"],
+            v["metrics"]["ruleCount"],
+            1 if v["isRepeatedBismillah"] else 0,
+            v["surah"],
+            v["alislamAyah"],
+        )
+    )
+
+    # Assign monotonic rank (1..6348) and uniqueRank (1..6236 or None)
+    unique_counter = 0
+    for idx, v in enumerate(verses, start=1):
+        v["rank"] = idx
+        if not v["isRepeatedBismillah"]:
+            unique_counter += 1
+            v["uniqueRank"] = unique_counter
+        else:
+            v["uniqueRank"] = None
+
+    assert unique_counter == 6236
+
+    # Group verses by tier
+    tiers_verses: Dict[int, List[Dict[str, Any]]] = {t["tier"]: [] for t in TIERS_CONFIG}
+    for v in verses:
+        tiers_verses[v["tier"]].append(v)
+
+    # Rule counts across all 6,348 verses
+    rule_counter: Counter[str] = Counter()
+    for v in verses:
+        rule_counter.update(v["detectedRuleIds"])
+    top_rule_counts = {
+        rule_id: count
+        for rule_id, count in sorted(rule_counter.items(), key=lambda x: (-x[1], x[0]))
+    }
+
+    # Per-Surah summaries (114 Surahs)
+    surah_grouped_all: Dict[int, List[Dict[str, Any]]] = {n: [] for n in range(1, 115)}
+    surah_grouped_unique: Dict[int, List[Dict[str, Any]]] = {n: [] for n in range(1, 115)}
+    for v in verses:
+        surah_grouped_all[v["surah"]].append(v)
+        if not v["isRepeatedBismillah"]:
+            surah_grouped_unique[v["surah"]].append(v)
+
+    surah_summaries = []
+    for surah_num in range(1, 115):
+        meta = surah_meta_map[surah_num]
+        all_sv = surah_grouped_all[surah_num]
+        uniq_sv = surah_grouped_unique[surah_num]
+        scores = [v["complexityScore"] for v in uniq_sv]
+        easiest_rank = min(v["rank"] for v in uniq_sv)
+        surah_summaries.append({
+            "number": surah_num,
+            "name": meta["name"],
+            "arabicName": meta["arabicName"],
+            "englishTitle": meta["englishTitle"],
+            "revelationType": meta["revelationType"],
+            "verseCount": len(all_sv),  # Alislam.org verse count
+            "avgComplexity": round(sum(scores) / len(scores), 2),
+            "minComplexity": round(min(scores), 2),
+            "maxComplexity": round(max(scores), 2),
+            "easiestRank": easiest_rank,
+        })
+
+    # Tier index metadata
+    tiers_index = []
+    for t_cfg in TIERS_CONFIG:
+        t_num = t_cfg["tier"]
+        tv = tiers_verses[t_num]
+        uniq_tv = [v for v in tv if not v["isRepeatedBismillah"]]
+        tiers_index.append({
+            "tier": t_num,
+            "slug": t_cfg["slug"],
+            "title": t_cfg["title"],
+            "arabicTitle": t_cfg["arabicTitle"],
+            "description": t_cfg["description"],
+            "colorToken": t_cfg["colorToken"],
+            "minScore": t_cfg["minScore"],
+            "maxScore": t_cfg["maxScore"],
+            "verseCount": len(tv),
+            "uniqueVerseCount": len(uniq_tv),
+            "rankStart": tv[0]["rank"] if tv else 0,
+            "rankEnd": tv[-1]["rank"] if tv else 0,
+            "dataPath": f"/data/tiers/tier-{t_num}.json",
+            "sampleVerses": uniq_tv[:5],
+        })
+
+    # Write output files
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # 1. data/sorted-verses-full.json
+    full_out_path = ROOT_DIR / "data" / "sorted-verses-full.json"
+    full_out_path.parent.mkdir(parents=True, exist_ok=True)
+    full_payload = {
+        "version": VERSION,
+        "generatedAt": generated_at,
+        "source": SOURCE_LABEL,
+        "totalVerses": total_verses,
+        "uniqueCurriculumVerses": unique_verses,
+        "repeatedBismillahCount": repeated_bismillahs,
+        "scoringWeights": SCORING_WEIGHTS,
+        "tiers": [
+            {k: v for k, v in ti.items() if k != "sampleVerses"}
+            for ti in tiers_index
+        ],
+        "verses": verses,
+    }
+    with open(full_out_path, "w", encoding="utf-8") as f:
+        json.dump(full_payload, f, ensure_ascii=False, indent=2)
+
+    # 2. public/data/curriculum-index.json
+    index_out_path = ROOT_DIR / "public" / "data" / "curriculum-index.json"
+    index_out_path.parent.mkdir(parents=True, exist_ok=True)
+    index_payload = {
+        "version": VERSION,
+        "source": SOURCE_LABEL,
+        "totalVerses": total_verses,
+        "uniqueCurriculumVerses": unique_verses,
+        "repeatedBismillahCount": repeated_bismillahs,
+        "tiers": tiers_index,
+        "surahs": surah_summaries,
+        "topRuleCounts": top_rule_counts,
+    }
+    with open(index_out_path, "w", encoding="utf-8") as f:
+        json.dump(index_payload, f, ensure_ascii=False, indent=2)
+
+    # 3. public/data/tiers/tier-1.json .. tier-6.json
+    tiers_dir = ROOT_DIR / "public" / "data" / "tiers"
+    tiers_dir.mkdir(parents=True, exist_ok=True)
+    for t_cfg in TIERS_CONFIG:
+        t_num = t_cfg["tier"]
+        tier_payload = {
+            "tier": t_num,
+            "slug": t_cfg["slug"],
+            "title": t_cfg["title"],
+            "verses": tiers_verses[t_num],
+        }
+        tier_path = tiers_dir / f"tier-{t_num}.json"
+        with open(tier_path, "w", encoding="utf-8") as f:
+            json.dump(tier_payload, f, ensure_ascii=False, separators=(",", ":"))
+
+    # Print diagnostic summary
+    print("=" * 72)
+    print("QuranGrammar Complexity Pipeline — Completed Successfully")
+    print("=" * 72)
+    print(f"Total verses (Alislam.org): {total_verses}")
+    print(f"Unique curriculum verses:   {unique_verses}")
+    print(f"Repeated Bismillahs:        {repeated_bismillahs}")
+    print("\nTier Distribution:")
+    for ti in tiers_index:
+        tv_uniq = [v for v in tiers_verses[ti["tier"]] if not v["isRepeatedBismillah"]]
+        avg_wc = sum(v["metrics"]["wordCount"] for v in tv_uniq) / len(tv_uniq) if tv_uniq else 0.0
+        print(
+            f"  Tier {ti['tier']} ({ti['slug']:11s}) [{ti['minScore']:2d}-{ti['maxScore']:3d}]: "
+            f"{ti['verseCount']:4d} total ({ti['uniqueVerseCount']:4d} unique) | "
+            f"ranks {ti['rankStart']:4d}..{ti['rankEnd']:4d} | avg words={avg_wc:5.1f}"
+        )
+
+    uniq_sorted = [v for v in verses if not v["isRepeatedBismillah"]]
+    print("\nTop 25 Easiest Unique Verses:")
+    for v in uniq_sorted[:25]:
+        print(
+            f"  #{v['uniqueRank']:4d} (r={v['rank']:4d}) [{v['complexityScore']:5.2f} T{v['tier']}] "
+            f"{v['alislamKey']:7s} (std {v['standardKey']:7s}) w={v['metrics']['wordCount']:2d} | "
+            f"{v['arabicText']} | rules={v['metrics']['ruleCount']}"
+        )
+
+    print("\nTop 15 Hardest Unique Verses:")
+    for v in reversed(uniq_sorted[-15:]):
+        snippet = v["arabicText"][:65] + ("..." if len(v["arabicText"]) > 65 else "")
+        print(
+            f"  #{v['uniqueRank']:4d} (r={v['rank']:4d}) [{v['complexityScore']:5.2f} T{v['tier']}] "
+            f"{v['alislamKey']:7s} (std {v['standardKey']:7s}) w={v['metrics']['wordCount']:3d} | "
+            f"{snippet} | rules={v['metrics']['ruleCount']}"
+        )
+
+    print("\nMuqatta'at Placement Sample:")
+    muq_v = [v for v in uniq_sorted if "tajweed_muqattaat" in v["detectedRuleIds"]]
+    for v in muq_v[:10]:
+        print(
+            f"  #{v['uniqueRank']:4d} [{v['complexityScore']:5.2f} T{v['tier']}] "
+            f"{v['alislamKey']:6s} {v['arabicText'][:40]}"
+        )
+
+
+if __name__ == "__main__":
+    build_and_export()

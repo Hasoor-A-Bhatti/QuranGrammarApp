@@ -1,0 +1,3256 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-02T10:25:00Z",
+  "categories": [
+    {
+      "id": "alphabet",
+      "title": "Arabic Alphabet & Script",
+      "arabicTitle": "الحُرُوف الهِجَائِيَّة",
+      "description": "The 28 consonantal letters of Arabic, their four contextual shapes, connecting behavior, Sun/Moon classification, and exact points of articulation (Makharij).",
+      "colorToken": "emerald",
+      "order": 1
+    },
+    {
+      "id": "harakat",
+      "title": "Harakat & Diacritics",
+      "arabicTitle": "الحَرَكَات والضَّبْط",
+      "description": "Short vowels, absence of vowels (Sukun), consonant doubling (Shaddah), nunation (Tanwin), and Uthmani script reading marks.",
+      "colorToken": "sky",
+      "order": 2
+    },
+    {
+      "id": "tajweed",
+      "title": "Tajweed & Pronunciation",
+      "arabicTitle": "أَحْكَام التَّجْوِيد",
+      "description": "Authoritative Quranic recitation rules governing assimilation, nasalization, echoing (Qalqalah), elongation (Madd), heavy/light letters, and opening disjointed letters.",
+      "colorToken": "amber",
+      "order": 3
+    },
+    {
+      "id": "waqf",
+      "title": "Waqf & Quranic Punctuation",
+      "arabicTitle": "عَلَامَات الوَقْف",
+      "description": "Uthmani pause indicators, stop/continue guidance, paired pauses (Mu'anaqah), prostration markers (Sajdah), and structural reading divisions.",
+      "colorToken": "violet",
+      "order": 4
+    },
+    {
+      "id": "sarf",
+      "title": "Morphology (Sarf)",
+      "arabicTitle": "عِلْم الصَّرْف",
+      "description": "How Quranic words are built from triliteral roots, patterns, definite articles, attached pronouns, plurals, and derived verb forms (Forms I–X).",
+      "colorToken": "rose",
+      "order": 5
+    },
+    {
+      "id": "nahw",
+      "title": "Grammar & Syntax (Nahw)",
+      "arabicTitle": "عِلْم النَّحْو",
+      "description": "Sentence architecture, case endings (I'rab), nominal and verbal clauses, construct chains (Idafah), and high-impact Quranic particles.",
+      "colorToken": "teal",
+      "order": 6
+    }
+  ],
+  "alphabet": [
+    {
+      "id": "letter_alif",
+      "order": 1,
+      "letter": "ا",
+      "name": "Alif",
+      "arabicName": "أَلِف",
+      "transliteration": "ā / ʾ",
+      "forms": {
+        "isolated": "ا",
+        "initial": "ا",
+        "medial": "ـا",
+        "final": "ـا"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Jawf (open oral & throat cavity)",
+      "pronunciationTip": "Lengthens a preceding fathah into a long 'aa' sound (as in 'father'); follows the heaviness or lightness of the letter before it. Never connects to the following letter.",
+      "exampleWord": "ٱلْكِتَٰبُ",
+      "exampleRef": "2:3"
+    },
+    {
+      "id": "letter_ba",
+      "order": 2,
+      "letter": "ب",
+      "name": "Ba",
+      "arabicName": "بَاء",
+      "transliteration": "b",
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Ash-Shafatan (pressing the wet inner lips together)",
+      "pronunciationTip": "Pronounced like English 'b' in 'book'. One of the five Qalqalah letters — produces a crisp echoing bounce when carrying a sukun.",
+      "exampleWord": "بِسْمِ",
+      "exampleRef": "1:1"
+    },
+    {
+      "id": "letter_ta",
+      "order": 3,
+      "letter": "ت",
+      "name": "Ta",
+      "arabicName": "تَاء",
+      "transliteration": "t",
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue against upper front gum ridge)",
+      "pronunciationTip": "A soft, light dental 't' with a slight release of breath (hams) when vowelless. Keep the tongue flat and light, unlike emphatic ط.",
+      "exampleWord": "ٱلتِّينِ",
+      "exampleRef": "95:2"
+    },
+    {
+      "id": "letter_tha",
+      "order": 4,
+      "letter": "ث",
+      "name": "Tha",
+      "arabicName": "ثَاء",
+      "transliteration": "th",
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue gently between upper & lower front teeth)",
+      "pronunciationTip": "Pronounced like 'th' in 'think' (unvoiced). Keep it light and allow air to flow smoothly between the tongue tip and upper incisors.",
+      "exampleWord": "ٱلثَّاقِبُ",
+      "exampleRef": "86:4"
+    },
+    {
+      "id": "letter_jim",
+      "order": 5,
+      "letter": "ج",
+      "name": "Jim",
+      "arabicName": "جِيم",
+      "transliteration": "j",
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Lisan (middle of tongue pressed firmly against hard palate)",
+      "pronunciationTip": "Like 'j' in 'jam', articulated cleanly without excess air. One of the five Qalqalah letters when carrying a sukun.",
+      "exampleWord": "جَآءَ",
+      "exampleRef": "110:2"
+    },
+    {
+      "id": "letter_ha",
+      "order": 6,
+      "letter": "ح",
+      "name": "Ha (Pharyngeal)",
+      "arabicName": "حَاء",
+      "transliteration": "ḥ",
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Halq (middle of the throat — epiglottis constriction)",
+      "pronunciationTip": "A sharp, breathy, voiceless 'h' produced by gently constricting the middle throat — like exhaling warm breath onto eyeglasses. Always light.",
+      "exampleWord": "ٱلْحَمْدُ",
+      "exampleRef": "1:2"
+    },
+    {
+      "id": "letter_kha",
+      "order": 7,
+      "letter": "خ",
+      "name": "Kha",
+      "arabicName": "خَاء",
+      "transliteration": "kh",
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Halq (upper/top of the throat near the uvula)",
+      "pronunciationTip": "A heavy, raspy voiceless fricative like 'ch' in Scottish 'loch' or Bach. Always pronounced heavy (tafkheem) by elevating the back of the tongue.",
+      "exampleWord": "خَلَقَ",
+      "exampleRef": "96:2"
+    },
+    {
+      "id": "letter_dal",
+      "order": 8,
+      "letter": "د",
+      "name": "Dal",
+      "arabicName": "دَال",
+      "transliteration": "d",
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "final": "ـد"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue against base of upper front teeth)",
+      "pronunciationTip": "A clean, light dental 'd' as in 'day'. One of the five Qalqalah letters — bounces crisply when carrying a sukun. Does not connect forward.",
+      "exampleWord": "دِينِ",
+      "exampleRef": "110:3"
+    },
+    {
+      "id": "letter_dhal",
+      "order": 9,
+      "letter": "ذ",
+      "name": "Dhal",
+      "arabicName": "ذَال",
+      "transliteration": "dh",
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "final": "ـذ"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue gently touching edges of upper incisors)",
+      "pronunciationTip": "Voiced 'th' as in 'this' or 'that'. Always light (tarqeeq); avoid turning it into 'z'. Does not connect to the next letter.",
+      "exampleWord": "ذَٰلِكَ",
+      "exampleRef": "2:3"
+    },
+    {
+      "id": "letter_ra",
+      "order": 10,
+      "letter": "ر",
+      "name": "Ra",
+      "arabicName": "رَاء",
+      "transliteration": "r",
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "final": "ـر"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (front top edge of tongue tapping upper gum ridge)",
+      "pronunciationTip": "A single light tap/trill (never rolled excessively). Heavy (tafkheem) with fathah/dammah and light (tarqeeq) with kasrah. Non-connecting.",
+      "exampleWord": "رَبِّ",
+      "exampleRef": "1:2"
+    },
+    {
+      "id": "letter_zay",
+      "order": 11,
+      "letter": "ز",
+      "name": "Zay",
+      "arabicName": "زَاي",
+      "transliteration": "z",
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "final": "ـز"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue near inner plates of lower incisors)",
+      "pronunciationTip": "A sharp, buzzing English 'z' as in 'zero' with a crisp whistling resonance (safir). Always light. Does not connect forward.",
+      "exampleWord": "زِلْزَالَهَا",
+      "exampleRef": "99:2"
+    },
+    {
+      "id": "letter_sin",
+      "order": 12,
+      "letter": "س",
+      "name": "Sin",
+      "arabicName": "سِين",
+      "transliteration": "s",
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip of tongue near inner plates of lower incisors)",
+      "pronunciationTip": "A clear, light English 's' as in 'sun' with natural whistling airflow (safir). Keep the tongue low and flat, unlike emphatic ص.",
+      "exampleWord": "سَلَٰمٌ",
+      "exampleRef": "97:6"
+    },
+    {
+      "id": "letter_shin",
+      "order": 13,
+      "letter": "ش",
+      "name": "Shin",
+      "arabicName": "شِين",
+      "transliteration": "sh",
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (middle of tongue near hard palate with air spread)",
+      "pronunciationTip": "Like 'sh' in 'shine', characterized by tafashshi (spreading of air throughout the mouth). Always light.",
+      "exampleWord": "شَرِّ",
+      "exampleRef": "113:3"
+    },
+    {
+      "id": "letter_sad",
+      "order": 14,
+      "letter": "ص",
+      "name": "Sad (Emphatic S)",
+      "arabicName": "صَاد",
+      "transliteration": "ṣ",
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip near lower incisors; back of tongue raised & cupped)",
+      "pronunciationTip": "An emphatic, full-mouthed 's'. Raise the back of the tongue toward the soft palate (isti'la & itbaq) to create a deep, resonant sound without rounding the lips.",
+      "exampleWord": "ٱلصِّرَٰطَ",
+      "exampleRef": "1:6"
+    },
+    {
+      "id": "letter_dad",
+      "order": 15,
+      "letter": "ض",
+      "name": "Dad (Emphatic D)",
+      "arabicName": "ضَاد",
+      "transliteration": "ḍ",
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (lateral edge(s) of tongue pressed against upper molars)",
+      "pronunciationTip": "Uniquely Arabic: press one or both sides of the tongue along the upper back molars with a brief lengthening glide (istitalah). Always heavy.",
+      "exampleWord": "ٱلضَّآلِّينَ",
+      "exampleRef": "1:7"
+    },
+    {
+      "id": "letter_ta_emphatic",
+      "order": 16,
+      "letter": "ط",
+      "name": "Ta (Emphatic T)",
+      "arabicName": "طَاء",
+      "transliteration": "ṭ",
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip at upper gum ridge; back of tongue elevated)",
+      "pronunciationTip": "The strongest letter in Arabic: an emphatic, unaspirated 't' with the back of the tongue elevated. Also a Qalqalah letter when carrying a sukun.",
+      "exampleWord": "طَيْرًا",
+      "exampleRef": "105:4"
+    },
+    {
+      "id": "letter_za_emphatic",
+      "order": 17,
+      "letter": "ظ",
+      "name": "Za (Emphatic Dh)",
+      "arabicName": "ظَاء",
+      "transliteration": "ẓ",
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tip between upper incisors; back of tongue raised)",
+      "pronunciationTip": "Heavy, emphatic version of ذ ('th' in 'though', spoken with the back of the tongue raised and mouth full). Keep the tongue tip touching the upper teeth.",
+      "exampleWord": "ظِلٍّۢ",
+      "exampleRef": "77:31"
+    },
+    {
+      "id": "letter_ayn",
+      "order": 18,
+      "letter": "ع",
+      "name": "Ayn",
+      "arabicName": "عَيْن",
+      "transliteration": "ʿ",
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Halq (middle of the throat — voiced pharyngeal)",
+      "pronunciationTip": "The voiced partner of ح: gently tighten the middle throat while vibrating the vocal cords, yielding a deep, resonant pharyngeal vowel-like sound. Always light.",
+      "exampleWord": "عَلَّمَ",
+      "exampleRef": "96:5"
+    },
+    {
+      "id": "letter_ghayn",
+      "order": 19,
+      "letter": "غ",
+      "name": "Ghayn",
+      "arabicName": "غَيْن",
+      "transliteration": "gh",
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Halq (upper throat — voiced uvular fricative)",
+      "pronunciationTip": "The voiced partner of خ, resembling a gentle French 'r' or soft gargle at the top of the throat. Always heavy (tafkheem).",
+      "exampleWord": "غَاسِقٍ",
+      "exampleRef": "113:4"
+    },
+    {
+      "id": "letter_fa",
+      "order": 20,
+      "letter": "ف",
+      "name": "Fa",
+      "arabicName": "فَاء",
+      "transliteration": "f",
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Ash-Shafatan (edges of upper front teeth touching inner lower lip)",
+      "pronunciationTip": "Identical to English 'f' in 'faith'. Always light with smooth voiceless airflow.",
+      "exampleWord": "فِى",
+      "exampleRef": "114:6"
+    },
+    {
+      "id": "letter_qaf",
+      "order": 21,
+      "letter": "ق",
+      "name": "Qaf",
+      "arabicName": "قَاف",
+      "transliteration": "q",
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Lisan (deepest back of tongue touching the soft palate/uvula)",
+      "pronunciationTip": "A deep, heavy, voiceless uvular 'k' articulated far back in the throat — never fronted like ك. One of the five Qalqalah letters when vowelless.",
+      "exampleWord": "قُلْ",
+      "exampleRef": "112:2"
+    },
+    {
+      "id": "letter_kaf",
+      "order": 22,
+      "letter": "ك",
+      "name": "Kaf",
+      "arabicName": "كَاف",
+      "transliteration": "k",
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Lisan (back of tongue slightly forward of ق against soft/hard palate)",
+      "pronunciationTip": "Light English 'k' as in 'king', with a soft puff of breath (hams) when carrying a sukun. Always light (tarqeeq).",
+      "exampleWord": "كُفُوًا",
+      "exampleRef": "112:5"
+    },
+    {
+      "id": "letter_lam",
+      "order": 23,
+      "letter": "ل",
+      "name": "Lam",
+      "arabicName": "لَام",
+      "transliteration": "l",
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (front edges and tip of tongue against upper gums)",
+      "pronunciationTip": "A crisp, light 'l' as in 'light'. It becomes heavy (tafkheem) ONLY in the divine name ٱللَّه when preceded by a fathah or dammah.",
+      "exampleWord": "لَيْلَةِ",
+      "exampleRef": "97:2"
+    },
+    {
+      "id": "letter_mim",
+      "order": 24,
+      "letter": "م",
+      "name": "Mim",
+      "arabicName": "مِيم",
+      "transliteration": "m",
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Ash-Shafatan (outer lips closed gently) + Al-Khayshum (nasal passage)",
+      "pronunciationTip": "Like English 'm' in 'moon', naturally accompanied by nasal resonance (ghunnah), which is held for two counts when doubled (مّ) or merged.",
+      "exampleWord": "مَلِكِ",
+      "exampleRef": "114:3"
+    },
+    {
+      "id": "letter_nun",
+      "order": 25,
+      "letter": "ن",
+      "name": "Nun",
+      "arabicName": "نُون",
+      "transliteration": "n",
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "sun",
+      "makhraj": "Al-Lisan (tongue tip on upper gum ridge) + Al-Khayshum (nasal passage)",
+      "pronunciationTip": "Like English 'n' in 'noon' with inherent nasal resonance. When vowelless (نْ) or in tanwin, it triggers the four core Tajweed rules (Izhar, Idgham, Iqlab, Ikhfa).",
+      "exampleWord": "نَعْبُدُ",
+      "exampleRef": "1:5"
+    },
+    {
+      "id": "letter_ha_soft",
+      "order": 26,
+      "letter": "ه",
+      "name": "Ha (Glottal)",
+      "arabicName": "هَاء",
+      "transliteration": "h",
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Halq (deepest part of the throat / vocal cords)",
+      "pronunciationTip": "A soft, gentle English 'h' as in 'heart', articulated effortlessly from the chest/lower throat. Distinct from the sharper middle-throat ح.",
+      "exampleWord": "هُوَ",
+      "exampleRef": "112:2"
+    },
+    {
+      "id": "letter_waw",
+      "order": 27,
+      "letter": "و",
+      "name": "Waw",
+      "arabicName": "وَاو",
+      "transliteration": "w / ū",
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "final": "ـو"
+      },
+      "connectsNext": false,
+      "sunOrMoon": "moon",
+      "makhraj": "Ash-Shafatan (full rounding of both lips) or Al-Jawf when elongating",
+      "pronunciationTip": "As a consonant, 'w' as in 'water' with fully rounded lips. When vowelless after dammah, it acts as a long vowel 'oo' (as in 'moon'). Non-connecting.",
+      "exampleWord": "وَسْوَاسِ",
+      "exampleRef": "114:5"
+    },
+    {
+      "id": "letter_ya",
+      "order": 28,
+      "letter": "ي",
+      "name": "Ya",
+      "arabicName": "يَاء",
+      "transliteration": "y / ī",
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      },
+      "connectsNext": true,
+      "sunOrMoon": "moon",
+      "makhraj": "Al-Lisan (middle of tongue raised to hard palate) or Al-Jawf when elongating",
+      "pronunciationTip": "As a consonant, 'y' as in 'yes'. When vowelless after kasrah, it lengthens the vowel to 'ee' (as in 'see'). In Uthmani script, final alif maqsurah (ى) appears dotless.",
+      "exampleWord": "يَوْمِ",
+      "exampleRef": "1:4"
+    }
+  ],
+  "rules": [
+    {
+      "id": "harakah_fathah",
+      "category": "harakat",
+      "tier": 1,
+      "title": "Fathah (Short 'a' Vowel)",
+      "arabicTitle": "فَتْحَة",
+      "symbol": "ـَ",
+      "shortSummary": "A short diagonal stroke above a consonant giving it a crisp 'a' sound.",
+      "explanation": "Fathah (literally 'opening', U+064E) is the most frequent vowel mark in the Quran, appearing over 122,000 times. It instructs the reader to open the mouth vertically after articulating the consonant, producing a short vowel lasting one beat (harakah). In grammar (Nahw), a final fathah commonly marks the accusative case (nasb) on nouns and the subjunctive mood on imperfect verbs.",
+      "howToSpot": "Look for a small diagonal slash tilted upward from left to right directly above a letter (ـَ). When a letter has a shaddah, the fathah sits neatly above the shaddah (ـَّ).",
+      "pronunciationGuide": "Open your mouth cleanly for one short beat: light letters sound like the 'a' in 'cat'/'up' (e.g. بَ = ba), while heavy letters (خ ص ض غ ط ق ظ) sound deeper like the 'o' in 'hot' (e.g. خَ = kha). Never stretch it unless followed by a vowelless alif.",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+          "highlight": "خَلَقَ",
+          "transliteration": "Iqraʾ bismi rabbika alladhī khalaq",
+          "meaning": "Read in the name of your Lord who created",
+          "alislamKey": "96:2"
+        },
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "أَحَدٌ",
+          "transliteration": "Qul huwa Allāhu aḥad",
+          "meaning": "Say, He is Allah, the One",
+          "alislamKey": "112:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_kasrah",
+        "harakah_dammah",
+        "harakah_dagger_alif",
+        "tajweed_madd_tabii"
+      ]
+    },
+    {
+      "id": "harakah_kasrah",
+      "category": "harakat",
+      "tier": 1,
+      "title": "Kasrah (Short 'i' Vowel)",
+      "arabicTitle": "كَسْرَة",
+      "symbol": "ـِ",
+      "shortSummary": "A short diagonal stroke below a consonant giving it a crisp 'i' sound.",
+      "explanation": "Kasrah (literally 'lowering/breaking', U+0650) sits beneath a consonant and produces a short 'i' vowel (like the 'i' in 'bit', not 'ee'). In Arabic syntax, a final kasrah is the primary marker of the genitive case (jarr), appearing on nouns that follow prepositions or stand as the second term of a possessive Idafah phrase.",
+      "howToSpot": "Look for a small diagonal slash placed underneath a letter (ـِ). In some fonts/Mushafs, when combined with shaddah, the kasrah sits either below the letter or directly below the shaddah (ـِّ).",
+      "pronunciationGuide": "Lower the lower jaw slightly while smiling faintly so the vowel stays crisp and pure ('i'). Avoid elongating it into 'ee' unless it is followed by a vowelless ya (ي).",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "highlight": "بِسْمِ",
+          "transliteration": "Bismi Allāhi ar-Raḥmāni ar-Raḥīm",
+          "meaning": "In the name of Allah, the Gracious, the Merciful",
+          "alislamKey": "1:1"
+        },
+        {
+          "arabic": "مَلِكِ ٱلنَّاسِ",
+          "highlight": "مَلِكِ",
+          "transliteration": "Maliki an-nās",
+          "meaning": "The King of mankind",
+          "alislamKey": "114:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_fathah",
+        "harakah_dammah",
+        "nahw_prepositions",
+        "nahw_irab_cases"
+      ]
+    },
+    {
+      "id": "harakah_dammah",
+      "category": "harakat",
+      "tier": 1,
+      "title": "Dammah (Short 'u' Vowel)",
+      "arabicTitle": "ضَمَّة",
+      "symbol": "ـُ",
+      "shortSummary": "A miniature waw-shaped loop above a consonant giving it a short rounded 'u' sound.",
+      "explanation": "Dammah (literally 'gathering/rounding', U+064F) resembles a tiny waw written above a letter and produces a short 'u' vowel (as in 'put'). Grammatically, a final dammah is the signature sign of the nominative case (raf') for subjects and predicates, and the indicative mood for present-tense verbs.",
+      "howToSpot": "Look for a small curved comma/loop sitting above a letter (ـُ). Do not confuse it with the open miniature horseshoe of an Uthmani sukun (ـْ).",
+      "pronunciationGuide": "Round both lips forward clearly for one short beat ('u' as in 'book', never 'o'). Return lips immediately to neutral if the next letter does not carry a dammah.",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "قُلْ",
+          "transliteration": "Qul huwa Allāhu aḥad",
+          "meaning": "Say, He is Allah, the One",
+          "alislamKey": "112:2"
+        },
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "highlight": "نَعْبُدُ",
+          "transliteration": "Iyyāka naʿbudu wa iyyāka nastaʿīn",
+          "meaning": "You alone we worship, and You alone we ask for help",
+          "alislamKey": "1:5"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_fathah",
+        "harakah_kasrah",
+        "nahw_irab_cases",
+        "tajweed_madd_tabii"
+      ]
+    },
+    {
+      "id": "harakah_sukun",
+      "category": "harakat",
+      "tier": 1,
+      "title": "Sukun (Absence of Vowel)",
+      "arabicTitle": "سُكُون",
+      "symbol": "ـْ",
+      "shortSummary": "Marks a vowelless consonant that closes the preceding syllable cleanly.",
+      "explanation": "Sukun (literally 'stillness', U+0652) indicates that a consonant carries no vowel of its own and must be joined directly to the vowel of the preceding letter (forming a closed syllable such as قُلْ qul or بِسْـ bis-). In Uthmani Quranic print, sukun is shaped like a tiny headless ha (ـۡ / Ras al-Kha) rather than a circle, distinguishing it from the silent zero (۟). Notice that in Uthmani script, letters undergoing Idgham or Ikhfa deliberately omit the sukun to signal assimilation.",
+      "howToSpot": "In Uthmani script, look for a small open crescent or headless-ha mark above a consonant (ـْ). Whenever a letter like ن or م has an explicit sukun written over it, pronounce it clearly (Izhar)!",
+      "pronunciationGuide": "Stop cleanly on the consonant's articulation point without adding a phantom 'uh' vowel after it. If the letter is one of ق ط ب ج د, apply Qalqalah bounce instead of a dead stop.",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "highlight": "لَمْ يَلِدْ",
+          "transliteration": "Lam yalid wa lam yūlad",
+          "meaning": "He begets not, nor is He begotten",
+          "alislamKey": "112:4"
+        },
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْحَمْدُ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_qalqalah",
+        "tajweed_izhar",
+        "harakah_uthmani_zeros"
+      ]
+    },
+    {
+      "id": "harakah_tanwin",
+      "category": "harakat",
+      "tier": 1,
+      "title": "Tanwin (Double Vowel / Nunation)",
+      "arabicTitle": "تَنْوِين",
+      "symbol": "ـً ـٍ ـٌ",
+      "shortSummary": "Doubled short vowels at the end of a noun adding an unspoken '-n' sound ('-an', '-in', '-un').",
+      "explanation": "Tanwin (nunation) consists of fathatan (ـً U+064B, '-an'), kasratan (ـٍ U+064D, '-in'), and dammatan (ـٌ U+064C, '-un'). It appears exclusively at the end of indefinite nouns and adjectives, sounding exactly like a short vowel followed by a vowelless nun (نْ). Because its final sound is a nun sakinah, tanwin triggers the exact same Tajweed rules (Izhar, Idgham, Iqlab, Ikhfa) when followed by another word.",
+      "howToSpot": "Look for a pair of stacked short vowels at the very end of a word. In Uthmani script, aligned/parallel bars (ـً ـٍ) or a hooked dammatan (ـٌ) signal clear pronunciation (Izhar), while staggered/offset bars (often accompanied by ۭ in digital Uthmani text) signal Idgham or Ikhfa.",
+      "pronunciationGuide": "Pronounce '-an', '-in', or '-un' when continuing to the next word. When pausing at the end of a verse, kasratan and dammatan drop completely into a sukun (أَحَدٌ -> aḥad), while fathatan softens into a two-count long alif called Madd al-'Iwad (أَفْوَاجًا -> afwājā).",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "أَحَدٌ",
+          "transliteration": "Qul huwa Allāhu aḥad",
+          "meaning": "Say, He is Allah, the One",
+          "alislamKey": "112:2"
+        },
+        {
+          "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+          "highlight": "يُسْرًا",
+          "transliteration": "Fa-inna maʿa al-ʿusri yusrā",
+          "meaning": "So surely with hardship comes ease",
+          "alislamKey": "94:6"
+        },
+        {
+          "arabic": "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ",
+          "highlight": "عَلَقٍ",
+          "transliteration": "Khalaqa al-insāna min ʿalaq",
+          "meaning": "Created man from a clinging clot",
+          "alislamKey": "96:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_izhar",
+        "tajweed_idgham",
+        "tajweed_iqlab",
+        "tajweed_ikhfa"
+      ]
+    },
+    {
+      "id": "harakah_shaddah",
+      "category": "harakat",
+      "tier": 2,
+      "title": "Shaddah / Tashdid (Consonant Doubling)",
+      "arabicTitle": "شَدَّة / تَشْدِيد",
+      "symbol": "ـّ",
+      "shortSummary": "A tiny 'w'-shaped mark indicating a doubled consonant held twice as long.",
+      "explanation": "Shaddah (U+0651, derived from the head of the letter ش for shaddah, 'intensification') merges two identical adjacent consonants into a single written letter: the first carries a sukun and the second carries the accompanying vowel. Missing a shaddah can completely change the meaning of a Quranic word (for example, رَبّ 'Lord' vs. رَبَ).",
+      "howToSpot": "Look for a small miniature 'w' sitting directly above a consonant, paired with a fathah, dammah, or kasrah (e.g., رَبِّ, إِنَّ, ٱلرَّحْمَٰنِ).",
+      "pronunciationGuide": "Pause firmly on the letter's articulation point for a split second before releasing it into its vowel — just like the double 'n' in 'unnatural' or double 't' in 'bookkeeper'. If the shaddah sits on نّ or مّ, add a rich two-count nasal hum (Ghunnah).",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "رَبِّ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        },
+        {
+          "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+          "highlight": "إِنَّآ",
+          "transliteration": "Innā aʿṭaynāka al-kawthar",
+          "meaning": "Indeed, We have granted you abundance",
+          "alislamKey": "108:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ghunnah",
+        "tajweed_lam_shamsiyyah",
+        "tajweed_idgham",
+        "sarf_derived_forms"
+      ]
+    },
+    {
+      "id": "harakah_dagger_alif",
+      "category": "harakat",
+      "tier": 2,
+      "title": "Alif Khanjariyyah (Dagger Alif)",
+      "arabicTitle": "أَلِف خَنْجَرِيَّة",
+      "symbol": "ـٰ",
+      "shortSummary": "A vertical miniature alif above a letter indicating an unwritten long 'aa' vowel.",
+      "explanation": "Alif Khanjariyyah (U+0670, 'dagger alif' or 'small alif') preserves ancient Uthmani orthography where certain frequent words were spelled without a full-sized alif letter. Scribes placed this miniature vertical alif above the consonant (or atop a dotless alif maqsurah ىٰ or waw وٰ) to show that a full two-count long 'aa' vowel must be pronounced.",
+      "howToSpot": "Look for a small upright vertical stroke sitting above a letter after a fathah — extremely common in ٱلرَّحْمَٰنِ, مَٰلِكِ, هَٰذَا, ذَٰلِكَ, ٱلصَّلَوٰةَ, and ٱلسَّمَٰوَٰتِ.",
+      "pronunciationGuide": "Pronounce it identically to a full written alif: stretch the preceding 'a' sound for two counts (Madd Tabi'i), or longer if followed by a hamzah or shaddah. When it sits atop وٰ (as in ٱلصَّلَوٰةَ) or ىٰ (as in مُوسَىٰ), read the dagger alif 'aa' and ignore the carrier letter beneath it.",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+          "highlight": "مَٰلِكِ",
+          "transliteration": "Māliki yawmi ad-dīn",
+          "meaning": "Master of the Day of Judgment",
+          "alislamKey": "1:4"
+        },
+        {
+          "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "highlight": "ٱلرَّحْمَٰنِ",
+          "transliteration": "Ar-Raḥmāni ar-Raḥīm",
+          "meaning": "The Gracious, the Merciful",
+          "alislamKey": "1:3"
+        },
+        {
+          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+          "highlight": "ذَٰلِكَ ٱلْكِتَٰبُ",
+          "transliteration": "Dhālika al-kitābu lā rayba fīhi hudan lil-muttaqīn",
+          "meaning": "This is a perfect Book; there is no doubt in it; a guidance for the righteous",
+          "alislamKey": "2:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_fathah",
+        "tajweed_madd_tabii",
+        "nahw_demonstratives"
+      ]
+    },
+    {
+      "id": "harakah_hamzat_wasl",
+      "category": "harakat",
+      "tier": 2,
+      "title": "Hamzat al-Wasl (Connecting Hamzah)",
+      "arabicTitle": "هَمْزَة الوَصْل",
+      "symbol": "ٱ",
+      "shortSummary": "A special alif pronounced ONLY when starting on that word, and dropped completely when reading continuously.",
+      "explanation": "Hamzat al-Wasl (U+0671, 'hamzah of connection') exists because Arabic never allows a syllable to begin with a vowelless consonant (sukun). When you connect from a preceding word, the preceding vowel bridges directly to the next consonant and ٱ is skipped completely. When you start a sentence or breath on ٱ, you supply a starting vowel: fathah on definite ٱلْـ (al-), kasrah on nouns like ٱسْم / ٱبْن and most verbs, or dammah on verbs whose third root letter carries an original dammah (e.g., ٱدْعُ ud'u).",
+      "howToSpot": "Look for an alif crowned with a tiny head of the letter sad (ٱ) — found at the start of every definite article ٱلْـ, the name ٱللَّه, and verbs like ٱقْرَأْ and ٱهْدِنَا.",
+      "pronunciationGuide": "Mid-phrase: jump straight over ٱ (بِسْمِ ٱللَّهِ = bismi-llāhi, NOT bismi allāhi). Starting fresh on ٱلْـ: pronounce 'a-' (ٱلْحَمْدُ = al-ḥamdu). Starting on a verb: check the third letter's vowel — if it is dammah, start with 'u-' (ٱدْخُلُوا = udkhulū); if fathah or kasrah, start with 'i-' (ٱقْرَأْ = iqraʾ, ٱهْدِنَا = ihdinā).",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+          "highlight": "ٱهْدِنَا ٱلصِّرَٰطَ",
+          "transliteration": "Ihdinā aṣ-ṣirāṭa al-mustaqīm",
+          "meaning": "Guide us in the right path",
+          "alislamKey": "1:6"
+        },
+        {
+          "arabic": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+          "highlight": "ٱقْرَأْ بِٱسْمِ",
+          "transliteration": "Iqraʾ bismi rabbika alladhī khalaq",
+          "meaning": "Read in the name of your Lord who created",
+          "alislamKey": "96:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_definite_al",
+        "tajweed_lam_shamsiyyah",
+        "tajweed_lam_qamariyyah"
+      ]
+    },
+    {
+      "id": "harakah_maddah",
+      "category": "harakat",
+      "tier": 2,
+      "title": "Maddah Sign (Extended Elongation Mark)",
+      "arabicTitle": "عَلَامَة المَدّ",
+      "symbol": "ـٓ",
+      "shortSummary": "A wavy horizontal ribbon above a long vowel or opening letter signaling an extra-long stretch of 4–6 counts.",
+      "explanation": "The Maddah sign (U+0653) alerts the reciter that a vowel must be stretched beyond the standard 2-count natural length because it is followed by a hamzah (ء), a permanent sukun, or a shaddah, or because it appears on one of the disjointed opening letters (Muqatta'at).",
+      "howToSpot": "Look for a thick wavy tilde-like stroke (~) hovering above an alif, waw, ya, or opening letter (e.g., جَآءَ, إِنَّآ, ٱلضَّآلِّينَ, الٓمٓ).",
+      "pronunciationGuide": "Hold the vowel smoothly at a steady pitch without wavering: 4–5 counts when followed by a hamzah (as in ٱلسَّمَآءِ or إِنَّآ أَعْطَيْنَٰكَ), and a full 6 counts when followed by a shaddah or in opening letters (as in ٱلضَّآلِّينَ and الٓمٓ).",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+          "highlight": "ٱلضَّآلِّينَ",
+          "transliteration": "Ghayri al-maghḍūbi ʿalayhim wa lā aḍ-ḍāllīn",
+          "meaning": "Not of those who incurred anger, nor of those who went astray",
+          "alislamKey": "1:7"
+        },
+        {
+          "arabic": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+          "highlight": "جَآءَ",
+          "transliteration": "Idhā jāʾa naṣru Allāhi wa al-fatḥ",
+          "meaning": "When the help of Allah comes, and the victory",
+          "alislamKey": "110:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_madd_farai",
+        "tajweed_muqattaat",
+        "tajweed_madd_tabii"
+      ]
+    },
+    {
+      "id": "harakah_uthmani_zeros",
+      "category": "harakat",
+      "tier": 3,
+      "title": "Uthmani Silent Zeros & Small Letters",
+      "arabicTitle": "الصِّفْر المُسْتَدِير والمُسْتَطِيل والوَاو واليَاء الصَّغِيرَة",
+      "symbol": "۟ ۠ ۥ ۦ",
+      "shortSummary": "Special Uthmani script markers showing completely silent letters (۟), pause-only alifs (۠), and pronoun elongations (ۥ ۦ).",
+      "explanation": "Uthmani Quranic orthography includes four ultra-helpful micro-signs that learners frequently mistake for sukuns: (1) Sifr Mustadir (۟ U+06DF, small round circle) marks a letter that is NEVER pronounced whether continuing or pausing (like the alif after plural verb waw in ءَامَنُوا۟ or the waw in أُو۟لَٰٓئِكَ); (2) Sifr Mustatil (۠ U+06E0, upright oval) marks an alif that is silent when continuing but pronounced for 2 counts if you pause on it (like أَنَا۠); (3) Small Waw (ۥ U+06E5) and Small Ya (ۦ U+06E6) after the masculine singular pronoun ـهُ / ـهِ indicate Madd as-Silah (stretching the pronoun by 2 counts, or 4–5 if crowned with a maddah).",
+      "howToSpot": "Compare the round circle (۟) with the open crescent sukun (ْ). Spot ۠ specifically on the pronoun أَنَا۠ and six other Quranic words, and spot tiny ۥ / ۦ nestled right after ـهُ / ـهِ.",
+      "pronunciationGuide": "Completely skip any letter bearing ۟ (read ءَامَنُوا۟ as āmanū, أُو۟لَٰٓئِكَ as ulāʾika). For أَنَا۠, read 'ana' in continuous speech, or 'anā' only if stopping on that word. For ـهُۥ and ـهِۦ, stretch the vowel for 2 counts when continuing (e.g., لَهُۥ = lahū), and drop the vowel to a soft 'h' when pausing.",
+      "colorToken": "sky",
+      "examples": [
+        {
+          "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+          "highlight": "أُو۟لَٰٓئِكَ",
+          "transliteration": "Ulāʾika ʿalā hudan min rabbihim wa ulāʾika humu al-mufliḥūn",
+          "meaning": "It is they who follow the guidance from their Lord, and it is they who shall prosper",
+          "alislamKey": "2:6"
+        },
+        {
+          "arabic": "إِنَّنِىٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدْنِى وَأَقِمِ ٱلصَّلَوٰةَ لِذِكْرِىٓ",
+          "highlight": "أَنَا۠",
+          "transliteration": "Innanī ana Allāhu lā ilāha illā anā faʿbudnī wa aqimi aṣ-ṣalāta li-dhikrī",
+          "meaning": "Verily, I am Allah; there is no God beside Me. So serve Me, and observe Prayer for My remembrance",
+          "alislamKey": "20:15"
+        },
+        {
+          "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+          "highlight": "لَّهُۥ",
+          "transliteration": "Wa lam yakun lahū kufuwan aḥad",
+          "meaning": "And there is none like unto Him",
+          "alislamKey": "112:5"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_sukun",
+        "harakah_dagger_alif",
+        "sarf_attached_pronouns"
+      ]
+    },
+    {
+      "id": "tajweed_lam_shamsiyyah",
+      "category": "tajweed",
+      "tier": 2,
+      "title": "Al-Lam ash-Shamsiyyah (Sun Letters Assimilation)",
+      "arabicTitle": "اللَّام الشَّمْسِيَّة",
+      "symbol": "ٱلـ + ّ",
+      "shortSummary": "The 'l' of definite 'al-' silently merges into 14 front-tongue 'Sun Letters', doubling them with a shaddah.",
+      "explanation": "When the definite article ٱلـ precedes any of the 14 Sun Letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن), the tongue is already positioned near the front gum ridge where ل is articulated. Rather than pronouncing 'l' awkwardly, Arabic completely assimilates the lam into the following consonant, which receives a shaddah. Named after ٱلشَّمْس (ash-shams, 'the sun').",
+      "howToSpot": "In Uthmani script, the lam of ٱلـ is completely bare (no sukun above it!), and the very next letter carries a shaddah (e.g., ٱلشَّمْسِ, ٱلنَّاسِ, ٱلرَّحْمَٰنِ).",
+      "pronunciationGuide": "Do NOT pronounce the 'l' sound at all. Jump straight from the preceding vowel into the doubled Sun Letter: ٱلشَّمْسِ = ash-shamsi (never al-shamsi); بِرَبِّ ٱلنَّاسِ = birabbi-nnāsi.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "وَٱلشَّمْسِ وَضُحَىٰهَا",
+          "highlight": "وَٱلشَّمْسِ",
+          "transliteration": "Wa ash-shamsi wa ḍuḥāhā",
+          "meaning": "By the sun and its growing brightness",
+          "alislamKey": "91:2"
+        },
+        {
+          "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+          "highlight": "ٱلنَّاسِ",
+          "transliteration": "Qul aʿūdhu bi-rabbi an-nās",
+          "meaning": "Say, I seek refuge in the Lord of mankind",
+          "alislamKey": "114:2"
+        },
+        {
+          "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "highlight": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "transliteration": "Ar-Raḥmāni ar-Raḥīm",
+          "meaning": "The Gracious, the Merciful",
+          "alislamKey": "1:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_lam_qamariyyah",
+        "harakah_shaddah",
+        "sarf_definite_al",
+        "harakah_hamzat_wasl"
+      ]
+    },
+    {
+      "id": "tajweed_lam_qamariyyah",
+      "category": "tajweed",
+      "tier": 2,
+      "title": "Al-Lam al-Qamariyyah (Moon Letters Pronunciation)",
+      "arabicTitle": "اللَّام القَمَرِيَّة",
+      "symbol": "ٱلْـ",
+      "shortSummary": "The 'l' of definite 'al-' is pronounced clearly before the 14 'Moon Letters'.",
+      "explanation": "When the definite article ٱلْـ precedes any of the 14 Moon Letters (ا ب ج ح خ ع غ ف ق ك م ه و ي — memorized in the classic mnemonic اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ), the letter is articulated away from the tip of the tongue, so the lam retains its full, crisp 'l' sound without assimilation. Named after ٱلْقَمَر (al-qamar, 'the moon').",
+      "howToSpot": "In Uthmani script, the lam clearly displays an explicit sukun mark (ٱلْـ) and the letter after it has NO shaddah (e.g., ٱلْقَمَرِ, ٱلْحَمْدُ, ٱلْكِتَٰبُ).",
+      "pronunciationGuide": "Touch the tip of your tongue cleanly to the upper gum ridge to sound a light 'l' without bouncing or lingering (e.g., ٱلْقَمَرِ = al-qamari; وَٱلْقَمَرِ = wal-qamari).",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا",
+          "highlight": "وَٱلْقَمَرِ",
+          "transliteration": "Wa al-qamari idhā talāhā",
+          "meaning": "And by the moon when it follows it",
+          "alislamKey": "91:3"
+        },
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْحَمْدُ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_lam_shamsiyyah",
+        "harakah_sukun",
+        "sarf_definite_al"
+      ]
+    },
+    {
+      "id": "tajweed_madd_tabii",
+      "category": "tajweed",
+      "tier": 2,
+      "title": "Madd Tabi'i (Natural Two-Count Elongation)",
+      "arabicTitle": "مَدّ طَبِيعِي / أَصْلِي",
+      "symbol": "ـَا ـِي ـُو",
+      "shortSummary": "Stretch the three long vowels (fathah+alif, kasrah+ya, dammah+waw) smoothly for exactly two counts.",
+      "explanation": "Madd Tabi'i (Natural or Original Elongation) occurs whenever a bare alif follows fathah (ـَا), a bare ya follows kasrah (ـِي), or a bare waw follows dammah (ـُو) — with no hamzah or sukun coming immediately after it. It is the rhythmic backbone of Arabic: shortening a long vowel to one beat can change singular to plural or alter a verb's meaning entirely.",
+      "howToSpot": "Look for a completely bare vowel letter (ا, ي, or و with NO diacritics at all — not even a sukun!) immediately after its matching short vowel, OR a dagger alif (ـٰ).",
+      "pronunciationGuide": "Hold the vowel cleanly from the open oral cavity (Al-Jawf) for exactly 2 counts (about the time it takes to gently unfold two fingers). Never let the sound drift into your nose.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "highlight": "إِيَّاكَ",
+          "transliteration": "Iyyāka naʿbudu wa iyyāka nastaʿīn",
+          "meaning": "You alone we worship, and You alone we ask for help",
+          "alislamKey": "1:5"
+        },
+        {
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "highlight": "يُولَدْ",
+          "transliteration": "Lam yalid wa lam yūlad",
+          "meaning": "He begets not, nor is He begotten",
+          "alislamKey": "112:4"
+        },
+        {
+          "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+          "highlight": "صُدُورِ",
+          "transliteration": "Alladhī yuwaswisu fī ṣudūri an-nās",
+          "meaning": "Who whispers into the hearts of mankind",
+          "alislamKey": "114:6"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_madd_farai",
+        "harakah_dagger_alif",
+        "harakah_fathah"
+      ]
+    },
+    {
+      "id": "tajweed_qalqalah",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Qalqalah (Echoing Bounce)",
+      "arabicTitle": "قَلْقَلَة",
+      "symbol": "ق ط ب ج د",
+      "shortSummary": "A crisp echoing rebound released on the five stop consonants (ق ط ب ج د) whenever they carry a sukun.",
+      "explanation": "The five letters ق ط ب ج د (memorized as قُطْبُ جَدٍّ — Quṭbu Jaddin) are voiced/plosive stops that completely block both airflow and sound when vowelless. Without Qalqalah, their articulation sounds muffled or swallowed. Releasing the articulation point cleanly produces a resonant echo without turning into a full fathah, kasrah, or dammah. Qalqalah has three strengths: Sughra (minor, mid-word like يَجْعَلْ), Kubra (major, pausing at word end like أَحَدٌ -> aḥad), and Akbar (strongest, pausing on a doubled Qalqalah letter like وَتَبَّ).",
+      "howToSpot": "Spot any of the five letters ق ط ب ج د either carrying an explicit sukun mid-word/mid-verse, OR sitting as the very last letter of a word where you pause (since pausing imposes a temporary sukun).",
+      "pronunciationGuide": "Release the tongue or lips briskly from the articulation point with a neutral echo — never add an 'a/i/u' vowel (e.g., أَحَدٌ paused sounds like aḥad-d, NOT aḥada). Keep ق and ط heavy during the bounce; keep ب ج د light.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "أَحَدٌ",
+          "transliteration": "Qul huwa Allāhu aḥad",
+          "meaning": "Say, He is Allah, the One",
+          "alislamKey": "112:2"
+        },
+        {
+          "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+          "highlight": "ٱلْفَلَقِ",
+          "transliteration": "Qul aʿūdhu bi-rabbi al-falaq",
+          "meaning": "Say, I seek refuge in the Lord of the dawn",
+          "alislamKey": "113:2"
+        },
+        {
+          "arabic": "تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ",
+          "highlight": "وَتَبَّ",
+          "transliteration": "Tabbat yadā abī lahabin wa tabb",
+          "meaning": "Perished be the two hands of Abu Lahab, and he will perish",
+          "alislamKey": "111:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_sukun",
+        "harakah_shaddah"
+      ]
+    },
+    {
+      "id": "tajweed_ghunnah",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Ghunnah (Nasalization)",
+      "arabicTitle": "غُنَّة",
+      "symbol": "نّ / مّ",
+      "shortSummary": "A resonant two-count nasal hum emitted from the nasal cavity, strongest on doubled نّ and مّ.",
+      "explanation": "Ghunnah is the warm nasal resonance produced in Al-Khayshum (the nasal passage). It is an intrinsic quality of the letters ن and م, reaching its fullest duration (2 counts, called Ghunnah Mushaddadah) whenever نّ or مّ carries a shaddah, as well as during Idgham with Ghunnah, Iqlab, and Ikhfa.",
+      "howToSpot": "Every single time you see نّ or مّ with a shaddah anywhere in the Quran (such as إِنَّ, ٱلنَّاسِ, ثُمَّ, عَمَّ), hold a full two-count nasal hum.",
+      "pronunciationGuide": "Hold your tongue on the gum ridge (for نّ) or keep your lips gently closed (for مّ) and let the hum vibrate freely through your nose for 2 steady counts before releasing the vowel. Test it: pinching your nose softly should immediately muffle the sound.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+          "highlight": "ٱلنَّاسِ",
+          "transliteration": "Qul aʿūdhu bi-rabbi an-nās",
+          "meaning": "Say, I seek refuge in the Lord of mankind",
+          "alislamKey": "114:2"
+        },
+        {
+          "arabic": "عَمَّ يَتَسَآءَلُونَ",
+          "highlight": "عَمَّ",
+          "transliteration": "ʿAmma yatasāʾalūn",
+          "meaning": "About what are they asking one another?",
+          "alislamKey": "78:2"
+        },
+        {
+          "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+          "highlight": "إِنَّآ",
+          "transliteration": "Innā aʿṭaynāka al-kawthar",
+          "meaning": "Indeed, We have granted you abundance",
+          "alislamKey": "108:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_shaddah",
+        "tajweed_idgham",
+        "tajweed_ikhfa",
+        "tajweed_iqlab"
+      ]
+    },
+    {
+      "id": "tajweed_izhar",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Izhar Halqi (Clear Throat Pronunciation)",
+      "arabicTitle": "إِظْهَار حَلْقِي",
+      "symbol": "نْ + ء ه ع ح غ خ",
+      "shortSummary": "Pronounce nun sakinah or tanwin cleanly and distinctly without extra nasal holding before the six throat letters.",
+      "explanation": "Izhar ('making clear') occurs whenever a vowelless nun (نْ) or tanwin is followed by any of the six throat letters (Al-Huruf al-Halqiyyah: ء ه ع ح غ خ). Because the throat articulation points lie far from the tongue tip of ن, no merging or hiding occurs; the 'n' is articulated cleanly and released straight into the throat letter.",
+      "howToSpot": "In Uthmani script, Izhar is visually signaled by an EXPLICIT sukun written on the نْ (مِنْ خَوْفٍ, أَنْعَمْتَ), or by neatly aligned/stacked tanwin strokes (سَلَٰمٌ هِىَ, نَارٌ حَامِيَةٌ).",
+      "pronunciationGuide": "Touch the tongue tip cleanly to the upper gum ridge to pronounce a crisp 'n', then immediately pronounce the throat letter without lingering in the nose or pausing between them.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "highlight": "أَنْعَمْتَ",
+          "transliteration": "Ṣirāṭa alladhīna anʿamta ʿalayhim",
+          "meaning": "The path of those on whom You have bestowed Your blessings",
+          "alislamKey": "1:7"
+        },
+        {
+          "arabic": "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+          "highlight": "سَلَٰمٌ هِىَ",
+          "transliteration": "Salāmun hiya ḥattā maṭlaʿi al-fajr",
+          "meaning": "Peace it is until the rising of the dawn",
+          "alislamKey": "97:6"
+        },
+        {
+          "arabic": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+          "highlight": "مِّنْ خَوْفٍۭ",
+          "transliteration": "Alladhī aṭʿamahum min jūʿin wa āmanahum min khawf",
+          "meaning": "Who has fed them against hunger and secured them against fear",
+          "alislamKey": "106:5"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_sukun",
+        "harakah_tanwin",
+        "tajweed_idgham",
+        "tajweed_ikhfa"
+      ]
+    },
+    {
+      "id": "tajweed_idgham",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Idgham (Merging of Nun Sakinah / Tanwin)",
+      "arabicTitle": "إِدْغَام",
+      "symbol": "ن + ي ر م ل و ن",
+      "shortSummary": "Merge nun sakinah or tanwin seamlessly into the six letters of يَرْمَلُونَ (with nasal hum on ي ن م و, and completely without hum on ل ر).",
+      "explanation": "Idgham ('merging/insertion') blends a word-final vowelless nun or tanwin into the first letter of the next word whenever that letter belongs to يَرْمَلُونَ (ي ر م ل و ن). It splits into two vital branches: (1) Idgham bi-Ghunnah (with 2-count nasalization) before ي ن م و (يَنْمُو), e.g., مَن يَعْمَلْ -> may-ya'mal; and (2) Idgham bila-Ghunnah (complete merging with NO nasalization) before ل and ر, e.g., مِّن رَّبِّهِمْ -> mir-rabbihim. Note: Idgham never occurs inside a single word (hence ٱلدُّنْيَا, بُنْيَٰنٌ, قِنْوَانٌ, صِنْوَانٌ are pronounced clearly as Izhar Mutlaq).",
+      "howToSpot": "In Uthmani script, the nun is completely bare (no sukun) or tanwin is staggered. For complete merging (ل ر م ن), the next letter carries a shaddah (مِّن رَّبِّهِمْ, مِّن مَّسَدٍ); for partial merging (ي و), the next letter has no shaddah (مَن يَعْمَلْ).",
+      "pronunciationGuide": "Do not touch the tongue to the 'n' position! Slide directly into the following letter: hold a warm 2-count nasal hum through ي ن م و, or snap crisply with zero nasal hum into doubled لّ and رّ.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
+          "highlight": "فَمَن يَعْمَلْ",
+          "transliteration": "Fa-man yaʿmal mithqāla dharratin khayran yarah",
+          "meaning": "Then whoso does an atom's weight of good will see it",
+          "alislamKey": "99:8"
+        },
+        {
+          "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+          "highlight": "مِّن رَّبِّهِمْ",
+          "transliteration": "Ulāʾika ʿalā hudan min rabbihim wa ulāʾika humu al-mufliḥūn",
+          "meaning": "It is they who follow the guidance from their Lord, and it is they who shall prosper",
+          "alislamKey": "2:6"
+        },
+        {
+          "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+          "highlight": "يَكُن لَّهُۥ",
+          "transliteration": "Wa lam yakun lahū kufuwan aḥad",
+          "meaning": "And there is none like unto Him",
+          "alislamKey": "112:5"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ghunnah",
+        "tajweed_izhar",
+        "tajweed_ikhfa",
+        "tajweed_iqlab"
+      ]
+    },
+    {
+      "id": "tajweed_iqlab",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Iqlab (Conversion to Nasal Mim)",
+      "arabicTitle": "إِقْلَاب",
+      "symbol": "نۢ / ۢ + ب",
+      "shortSummary": "Convert nun sakinah or tanwin into a soft nasal 'm' sound for two counts whenever followed by the letter ب.",
+      "explanation": "Iqlab ('turning over / conversion') applies exclusively to a single letter: ب (ba). Moving directly from a nasal alveolar 'n' to a bilabial 'b' is phonetically awkward, so Arabic naturally converts the nun or tanwin sound into a hidden bilabial mim (م) accompanied by a two-count Ghunnah before releasing into ب. This occurs both mid-word (لَيُنۢبَذَنَّ) and across two words (مِنۢ بَعْضٍ).",
+      "howToSpot": "One of the easiest Tajweed marks to spot in Uthmani script! Scribes place a miniature upright mim (ۢ U+06E2 above, or ۭ U+06ED below a kasrah) right above/below the bare nun or replacing the second stroke of tanwin right before ب.",
+      "pronunciationGuide": "Bring your lips together lightly (without pressing tightly or forcing) to sound a gentle nasal 'm' for 2 full counts, then release smoothly into ب (e.g., مِنۢ بَعْضٍ -> mim-ba'ḍ; لَيُنۢبَذَنَّ -> layum-badhanna).",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+          "highlight": "لَيُنۢبَذَنَّ",
+          "transliteration": "Kallā la-yunbadhanna fī al-ḥuṭamah",
+          "meaning": "Nay! He shall surely be cast into the Crushing Fire",
+          "alislamKey": "104:5"
+        },
+        {
+          "arabic": "ذُرِّيَّةًۢ بَعْضُهَا مِنۢ بَعْضٍۢ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
+          "highlight": "مِنۢ بَعْضٍۢ",
+          "transliteration": "Dhurriyyatan baʿḍuhā min baʿḍin wa Allāhu samīʿun ʿalīm",
+          "meaning": "Descendants, one of another; and Allah is All-Hearing, All-Knowing",
+          "alislamKey": "3:35"
+        },
+        {
+          "arabic": "كِرَامٍۭ بَرَرَةٍۢ",
+          "highlight": "كِرَامٍۭ بَرَرَةٍۢ",
+          "transliteration": "Kirāmin bararah",
+          "meaning": "Noble and virtuous",
+          "alislamKey": "80:17"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ghunnah",
+        "tajweed_mim_sakinah",
+        "tajweed_idgham",
+        "tajweed_ikhfa"
+      ]
+    },
+    {
+      "id": "tajweed_ikhfa",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Ikhfa Haqiqi (Concealed Nasalization)",
+      "arabicTitle": "إِخْفَاء حَقِيقِي",
+      "symbol": "ن + 15 letters",
+      "shortSummary": "Hide nun sakinah or tanwin in a two-count nasal hum while shaping your mouth for the next letter (15 letters).",
+      "explanation": "Ikhfa ('concealment') is a smooth intermediate state between clear Izhar and full merging Idgham. It occurs whenever a vowelless nun or tanwin is followed by any of the remaining 15 Arabic letters (ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ — memorized in the famous verse: صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا / دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا). Crucially, the nasal hum takes on heaviness (tafkheem) before the five heavy Ikhfa letters (ص ض ط ظ ق) and stays light before the other ten.",
+      "howToSpot": "In Uthmani script, the nun has NO sukun and the tanwin is staggered, while the letter following it has NO shaddah (unlike complete Idgham) — e.g., ٱلْإِنسَٰنَ, مِن شَرِّ, عِندَ.",
+      "pronunciationGuide": "Do NOT let the tip of your tongue touch the upper gum ridge for 'n'! Instead, hover your tongue near the articulation point of the *upcoming* consonant while humming smoothly through your nose for 2 counts, then articulate that consonant.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "مِن شَرِّ مَا خَلَقَ",
+          "highlight": "مِن شَرِّ",
+          "transliteration": "Min sharri mā khalaq",
+          "meaning": "From the evil of that which He has created",
+          "alislamKey": "113:3"
+        },
+        {
+          "arabic": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+          "highlight": "ٱلْإِنسَٰنَ",
+          "transliteration": "Inna al-insāna la-fī khusr",
+          "meaning": "Surely, man is in a state of loss",
+          "alislamKey": "103:3"
+        },
+        {
+          "arabic": "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+          "highlight": "أَنزَلْنَٰهُ",
+          "transliteration": "Innā anzalnāhu fī laylati al-qadr",
+          "meaning": "Surely, We sent it down during the Night of Decree",
+          "alislamKey": "97:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ghunnah",
+        "tajweed_izhar",
+        "tajweed_idgham",
+        "tajweed_iqlab"
+      ]
+    },
+    {
+      "id": "tajweed_mim_sakinah",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Ahkam al-Mim as-Sakinah (Rules of Vowelless Mim)",
+      "arabicTitle": "أَحْكَام المِيم السَّاكِنَة",
+      "symbol": "مْ + ب / م / باقي الحروف",
+      "shortSummary": "Three crisp labial rules when a vowelless mim (مْ) meets ب (hidden hum), م (merged hum), or any other letter (clear).",
+      "explanation": "A vowelless mim (مْ) follows three intuitive rules governed by the lips (Shafawi): (1) Ikhfa Shafawi before ب: hide the mim with a gentle 2-count nasal hum (تَرْمِيهِم بِحِجَارَةٍ); (2) Idgham Shafawi (Idgham Mithlayn) before another م: merge the two mims into one doubled مّ with a 2-count hum (أَطْعَمَهُم مِّن جُوعٍ); (3) Izhar Shafawi before all remaining 26 letters: pronounce the mim cleanly with zero extra hold — taking extra care not to hide it before و and ف (which share the lip region).",
+      "howToSpot": "In Uthmani script, a bare mim without a sukun signals Ikhfa Shafawi (before ب) or Idgham Shafawi (before مّ with shaddah). A mim carrying an explicit sukun (مْ) signals clear Izhar Shafawi!",
+      "pronunciationGuide": "For bare م before ب or مّ, keep the lips gently together for 2 nasal counts. For مْ with a sukun, close the lips briefly for a clean 'm' and release immediately without extending the hum.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+          "highlight": "تَرْمِيهِم بِحِجَارَةٍۢ",
+          "transliteration": "Tarmīhim bi-ḥijāratin min sijjīl",
+          "meaning": "Striking them against stones of baked clay",
+          "alislamKey": "105:5"
+        },
+        {
+          "arabic": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+          "highlight": "أَطْعَمَهُم مِّن جُوعٍۢ",
+          "transliteration": "Alladhī aṭʿamahum min jūʿin wa āmanahum min khawf",
+          "meaning": "Who has fed them against hunger and secured them against fear",
+          "alislamKey": "106:5"
+        },
+        {
+          "arabic": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+          "highlight": "لَكُمْ دِينُكُمْ",
+          "transliteration": "Lakum dīnukum wa liya dīn",
+          "meaning": "For you your religion, and for me my religion",
+          "alislamKey": "109:7"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ghunnah",
+        "tajweed_iqlab",
+        "harakah_sukun"
+      ]
+    },
+    {
+      "id": "tajweed_ra_tafkhim",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Ahkam ar-Ra (Heavy vs. Light Ra)",
+      "arabicTitle": "أَحْكَام الرَّاء (تَفْخِيم وَتَرْقِيق)",
+      "symbol": "رَ رُ / رِ",
+      "shortSummary": "Pronounce ر heavy (full-mouthed) with fathah/dammah and light (thin) with kasrah, with clear rules when vowelless.",
+      "explanation": "The letter ر alternates between Tafkhim (heaviness, raising the back of the tongue) and Tarqiq (lightness, keeping the tongue flat). Rule of thumb: (1) Heavy when ر carries fathah or dammah (رَبِّ, رُزِقُوا), or carries sukun preceded by fathah/dammah (وَٱنْحَرْ, ٱلْقُرْءَانَ), or carries sukun after an original kasrah followed in the same word by an elevated heavy letter (like قِرْطَاسٍ, مِرْصَادًا); (2) Light when ر carries kasrah (رِزْقًا, بِرَبِّ), or carries sukun preceded by an original kasrah with no heavy letter after it (فِرْعَوْنَ), or paused after a vowelless ya (خَيْرٌ, قَدِيرٌ).",
+      "howToSpot": "Check the vowel on ر itself first (fathah/dammah = heavy; kasrah = light). If ر has a sukun (or is at a pause), look backward one letter to the preceding vowel.",
+      "pronunciationGuide": "Always articulate ر with a single crisp tap of the tongue tip (avoid rolling like a trill). For heavy ر, elevate the back of the tongue without pouting your lips; for light ر, keep the tongue relaxed and low.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "رَبِّ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        },
+        {
+          "arabic": "وَفِرْعَوْنَ ذِى ٱلْأَوْتَادِ",
+          "highlight": "وَفِرْعَوْنَ",
+          "transliteration": "Wa firʿawna dhī al-awtād",
+          "meaning": "And with Pharaoh, lord of the stakes",
+          "alislamKey": "89:11"
+        },
+        {
+          "arabic": "تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ",
+          "highlight": "قَدِيرٌ",
+          "transliteration": "Tabāraka alladhī bi-yadihi al-mulku wa huwa ʿalā kulli shayʾin qadīr",
+          "meaning": "Blessed is He in Whose hand is the kingdom, and He has power over all things",
+          "alislamKey": "67:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_lafz_jalalah",
+        "harakah_sukun"
+      ]
+    },
+    {
+      "id": "tajweed_lafz_jalalah",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Lam of Lafz al-Jalalah (Heavy vs. Light 'Allah')",
+      "arabicTitle": "لَام لَفْظ الجَلَالَة (ٱللَّه)",
+      "symbol": "ـَ / ـُ ٱللَّه vs. ـِ ٱللَّه",
+      "shortSummary": "Pronounce the 'l' in the divine name ٱللَّه heavy after fathah/dammah (or when starting), and light after kasrah.",
+      "explanation": "Every ل in Arabic is always light — with one magnificent exception: the doubled lam in the divine name ٱللَّه (and ٱللَّهُمَّ). When preceded by a fathah or dammah (or when beginning recitation on ٱللَّهُ), the lam is pronounced full-mouthed and resonant (Tafkhim: Allāh). When preceded by a kasrah (even an incidental kasrah or the preposition بِـ / لِـ), it becomes light and delicate (Tarqiq: bismillāh, lillāh).",
+      "howToSpot": "Look at the vowel on the very last articulated letter immediately BEFORE ٱللَّه: fathah/dammah = heavy; kasrah = light.",
+      "pronunciationGuide": "Heavy (هُوَ ٱللَّهُ = huwa-llāhu): lift the back of the tongue to give 'llāh' a deep, majestic resonance. Light (بِسْمِ ٱللَّهِ = bismi-llāhi, لِلَّهِ = lillāhi): keep the tongue flat and smile slightly through the 'll'.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "هُوَ ٱللَّهُ",
+          "transliteration": "Qul huwa Allāhu aḥad",
+          "meaning": "Say, He is Allah, the One",
+          "alislamKey": "112:2"
+        },
+        {
+          "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+          "highlight": "بِسْمِ ٱللَّهِ",
+          "transliteration": "Bismi Allāhi ar-Raḥmāni ar-Raḥīm",
+          "meaning": "In the name of Allah, the Gracious, the Merciful",
+          "alislamKey": "1:1"
+        },
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "لِلَّهِ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_ra_tafkhim",
+        "harakah_hamzat_wasl",
+        "harakah_dagger_alif"
+      ]
+    },
+    {
+      "id": "tajweed_madd_farai",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Madd Far'i (Secondary / Extended Elongation)",
+      "arabicTitle": "مَدّ فَرْعِي (مُتَّصِل / مُنْفَصِل / لَازِم)",
+      "symbol": "ـَآءَ / ـَآ أَ / ـَآلّ",
+      "shortSummary": "Extended vowel stretches of 4, 5, or 6 counts triggered when a long vowel meets a hamzah or a permanent sukun/shaddah.",
+      "explanation": "Madd Far'i expands a natural 2-count vowel because of either a following hamzah or a sukun. Its three core varieties in Hafs 'an 'Asim recitation are: (1) Madd Wajib Muttasil (connected inside one word before hamzah, e.g., جَآءَ, ٱلسَّمَآءُ) — mandatory 4–5 counts; (2) Madd Ja'iz Munfasil (vowel at end of one word, hamzah at start of the next, e.g., إِنَّآ أَعْطَيْنَٰكَ) — 4–5 counts via the Shatibiyyah way; (3) Madd Lazim (vowel followed by a permanent shaddah or sukun in the same word, e.g., ٱلضَّآلِّينَ) — mandatory 6 full counts. A fourth common type, Madd 'Arid lis-Sukun, lets you stretch the final vowel before a verse-end pause (2, 4, or 6 counts, as in ٱلْعَٰلَمِينَ).",
+      "howToSpot": "Watch for the wavy Maddah sign (ـٓ) perched above a long vowel letter (آ, وٓ, ىٓ). If the next letter is a hamzah inside the same word -> Muttasil (4–5); hamzah in next word -> Munfasil (4–5); shaddah -> Lazim (6).",
+      "pronunciationGuide": "Maintain a smooth, even tone for the exact count you choose (be consistent across your recitation!). For Madd Lazim (ٱلضَّآلِّينَ), hold all 6 counts steadily before clamping firmly onto the doubled lam.",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+          "highlight": "ٱلسَّمَآءُ",
+          "transliteration": "Idhā as-samāʾu inshaqqat",
+          "meaning": "When the heaven is burst asunder",
+          "alislamKey": "84:2"
+        },
+        {
+          "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+          "highlight": "إِنَّآ أَعْطَيْنَٰكَ",
+          "transliteration": "Innā aʿṭaynāka al-kawthar",
+          "meaning": "Indeed, We have granted you abundance",
+          "alislamKey": "108:2"
+        },
+        {
+          "arabic": "غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+          "highlight": "ٱلضَّآلِّينَ",
+          "transliteration": "Ghayri al-maghḍūbi ʿalayhim wa lā aḍ-ḍāllīn",
+          "meaning": "Not of those who incurred anger, nor of those who went astray",
+          "alislamKey": "1:7"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_maddah",
+        "tajweed_madd_tabii",
+        "tajweed_muqattaat"
+      ]
+    },
+    {
+      "id": "tajweed_muqattaat",
+      "category": "tajweed",
+      "tier": 3,
+      "title": "Al-Huruf al-Muqatta'at (Disjointed Opening Letters)",
+      "arabicTitle": "الحُرُوف المُقَطَّعَات",
+      "symbol": "الٓمٓ / يسٓ / كٓهيعٓصٓ",
+      "shortSummary": "Abbreviated opening letters at the start of 29 Surahs, recited by their full Arabic letter names with strict Madd lengths.",
+      "explanation": "Twenty-nine Surahs open with combinations of 14 Arabic letters written together yet recited individually by their full letter names (Alif, Lam, Mim, etc.). Their elongation lengths follow a classic 3-group rule: (1) Alif (ا) — NO madd (just 'Alif'); (2) The five letters of حَيٌّ طَهُرَ (ح ي ط ه ر) — 2 counts each ('Ḥā', 'Yā', 'Ṭā', 'Hā', 'Rā'); (3) The seven letters of نَقَصَ عَسَلُكُمْ (ن ق ص ع س ل ك م) — full 6-count Madd Lazim Harfi (with ع allowing 4 or 6 counts). Normal Tajweed merges still apply between spelled-out letter names (e.g., الٓمٓ = Alif, Lāmmmmmm-mīmmmmmm with a 2-count Ghunnah where Lam's final م merges into Mim's initial م!).",
+      "howToSpot": "Appears as the opening verse (Alislam.org Verse 2, right after Bismillah) of 29 Surahs, with zero regular short vowels and wavy maddah signs over the 6-count letters.",
+      "pronunciationGuide": "Spell out each letter's name, never read it as a regular word: الٓمٓ = Alif (no stretch) + Lām (6 counts) + [merge م-م with 2-count ghunnah] + Mīm (6 counts). طه = Ṭā (2) + Hā (2). يسٓ = Yā (2) + Sīn (6).",
+      "colorToken": "amber",
+      "examples": [
+        {
+          "arabic": "الٓمٓ",
+          "highlight": "الٓمٓ",
+          "transliteration": "Alif-Lām-Mīm",
+          "meaning": "Alif Lam Mim (Abbreviated opening letters)",
+          "alislamKey": "2:2"
+        },
+        {
+          "arabic": "يسٓ",
+          "highlight": "يسٓ",
+          "transliteration": "Yā-Sīn",
+          "meaning": "Ya Sin (Abbreviated opening letters)",
+          "alislamKey": "36:2"
+        },
+        {
+          "arabic": "كٓهيعٓصٓ",
+          "highlight": "كٓهيعٓصٓ",
+          "transliteration": "Kāf-Hā-Yā-ʿAyn-Ṣād",
+          "meaning": "Kaf Ha Ya Ayn Sad (Abbreviated opening letters)",
+          "alislamKey": "19:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_maddah",
+        "tajweed_madd_farai",
+        "tajweed_ghunnah"
+      ]
+    },
+    {
+      "id": "waqf_lazim",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Waqf Lazim (Mandatory Stop)",
+      "arabicTitle": "وَقْف لَازِم",
+      "symbol": "ۘ",
+      "shortSummary": "A miniature horizontal mim (ۘ) indicating you MUST stop here so the meaning is not distorted.",
+      "explanation": "Waqf Lazim (U+06D8, appearing 22 times in the Uthmani Quran) marks a sharp grammatical boundary between two independent statements. Running straight through without stopping would accidentally attach the start of the next clause to the previous one — often reversing the speaker or attributing false speech to Allah or the disbelievers.",
+      "howToSpot": "Look for a small flat horizontal initial-form mim (ۘ) hovering above the line between two words. Do NOT confuse it with the vertical Iqlab mim (ۢ), which sits directly on a single word's nun/tanwin before ب!",
+      "pronunciationGuide": "Come to a complete stop (applying pause rules: drop the final short vowel to sukun), take a fresh breath, and begin cleanly on the word immediately after ۘ.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "فَلَا يَحْزُنكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ",
+          "highlight": "ۘ",
+          "transliteration": "Fa-lā yaḥzunka qawluhum [STOP] innā naʿlamu mā yusirrūna wa mā yuʿlinūn",
+          "meaning": "So let not their speech grieve you. [STOP] Surely, We know what they conceal and what they disclose",
+          "alislamKey": "36:77"
+        },
+        {
+          "arabic": "فَتَوَلَّ عَنْهُمْ ۘ يَوْمَ يَدْعُ ٱلدَّاعِ إِلَىٰ شَىْءٍۢ نُّكُرٍ",
+          "highlight": "ۘ",
+          "transliteration": "Fa-tawalla ʿanhum [STOP] yawma yadʿu ad-dāʿi ilā shayʾin nukur",
+          "meaning": "So turn away from them. [STOP] On the day when the Summoner will summon them to a disagreeable thing",
+          "alislamKey": "54:7"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_mamnu",
+        "waqf_waqf_awla",
+        "tajweed_iqlab"
+      ]
+    },
+    {
+      "id": "waqf_mamnu",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Waqf Mamnu' (Prohibited Stop)",
+      "arabicTitle": "لَا وَقْف / وَقْف مَمْنُوع",
+      "symbol": "ۙ",
+      "shortSummary": "A small 'la' ligature (ۙ) warning you NOT to pause here because the sentence is grammatically incomplete.",
+      "explanation": "Waqf Mamnu' (U+06D9, 'la' meaning 'no stop', appearing 68 times in the Uthmani text) signals that the words immediately following are tightly bound in syntax and meaning to what precedes them. Stopping at ۙ breaks an incomplete thought or can even yield an unintended meaning.",
+      "howToSpot": "Look for a miniature 'لا' (lam-alif) hovering above the space between two words (ۙ).",
+      "pronunciationGuide": "Keep reading smoothly across ۙ without breaking breath. If you genuinely run out of breath and must pause there, step back one or two words and resume from a grammatically sound phrase.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "إِلَّا ٱمْرَأَتَهُۥ قَدَّرْنَآ ۙ إِنَّهَا لَمِنَ ٱلْغَٰبِرِينَ",
+          "highlight": "ۙ",
+          "transliteration": "Illā imraʾatahū qaddarnā innahā la-mina al-ghābirīn",
+          "meaning": "Except his wife; We have decreed that she shall be of those who remain behind",
+          "alislamKey": "15:61"
+        },
+        {
+          "arabic": "وَيَجْعَلُونَ لِلَّهِ ٱلْبَنَٰتِ سُبْحَٰنَهُۥ ۙ وَلَهُم مَّا يَشْتَهُونَ",
+          "highlight": "ۙ",
+          "transliteration": "Wa yajʿalūna lillāhi al-banāti subḥānahū wa lahum mā yashtahūn",
+          "meaning": "And they ascribe daughters to Allah — Holy is He! — while for themselves they have what they desire",
+          "alislamKey": "16:58"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_lazim",
+        "waqf_wasl_awla"
+      ]
+    },
+    {
+      "id": "waqf_jaiz",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Waqf Ja'iz (Permissible Balanced Stop)",
+      "arabicTitle": "وَقْف جَائِز",
+      "symbol": "ۚ",
+      "shortSummary": "A miniature jim (ۚ) meaning stopping and continuing are equally valid.",
+      "explanation": "Waqf Ja'iz (U+06DA, short for جَائِز 'permissible', appearing 1,972 times in the Quran) marks a balanced semantic break where the meaning before the sign is complete yet closely connected to the clause that follows. The reciter has complete freedom to pause for breath or flow straight through.",
+      "howToSpot": "Look for a small headless letter jim (ۚ) suspended above the space between words.",
+      "pronunciationGuide": "Either stop cleanly (turning the last vowel into sukun) and resume right after ۚ, or read straight across with full vowels and Tajweed connections — both are equally sound.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+          "highlight": "ۚ",
+          "transliteration": "Fa-sabbiḥ bi-ḥamdi rabbika wa istaghfirh [PAUSE OR CONTINUE] innahū kāna tawwābā",
+          "meaning": "Then glorify your Lord with His praise, and seek forgiveness of Him. Surely He is Oft-Returning with compassion",
+          "alislamKey": "110:4"
+        },
+        {
+          "arabic": "نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ",
+          "highlight": "ۚ",
+          "transliteration": "Nūn [PAUSE OR CONTINUE] wa al-qalami wa mā yasṭurūn",
+          "meaning": "Nun. By the inkstand and the pen and that which they write",
+          "alislamKey": "68:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_wasl_awla",
+        "waqf_waqf_awla"
+      ]
+    },
+    {
+      "id": "waqf_wasl_awla",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Al-Wasl Awla (Continuing Preferred)",
+      "arabicTitle": "الوَصْل أَوْلَى (صِلَى)",
+      "symbol": "ۖ",
+      "shortSummary": "Abbreviation 'sila' (ۖ): pausing is allowed if needed, but continuing smoothly is better.",
+      "explanation": "Al-Wasl Awla (U+06D6, ligature of ص ل ى standing for الوَصْلُ أَوْلَى 'connection is preferable', appearing 1,682 times) indicates that although pausing is grammatically acceptable, connecting the two clauses preserves the tighter rhetorical flow of the verse.",
+      "howToSpot": "Look for the compact ligature ۖ (resembling a miniature صلي) floating above the gap between two words.",
+      "pronunciationGuide": "If you have plenty of breath, glide right through without stopping. If you need breath, you may pause safely at ۖ and pick up directly at the next word without going back.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "كَلَّآ ۖ إِنَّهَا لَظَىٰ",
+          "highlight": "ۖ",
+          "transliteration": "Kallā innahā laẓā",
+          "meaning": "By no means! Surely, it is a flame of Fire",
+          "alislamKey": "70:16"
+        },
+        {
+          "arabic": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+          "highlight": "ۖ",
+          "transliteration": "Kallā la-yunbadhanna fī al-ḥuṭamah",
+          "meaning": "Nay! He shall surely be cast into the Crushing Fire",
+          "alislamKey": "104:5"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_waqf_awla",
+        "waqf_jaiz",
+        "waqf_mamnu"
+      ]
+    },
+    {
+      "id": "waqf_waqf_awla",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Al-Waqf Awla (Stopping Preferred)",
+      "arabicTitle": "الوَقْف أَوْلَى (قِلَى)",
+      "symbol": "ۗ",
+      "shortSummary": "Abbreviation 'qila' (ۗ): continuing is permitted, but pausing here is better for clarity.",
+      "explanation": "Al-Waqf Awla (U+06D7, ligature of ق ل ى standing for الوَقْفُ أَوْلَى 'pausing is preferable', appearing 603 times) marks a clear completion of an idea or contrast before a new thought or rhetorical question begins. Stopping highlights the Quranic cadence and clarity.",
+      "howToSpot": "Look for the compact ligature ۗ (resembling a miniature قلي with two dots on top) floating above the gap between two words.",
+      "pronunciationGuide": "Prefer pausing here: rest on the preceding word with pause pronunciation, breathe naturally, and launch the next clause cleanly.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "وَبِٱلَّيْلِ ۗ أَفَلَا تَعْقِلُونَ",
+          "highlight": "ۗ",
+          "transliteration": "Wa bi-al-layl [STOP PREFERRED] a-fa-lā taʿqilūn",
+          "meaning": "And by night. Will you not then understand?",
+          "alislamKey": "37:139"
+        },
+        {
+          "arabic": "ذُرِّيَّةًۢ بَعْضُهَا مِنۢ بَعْضٍۢ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
+          "highlight": "ۗ",
+          "transliteration": "Dhurriyyatan baʿḍuhā min baʿḍ [STOP PREFERRED] wa Allāhu samīʿun ʿalīm",
+          "meaning": "Descendants, one of another. And Allah is All-Hearing, All-Knowing",
+          "alislamKey": "3:35"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_wasl_awla",
+        "waqf_lazim",
+        "waqf_jaiz"
+      ]
+    },
+    {
+      "id": "waqf_muanaqah",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Waqf al-Mu'anaqah (Paired Embracing Pause)",
+      "arabicTitle": "وَقْف المُعَانَقَة",
+      "symbol": "ۛ ... ۛ",
+      "shortSummary": "A matched pair of three-dot triangles (ۛ ... ۛ): you may pause at ONE of the two marks, but never at both.",
+      "explanation": "Waqf al-Mu'anaqah (U+06DB, 'embracing pause', appearing in exactly 6 iconic pairs / 12 marks across the Quran) flanks a pivotal word or phrase that can grammatically attach either to what comes before it OR to what comes after it — creating two rich, complementary layers of meaning. For example, in Al-Baqarah 2:3: pausing at the first ۛ yields 'There is no doubt. In it is guidance...' while pausing at the second ۛ yields 'There is no doubt in it. Guidance for the righteous.' Pausing at BOTH isolates 'in it' meaninglessly!",
+      "howToSpot": "Look for two identical pyramids of three tiny dots (ۛ ... ۛ) separated by just one or two words.",
+      "pronunciationGuide": "Choose ONE of the two ۛ marks to pause at (or read past both without stopping) — NEVER pause at both the first and the second ۛ in the same breath.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+          "highlight": "رَيْبَ ۛ فِيهِ ۛ",
+          "transliteration": "Dhālika al-kitābu lā rayba [OR] fīhi [OR] hudan lil-muttaqīn",
+          "meaning": "This is a perfect Book; there is no doubt in it; a guidance for the righteous",
+          "alislamKey": "2:3"
+        },
+        {
+          "arabic": "قَالَ فَإِنَّهَا مُحَرَّمَةٌ عَلَيْهِمْ ۛ أَرْبَعِينَ سَنَةًۭ ۛ يَتِيهُونَ فِى ٱلْأَرْضِ",
+          "highlight": "عَلَيْهِمْ ۛ أَرْبَعِينَ سَنَةًۭ ۛ",
+          "transliteration": "Qāla fa-innahā muḥarramatun ʿalayhim arbaʿīna sanatan yatīhūna fī al-arḍ",
+          "meaning": "He said: 'Then it shall be forbidden to them for forty years; in distraction shall they wander through the land'",
+          "alislamKey": "5:27"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_jaiz",
+        "waqf_waqf_awla"
+      ]
+    },
+    {
+      "id": "waqf_sajdah",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Sajdat at-Tilawah (Prostration Sign)",
+      "arabicTitle": "سَجْدَة التِّلَاوَة",
+      "symbol": "۩",
+      "shortSummary": "An ornate arch symbol (۩) marking the 15 verses where reciters and listeners perform a prostration of humility.",
+      "explanation": "The Sajdah mark (U+06E9, shaped like a miniature mihrab/prayer arch) appears at 15 specific places in the Uthmani Mushaf where the Quran describes creation bowing to Allah or commands believers to prostrate. It is a devotional and liturgical landmark in Quranic recitation rather than a grammatical pause rule.",
+      "howToSpot": "Look for the distinctive arched dome/mihrab symbol (۩) at the end of a verse (often accompanied in printed Mushafs by an overline above the exact word mentioning prostration).",
+      "pronunciationGuide": "Complete the verse gracefully; upon reading or hearing a Sajdah verse, it is Sunnah to perform a single prostration (Sajdat at-Tilawah) praising Allah (Subḥāna Rabbiya al-Aʿlā).",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "فَٱسْجُدُوا۟ لِلَّهِ وَٱعْبُدُوا۟ ۩",
+          "highlight": "۩",
+          "transliteration": "Fa-sjudū lillāhi wa uʿbudū",
+          "meaning": "So prostrate yourselves before Allah, and worship Him",
+          "alislamKey": "53:63"
+        },
+        {
+          "arabic": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+          "highlight": "۩",
+          "transliteration": "Kallā lā tuṭiʿhu wa usjud wa iqtarib",
+          "meaning": "Nay, yield not to him, but prostrate yourself and draw near",
+          "alislamKey": "96:20"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_rub_hizb",
+        "waqf_waqf_awla"
+      ]
+    },
+    {
+      "id": "waqf_rub_hizb",
+      "category": "waqf",
+      "tier": 4,
+      "title": "Rub' al-Hizb (Quarter-Section Marker)",
+      "arabicTitle": "رُبْع الحِزْب",
+      "symbol": "۞",
+      "shortSummary": "An eight-pointed star (۞) marking traditional reading divisions (each eighth of a Juz) for paced study and memorization.",
+      "explanation": "The Rub' al-Hizb star (U+06DE, appearing 199 times inside the text) divides the Quran's 30 Juz (parts) into 60 Ahzab (halves) and 240 Arba' (quarters of a Hizb, i.e., one-eighth of a Juz). It does NOT indicate a pronunciation change or mandatory stop — it is a visual bookmark helping readers pace daily recitation and memorization.",
+      "howToSpot": "Look for the decorative eight-pointed star enclosing a dot (۞) placed right before the first word of a new quarter-Hizb section.",
+      "pronunciationGuide": "Do not alter your pronunciation for ۞ — simply note it as a convenient milestone if you are tracking daily reading portions.",
+      "colorToken": "violet",
+      "examples": [
+        {
+          "arabic": "۞ إِنَّ ٱلْإِنسَٰنَ خُلِقَ هَلُوعًا",
+          "highlight": "۞",
+          "transliteration": "Inna al-insāna khuliqa halūʿā",
+          "meaning": "Verily, man is created impatient",
+          "alislamKey": "70:20"
+        },
+        {
+          "arabic": "۞ ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ",
+          "highlight": "۞",
+          "transliteration": "Allāhu nūru as-samāwāti wa al-arḍ",
+          "meaning": "Allah is the Light of the heavens and the earth",
+          "alislamKey": "24:36"
+        }
+      ],
+      "relatedRuleIds": [
+        "waqf_sajdah"
+      ]
+    },
+    {
+      "id": "sarf_definite_al",
+      "category": "sarf",
+      "tier": 2,
+      "title": "Definite Article 'Al-' (Al-Ta'rif)",
+      "arabicTitle": "أَل التَّعْرِيف",
+      "symbol": "ٱلـ",
+      "shortSummary": "Prefixing 'al-' makes an Arabic noun definite ('the') and removes its indefinite tanwin ending.",
+      "explanation": "Arabic has no word for 'a/an' (indefiniteness is shown by tanwin, e.g., كِتَٰبٌ = 'a book'). To make a noun definite ('the book'), attach the prefix ٱلـ (al-) to the front and strip tanwin down to a single short vowel: ٱلْكِتَٰبُ. Because ٱلـ and tanwin are opposites, they NEVER appear together on the same word. When the preposition لِـ ('for/to') attaches to ٱلـ, the alif drops in spelling (لِلْـ, as in لِلْمُتَّقِينَ).",
+      "howToSpot": "Look for ٱلـ at the start of any noun (either ٱلْـ before Moon letters or ٱلـ + shaddah before Sun letters), paired with a single final vowel (ـُ / ـَ / ـِ) instead of tanwin.",
+      "pronunciationGuide": "Apply Hamzat al-Wasl rules on ٱ (drop it mid-sentence) and apply Sun or Moon letter rules on ل.",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْحَمْدُ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        },
+        {
+          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+          "highlight": "ٱلْكِتَٰبُ",
+          "transliteration": "Dhālika al-kitābu lā rayba fīhi hudan lil-muttaqīn",
+          "meaning": "This is a perfect Book; there is no doubt in it; a guidance for the righteous",
+          "alislamKey": "2:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "tajweed_lam_shamsiyyah",
+        "tajweed_lam_qamariyyah",
+        "harakah_hamzat_wasl",
+        "harakah_tanwin"
+      ]
+    },
+    {
+      "id": "sarf_root_system",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Triliteral Root & Pattern System (Al-Jadhr wal-Wazn)",
+      "arabicTitle": "الجَذْر الثُّلَاثِي وَالوَزْن الصَّرْفِي",
+      "symbol": "ف - ع - ل",
+      "shortSummary": "Almost every Quranic noun and verb grows from a 3-letter root carrying a core meaning, poured into predictable vowel/prefix templates.",
+      "explanation": "Arabic morphology (Sarf) is like a semantic genome: three root consonants carry a core concept (e.g., ك-ت-ب = writing; ع-ل-م = knowing; س-ل-م = peace/wholeness), and scholars represent the three slots using the dummy root ف-ع-ل (1st, 2nd, 3rd radical). Pouring ع-ل-م into different patterns generates an entire family instantly: عَلِمَ (he knew), عَلَّمَ (he taught), عِلْم (knowledge), عَالِم (knower), عَلِيم (All-Knowing), مَعْلُوم (known), ٱلْعَٰلَمِينَ (the worlds). Mastering roots multiplies your Quranic vocabulary exponentially!",
+      "howToSpot": "Strip off outer prefixes (ٱلـ, وَ, فَ, بِـ, يَـ, مُـ) and suffixes (ـُونَ, ـَات, ـهُمْ) to reveal the three core root consonants sitting inside.",
+      "pronunciationGuide": "Listen for the rhythmic vowel template (wazn): e.g., فَاعِل (fāʿil = doer, like مَٰلِك / عَٰلِم), فَعِيل (faʿīl = intensive attribute, like رَحِيم / عَلِيم / حَكِيم), مَفْعُول (mafʿūl = passive object, like مَغْضُوب / مَأْكُول).",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ",
+          "highlight": "عَلَّمَ",
+          "transliteration": "Alladhī ʿallama bi-al-qalam",
+          "meaning": "Who taught by the pen (root ع-ل-م in Form II 'to teach')",
+          "alislamKey": "96:5"
+        },
+        {
+          "arabic": "وَقُل رَّبِّ زِدْنِى عِلْمًۭا",
+          "highlight": "عِلْمًۭا",
+          "transliteration": "Wa qul rabbi zidnī ʿilmā",
+          "meaning": "And say: 'O my Lord, increase me in knowledge' (root ع-ل-م noun)",
+          "alislamKey": "20:115"
+        },
+        {
+          "arabic": "عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ",
+          "highlight": "عَٰلِمُ",
+          "transliteration": "ʿĀlimu al-ghaybi wa ash-shahādah",
+          "meaning": "The Knower of the unseen and the seen (root ع-ل-م active participle)",
+          "alislamKey": "59:23"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_derived_forms",
+        "sarf_verb_prefix_imperfect",
+        "sarf_broken_plural"
+      ]
+    },
+    {
+      "id": "sarf_attached_pronouns",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Attached Pronouns (Ad-Dama'ir al-Muttasilah)",
+      "arabicTitle": "الضَّمَائِر المُتَّصِلَة",
+      "symbol": "ـهُ ـهَا ـهُمْ ـكَ ـكُمْ ـى ـنَا",
+      "shortSummary": "Pronoun suffixes welded onto the end of nouns ('his/your/our'), prepositions ('to him/in it'), or verbs ('helped us').",
+      "explanation": "Instead of writing separate words for 'my, your, his, her, our, their' or object pronouns 'me, you, him, them', Arabic snaps compact pronoun suffixes directly onto the end of a word: ـى / ـنِى (my / me), ـنَا (our / us), ـكَ (your m.s.), ـكِ (your f.s.), ـكُمْ (your pl.), ـهُ / ـهِ (his / him), ـهَا (her / it), ـهُمْ / ـهِمْ (their / them). Attached to a noun, they create a possessive Idafah (رَبُّكَ = your Lord); attached to a verb, they serve as the direct object (خَلَقَكُمْ = He created you); attached to a preposition, they are its object (عَلَيْهِمْ = upon them).",
+      "howToSpot": "Look at the very tail of a word after the root letters: رَبِّكَ (your Lord), دِينُكُمْ (your religion), عَلَيْهِمْ (upon them), ٱهْدِنَا (guide us), لَهُۥ (for Him).",
+      "pronunciationGuide": "Notice that third-person suffixes ـهُ / ـهُمْ shift their dammah to kasrah (ـهِ / ـهِمْ) right after a kasrah or a vowelless ya for smooth flow (e.g., عَلَيْهِمْ, بِهِۦ, رَبِّهِمْ). Apply Madd as-Silah on ـهُۥ / ـهِۦ when marked.",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+          "highlight": "دِينُكُمْ",
+          "transliteration": "Lakum dīnukum wa liya dīn",
+          "meaning": "For you your religion, and for me my religion",
+          "alislamKey": "109:7"
+        },
+        {
+          "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+          "highlight": "ٱهْدِنَا",
+          "transliteration": "Ihdinā aṣ-ṣirāṭa al-mustaqīm",
+          "meaning": "Guide us in the right path",
+          "alislamKey": "1:6"
+        },
+        {
+          "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "highlight": "عَلَيْهِمْ",
+          "transliteration": "Ṣirāṭa alladhīna anʿamta ʿalayhim",
+          "meaning": "The path of those on whom You have bestowed Your blessings",
+          "alislamKey": "1:7"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_idafah",
+        "nahw_prepositions",
+        "harakah_uthmani_zeros"
+      ]
+    },
+    {
+      "id": "sarf_sound_plural",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Sound Plurals (Jam' al-Mudhakkar & al-Mu'annath as-Salim)",
+      "arabicTitle": "الجَمْع السَّالِم (ـُونَ / ـِينَ / ـَات)",
+      "symbol": "ـُونَ / ـِينَ / ـَاتٌ",
+      "shortSummary": "Regular plurals formed cleanly without altering the singular word: ـُونَ / ـِينَ for masculine and ـَات for feminine.",
+      "explanation": "A 'Sound' (Salim) plural keeps the singular stem completely intact and adds an outer suffix: (1) Sound Masculine Plural adds ـُونَ (-ūna) in the nominative case (subjects/predicates: ٱلْمُفْلِحُونَ) and ـِينَ (-īna) in the accusative/genitive case (objects/after prepositions: ٱلْعَٰلَمِينَ, لِلْمُتَّقِينَ); (2) Sound Feminine Plural replaces ة with ـَات (-āt), taking dammah in nominative (جَنَّٰتٌ) and uniquely taking kasrah in BOTH accusative and genitive (ٱلصَّٰلِحَٰتِ, ٱلسَّمَٰوَٰتِ — never fathah!).",
+      "howToSpot": "Spot nouns/participles ending in ـُونَ, ـِينَ, or ـَٰت (with dagger alif in Uthmani script, e.g., ٱلصَّٰلِحَٰتِ, ٱلسَّمَٰوَٰتِ, جَنَّٰتٍ).",
+      "pronunciationGuide": "Hold the long vowel of the suffix (ū, ī, or ā) for 2 counts during continuous reading (or 2/4/6 counts when pausing at the end of a verse via Madd 'Arid lis-Sukun).",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْعَٰلَمِينَ",
+          "transliteration": "Al-ḥamdu lillāhi rabbi al-ʿālamīn",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        },
+        {
+          "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+          "highlight": "ٱلْمُفْلِحُونَ",
+          "transliteration": "Ulāʾika ʿalā hudan min rabbihim wa ulāʾika humu al-mufliḥūn",
+          "meaning": "It is they who follow the guidance from their Lord, and it is they who shall prosper",
+          "alislamKey": "2:6"
+        },
+        {
+          "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
+          "highlight": "ٱلصَّٰلِحَٰتِ",
+          "transliteration": "Illā alladhīna āmanū wa ʿamilū aṣ-ṣāliḥāt",
+          "meaning": "Except those who believe and do good works",
+          "alislamKey": "103:4"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_broken_plural",
+        "nahw_irab_cases",
+        "harakah_dagger_alif"
+      ]
+    },
+    {
+      "id": "sarf_broken_plural",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Broken Plurals (Jam' at-Taksir)",
+      "arabicTitle": "جَمْع التَّكْسِير",
+      "symbol": "أَفْعَال / فُعُول / فِعَال / مَفَاعِيل",
+      "shortSummary": "Internal plurals that reshuffle the singular noun's vowel pattern (like English 'foot -> feet'), very common in the Quran.",
+      "explanation": "Unlike Sound Plurals that add a neat ending, Broken Plurals ('breaking' the singular mold) rearrange vowels and insert letters around the three root consonants: e.g., قَلْب -> قُلُوب (hearts), صَدْر -> صُدُور (chests), رَسُول -> رُسُل (messengers), نَهْر -> أَنْهَار (rivers), شَعْب -> شُعُوب (nations), قَبِيلَة -> قَبَائِل (tribes). Crucially for grammar (Nahw): Broken Plurals take normal singular case endings (ـُ / ـَ / ـِ), and non-human broken plurals are treated grammatically as feminine singular!",
+      "howToSpot": "Recognize high-frequency Quranic broken-plural patterns: أَفْعَال (أَصْحَٰب, أَفْوَاج, أَنْهَٰر), فُعُول (صُدُور, شُعُوب, جُنُود), فِعَال (رِجَال, جِبَال, كِرَام), and فَعَائِل (قَبَآئِل, مَلَٰٓئِكَة).",
+      "pronunciationGuide": "Read the internal long vowels clearly for 2 counts (or 4–5 when a pattern contains a hamzah after alif, as in قَبَآئِلَ and ٱلْمَلَٰٓئِكَةُ).",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+          "highlight": "صُدُورِ",
+          "transliteration": "Alladhī yuwaswisu fī ṣudūri an-nās",
+          "meaning": "Who whispers into the hearts/breasts of mankind (plural of صَدْر)",
+          "alislamKey": "114:6"
+        },
+        {
+          "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+          "highlight": "بِأَصْحَٰبِ",
+          "transliteration": "A-lam tara kayfa faʿala rabbuka bi-aṣḥābi al-fīl",
+          "meaning": "Have you not seen how your Lord dealt with the People of the Elephant? (plural of صَاحِب)",
+          "alislamKey": "105:2"
+        },
+        {
+          "arabic": "وَجَعَلْنَٰكُمْ شُعُوبًۭا وَقَبَآئِلَ لِتَعَارَفُوٓا۟",
+          "highlight": "شُعُوبًۭا وَقَبَآئِلَ",
+          "transliteration": "Wa jaʿalnākum shuʿūban wa qabāʾila li-taʿārafū",
+          "meaning": "And We made you into tribes and sub-tribes that you may recognize one another",
+          "alislamKey": "49:14"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_sound_plural",
+        "sarf_root_system",
+        "nahw_irab_cases"
+      ]
+    },
+    {
+      "id": "sarf_verb_prefix_imperfect",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Imperfect Verb Prefixes (Huruf al-Mudara'ah)",
+      "arabicTitle": "أَحْرُف المُضَارَعَة (أَ - نَ - يَ - تَ)",
+      "symbol": "أَـ / نَـ / يَـ / تَـ",
+      "shortSummary": "Four verb prefixes (memorized as أَنَيْتُ) instantly tell you WHO is performing a present/future action: I, We, He/They, or You/She.",
+      "explanation": "Whereas Arabic past-tense verbs mark the subject only at the END (خَلَقْتُ 'I created', خَلَقْنَا 'We created'), present/future (imperfect / mudari') verbs ALWAYS begin with one of four prefixes (أَنَيْتُ): أَـ ('I', e.g., أَعْبُدُ 'I worship'), نَـ ('We', e.g., نَعْبُدُ 'we worship'), يَـ ('He / They', e.g., يَعْلَمُ 'he knows', يَدْخُلُونَ 'they enter'), and تَـ ('You / She', e.g., تَعْبُدُونَ 'you all worship'). Note that in Forms II, III, and IV, this prefix carries a dammah (يُـ / تُـ / أُـ / نُـ, e.g., يُؤْمِنُونَ, يُسَبِّحُ) instead of fathah!",
+      "howToSpot": "Spot أَـ / نَـ / يَـ / تَـ (or يُـ / تُـ / أُـ / نُـ) right before the first root letter of a verb, often paired with plural endings ـُونَ or ـِينَ.",
+      "pronunciationGuide": "Distinguish carefully between active voice (fathah on prefix in Form I, e.g., يَعْلَمُ 'he knows') and passive voice (dammah on prefix + fathah before last root letter, e.g., يُعْلَمُ 'it is known').",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "highlight": "نَعْبُدُ",
+          "transliteration": "Iyyāka naʿbudu wa iyyāka nastaʿīn",
+          "meaning": "You alone we worship, and You alone we ask for help",
+          "alislamKey": "1:5"
+        },
+        {
+          "arabic": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+          "highlight": "أَعْبُدُ",
+          "transliteration": "Lā aʿbudu mā taʿbudūn",
+          "meaning": "I do not worship that which you worship",
+          "alislamKey": "109:3"
+        },
+        {
+          "arabic": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا",
+          "highlight": "يَدْخُلُونَ",
+          "transliteration": "Wa raʾayta an-nāsa yadkhulūna fī dīni Allāhi afwājā",
+          "meaning": "And you see men entering the religion of Allah in troops",
+          "alislamKey": "110:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_derived_forms",
+        "sarf_root_system",
+        "nahw_jumlah_filiyyah"
+      ]
+    },
+    {
+      "id": "sarf_derived_forms",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Derived Verb Forms (Al-Awzan al-Mazidah: Forms II–X)",
+      "arabicTitle": "أَوْزَان الفِعْل المَزِيد (الفِعْل الثُّلَاثِي المَزِيد)",
+      "symbol": "فَعَّلَ / أَفْعَلَ / تَفَعَّلَ / ٱسْتَفْعَلَ",
+      "shortSummary": "Adding predictable prefixes or doubling a root letter transforms a base Form I verb into causative, intensive, reciprocal, reflexive, or seeking meanings.",
+      "explanation": "Building on the base 3-letter verb (Form I: فَعَلَ, e.g., عَلِمَ 'he knew'), Quranic Arabic uses nine high-frequency derived patterns (Forms II–X) that systematically shift meaning: Form II (فَعَّلَ — doubled middle radical: causative/intensive, عَلَّمَ 'taught', سَبَّحَ 'glorified'); Form III (فَاعَلَ — interactive/mutual, جَاهَدَ 'strove'); Form IV (أَفْعَلَ — causative, أَنزَلَ 'sent down', أَفْلَحَ 'succeeded'); Form V (تَفَعَّلَ — reflexive of II, تَفَكَّرَ 'reflected', تَزَكَّىٰ 'purified oneself'); Form VI (تَفَاعَلَ — mutual/collective, تَسَآءَلُوا 'asked one another'); Form VII (ٱنْفَعَلَ — passive/inchoative, ٱنشَقَّتْ 'split open'); Form VIII (ٱفْتَعَلَ — reflexive/effort, ٱتَّقَىٰ 'became mindful', ٱقْتَرَبَ 'drew near'); Form X (ٱسْتَفْعَلَ — seeking/requesting, ٱسْتَغْفَرَ 'sought forgiveness', نَسْتَعِينُ 'we seek help').",
+      "howToSpot": "Look for hallmark morphological signatures: middle shaddah (Form II: سَبِّحْ), initial أَـ (Form IV: أَنزَلْنَٰهُ), تَـ + shaddah (Form V: تَنَزَّلُ), تَـ + long alif (Form VI: يَتَسَآءَلُونَ), ٱنـ (Form VII: ٱنشَقَّتْ), infixed ـتـ (Form VIII: ٱقْتَرِب), or ٱسْتَـ (Form X: وَٱسْتَغْفِرْهُ).",
+      "pronunciationGuide": "Pay close attention to Forms II, III, and IV in the present tense (their prefix always takes dammah: يُسَبِّحُ, يُؤْمِنُونَ) and to the initial Hamzat al-Wasl on Forms VII, VIII, and X (dropped mid-phrase: وَٱسْتَغْفِرْهُ = wastaghfirhu).",
+      "colorToken": "rose",
+      "examples": [
+        {
+          "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ",
+          "highlight": "فَسَبِّحْ",
+          "transliteration": "Fa-sabbiḥ bi-ḥamdi rabbika wa istaghfirh",
+          "meaning": "Then glorify (Form II) your Lord with His praise, and seek forgiveness (Form X) of Him",
+          "alislamKey": "110:4"
+        },
+        {
+          "arabic": "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا",
+          "highlight": "تَنَزَّلُ",
+          "transliteration": "Tanazzalu al-malāʾikatu wa ar-rūḥu fīhā",
+          "meaning": "Therein descend (Form V) angels and the Spirit",
+          "alislamKey": "97:5"
+        },
+        {
+          "arabic": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ",
+          "highlight": "ٱنشَقَّتْ",
+          "transliteration": "Idhā as-samāʾu inshaqqat",
+          "meaning": "When the heaven is burst asunder (Form VII)",
+          "alislamKey": "84:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "sarf_root_system",
+        "sarf_verb_prefix_imperfect",
+        "harakah_shaddah"
+      ]
+    },
+    {
+      "id": "nahw_prepositions",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Prepositions (Huruf al-Jarr)",
+      "arabicTitle": "حُرُوف الجَرّ",
+      "symbol": "فِى / مِن / إِلَىٰ / عَلَىٰ / عَن / بِـ / لِـ",
+      "shortSummary": "Prepositions link nouns in space, time, or purpose and ALWAYS put the following noun into the genitive case (kasrah).",
+      "explanation": "Huruf al-Jarr ('particles of pulling/genitive') are among the most frequent words in the Quran: بِـ (with/by), لِـ (for/to/belonging to), فِى (in), مِنْ (from/of), إِلَىٰ (to/toward), عَلَىٰ (upon/over), عَنْ (from/about), حَتَّىٰ (until), كَـ (like), and oath particles وَ / تَـ ('By!', as in وَٱلْعَصْرِ). Every single noun immediately following a preposition becomes Majrur (genitive), normally marked by a final kasrah (ـِ / ـٍ) or ـِينَ on masculine plurals.",
+      "howToSpot": "Spot single-letter prefixes welded onto nouns (بِـ, لِـ, كَـ, oath وَ) or standalone short particles (فِى, مِن, إِلَىٰ, عَلَىٰ, عَن) followed immediately by a noun ending in kasrah.",
+      "pronunciationGuide": "Watch vowel changes when a preposition precedes ٱلـ: مِنْ becomes مِنَ (مِنَ ٱلْجِنَّةِ) to avoid two consecutive sukuns, and فِى / إِلَىٰ / عَلَىٰ shorten their final long vowel before ٱلـ (فِى ٱلْأَرْضِ = fi-l-arḍi).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+          "highlight": "لَفِى خُسْرٍ",
+          "transliteration": "Inna al-insāna la-fī khusr",
+          "meaning": "Surely, man is in a state of loss",
+          "alislamKey": "103:3"
+        },
+        {
+          "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+          "highlight": "فِى صُدُورِ",
+          "transliteration": "Alladhī yuwaswisu fī ṣudūri an-nās",
+          "meaning": "Who whispers into the hearts of mankind",
+          "alislamKey": "114:6"
+        },
+        {
+          "arabic": "وَٱلْعَصْرِ",
+          "highlight": "وَٱلْعَصْرِ",
+          "transliteration": "Wa al-ʿaṣr",
+          "meaning": "By the Time! (oath waw putting ٱلْعَصْرِ in genitive kasrah)",
+          "alislamKey": "103:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_irab_cases",
+        "nahw_idafah",
+        "sarf_attached_pronouns"
+      ]
+    },
+    {
+      "id": "nahw_idafah",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Idafah (Possessive / Construct Chain)",
+      "arabicTitle": "الإِضَافَة (المُضَاف وَالمُضَاف إِلَيْهِ)",
+      "symbol": "رَبِّ ٱلْعَٰلَمِينَ / يَوْمِ ٱلدِّينِ",
+      "shortSummary": "Two nouns placed side by side to mean 'X of Y', where the first drops 'al-' and tanwin and the second takes genitive kasrah.",
+      "explanation": "Idafah ('annexation') is Arabic's elegant way of expressing 'of' without needing a separate word. It links a first noun (Mudaf, possessed) directly to a second noun (Mudaf Ilayhi, possessor): e.g., مَٰلِكِ يَوْمِ ٱلدِّينِ ('Master [of] the Day [of] Judgment' — a chained double Idafah!). Three ironclad rules identify an Idafah instantly: (1) The Mudaf NEVER carries ٱلـ and NEVER carries tanwin (and drops the final ن of dual/sound masculine plurals); (2) The Mudaf Ilayhi is ALWAYS Majrur (genitive kasrah / ـِينَ); (3) The Mudaf inherits definiteness from the Mudaf Ilayhi.",
+      "howToSpot": "Look for a bare noun with NO ٱلـ and NO tanwin sitting right next to a definite noun (or attached pronoun) ending in kasrah: رَبِّ ٱلْعَٰلَمِينَ, لَيْلَةِ ٱلْقَدْرِ, نَصْرُ ٱللَّهِ.",
+      "pronunciationGuide": "Read the entire Idafah chain as one unified rhythmic phrase without pausing between the Mudaf and Mudaf Ilayhi.",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+          "highlight": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+          "transliteration": "Māliki yawmi ad-dīn",
+          "meaning": "Master of the Day of Judgment",
+          "alislamKey": "1:4"
+        },
+        {
+          "arabic": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+          "highlight": "نَصْرُ ٱللَّهِ",
+          "transliteration": "Idhā jāʾa naṣru Allāhi wa al-fatḥ",
+          "meaning": "When the help of Allah comes, and the victory",
+          "alislamKey": "110:2"
+        },
+        {
+          "arabic": "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+          "highlight": "لَيْلَةِ ٱلْقَدْرِ",
+          "transliteration": "Innā anzalnāhu fī laylati al-qadr",
+          "meaning": "Surely, We sent it down during the Night of Decree",
+          "alislamKey": "97:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_irab_cases",
+        "sarf_attached_pronouns",
+        "nahw_prepositions"
+      ]
+    },
+    {
+      "id": "nahw_jumlah_ismiyyah",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Jumlah Ismiyyah (Nominal Sentence)",
+      "arabicTitle": "الجُمْلَة الِاسْمِيَّة (المُبْتَدَأ وَالخَبَر)",
+      "symbol": "مُبْتَدَأ (ـُ) + خَبَر (ـٌ)",
+      "shortSummary": "A noun-led sentence stating a timeless truth or identity ('X is Y') with no present-tense 'is' verb needed.",
+      "explanation": "A Jumlah Ismiyyah begins with a noun or pronoun — the Subject (Mubtada', typically definite and nominative ـُ) — followed by its Predicate (Khabar, typically indefinite and nominative ـٌ, or a prepositional/verbal phrase). Arabic has no present-tense verb 'is/are'; simply placing a definite nominative subject beside an indefinite nominative predicate supplies 'is' automatically (e.g., ٱللَّهُ ٱلصَّمَدُ, ٱللَّهُ سَمِيعٌ عَلِيمٌ). Stylistically in the Quran, nominal sentences convey permanence, majesty, and unchanging reality.",
+      "howToSpot": "Spot a sentence opening with a definite noun, pronoun, or demonstrative in nominative case (ٱللَّهُ, هُوَ, ذَٰلِكَ, ٱلْحَمْدُ) followed directly by its description or prepositional predicate.",
+      "pronunciationGuide": "Keep both nominative endings crisp (ـُ on the subject, ـٌ on an indefinite predicate), and feel the natural balance between topic (Mubtada') and comment (Khabar).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+          "highlight": "ٱللَّهُ ٱلصَّمَدُ",
+          "transliteration": "Allāhu aṣ-ṣamad",
+          "meaning": "Allah is the Independent and Besought of all",
+          "alislamKey": "112:3"
+        },
+        {
+          "arabic": "۞ ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ",
+          "highlight": "ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ",
+          "transliteration": "Allāhu nūru as-samāwāti wa al-arḍ",
+          "meaning": "Allah is the Light of the heavens and the earth",
+          "alislamKey": "24:36"
+        },
+        {
+          "arabic": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ",
+          "highlight": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ",
+          "transliteration": "Laylatu al-qadri khayrun min alfi shahr",
+          "meaning": "The Night of Decree is better than a thousand months",
+          "alislamKey": "97:4"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_jumlah_filiyyah",
+        "nahw_irab_cases",
+        "nahw_inna_sisters"
+      ]
+    },
+    {
+      "id": "nahw_jumlah_filiyyah",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Jumlah Fi'liyyah (Verbal Sentence)",
+      "arabicTitle": "الجُمْلَة الفِعْلِيَّة (فِعْل + فَاعِل + مَفْعُول)",
+      "symbol": "فِعْل + فَاعِل (ـُ) + مَفْعُول (ـَ)",
+      "shortSummary": "A verb-first sentence (Verb -> Doer -> Object) expressing action, events, and dynamic change.",
+      "explanation": "A Jumlah Fi'liyyah opens with a Verb (Fi'l), followed by its Doer/Subject (Fa'il, ALWAYS nominative ـُ — or built into the verb's pronoun), and optionally a Direct Object (Maf'ul bihi, ALWAYS accusative ـَ). Notice the contrast with English: Arabic's default action order is V-S-O (e.g., خَلَقَ ٱللَّهُ ٱلسَّمَٰوَٰتِ 'Created [Allah] [the heavens]'). Because case endings tell you who did what, Arabic can even place the object before the subject for rhetorical emphasis without confusion!",
+      "howToSpot": "Look for a clause opening with a past, present, or command verb (خَلَقَ, جَآءَ, قُلْ, ٱقْرَأْ, عَلَّمَ), then identify the nominative Doer (ـُ) and accusative Object (ـَ).",
+      "pronunciationGuide": "Preserve the final vowel of every noun in the clause: swapping ـُ (subject) and ـَ (object) literally flips who performed the action!",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ",
+          "highlight": "خَلَقَ ٱلْإِنسَٰنَ",
+          "transliteration": "Khalaqa al-insāna min ʿalaq",
+          "meaning": "He created (verb+hidden 'He') man (accusative object ـَ) from a clinging clot",
+          "alislamKey": "96:3"
+        },
+        {
+          "arabic": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+          "highlight": "جَآءَ نَصْرُ ٱللَّهِ",
+          "transliteration": "Idhā jāʾa naṣru Allāhi wa al-fatḥ",
+          "meaning": "When comes (verb) the help (nominative subject ـُ) of Allah and the victory",
+          "alislamKey": "110:2"
+        },
+        {
+          "arabic": "وَقُلْ جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَٰطِلُ",
+          "highlight": "جَآءَ ٱلْحَقُّ",
+          "transliteration": "Wa qul jāʾa al-ḥaqqu wa zahaqa al-bāṭil",
+          "meaning": "And say: 'Truth has come and falsehood has vanished away'",
+          "alislamKey": "17:82"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_jumlah_ismiyyah",
+        "nahw_irab_cases",
+        "sarf_verb_prefix_imperfect"
+      ]
+    },
+    {
+      "id": "nahw_irab_cases",
+      "category": "nahw",
+      "tier": 6,
+      "title": "I'rab (Grammatical Case Endings & Moods)",
+      "arabicTitle": "الإِعْرَاب (الرَّفْع / النَّصْب / الجَرّ / الجَزْم)",
+      "symbol": "ـُ (رفع) / ـَ (نصب) / ـِ (جرّ) / ـْ (جزم)",
+      "shortSummary": "Final vowels on Arabic words act as live syntactic tags signaling subject (Raf'), object (Nasb), genitive (Jarr), or jussive verb (Jazm).",
+      "explanation": "I'rab is the crown jewel of Quranic syntax: the very last vowel (or suffix letter) of a declinable noun or present-tense verb reveals its exact role in the sentence. Nouns take three cases: (1) Raf' / Nominative (ـُ / ـٌ / ـُونَ) for subjects, predicates, and verb doers; (2) Nasb / Accusative (ـَ / ـًا / ـِينَ) for direct objects, adverbs, and nouns after إِنَّ; (3) Jarr / Genitive (ـِ / ـٍ / ـِينَ) after prepositions and in Idafah possessors. Present-tense verbs take Raf' (ـُ, default), Nasb (ـَ, after أَن / لَن / لِـ), or Jazm / Jussive (ـْ sukun or dropped final ن, after لَمْ or conditionals).",
+      "howToSpot": "Never ignore the very last harakah on a word! Compare ٱللَّهُ (subject/Raf'), ٱللَّهَ (object or after إِنَّ/Nasb), and ٱللَّهِ (after preposition or Idafah/Jarr).",
+      "pronunciationGuide": "Always voice final case endings clearly during connected recitation (they only drop into sukun when you pause at the end of a breath or verse).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "transliteration": "Al-ḥamdu (Raf') lillāhi (Jarr) rabbi (Jarr) al-ʿālamīn (Jarr)",
+          "meaning": "All praise belongs to Allah, Lord of all the worlds",
+          "alislamKey": "1:2"
+        },
+        {
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "highlight": "لَمْ يَلِدْ",
+          "transliteration": "Lam yalid (Jazm sukun) wa lam yūlad (Jazm sukun)",
+          "meaning": "He begets not, nor is He begotten",
+          "alislamKey": "112:4"
+        },
+        {
+          "arabic": "۞ إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ إِلَىٰٓ أَهْلِهَا",
+          "highlight": "إِنَّ ٱللَّهَ يَأْمُرُكُمْ",
+          "transliteration": "Inna Allāha (Nasb) yaʾmurukum (Raf') an tuʾaddū (Nasb dropped-nun) al-amānāti",
+          "meaning": "Verily, Allah commands you to make over the trusts to those entitled to them",
+          "alislamKey": "4:59"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_jumlah_ismiyyah",
+        "nahw_jumlah_filiyyah",
+        "nahw_prepositions",
+        "nahw_inna_sisters"
+      ]
+    },
+    {
+      "id": "nahw_demonstratives",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Demonstrative Pronouns (Asma' al-Isharah)",
+      "arabicTitle": "أَسْمَاء الإِشَارَة",
+      "symbol": "هَٰذَا / ذَٰلِكَ / تِلْكَ / أُو۟لَٰٓئِكَ",
+      "shortSummary": "Pointing words ('this', 'that', 'those') that distinguish near vs. far, masculine vs. feminine, and singular vs. plural.",
+      "explanation": "Quranic demonstratives point both physically and rhetorically (using 'far' demonstratives like ذَٰلِكَ 'That!' to convey loftiness and reverence, as in ذَٰلِكَ ٱلْكِتَٰبُ!). Core set: Near — هَٰذَا (this m.), هَٰذِهِ (this f.), هَٰٓؤُلَآءِ (these); Far — ذَٰلِكَ (that m.), تِلْكَ (that f. or non-human pl.), أُو۟لَٰٓئِكَ (those pl.). Key syntax rule: when a demonstrative is followed directly by a definite noun with ٱلـ (هَٰذَا ٱلْبَيْتِ), it forms a single phrase ('this House'); when followed by an indefinite noun (هَٰذَا كِتَٰبٌ), it forms a complete sentence ('This is a book').",
+      "howToSpot": "Almost all demonstratives feature Uthmani dagger alifs (هَٰذَا, ذَٰلِكَ, أُو۟لَٰٓئِكَ) — and أُو۟لَٰٓئِكَ also has a silent round zero over its waw (و۟).",
+      "pronunciationGuide": "Stretch the dagger alif for 2 counts in هَٰذَا (hādhā) and ذَٰلِكَ (dhālika); in أُو۟لَٰٓئِكَ, skip the waw completely and stretch the maddah for 4–5 counts (ulāʾika).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ",
+          "highlight": "هَٰذَا ٱلْبَيْتِ",
+          "transliteration": "Fal-yaʿbudū rabba hādhā al-bayt",
+          "meaning": "So let them worship the Lord of this House",
+          "alislamKey": "106:4"
+        },
+        {
+          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+          "highlight": "ذَٰلِكَ ٱلْكِتَٰبُ",
+          "transliteration": "Dhālika al-kitābu lā rayba fīhi hudan lil-muttaqīn",
+          "meaning": "This (loftily: That) is a perfect Book; there is no doubt in it",
+          "alislamKey": "2:3"
+        },
+        {
+          "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+          "highlight": "أُو۟لَٰٓئِكَ",
+          "transliteration": "Ulāʾika ʿalā hudan min rabbihim wa ulāʾika humu al-mufliḥūn",
+          "meaning": "It is they (those) who follow the guidance from their Lord",
+          "alislamKey": "2:6"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_dagger_alif",
+        "harakah_uthmani_zeros",
+        "nahw_relative_pronouns"
+      ]
+    },
+    {
+      "id": "nahw_inna_sisters",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Inna & Its Sisters (Emphatic Particles)",
+      "arabicTitle": "إِنَّ وَأَخَوَاتُهَا",
+      "symbol": "إِنَّ / أَنَّ / كَأَنَّ / لَٰكِنَّ / لَيْتَ / لَعَلَّ",
+      "shortSummary": "Six high-impact particles entering nominal sentences to add emphasis, certainty, contrast, or hope — shifting the subject to accusative (ـَ).",
+      "explanation": "Inna and its five sisters transform a plain nominal sentence (ٱللَّهُ غَفُورٌ 'Allah is Forgiving') into an emphatic declaration (إِنَّ ٱللَّهَ غَفُورٌ 'Verily, Allah is Forgiving!'). They put the subject (Ism Inna) into accusative Nasb (ـَ) while keeping the predicate (Khabar Inna) in nominative Raf' (ـٌ). The six sisters are: إِنَّ (verily/surely — starts clauses), أَنَّ (that — mid-sentence), كَأَنَّ (as though), لَٰكِنَّ (but/however), لَيْتَ (would that / if only), and لَعَلَّ (so that / perhaps). Often reinforced by a sliding emphatic lam (لَـ) on the predicate, as in إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ!",
+      "howToSpot": "Spot إِنَّ, أَنَّ, كَأَنَّ, لَٰكِنَّ, لَيْتَ, or لَعَلَّ (often merged with an attached pronoun: إِنَّا, إِنَّهُۥ, لَعَلَّكُمْ) followed by an accusative noun (ـَ).",
+      "pronunciationGuide": "Hold a rich 2-count Ghunnah on every doubled نّ in إِنَّ, أَنَّ, كَأَنَّ, and لَٰكِنَّ!",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+          "highlight": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+          "transliteration": "Inna al-insāna la-fī khusr",
+          "meaning": "Surely, man is in a state of loss",
+          "alislamKey": "103:3"
+        },
+        {
+          "arabic": "إِنَّآ أَنزَلْنَٰهُ قُرْءَٰنًا عَرَبِيًّۭا لَّعَلَّكُمْ تَعْقِلُونَ",
+          "highlight": "لَّعَلَّكُمْ",
+          "transliteration": "Innā anzalnāhu qurʾānan ʿarabiyyan laʿallakum taʿqilūn",
+          "meaning": "We have revealed it — the Qur'an in Arabic — that you may understand",
+          "alislamKey": "12:3"
+        },
+        {
+          "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+          "highlight": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+          "transliteration": "Fa-inna maʿa al-ʿusri yusrā",
+          "meaning": "So surely with hardship comes ease (note inverted predicate مَعَ ٱلْعُسْرِ before accusative يُسْرًا!)",
+          "alislamKey": "94:6"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_jumlah_ismiyyah",
+        "nahw_irab_cases",
+        "tajweed_ghunnah"
+      ]
+    },
+    {
+      "id": "nahw_relative_pronouns",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Relative Pronouns (Al-Asma' al-Mawsulah)",
+      "arabicTitle": "الأَسْمَاء المَوْصُولَة",
+      "symbol": "ٱلَّذِى / ٱلَّتِى / ٱلَّذِينَ / مَن / مَا",
+      "shortSummary": "Connecting pronouns ('who', 'which', 'those who') that link a noun to an entire descriptive clause (Silat al-Mawsul).",
+      "explanation": "Relative pronouns introduce descriptive clauses defining a person or thing. The specific (gendered/numbered) forms are ٱلَّذِى (he who / which m.s.), ٱلَّتِى (she who / which f.s. & non-human pl.), and ٱلَّذِينَ (those who m.pl. — one of the most frequent words in the Quran!). Arabic also uses two general relative pronouns: مَنْ ('whoever / the one who' for people) and مَا ('whatever / that which' for things, as in مَا تَعْبُدُونَ 'that which you worship'). Every relative clause is always complete with a verb or nominal sentence.",
+      "howToSpot": "Look for ٱلَّذِى, ٱلَّتِى, ٱلَّذِينَ (always written with a single lam + shaddah in Uthmani script!), or non-question مَا / مَن inside a sentence.",
+      "pronunciationGuide": "Remember that ٱلَّذِى / ٱلَّذِينَ start with Hamzat al-Wasl (drop ٱ when reading continuously: صِرَٰطَ ٱلَّذِينَ = ṣirāṭa-lladhīna) and hold the doubled lam cleanly.",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "highlight": "ٱلَّذِينَ",
+          "transliteration": "Ṣirāṭa alladhīna anʿamta ʿalayhim",
+          "meaning": "The path of those on whom You have bestowed Your blessings",
+          "alislamKey": "1:7"
+        },
+        {
+          "arabic": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ",
+          "highlight": "ٱلَّذِى",
+          "transliteration": "Iqraʾ bismi rabbika alladhī khalaq",
+          "meaning": "Read in the name of your Lord who created",
+          "alislamKey": "96:2"
+        },
+        {
+          "arabic": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+          "highlight": "مَا",
+          "transliteration": "Lā aʿbudu mā taʿbudūn",
+          "meaning": "I do not worship that which you worship",
+          "alislamKey": "109:3"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_demonstratives",
+        "nahw_conditional",
+        "harakah_hamzat_wasl"
+      ]
+    },
+    {
+      "id": "nahw_conditional",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Conditional & Interrogative Particles (Ash-Shart wal-Istifham)",
+      "arabicTitle": "أَدَوَات الشَّرْط وَالِاسْتِفْهَام",
+      "symbol": "إِذَا / إِن / لَوْ / مَن / كَيْفَ / هَلْ / أَ",
+      "shortSummary": "Particles introducing 'if/when... then...' clauses (Shart) and rhetorical or direct Quranic questions (Istifham).",
+      "explanation": "Conditionals link a condition (Shart) to its result (Jawab ash-Shart): إِذَا ('when' — for certain/inevitable events, like the Day of Judgment), إِنْ ('if' — for possible/hypothetical conditions, putting two imperfect verbs into Jussive/Jazm!), مَنْ ('whoever', also triggering Jazm: فَمَن يَعْمَلْ... يَرَهُۥ), and لَوْ ('if only / had it been' — contrary to fact). Interrogatives frame vivid Quranic questions: أَـ and هَلْ ('Is/Did/Has...?'), كَيْفَ ('How?'), مَا ('What?'), and أَيْنَ ('Where?').",
+      "howToSpot": "Spot إِذَا, إِن, لَوْ, مَن at the head of two-part clauses (the answer clause often starts with فَـ 'then'), and spot أَـ / هَلْ / كَيْفَ opening dramatic questions.",
+      "pronunciationGuide": "Distinguish carefully between إِنْ (in = 'if', vowelless nun triggering Tajweed rules: إِن تَنصُرُوا۟ = Ikhfa) and إِنَّ (inna = 'verily', doubled nun with Ghunnah)!",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
+          "highlight": "فَمَن يَعْمَلْ",
+          "transliteration": "Fa-man yaʿmal mithqāla dharratin khayran yarah",
+          "meaning": "Then whoso does an atom's weight of good will see it (conditional مَن + two jussive verbs)",
+          "alislamKey": "99:8"
+        },
+        {
+          "arabic": "إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ",
+          "highlight": "إِن تَنصُرُوا۟",
+          "transliteration": "In tanṣurū Allāha yanṣurkum wa yuthabbit aqdāmakum",
+          "meaning": "If you help the cause of Allah, He will help you and make your foothold firm",
+          "alislamKey": "47:8"
+        },
+        {
+          "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+          "highlight": "أَلَمْ تَرَ كَيْفَ",
+          "transliteration": "A-lam tara kayfa faʿala rabbuka bi-aṣḥābi al-fīl",
+          "meaning": "Have you not seen how your Lord dealt with the People of the Elephant?",
+          "alislamKey": "105:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_irab_cases",
+        "nahw_relative_pronouns",
+        "nahw_negation"
+      ]
+    },
+    {
+      "id": "nahw_negation",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Negation Particles (Adawat an-Nafy)",
+      "arabicTitle": "أَدَوَات النَّفْي",
+      "symbol": "لَا / مَا / لَمْ / لَن / لَيْسَ",
+      "shortSummary": "Five distinct negation tools tailored precisely to time and mood: present/prohibition (لَا), past (لَمْ / مَا), emphatic future (لَن), and nominal 'is not' (لَيْسَ).",
+      "explanation": "Arabic does not use a single catch-all 'not'. Each negation particle carries exact tense and grammatical power: (1) لَا negates present verbs (لَآ أَعْبُدُ 'I do not worship'), issues prohibitions ('Do not!' + Jazm, e.g., لَا تَحْزَنْ), or categorically denies a whole category (لَآ إِلَٰهَ إِلَّا هُوَ 'There is no god at all except Him' — La an-Nafiyah lil-Jins); (2) لَمْ negates the PAST using a present-tense verb in Jussive/Jazm (لَمْ يَلِدْ 'He did not beget'); (3) مَا negates past verbs (مَا وَدَّعَكَ 'He has not forsaken you') or nominal clauses; (4) لَنْ emphatically negates the FUTURE ('will never' + Nasb); (5) لَيْسَ is a verb meaning 'is not' in nominal sentences.",
+      "howToSpot": "Look for لَا, مَا, لَمْ, لَن, or لَيْسَ immediately before a verb or noun, and check the verb ending: لَمْ + sukun = past negation; لَا + sukun = 'Do not!' prohibition; لَن + fathah = 'will never'.",
+      "pronunciationGuide": "Never confuse the negation particle لَا (written full-size on the line) with the miniature Waqf Mamnu' sign ۙ (floating above the line)!",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "highlight": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "transliteration": "Lam yalid wa lam yūlad",
+          "meaning": "He begets not (never begot), nor is He begotten",
+          "alislamKey": "112:4"
+        },
+        {
+          "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+          "highlight": "مَا وَدَّعَكَ",
+          "transliteration": "Mā waddaʿaka rabbuka wa mā qalā",
+          "meaning": "Your Lord has not forsaken you, nor is He displeased with you",
+          "alislamKey": "93:4"
+        },
+        {
+          "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ ۩",
+          "highlight": "لَآ إِلَٰهَ إِلَّا هُوَ",
+          "transliteration": "Allāhu lā ilāha illā huwa rabbu al-ʿarshi al-ʿaẓīm",
+          "meaning": "Allah — there is no God but He, the Lord of the Mighty Throne",
+          "alislamKey": "27:27"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_exception",
+        "nahw_irab_cases",
+        "nahw_conditional"
+      ]
+    },
+    {
+      "id": "nahw_vocative",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Vocative Address (An-Nida')",
+      "arabicTitle": "أُسْلُوب النِّدَاء",
+      "symbol": "يَٰٓأَيُّهَا / يَٰقَوْمِ / رَبَّنَا",
+      "shortSummary": "Direct calls ('O...!'), using يَا (or يَٰٓأَيُّهَا before 'al-' nouns) and frequently omitting يَا in intimate prayers like رَبَّنَا.",
+      "explanation": "Vocative address calls out directly to listeners or to Allah in supplication. In Uthmani script, the vocative particle يَا is attached directly to the following word with a dagger alif (يَٰٓأَيُّهَا, يَٰبُنَىَّ, يَٰمُوسَىٰ). Because يَا cannot directly precede the definite article ٱلـ, Arabic inserts the bridge word أَيُّهَا (masculine/mixed) or أَيَّتُهَا (feminine): يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ('O you who believe!'). In heartfelt prayers, يَا is often dropped while leaving the Idafah noun in accusative case: رَبَّنَا ('[O] our Lord!') and رَبِّ ('[O] my Lord!').",
+      "howToSpot": "Look for يَٰٓأَيُّهَا, يَٰٓأَيَّتُهَا, يَٰـ attached directly to a name/title, or an accusative opening plea like رَبَّنَآ.",
+      "pronunciationGuide": "In Uthmani spelling, يَٰٓأَيُّهَا is written as one joined graphic unit, so you CANNOT pause between يَٰٓ and أَيُّهَا — stretch the maddah for 4–5 counts (Madd Munfasil Hukmi).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+          "highlight": "يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+          "transliteration": "Qul yā ayyuhā al-kāfirūn",
+          "meaning": "Say, 'O you disbelievers!'",
+          "alislamKey": "109:2"
+        },
+        {
+          "arabic": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+          "highlight": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ",
+          "transliteration": "Yā ayyatuhā an-nafsu al-muṭmaʾinnah",
+          "meaning": "O soul at peace!",
+          "alislamKey": "89:28"
+        },
+        {
+          "arabic": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+          "highlight": "رَبَّنَآ",
+          "transliteration": "Rabbanā ātinā min ladunka raḥmatan wa hayyiʾ lanā min amrinā rashadā",
+          "meaning": "Our Lord, bestow on us mercy from Thyself, and provide for us right guidance in our affair",
+          "alislamKey": "18:11"
+        }
+      ],
+      "relatedRuleIds": [
+        "harakah_dagger_alif",
+        "tajweed_madd_farai",
+        "nahw_idafah"
+      ]
+    },
+    {
+      "id": "nahw_exception",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Exception & Exclusivity (Al-Istithna' & Al-Hasr)",
+      "arabicTitle": "أُسْلُوب الِاسْتِثْنَاء وَالحَصْر (إِلَّا)",
+      "symbol": "إِلَّا / مَا ... إِلَّا / لَا ... إِلَّا",
+      "shortSummary": "The particle إِلَّا ('except/but') carves out exceptions and, when paired with negation, expresses absolute exclusivity ('none other than / only').",
+      "explanation": "The particle إِلَّا (literally a fusion of إِنْ لَا) serves two powerhouse roles in Quranic rhetoric: (1) Standard Exception — excluding a group from a general statement (e.g., Surah Al-'Asr: 'Surely man is in loss, EXCEPT those who believe...'); (2) Hasr (Exclusivity/Restriction) — pairing negation (لَا / مَا / إِنْ) with إِلَّا to express 'ONLY / NOTHING BUT' with towering force, most famously in the testimony of faith لَآ إِلَٰهَ إِلَّا هُوَ ('There is NO deity EXCEPT He') and وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةًۭ لِّلْعَٰلَمِينَ ('And We have sent you ONLY as a mercy for all the worlds').",
+      "howToSpot": "Spot إِلَّا (alif with hamzah below + doubled lam + alif). Look back to see whether a negation particle (لَا or مَا) precedes it — if so, translate the pair as 'only / nothing but'!",
+      "pronunciationGuide": "Give the doubled lam in إِلَّا its full shaddah emphasis, and stretch the final alif for 2 counts (or 4–5 if followed by a hamzah, e.g., إِلَّآ إِيَّاهُ).",
+      "colorToken": "teal",
+      "examples": [
+        {
+          "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
+          "highlight": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟",
+          "transliteration": "Illā alladhīna āmanū wa ʿamilū aṣ-ṣāliḥāt",
+          "meaning": "Except those who believe and do good works",
+          "alislamKey": "103:4"
+        },
+        {
+          "arabic": "وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةًۭ لِّلْعَٰلَمِينَ",
+          "highlight": "وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةًۭ",
+          "transliteration": "Wa mā arsalnāka illā raḥmatan lil-ʿālamīn",
+          "meaning": "And We have sent you not but as a mercy for all peoples",
+          "alislamKey": "21:108"
+        },
+        {
+          "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ ۩",
+          "highlight": "لَآ إِلَٰهَ إِلَّا هُوَ",
+          "transliteration": "Allāhu lā ilāha illā huwa rabbu al-ʿarshi al-ʿaẓīm",
+          "meaning": "Allah — there is no God but He, the Lord of the Mighty Throne",
+          "alislamKey": "27:27"
+        }
+      ],
+      "relatedRuleIds": [
+        "nahw_negation",
+        "nahw_relative_pronouns"
+      ]
+    }
+  ],
+  "highFrequencyWords": [
+    {
+      "id": "lex_min",
+      "arabic": "مِنْ",
+      "transliteration": "min",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "from, of, some of",
+      "approxFrequency": 3226,
+      "grammarNote": "Puts the following noun in genitive case (Jarr); shifts to مِنَ before ٱلـ.",
+      "exampleRef": "113:3"
+    },
+    {
+      "id": "lex_fi",
+      "arabic": "فِى",
+      "transliteration": "fī",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "in, inside, regarding",
+      "approxFrequency": 1701,
+      "grammarNote": "Genitive preposition; long vowel shortens before ٱلـ.",
+      "exampleRef": "114:6"
+    },
+    {
+      "id": "lex_ala",
+      "arabic": "عَلَىٰ",
+      "transliteration": "ʿalā",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "upon, on, over, against",
+      "approxFrequency": 1445,
+      "grammarNote": "Genitive preposition; switches to عَلَيْـ before attached pronouns (عَلَيْهِمْ).",
+      "exampleRef": "1:7"
+    },
+    {
+      "id": "lex_ila",
+      "arabic": "إِلَىٰ",
+      "transliteration": "ilā",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "to, toward, until",
+      "approxFrequency": 742,
+      "grammarNote": "Genitive preposition; switches to إِلَيْـ before attached pronouns (إِلَيْكَ).",
+      "exampleRef": "2:5"
+    },
+    {
+      "id": "lex_an_prep",
+      "arabic": "عَنْ",
+      "transliteration": "ʿan",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "from, away from, about",
+      "approxFrequency": 465,
+      "grammarNote": "Genitive preposition; shifts to عَنِ before ٱلـ.",
+      "exampleRef": "111:3"
+    },
+    {
+      "id": "lex_bi",
+      "arabic": "بِـ",
+      "transliteration": "bi-",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "with, by, in (attached prefix)",
+      "approxFrequency": 2200,
+      "grammarNote": "Inseparable prefix putting the noun into genitive case (بِسْمِ, بِرَبِّ).",
+      "exampleRef": "1:1"
+    },
+    {
+      "id": "lex_li",
+      "arabic": "لِـ",
+      "transliteration": "li- / la-",
+      "root": null,
+      "partOfSpeech": "preposition",
+      "meaning": "for, to, belonging to (attached prefix)",
+      "approxFrequency": 2400,
+      "grammarNote": "Puts nouns in genitive (لِلَّهِ); becomes لَـ before pronouns (لَهُۥ, لَكُمْ).",
+      "exampleRef": "1:2"
+    },
+    {
+      "id": "lex_ma_a",
+      "arabic": "مَعَ",
+      "transliteration": "maʿa",
+      "root": null,
+      "partOfSpeech": "adverb/preposition",
+      "meaning": "with, alongside",
+      "approxFrequency": 163,
+      "grammarNote": "Noun of place/accompaniment (Zarf) taking a genitive Mudaf Ilayhi.",
+      "exampleRef": "94:6"
+    },
+    {
+      "id": "lex_inda",
+      "arabic": "عِندَ",
+      "transliteration": "ʿinda",
+      "root": null,
+      "partOfSpeech": "adverb/preposition",
+      "meaning": "with, near, in the presence of",
+      "approxFrequency": 201,
+      "grammarNote": "Adverbial noun (Zarf) followed by genitive noun or pronoun.",
+      "exampleRef": "3:164"
+    },
+    {
+      "id": "lex_hatta",
+      "arabic": "حَتَّىٰ",
+      "transliteration": "ḥattā",
+      "root": null,
+      "partOfSpeech": "preposition/conjunction",
+      "meaning": "until, up to, so that",
+      "approxFrequency": 142,
+      "grammarNote": "Acts as preposition before nouns (حَتَّىٰ مَطْلَعِ) or conjunction before verbs.",
+      "exampleRef": "97:6"
+    },
+    {
+      "id": "lex_wa",
+      "arabic": "وَ",
+      "transliteration": "wa",
+      "root": null,
+      "partOfSpeech": "conjunction",
+      "meaning": "and; by (oath)",
+      "approxFrequency": 9800,
+      "grammarNote": "Most frequent word in the Quran: joins clauses/nouns or swears oaths (وَٱلْعَصْرِ).",
+      "exampleRef": "103:2"
+    },
+    {
+      "id": "lex_fa",
+      "arabic": "فَـ",
+      "transliteration": "fa-",
+      "root": null,
+      "partOfSpeech": "conjunction",
+      "meaning": "so, then, immediately thereupon",
+      "approxFrequency": 2999,
+      "grammarNote": "Inseparable prefix expressing sequence, result, or the 'then' of a conditional.",
+      "exampleRef": "108:3"
+    },
+    {
+      "id": "lex_thumma",
+      "arabic": "ثُمَّ",
+      "transliteration": "thumma",
+      "root": null,
+      "partOfSpeech": "conjunction",
+      "meaning": "then, thereafter, moreover",
+      "approxFrequency": 338,
+      "grammarNote": "Indicates sequence with an interval of time; hold 2-count Ghunnah on مّ.",
+      "exampleRef": "102:5"
+    },
+    {
+      "id": "lex_aw",
+      "arabic": "أَوْ",
+      "transliteration": "aw",
+      "root": null,
+      "partOfSpeech": "conjunction",
+      "meaning": "or",
+      "approxFrequency": 280,
+      "grammarNote": "Coordinating conjunction offering an alternative.",
+      "exampleRef": "73:5"
+    },
+    {
+      "id": "lex_la",
+      "arabic": "لَا",
+      "transliteration": "lā",
+      "root": null,
+      "partOfSpeech": "negation particle",
+      "meaning": "no, not, do not",
+      "approxFrequency": 1731,
+      "grammarNote": "Negates present verbs, issues prohibitions (+ Jazm), or denies categories.",
+      "exampleRef": "109:3"
+    },
+    {
+      "id": "lex_ma",
+      "arabic": "مَا",
+      "transliteration": "mā",
+      "root": null,
+      "partOfSpeech": "particle/pronoun",
+      "meaning": "what, that which; not",
+      "approxFrequency": 2005,
+      "grammarNote": "Multipurpose: relative ('that which'), negative ('not'), or interrogative ('what?').",
+      "exampleRef": "93:4"
+    },
+    {
+      "id": "lex_lam",
+      "arabic": "لَمْ",
+      "transliteration": "lam",
+      "root": null,
+      "partOfSpeech": "negation particle",
+      "meaning": "did not, has not",
+      "approxFrequency": 353,
+      "grammarNote": "Negates the past using an imperfect verb in Jussive mood (Jazm).",
+      "exampleRef": "112:4"
+    },
+    {
+      "id": "lex_inna",
+      "arabic": "إِنَّ",
+      "transliteration": "inna",
+      "root": null,
+      "partOfSpeech": "emphatic particle",
+      "meaning": "verily, indeed, surely",
+      "approxFrequency": 1682,
+      "grammarNote": "Enters nominal sentences, putting subject in Nasb (ـَ); 2-count Ghunnah on نّ.",
+      "exampleRef": "103:3"
+    },
+    {
+      "id": "lex_anna",
+      "arabic": "أَنَّ",
+      "transliteration": "anna",
+      "root": null,
+      "partOfSpeech": "emphatic particle",
+      "meaning": "that (surely)",
+      "approxFrequency": 362,
+      "grammarNote": "Mid-sentence sister of إِنَّ; puts its subject in accusative Nasb.",
+      "exampleRef": "2:26"
+    },
+    {
+      "id": "lex_an_inf",
+      "arabic": "أَن",
+      "transliteration": "an",
+      "root": null,
+      "partOfSpeech": "subjunctive particle",
+      "meaning": "to, that (before verbs)",
+      "approxFrequency": 602,
+      "grammarNote": "Puts the following imperfect verb into subjunctive Nasb (أَن تُؤَدُّوا۟).",
+      "exampleRef": "4:59"
+    },
+    {
+      "id": "lex_in_cond",
+      "arabic": "إِن",
+      "transliteration": "in",
+      "root": null,
+      "partOfSpeech": "conditional particle",
+      "meaning": "if",
+      "approxFrequency": 628,
+      "grammarNote": "Conditional particle triggering Jussive (Jazm) on two imperfect verbs.",
+      "exampleRef": "47:8"
+    },
+    {
+      "id": "lex_idha",
+      "arabic": "إِذَا",
+      "transliteration": "idhā",
+      "root": null,
+      "partOfSpeech": "conditional/time",
+      "meaning": "when, whenever",
+      "approxFrequency": 423,
+      "grammarNote": "Used for certain or repeated future events (e.g., Day of Judgment scenes).",
+      "exampleRef": "110:2"
+    },
+    {
+      "id": "lex_idh",
+      "arabic": "إِذْ",
+      "transliteration": "idh",
+      "root": null,
+      "partOfSpeech": "time adverb",
+      "meaning": "when, recall when (past)",
+      "approxFrequency": 239,
+      "grammarNote": "Introduces vivid historical narratives in the Quran ('Recall when...').",
+      "exampleRef": "18:11"
+    },
+    {
+      "id": "lex_law",
+      "arabic": "لَوْ",
+      "transliteration": "law",
+      "root": null,
+      "partOfSpeech": "conditional particle",
+      "meaning": "if, if only (hypothetical)",
+      "approxFrequency": 201,
+      "grammarNote": "Introduces contrary-to-fact conditions.",
+      "exampleRef": "41:45"
+    },
+    {
+      "id": "lex_illa",
+      "arabic": "إِلَّا",
+      "transliteration": "illā",
+      "root": null,
+      "partOfSpeech": "exception particle",
+      "meaning": "except, save, only (with negation)",
+      "approxFrequency": 663,
+      "grammarNote": "Exception particle; combined with negation (لَا/مَا) means 'only / nothing but'.",
+      "exampleRef": "103:4"
+    },
+    {
+      "id": "lex_qad",
+      "arabic": "قَدْ",
+      "transliteration": "qad",
+      "root": null,
+      "partOfSpeech": "emphasis particle",
+      "meaning": "indeed, certainly, already",
+      "approxFrequency": 406,
+      "grammarNote": "Before past verbs confirms certainty (قَدْ أَفْلَحَ); before present verbs means 'may/sometimes'.",
+      "exampleRef": "87:15"
+    },
+    {
+      "id": "lex_laalla",
+      "arabic": "لَعَلَّ",
+      "transliteration": "laʿalla",
+      "root": null,
+      "partOfSpeech": "sister of inna",
+      "meaning": "so that, in order that, perhaps",
+      "approxFrequency": 129,
+      "grammarNote": "Sister of إِنَّ expressing divine purpose or hope (لَعَلَّكُمْ تَتَّقُونَ).",
+      "exampleRef": "2:184"
+    },
+    {
+      "id": "lex_kalla",
+      "arabic": "كَلَّا",
+      "transliteration": "kallā",
+      "root": null,
+      "partOfSpeech": "deterrence particle",
+      "meaning": "nay! by no means!",
+      "approxFrequency": 33,
+      "grammarNote": "Emphatic Meccan rebuke rejecting a false assumption.",
+      "exampleRef": "104:5"
+    },
+    {
+      "id": "lex_hal",
+      "arabic": "هَلْ",
+      "transliteration": "hal",
+      "root": null,
+      "partOfSpeech": "interrogative",
+      "meaning": "is/has/do...? (yes/no question)",
+      "approxFrequency": 93,
+      "grammarNote": "Opens direct or rhetorical yes/no questions.",
+      "exampleRef": "88:2"
+    },
+    {
+      "id": "lex_huwa",
+      "arabic": "هُوَ",
+      "transliteration": "huwa",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "meaning": "He, it (masculine singular)",
+      "approxFrequency": 481,
+      "grammarNote": "Detached third-person masculine subject pronoun.",
+      "exampleRef": "112:2"
+    },
+    {
+      "id": "lex_hiya",
+      "arabic": "هِىَ",
+      "transliteration": "hiya",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "meaning": "she, it (feminine singular)",
+      "approxFrequency": 65,
+      "grammarNote": "Detached third-person feminine subject pronoun.",
+      "exampleRef": "97:6"
+    },
+    {
+      "id": "lex_hum",
+      "arabic": "هُمْ",
+      "transliteration": "hum",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "meaning": "they (masculine plural)",
+      "approxFrequency": 444,
+      "grammarNote": "Detached third-person plural subject pronoun.",
+      "exampleRef": "2:5"
+    },
+    {
+      "id": "lex_ana",
+      "arabic": "أَنَا۠",
+      "transliteration": "ana",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "meaning": "I",
+      "approxFrequency": 68,
+      "grammarNote": "First-person singular pronoun; final alif has Sifr Mustatil (silent unless pausing).",
+      "exampleRef": "20:15"
+    },
+    {
+      "id": "lex_alladhi",
+      "arabic": "ٱلَّذِى",
+      "transliteration": "alladhī",
+      "root": null,
+      "partOfSpeech": "relative pronoun",
+      "meaning": "he who, which, that (m.s.)",
+      "approxFrequency": 304,
+      "grammarNote": "Singular masculine relative pronoun introducing a descriptive clause.",
+      "exampleRef": "96:2"
+    },
+    {
+      "id": "lex_alladhina",
+      "arabic": "ٱلَّذِينَ",
+      "transliteration": "alladhīna",
+      "root": null,
+      "partOfSpeech": "relative pronoun",
+      "meaning": "those who (m.pl.)",
+      "approxFrequency": 1080,
+      "grammarNote": "Plural relative pronoun — hallmark of Quranic descriptions of believers & others.",
+      "exampleRef": "1:7"
+    },
+    {
+      "id": "lex_man",
+      "arabic": "مَن",
+      "transliteration": "man",
+      "root": null,
+      "partOfSpeech": "pronoun/conditional",
+      "meaning": "who, whoever, the one who",
+      "approxFrequency": 831,
+      "grammarNote": "Always refers to rational beings (persons); can be relative, conditional, or question.",
+      "exampleRef": "99:8"
+    },
+    {
+      "id": "lex_hadha",
+      "arabic": "هَٰذَا",
+      "transliteration": "hādhā",
+      "root": null,
+      "partOfSpeech": "demonstrative",
+      "meaning": "this (m.s.)",
+      "approxFrequency": 225,
+      "grammarNote": "Near masculine demonstrative spelled with dagger alif.",
+      "exampleRef": "106:4"
+    },
+    {
+      "id": "lex_dhalika",
+      "arabic": "ذَٰلِكَ",
+      "transliteration": "dhālika",
+      "root": null,
+      "partOfSpeech": "demonstrative",
+      "meaning": "that, this loftily (m.s.)",
+      "approxFrequency": 479,
+      "grammarNote": "Far masculine demonstrative often used to express majesty (ذَٰلِكَ ٱلْكِتَٰبُ).",
+      "exampleRef": "2:3"
+    },
+    {
+      "id": "lex_tilka",
+      "arabic": "تِلْكَ",
+      "transliteration": "tilka",
+      "root": null,
+      "partOfSpeech": "demonstrative",
+      "meaning": "that, those (f.s. / non-human pl.)",
+      "approxFrequency": 43,
+      "grammarNote": "Far feminine demonstrative; also points to non-human plurals like تِلْكَ ءَايَٰتُ.",
+      "exampleRef": "12:2"
+    },
+    {
+      "id": "lex_ulaika",
+      "arabic": "أُو۟لَٰٓئِكَ",
+      "transliteration": "ulāʾika",
+      "root": null,
+      "partOfSpeech": "demonstrative",
+      "meaning": "those (plural)",
+      "approxFrequency": 204,
+      "grammarNote": "Far plural demonstrative; waw is silent (۟) and dagger alif stretches 4–5 counts.",
+      "exampleRef": "2:6"
+    },
+    {
+      "id": "lex_kull",
+      "arabic": "كُلّ",
+      "transliteration": "kull",
+      "root": "ك-ل-ل",
+      "partOfSpeech": "noun (quantifier)",
+      "meaning": "every, each, all",
+      "approxFrequency": 358,
+      "grammarNote": "Almost always heads an Idafah: before indefinite = 'every' (كُلُّ نَفْسٍ); before definite = 'all'.",
+      "exampleRef": "3:186"
+    },
+    {
+      "id": "lex_allah",
+      "arabic": "ٱللَّهُ",
+      "transliteration": "Allāh",
+      "root": "أ-ل-ه",
+      "partOfSpeech": "proper noun",
+      "meaning": "Allah (God)",
+      "approxFrequency": 2699,
+      "grammarNote": "Most frequent noun in the Quran; lam is heavy after fathah/dammah and light after kasrah.",
+      "exampleRef": "112:2"
+    },
+    {
+      "id": "lex_rabb",
+      "arabic": "رَبّ",
+      "transliteration": "Rabb",
+      "root": "ر-ب-ب",
+      "partOfSpeech": "noun",
+      "meaning": "Lord, Sustainer, Nurturer",
+      "approxFrequency": 975,
+      "grammarNote": "Signifies loving sustenance, nurturing, and sovereignty; frequently in Idafah (رَبِّ ٱلْعَٰلَمِينَ).",
+      "exampleRef": "1:2"
+    },
+    {
+      "id": "lex_nas",
+      "arabic": "ٱلنَّاس",
+      "transliteration": "an-nās",
+      "root": "أ-ن-س",
+      "partOfSpeech": "noun (collective)",
+      "meaning": "mankind, people",
+      "approxFrequency": 241,
+      "grammarNote": "Sun-letter assimilation on نّ with 2-count Ghunnah.",
+      "exampleRef": "114:2"
+    },
+    {
+      "id": "lex_ard",
+      "arabic": "ٱلْأَرْض",
+      "transliteration": "al-arḍ",
+      "root": "أ-ر-ض",
+      "partOfSpeech": "noun",
+      "meaning": "the earth, land",
+      "approxFrequency": 461,
+      "grammarNote": "Grammatically feminine despite lacking ة.",
+      "exampleRef": "99:2"
+    },
+    {
+      "id": "lex_sama",
+      "arabic": "ٱلسَّمَآء",
+      "transliteration": "as-samāʾ",
+      "root": "س-م-و",
+      "partOfSpeech": "noun",
+      "meaning": "the heaven, sky (pl. ٱلسَّمَٰوَٰت)",
+      "approxFrequency": 310,
+      "grammarNote": "Features Sun-letter assimilation + Madd Wajib Muttasil (4–5 counts).",
+      "exampleRef": "84:2"
+    },
+    {
+      "id": "lex_yawm",
+      "arabic": "يَوْم",
+      "transliteration": "yawm",
+      "root": "ي-و-م",
+      "partOfSpeech": "noun",
+      "meaning": "day, era",
+      "approxFrequency": 405,
+      "grammarNote": "Frequently forms Idafah phrases like يَوْمِ ٱلدِّينِ and يَوْمَ ٱلْقِيَٰمَةِ.",
+      "exampleRef": "1:4"
+    },
+    {
+      "id": "lex_kitab",
+      "arabic": "ٱلْكِتَٰب",
+      "transliteration": "al-kitāb",
+      "root": "ك-ت-ب",
+      "partOfSpeech": "noun",
+      "meaning": "the Book, Scripture, decree",
+      "approxFrequency": 260,
+      "grammarNote": "Spelled with dagger alif in Uthmani script.",
+      "exampleRef": "2:3"
+    },
+    {
+      "id": "lex_ayah",
+      "arabic": "ءَايَٰت",
+      "transliteration": "āyāt",
+      "root": "أ-ي-ي",
+      "partOfSpeech": "noun (plural)",
+      "meaning": "signs, verses, proofs (sg. آيَة)",
+      "approxFrequency": 382,
+      "grammarNote": "Sound feminine plural; means both verses of Scripture and signs in nature.",
+      "exampleRef": "12:2"
+    },
+    {
+      "id": "lex_haqq",
+      "arabic": "ٱلْحَقّ",
+      "transliteration": "al-ḥaqq",
+      "root": "ح-ق-ق",
+      "partOfSpeech": "noun",
+      "meaning": "the Truth, reality, right",
+      "approxFrequency": 247,
+      "grammarNote": "Final doubled قّ triggers strong Qalqalah when paused upon.",
+      "exampleRef": "17:82"
+    },
+    {
+      "id": "lex_nafs",
+      "arabic": "نَفْس",
+      "transliteration": "nafs",
+      "root": "ن-ف-س",
+      "partOfSpeech": "noun",
+      "meaning": "soul, self, person",
+      "approxFrequency": 295,
+      "grammarNote": "Grammatically feminine; broken plural أَنفُس.",
+      "exampleRef": "3:186"
+    },
+    {
+      "id": "lex_din",
+      "arabic": "ٱلدِّين",
+      "transliteration": "ad-dīn",
+      "root": "د-ي-ن",
+      "partOfSpeech": "noun",
+      "meaning": "religion, way of life, judgment/requital",
+      "approxFrequency": 92,
+      "grammarNote": "Sun-letter assimilation on دّ (ad-dīn).",
+      "exampleRef": "1:4"
+    },
+    {
+      "id": "lex_rahmat",
+      "arabic": "رَحْمَة",
+      "transliteration": "raḥmah",
+      "root": "ر-ح-م",
+      "partOfSpeech": "noun",
+      "meaning": "mercy, grace, compassion",
+      "approxFrequency": 114,
+      "grammarNote": "Shares root ر-ح-م with ٱلرَّحْمَٰن and ٱلرَّحِيم.",
+      "exampleRef": "21:108"
+    },
+    {
+      "id": "lex_qala",
+      "arabic": "قَالَ",
+      "transliteration": "qāla",
+      "root": "ق-و-ل",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "he said (imp. قُلْ 'Say!')",
+      "approxFrequency": 1618,
+      "grammarNote": "Hollow verb (middle root و); command قُلْ opens over 330 Quranic declarations.",
+      "exampleRef": "112:2"
+    },
+    {
+      "id": "lex_kana",
+      "arabic": "كَانَ",
+      "transliteration": "kāna",
+      "root": "ك-و-ن",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "he was, is eternally",
+      "approxFrequency": 1358,
+      "grammarNote": "Hollow verb; puts the predicate of a nominal sentence into accusative Nasb (كَانَ تَوَّابًا).",
+      "exampleRef": "110:4"
+    },
+    {
+      "id": "lex_amana",
+      "arabic": "ءَامَنُوا۟",
+      "transliteration": "āmanū",
+      "root": "أ-م-ن",
+      "partOfSpeech": "verb (Form IV)",
+      "meaning": "they believed, had faith",
+      "approxFrequency": 537,
+      "grammarNote": "Form IV verb (originally أَأْمَنُوا); silent zero ۟ on final alif.",
+      "exampleRef": "103:4"
+    },
+    {
+      "id": "lex_alima",
+      "arabic": "يَعْلَمُ",
+      "transliteration": "yaʿlamu",
+      "root": "ع-ل-م",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "he knows (past عَلِمَ)",
+      "approxFrequency": 382,
+      "grammarNote": "Core knowledge root generating عَلِيم, عَالِم, عِلْم, and Form II عَلَّمَ.",
+      "exampleRef": "2:256"
+    },
+    {
+      "id": "lex_jaala",
+      "arabic": "جَعَلَ",
+      "transliteration": "jaʿala",
+      "root": "ج-ع-ل",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "he made, appointed, placed",
+      "approxFrequency": 346,
+      "grammarNote": "Often takes two direct objects ('made X into Y').",
+      "exampleRef": "49:14"
+    },
+    {
+      "id": "lex_khalaqa",
+      "arabic": "خَلَقَ",
+      "transliteration": "khalaqa",
+      "root": "خ-ل-ق",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "he created",
+      "approxFrequency": 184,
+      "grammarNote": "First verb revealed in the Quran (Surah Al-'Alaq 96:2).",
+      "exampleRef": "96:2"
+    },
+    {
+      "id": "lex_amila",
+      "arabic": "عَمِلُوا۟",
+      "transliteration": "ʿamilū",
+      "root": "ع-م-ل",
+      "partOfSpeech": "verb (Form I)",
+      "meaning": "they did, worked, practiced",
+      "approxFrequency": 276,
+      "grammarNote": "Paired repeatedly with ءَامَنُوا۟ to link faith with righteous action.",
+      "exampleRef": "103:4"
+    }
+  ]
+}

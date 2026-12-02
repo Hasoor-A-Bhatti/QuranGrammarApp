@@ -1,0 +1,5754 @@
+{
+  "version": "1.0.0",
+  "source": "Alislam.org verse numbering + Uthmani Quranic script",
+  "totalVerses": 6348,
+  "uniqueCurriculumVerses": 6236,
+  "repeatedBismillahCount": 112,
+  "tiers": [
+    {
+      "tier": 1,
+      "slug": "foundations",
+      "title": "Reading & Harakat Foundations",
+      "arabicTitle": "الحروف والحركات",
+      "description": "Very short verses focusing on core Arabic letters, short vowels (fathah, kasrah, dammah), sukun, and basic tanwin.",
+      "colorToken": "emerald",
+      "minScore": 0,
+      "maxScore": 18,
+      "verseCount": 446,
+      "uniqueVerseCount": 334,
+      "rankStart": 1,
+      "rankEnd": 446,
+      "dataPath": "/data/tiers/tier-1.json",
+      "sampleVerses": [
+        {
+          "rank": 1,
+          "uniqueRank": 1,
+          "surah": 90,
+          "surahName": "Al-Balad",
+          "surahArabicName": "البلد",
+          "alislamAyah": 14,
+          "standardAyah": 13,
+          "alislamKey": "90:14",
+          "standardKey": "90:13",
+          "alislamUrl": "https://www.alislam.org/quran/app/90:14",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/090013.mp3",
+          "arabicText": "فَكُّ رَقَبَةٍ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 1,
+          "complexityScore": 5.17,
+          "dimensions": {
+            "reading": 13.37,
+            "tajweed": 0.0,
+            "waqf": 0.0,
+            "morphology": 3.89,
+            "syntax": 2.87
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 6,
+            "diacriticCount": 7,
+            "avgWordLength": 3.0,
+            "pauseMarkCount": 0,
+            "ruleCount": 4
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_dammah",
+            "harakah_shaddah",
+            "harakah_tanwin"
+          ],
+          "audioDurationMs": 1990,
+          "segments": [
+            [
+              1,
+              0,
+              545
+            ],
+            [
+              2,
+              545,
+              1830
+            ]
+          ]
+        },
+        {
+          "rank": 2,
+          "uniqueRank": 2,
+          "surah": 20,
+          "surahName": "Taha",
+          "surahArabicName": "طه",
+          "alislamAyah": 31,
+          "standardAyah": 30,
+          "alislamKey": "20:31",
+          "standardKey": "20:30",
+          "alislamUrl": "https://www.alislam.org/quran/app/20:31",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/020030.mp3",
+          "arabicText": "هَٰرُونَ أَخِى",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 1,
+          "complexityScore": 8.38,
+          "dimensions": {
+            "reading": 15.16,
+            "tajweed": 11.08,
+            "waqf": 0.0,
+            "morphology": 3.89,
+            "syntax": 2.87
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 7,
+            "diacriticCount": 6,
+            "avgWordLength": 3.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 5
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_dagger_alif",
+            "tajweed_madd_tabii"
+          ],
+          "audioDurationMs": 2270,
+          "segments": [
+            [
+              1,
+              0,
+              1125
+            ],
+            [
+              2,
+              1125,
+              2040
+            ]
+          ]
+        },
+        {
+          "rank": 3,
+          "uniqueRank": 3,
+          "surah": 106,
+          "surahName": "Quraysh",
+          "surahArabicName": "قريش",
+          "alislamAyah": 2,
+          "standardAyah": 1,
+          "alislamKey": "106:2",
+          "standardKey": "106:1",
+          "alislamUrl": "https://www.alislam.org/quran/app/106:2",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/106001.mp3",
+          "arabicText": "لِإِيلَٰفِ قُرَيْشٍ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 1,
+          "complexityScore": 8.93,
+          "dimensions": {
+            "reading": 18.7,
+            "tajweed": 9.44,
+            "waqf": 0.0,
+            "morphology": 3.89,
+            "syntax": 2.87
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 9,
+            "diacriticCount": 9,
+            "avgWordLength": 4.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 7
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "tajweed_madd_tabii"
+          ],
+          "audioDurationMs": 4620,
+          "segments": [
+            [
+              1,
+              0,
+              1290
+            ],
+            [
+              2,
+              1290,
+              4575
+            ]
+          ]
+        },
+        {
+          "rank": 4,
+          "uniqueRank": 4,
+          "surah": 86,
+          "surahName": "At-Tariq",
+          "surahArabicName": "الطارق",
+          "alislamAyah": 17,
+          "standardAyah": 16,
+          "alislamKey": "86:17",
+          "standardKey": "86:16",
+          "alislamUrl": "https://www.alislam.org/quran/app/86:17",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/086016.mp3",
+          "arabicText": "وَأَكِيدُ كَيْدًۭا",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 1,
+          "complexityScore": 9.2,
+          "dimensions": {
+            "reading": 18.16,
+            "tajweed": 7.26,
+            "waqf": 0.0,
+            "morphology": 3.89,
+            "syntax": 6.72
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 9,
+            "diacriticCount": 8,
+            "avgWordLength": 4.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 6
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_tanwin",
+            "tajweed_madd_tabii"
+          ],
+          "audioDurationMs": 2770,
+          "segments": [
+            [
+              1,
+              0,
+              665
+            ],
+            [
+              2,
+              665,
+              1730
+            ]
+          ]
+        },
+        {
+          "rank": 5,
+          "uniqueRank": 5,
+          "surah": 56,
+          "surahName": "Al-Waqi'ah",
+          "surahArabicName": "الواقعة",
+          "alislamAyah": 95,
+          "standardAyah": 94,
+          "alislamKey": "56:95",
+          "standardKey": "56:94",
+          "alislamUrl": "https://www.alislam.org/quran/app/56:95",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/056094.mp3",
+          "arabicText": "وَتَصْلِيَةُ جَحِيمٍ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 1,
+          "complexityScore": 9.33,
+          "dimensions": {
+            "reading": 18.66,
+            "tajweed": 7.26,
+            "waqf": 0.0,
+            "morphology": 3.89,
+            "syntax": 6.72
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 10,
+            "diacriticCount": 9,
+            "avgWordLength": 5.0,
+            "pauseMarkCount": 0,
+            "ruleCount": 6
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_tanwin",
+            "tajweed_madd_tabii"
+          ],
+          "audioDurationMs": 4650,
+          "segments": [
+            [
+              1,
+              0,
+              1245
+            ],
+            [
+              2,
+              1245,
+              4490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "slug": "fluency",
+      "title": "Word Decoding & Joining",
+      "arabicTitle": "القراءة والوصل",
+      "description": "Short verses introducing shaddah, hamzat al-wasl, sun and moon lam assimilation, and natural long vowels.",
+      "colorToken": "sky",
+      "minScore": 18,
+      "maxScore": 32,
+      "verseCount": 1828,
+      "uniqueVerseCount": 1828,
+      "rankStart": 447,
+      "rankEnd": 2274,
+      "dataPath": "/data/tiers/tier-2.json",
+      "sampleVerses": [
+        {
+          "rank": 447,
+          "uniqueRank": 335,
+          "surah": 56,
+          "surahName": "Al-Waqi'ah",
+          "surahArabicName": "الواقعة",
+          "alislamAyah": 94,
+          "standardAyah": 93,
+          "alislamKey": "56:94",
+          "standardKey": "56:93",
+          "alislamUrl": "https://www.alislam.org/quran/app/56:94",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/056093.mp3",
+          "arabicText": "فَنُزُلٌۭ مِّنْ حَمِيمٍۢ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 2,
+          "complexityScore": 18.0,
+          "dimensions": {
+            "reading": 17.16,
+            "tajweed": 34.22,
+            "waqf": 0.0,
+            "morphology": 4.74,
+            "syntax": 15.8
+          },
+          "metrics": {
+            "wordCount": 3,
+            "letterCount": 10,
+            "diacriticCount": 12,
+            "avgWordLength": 3.33,
+            "pauseMarkCount": 0,
+            "ruleCount": 11
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "nahw_prepositions"
+          ],
+          "audioDurationMs": 5620,
+          "segments": [
+            [
+              1,
+              0,
+              1185
+            ],
+            [
+              2,
+              1185,
+              2335
+            ],
+            [
+              3,
+              2335,
+              5460
+            ]
+          ]
+        },
+        {
+          "rank": 448,
+          "uniqueRank": 336,
+          "surah": 52,
+          "surahName": "At-Tur",
+          "surahArabicName": "الطور",
+          "alislamAyah": 4,
+          "standardAyah": 3,
+          "alislamKey": "52:4",
+          "standardKey": "52:3",
+          "alislamUrl": "https://www.alislam.org/quran/app/52:4",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/052003.mp3",
+          "arabicText": "فِى رَقٍّۢ مَّنشُورٍۢ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 2,
+          "complexityScore": 18.01,
+          "dimensions": {
+            "reading": 16.63,
+            "tajweed": 35.73,
+            "waqf": 0.0,
+            "morphology": 4.74,
+            "syntax": 14.88
+          },
+          "metrics": {
+            "wordCount": 3,
+            "letterCount": 9,
+            "diacriticCount": 10,
+            "avgWordLength": 3.0,
+            "pauseMarkCount": 0,
+            "ruleCount": 10
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_madd_tabii",
+            "nahw_prepositions"
+          ],
+          "audioDurationMs": 6430,
+          "segments": [
+            [
+              1,
+              0,
+              385
+            ],
+            [
+              2,
+              385,
+              1045
+            ],
+            [
+              3,
+              1045,
+              6270
+            ]
+          ]
+        },
+        {
+          "rank": 449,
+          "uniqueRank": 337,
+          "surah": 70,
+          "surahName": "Al-Ma'arij",
+          "surahArabicName": "المعارج",
+          "alislamAyah": 14,
+          "standardAyah": 13,
+          "alislamKey": "70:14",
+          "standardKey": "70:13",
+          "alislamUrl": "https://www.alislam.org/quran/app/70:14",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/070013.mp3",
+          "arabicText": "وَفَصِيلَتِهِ ٱلَّتِى تُـْٔوِيهِ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 2,
+          "complexityScore": 18.01,
+          "dimensions": {
+            "reading": 22.7,
+            "tajweed": 11.08,
+            "waqf": 0.0,
+            "morphology": 20.66,
+            "syntax": 18.48
+          },
+          "metrics": {
+            "wordCount": 3,
+            "letterCount": 15,
+            "diacriticCount": 14,
+            "avgWordLength": 5.0,
+            "pauseMarkCount": 0,
+            "ruleCount": 9
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_hamzat_wasl",
+            "tajweed_madd_tabii",
+            "sarf_attached_pronouns",
+            "nahw_relative_pronouns"
+          ],
+          "audioDurationMs": 5280,
+          "segments": [
+            [
+              1,
+              0,
+              1515
+            ],
+            [
+              2,
+              1515,
+              2365
+            ],
+            [
+              3,
+              2365,
+              5160
+            ]
+          ]
+        },
+        {
+          "rank": 450,
+          "uniqueRank": 338,
+          "surah": 86,
+          "surahName": "At-Tariq",
+          "surahArabicName": "الطارق",
+          "alislamAyah": 4,
+          "standardAyah": 3,
+          "alislamKey": "86:4",
+          "standardKey": "86:3",
+          "alislamUrl": "https://www.alislam.org/quran/app/86:4",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/086003.mp3",
+          "arabicText": "ٱلنَّجْمُ ٱلثَّاقِبُ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 2,
+          "complexityScore": 18.08,
+          "dimensions": {
+            "reading": 22.07,
+            "tajweed": 32.09,
+            "waqf": 0.0,
+            "morphology": 15.77,
+            "syntax": 2.87
+          },
+          "metrics": {
+            "wordCount": 2,
+            "letterCount": 11,
+            "diacriticCount": 8,
+            "avgWordLength": 5.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 11
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_madd_tabii",
+            "sarf_definite_al"
+          ],
+          "audioDurationMs": 3680,
+          "segments": [
+            [
+              1,
+              0,
+              1895
+            ],
+            [
+              2,
+              1895,
+              3510
+            ]
+          ]
+        },
+        {
+          "rank": 451,
+          "uniqueRank": 339,
+          "surah": 56,
+          "surahName": "Al-Waqi'ah",
+          "surahArabicName": "الواقعة",
+          "alislamAyah": 90,
+          "standardAyah": 89,
+          "alislamKey": "56:90",
+          "standardKey": "56:89",
+          "alislamUrl": "https://www.alislam.org/quran/app/56:90",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/056089.mp3",
+          "arabicText": "فَرَوْحٌۭ وَرَيْحَانٌۭ وَجَنَّتُ نَعِيمٍۢ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 2,
+          "complexityScore": 18.08,
+          "dimensions": {
+            "reading": 23.3,
+            "tajweed": 31.48,
+            "waqf": 0.0,
+            "morphology": 5.46,
+            "syntax": 11.51
+          },
+          "metrics": {
+            "wordCount": 4,
+            "letterCount": 18,
+            "diacriticCount": 20,
+            "avgWordLength": 4.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 9
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_madd_tabii"
+          ],
+          "audioDurationMs": 9090,
+          "segments": [
+            [
+              1,
+              0,
+              1645
+            ],
+            [
+              2,
+              1645,
+              3825
+            ],
+            [
+              3,
+              3825,
+              5775
+            ],
+            [
+              4,
+              5775,
+              8980
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "slug": "tajweed",
+      "title": "Core Tajweed & Articulation",
+      "arabicTitle": "أحكام التجويد",
+      "description": "Verses rich in qalqalah, ghunnah, nun sakinah & tanwin rules (izhar, idgham, iqlab, ikhfa), mim sakinah, extended madd, and disjointed opening letters.",
+      "colorToken": "amber",
+      "minScore": 32,
+      "maxScore": 48,
+      "verseCount": 2080,
+      "uniqueVerseCount": 2080,
+      "rankStart": 2275,
+      "rankEnd": 4354,
+      "dataPath": "/data/tiers/tier-3.json",
+      "sampleVerses": [
+        {
+          "rank": 2275,
+          "uniqueRank": 2163,
+          "surah": 32,
+          "surahName": "As-Sajdah",
+          "surahArabicName": "السجدة",
+          "alislamAyah": 9,
+          "standardAyah": 8,
+          "alislamKey": "32:9",
+          "standardKey": "32:8",
+          "alislamUrl": "https://www.alislam.org/quran/app/32:9",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/032008.mp3",
+          "arabicText": "ثُمَّ جَعَلَ نَسْلَهُۥ مِن سُلَٰلَةٍۢ مِّن مَّآءٍۢ مَّهِينٍۢ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 3,
+          "complexityScore": 32.0,
+          "dimensions": {
+            "reading": 26.63,
+            "tajweed": 53.21,
+            "waqf": 0.0,
+            "morphology": 27.04,
+            "syntax": 23.02
+          },
+          "metrics": {
+            "wordCount": 8,
+            "letterCount": 24,
+            "diacriticCount": 30,
+            "avgWordLength": 3.0,
+            "pauseMarkCount": 0,
+            "ruleCount": 16
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_maddah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "nahw_prepositions"
+          ],
+          "audioDurationMs": 10630,
+          "segments": [
+            [
+              1,
+              0,
+              1085
+            ],
+            [
+              2,
+              1085,
+              1725
+            ],
+            [
+              3,
+              1725,
+              2575
+            ],
+            [
+              4,
+              2575,
+              3375
+            ],
+            [
+              5,
+              3375,
+              4635
+            ],
+            [
+              6,
+              4635,
+              5335
+            ],
+            [
+              7,
+              5335,
+              7655
+            ],
+            [
+              8,
+              7655,
+              10540
+            ]
+          ]
+        },
+        {
+          "rank": 2276,
+          "uniqueRank": 2164,
+          "surah": 11,
+          "surahName": "Hud",
+          "surahArabicName": "هود",
+          "alislamAyah": 116,
+          "standardAyah": 115,
+          "alislamKey": "11:116",
+          "standardKey": "11:115",
+          "alislamUrl": "https://www.alislam.org/quran/app/11:116",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/011115.mp3",
+          "arabicText": "وَٱصْبِرْ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 3,
+          "complexityScore": 32.01,
+          "dimensions": {
+            "reading": 28.3,
+            "tajweed": 32.86,
+            "waqf": 0.0,
+            "morphology": 42.31,
+            "syntax": 27.72
+          },
+          "metrics": {
+            "wordCount": 7,
+            "letterCount": 29,
+            "diacriticCount": 24,
+            "avgWordLength": 4.14,
+            "pauseMarkCount": 0,
+            "ruleCount": 17
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_madd_tabii",
+            "sarf_definite_al",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_inna_sisters",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 8650,
+          "segments": [
+            [
+              1,
+              0,
+              715
+            ],
+            [
+              2,
+              715,
+              2375
+            ],
+            [
+              3,
+              2375,
+              3355
+            ],
+            [
+              4,
+              3355,
+              3715
+            ],
+            [
+              5,
+              3715,
+              4605
+            ],
+            [
+              6,
+              4605,
+              5235
+            ],
+            [
+              7,
+              5235,
+              8530
+            ]
+          ]
+        },
+        {
+          "rank": 2277,
+          "uniqueRank": 2165,
+          "surah": 15,
+          "surahName": "Al-Hijr",
+          "surahArabicName": "الحجر",
+          "alislamAyah": 56,
+          "standardAyah": 55,
+          "alislamKey": "15:56",
+          "standardKey": "15:55",
+          "alislamUrl": "https://www.alislam.org/quran/app/15:56",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/015055.mp3",
+          "arabicText": "قَالُوا۟ بَشَّرْنَٰكَ بِٱلْحَقِّ فَلَا تَكُن مِّنَ ٱلْقَٰنِطِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 3,
+          "complexityScore": 32.03,
+          "dimensions": {
+            "reading": 29.12,
+            "tajweed": 33.84,
+            "waqf": 0.0,
+            "morphology": 40.03,
+            "syntax": 28.0
+          },
+          "metrics": {
+            "wordCount": 7,
+            "letterCount": 30,
+            "diacriticCount": 28,
+            "avgWordLength": 4.29,
+            "pauseMarkCount": 0,
+            "ruleCount": 17
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_qamariyyah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_madd_tabii",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 8880,
+          "segments": [
+            [
+              1,
+              0,
+              855
+            ],
+            [
+              2,
+              855,
+              2385
+            ],
+            [
+              3,
+              2385,
+              3455
+            ],
+            [
+              4,
+              3455,
+              4065
+            ],
+            [
+              5,
+              4065,
+              4545
+            ],
+            [
+              6,
+              4545,
+              5875
+            ],
+            [
+              7,
+              5875,
+              8790
+            ]
+          ]
+        },
+        {
+          "rank": 2278,
+          "uniqueRank": 2166,
+          "surah": 55,
+          "surahName": "Ar-Rahman",
+          "surahArabicName": "الرحمن",
+          "alislamAyah": 75,
+          "standardAyah": 74,
+          "alislamKey": "55:75",
+          "standardKey": "55:74",
+          "alislamUrl": "https://www.alislam.org/quran/app/55:75",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/055074.mp3",
+          "arabicText": "لَمْ يَطْمِثْهُنَّ إِنسٌۭ قَبْلَهُمْ وَلَا جَآنٌّۭ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 3,
+          "complexityScore": 32.04,
+          "dimensions": {
+            "reading": 25.15,
+            "tajweed": 53.21,
+            "waqf": 0.0,
+            "morphology": 29.16,
+            "syntax": 22.88
+          },
+          "metrics": {
+            "wordCount": 6,
+            "letterCount": 22,
+            "diacriticCount": 24,
+            "avgWordLength": 3.67,
+            "pauseMarkCount": 0,
+            "ruleCount": 15
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_maddah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_ikhfa",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 10920,
+          "segments": [
+            [
+              1,
+              0,
+              355
+            ],
+            [
+              2,
+              355,
+              2525
+            ],
+            [
+              3,
+              2525,
+              5015
+            ],
+            [
+              4,
+              5015,
+              6195
+            ],
+            [
+              5,
+              6195,
+              6865
+            ],
+            [
+              6,
+              6865,
+              10590
+            ]
+          ]
+        },
+        {
+          "rank": 2279,
+          "uniqueRank": 2167,
+          "surah": 6,
+          "surahName": "Al-An'am",
+          "surahArabicName": "الأنعام",
+          "alislamAyah": 106,
+          "standardAyah": 105,
+          "alislamKey": "6:106",
+          "standardKey": "6:105",
+          "alislamUrl": "https://www.alislam.org/quran/app/6:106",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/006105.mp3",
+          "arabicText": "وَكَذَٰلِكَ نُصَرِّفُ ٱلْءَايَٰتِ وَلِيَقُولُوا۟ دَرَسْتَ وَلِنُبَيِّنَهُۥ لِقَوْمٍۢ يَعْلَمُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 3,
+          "complexityScore": 32.05,
+          "dimensions": {
+            "reading": 34.67,
+            "tajweed": 26.97,
+            "waqf": 0.0,
+            "morphology": 48.96,
+            "syntax": 20.78
+          },
+          "metrics": {
+            "wordCount": 8,
+            "letterCount": 44,
+            "diacriticCount": 45,
+            "avgWordLength": 5.5,
+            "pauseMarkCount": 0,
+            "ruleCount": 17
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_qamariyyah",
+            "tajweed_idgham",
+            "tajweed_madd_tabii",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions"
+          ],
+          "audioDurationMs": 13480,
+          "segments": [
+            [
+              1,
+              0,
+              1375
+            ],
+            [
+              2,
+              1375,
+              2415
+            ],
+            [
+              3,
+              2415,
+              3755
+            ],
+            [
+              4,
+              3755,
+              5235
+            ],
+            [
+              5,
+              5235,
+              6155
+            ],
+            [
+              6,
+              6155,
+              7985
+            ],
+            [
+              7,
+              7985,
+              9675
+            ],
+            [
+              8,
+              9675,
+              13400
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "slug": "waqf",
+      "title": "Punctuation, Waqf & Cadence",
+      "arabicTitle": "الوقف والابتداء",
+      "description": "Medium-length verses introducing Quranic pause signs (ۖ ۗ ۚ ۙ ۘ ۛ), breath phrasing, and multi-clause recitation flow.",
+      "colorToken": "violet",
+      "minScore": 48,
+      "maxScore": 64,
+      "verseCount": 1453,
+      "uniqueVerseCount": 1453,
+      "rankStart": 4355,
+      "rankEnd": 5807,
+      "dataPath": "/data/tiers/tier-4.json",
+      "sampleVerses": [
+        {
+          "rank": 4355,
+          "uniqueRank": 4243,
+          "surah": 11,
+          "surahName": "Hud",
+          "surahArabicName": "هود",
+          "alislamAyah": 95,
+          "standardAyah": 94,
+          "alislamKey": "11:95",
+          "standardKey": "11:94",
+          "alislamUrl": "https://www.alislam.org/quran/app/11:95",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/011094.mp3",
+          "arabicText": "وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا شُعَيْبًۭا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍۢ مِّنَّا وَأَخَذَتِ ٱلَّذِينَ ظَلَمُوا۟ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَٰرِهِمْ جَٰثِمِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 4,
+          "complexityScore": 48.01,
+          "dimensions": {
+            "reading": 46.39,
+            "tajweed": 51.25,
+            "waqf": 0.0,
+            "morphology": 54.22,
+            "syntax": 43.7
+          },
+          "metrics": {
+            "wordCount": 18,
+            "letterCount": 85,
+            "diacriticCount": 80,
+            "avgWordLength": 4.72,
+            "pauseMarkCount": 0,
+            "ruleCount": 21
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 24530,
+          "segments": [
+            [
+              1,
+              0,
+              1605
+            ],
+            [
+              2,
+              1605,
+              3855
+            ],
+            [
+              3,
+              3855,
+              4855
+            ],
+            [
+              4,
+              4855,
+              6005
+            ],
+            [
+              5,
+              6005,
+              7295
+            ],
+            [
+              6,
+              7295,
+              9155
+            ],
+            [
+              7,
+              9155,
+              10245
+            ],
+            [
+              8,
+              10245,
+              11075
+            ],
+            [
+              9,
+              11075,
+              12175
+            ],
+            [
+              10,
+              12175,
+              14795
+            ],
+            [
+              11,
+              14795,
+              15855
+            ],
+            [
+              12,
+              15855,
+              16845
+            ],
+            [
+              13,
+              16845,
+              17475
+            ],
+            [
+              14,
+              17475,
+              18485
+            ],
+            [
+              15,
+              18485,
+              19695
+            ],
+            [
+              16,
+              19695,
+              20155
+            ],
+            [
+              17,
+              20155,
+              21365
+            ],
+            [
+              18,
+              21365,
+              24400
+            ]
+          ]
+        },
+        {
+          "rank": 4356,
+          "uniqueRank": 4244,
+          "surah": 2,
+          "surahName": "Al-Baqarah",
+          "surahArabicName": "البقرة",
+          "alislamAyah": 154,
+          "standardAyah": 153,
+          "alislamKey": "2:154",
+          "standardKey": "2:153",
+          "alislamUrl": "https://www.alislam.org/quran/app/2:154",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/002153.mp3",
+          "arabicText": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 4,
+          "complexityScore": 48.03,
+          "dimensions": {
+            "reading": 39.79,
+            "tajweed": 43.99,
+            "waqf": 44.91,
+            "morphology": 46.42,
+            "syntax": 40.85
+          },
+          "metrics": {
+            "wordCount": 10,
+            "letterCount": 52,
+            "diacriticCount": 45,
+            "avgWordLength": 5.2,
+            "pauseMarkCount": 1,
+            "ruleCount": 22
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_inna_sisters",
+            "nahw_relative_pronouns",
+            "nahw_vocative"
+          ],
+          "audioDurationMs": 14550,
+          "segments": [
+            [
+              1,
+              0,
+              2645
+            ],
+            [
+              2,
+              2645,
+              3685
+            ],
+            [
+              3,
+              3685,
+              4405
+            ],
+            [
+              4,
+              4405,
+              5565
+            ],
+            [
+              5,
+              5565,
+              6505
+            ],
+            [
+              6,
+              6505,
+              7265
+            ],
+            [
+              8,
+              7265,
+              9125
+            ],
+            [
+              7,
+              9125,
+              10165
+            ],
+            [
+              8,
+              10165,
+              11035
+            ],
+            [
+              9,
+              11035,
+              11415
+            ],
+            [
+              10,
+              11415,
+              14420
+            ]
+          ]
+        },
+        {
+          "rank": 4357,
+          "uniqueRank": 4245,
+          "surah": 12,
+          "surahName": "Yusuf",
+          "surahArabicName": "يوسف",
+          "alislamAyah": 82,
+          "standardAyah": 81,
+          "alislamKey": "12:82",
+          "standardKey": "12:81",
+          "alislamUrl": "https://www.alislam.org/quran/app/12:82",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/012081.mp3",
+          "arabicText": "ٱرْجِعُوٓا۟ إِلَىٰٓ أَبِيكُمْ فَقُولُوا۟ يَٰٓأَبَانَآ إِنَّ ٱبْنَكَ سَرَقَ وَمَا شَهِدْنَآ إِلَّا بِمَا عَلِمْنَا وَمَا كُنَّا لِلْغَيْبِ حَٰفِظِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 4,
+          "complexityScore": 48.03,
+          "dimensions": {
+            "reading": 43.19,
+            "tajweed": 55.98,
+            "waqf": 0.0,
+            "morphology": 43.8,
+            "syntax": 52.0
+          },
+          "metrics": {
+            "wordCount": 17,
+            "letterCount": 70,
+            "diacriticCount": 64,
+            "avgWordLength": 4.12,
+            "pauseMarkCount": 0,
+            "ruleCount": 21
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "nahw_prepositions",
+            "nahw_inna_sisters",
+            "nahw_conditional",
+            "nahw_vocative",
+            "nahw_exception"
+          ],
+          "audioDurationMs": 26460,
+          "segments": [
+            [
+              1,
+              0,
+              2324
+            ],
+            [
+              2,
+              2325,
+              4455
+            ],
+            [
+              3,
+              4455,
+              5505
+            ],
+            [
+              4,
+              5505,
+              6635
+            ],
+            [
+              5,
+              6635,
+              11185
+            ],
+            [
+              6,
+              11185,
+              12315
+            ],
+            [
+              7,
+              12315,
+              12995
+            ],
+            [
+              8,
+              12995,
+              13805
+            ],
+            [
+              9,
+              13805,
+              14315
+            ],
+            [
+              10,
+              14315,
+              16935
+            ],
+            [
+              11,
+              16935,
+              17815
+            ],
+            [
+              12,
+              17815,
+              18475
+            ],
+            [
+              13,
+              18475,
+              19635
+            ],
+            [
+              14,
+              19635,
+              20245
+            ],
+            [
+              15,
+              20245,
+              22075
+            ],
+            [
+              16,
+              22075,
+              23205
+            ],
+            [
+              17,
+              23205,
+              26400
+            ]
+          ]
+        },
+        {
+          "rank": 4358,
+          "uniqueRank": 4246,
+          "surah": 40,
+          "surahName": "Ghafir",
+          "surahArabicName": "غافر",
+          "alislamAyah": 78,
+          "standardAyah": 77,
+          "alislamKey": "40:78",
+          "standardKey": "40:77",
+          "alislamUrl": "https://www.alislam.org/quran/app/40:78",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/040077.mp3",
+          "arabicText": "فَٱصْبِرْ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ ۚ فَإِمَّا نُرِيَنَّكَ بَعْضَ ٱلَّذِى نَعِدُهُمْ أَوْ نَتَوَفَّيَنَّكَ فَإِلَيْنَا يُرْجَعُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 4,
+          "complexityScore": 48.06,
+          "dimensions": {
+            "reading": 38.79,
+            "tajweed": 39.57,
+            "waqf": 44.91,
+            "morphology": 53.04,
+            "syntax": 40.47
+          },
+          "metrics": {
+            "wordCount": 14,
+            "letterCount": 58,
+            "diacriticCount": 59,
+            "avgWordLength": 4.14,
+            "pauseMarkCount": 1,
+            "ruleCount": 19
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_ghunnah",
+            "tajweed_ikhfa",
+            "tajweed_madd_tabii",
+            "waqf_jaiz",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_inna_sisters",
+            "nahw_relative_pronouns",
+            "nahw_conditional"
+          ],
+          "audioDurationMs": 17580,
+          "segments": [
+            [
+              1,
+              0,
+              715
+            ],
+            [
+              2,
+              715,
+              2085
+            ],
+            [
+              3,
+              2085,
+              2575
+            ],
+            [
+              4,
+              2575,
+              3445
+            ],
+            [
+              5,
+              3445,
+              4675
+            ],
+            [
+              6,
+              4675,
+              6305
+            ],
+            [
+              7,
+              6305,
+              8005
+            ],
+            [
+              8,
+              8005,
+              8615
+            ],
+            [
+              9,
+              8615,
+              9465
+            ],
+            [
+              10,
+              9465,
+              10445
+            ],
+            [
+              11,
+              10445,
+              10875
+            ],
+            [
+              12,
+              10875,
+              13135
+            ],
+            [
+              13,
+              13135,
+              14385
+            ],
+            [
+              14,
+              14385,
+              17470
+            ]
+          ]
+        },
+        {
+          "rank": 4359,
+          "uniqueRank": 4247,
+          "surah": 8,
+          "surahName": "Al-Anfal",
+          "surahArabicName": "الأنفال",
+          "alislamAyah": 3,
+          "standardAyah": 2,
+          "alislamKey": "8:3",
+          "standardKey": "8:2",
+          "alislamUrl": "https://www.alislam.org/quran/app/8:3",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/008002.mp3",
+          "arabicText": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ ءَايَٰتُهُۥ زَادَتْهُمْ إِيمَٰنًۭا وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 4,
+          "complexityScore": 48.07,
+          "dimensions": {
+            "reading": 44.37,
+            "tajweed": 42.75,
+            "waqf": 0.0,
+            "morphology": 61.32,
+            "syntax": 48.18
+          },
+          "metrics": {
+            "wordCount": 17,
+            "letterCount": 81,
+            "diacriticCount": 75,
+            "avgWordLength": 4.76,
+            "pauseMarkCount": 0,
+            "ruleCount": 22
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_madd_tabii",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_inna_sisters",
+            "nahw_relative_pronouns",
+            "nahw_conditional"
+          ],
+          "audioDurationMs": 31090,
+          "segments": [
+            [
+              1,
+              0,
+              1855
+            ],
+            [
+              2,
+              1855,
+              3415
+            ],
+            [
+              3,
+              3415,
+              4495
+            ],
+            [
+              4,
+              4495,
+              5185
+            ],
+            [
+              5,
+              5185,
+              5875
+            ],
+            [
+              6,
+              5875,
+              6815
+            ],
+            [
+              7,
+              6815,
+              7625
+            ],
+            [
+              8,
+              7625,
+              8955
+            ],
+            [
+              9,
+              8955,
+              9765
+            ],
+            [
+              10,
+              9765,
+              10665
+            ],
+            [
+              11,
+              10665,
+              11755
+            ],
+            [
+              12,
+              11755,
+              13255
+            ],
+            [
+              13,
+              13255,
+              14705
+            ],
+            [
+              14,
+              14705,
+              16625
+            ],
+            [
+              9,
+              16655,
+              17845
+            ],
+            [
+              10,
+              17845,
+              18705
+            ],
+            [
+              11,
+              18705,
+              19815
+            ],
+            [
+              12,
+              19815,
+              21335
+            ],
+            [
+              13,
+              21335,
+              22795
+            ],
+            [
+              14,
+              22795,
+              23975
+            ],
+            [
+              2,
+              23975,
+              25285
+            ],
+            [
+              15,
+              25285,
+              26075
+            ],
+            [
+              16,
+              26075,
+              27135
+            ],
+            [
+              17,
+              27135,
+              31000
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "slug": "morphology",
+      "title": "Morphology (Sarf) & Structures",
+      "arabicTitle": "الصرف والتراكيب",
+      "description": "Longer verses featuring derived verb forms (II–X), sound & broken plurals, dense attached pronouns, and layered prepositional and idafah chains.",
+      "colorToken": "rose",
+      "minScore": 64,
+      "maxScore": 80,
+      "verseCount": 455,
+      "uniqueVerseCount": 455,
+      "rankStart": 5808,
+      "rankEnd": 6262,
+      "dataPath": "/data/tiers/tier-5.json",
+      "sampleVerses": [
+        {
+          "rank": 5808,
+          "uniqueRank": 5696,
+          "surah": 24,
+          "surahName": "An-Nur",
+          "surahArabicName": "النور",
+          "alislamAyah": 40,
+          "standardAyah": 39,
+          "alislamKey": "24:40",
+          "standardKey": "24:39",
+          "alislamUrl": "https://www.alislam.org/quran/app/24:40",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/024039.mp3",
+          "arabicText": "وَٱلَّذِينَ كَفَرُوٓا۟ أَعْمَٰلُهُمْ كَسَرَابٍۭ بِقِيعَةٍۢ يَحْسَبُهُ ٱلظَّمْـَٔانُ مَآءً حَتَّىٰٓ إِذَا جَآءَهُۥ لَمْ يَجِدْهُ شَيْـًۭٔا وَوَجَدَ ٱللَّهَ عِندَهُۥ فَوَفَّىٰهُ حِسَابَهُۥ ۗ وَٱللَّهُ سَرِيعُ ٱلْحِسَابِ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 5,
+          "complexityScore": 64.02,
+          "dimensions": {
+            "reading": 49.57,
+            "tajweed": 74.71,
+            "waqf": 46.27,
+            "morphology": 63.42,
+            "syntax": 48.13
+          },
+          "metrics": {
+            "wordCount": 22,
+            "letterCount": 97,
+            "diacriticCount": 97,
+            "avgWordLength": 4.41,
+            "pauseMarkCount": 1,
+            "ruleCount": 28
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_iqlab",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_waqf_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_conditional",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 47410,
+          "segments": [
+            [
+              1,
+              0,
+              935
+            ],
+            [
+              2,
+              935,
+              2535
+            ],
+            [
+              3,
+              2535,
+              4745
+            ],
+            [
+              4,
+              4745,
+              6035
+            ],
+            [
+              5,
+              6035,
+              8815
+            ],
+            [
+              6,
+              8815,
+              9945
+            ],
+            [
+              7,
+              9945,
+              11335
+            ],
+            [
+              8,
+              11335,
+              14105
+            ],
+            [
+              6,
+              14105,
+              15265
+            ],
+            [
+              7,
+              15265,
+              16645
+            ],
+            [
+              8,
+              16645,
+              19075
+            ],
+            [
+              9,
+              19075,
+              21234
+            ],
+            [
+              10,
+              21235,
+              21935
+            ],
+            [
+              11,
+              21935,
+              24255
+            ],
+            [
+              12,
+              24255,
+              24775
+            ],
+            [
+              13,
+              24775,
+              25655
+            ],
+            [
+              14,
+              25655,
+              26755
+            ],
+            [
+              9,
+              26755,
+              29775
+            ],
+            [
+              10,
+              29775,
+              30425
+            ],
+            [
+              11,
+              30425,
+              32935
+            ],
+            [
+              12,
+              32935,
+              33415
+            ],
+            [
+              13,
+              33415,
+              34295
+            ],
+            [
+              14,
+              34295,
+              35155
+            ],
+            [
+              15,
+              35155,
+              36745
+            ],
+            [
+              16,
+              36745,
+              37665
+            ],
+            [
+              17,
+              37665,
+              39525
+            ],
+            [
+              18,
+              39525,
+              40895
+            ],
+            [
+              19,
+              40895,
+              42445
+            ],
+            [
+              20,
+              42465,
+              43595
+            ],
+            [
+              21,
+              43595,
+              44545
+            ],
+            [
+              22,
+              44545,
+              45770
+            ]
+          ]
+        },
+        {
+          "rank": 5809,
+          "uniqueRank": 5697,
+          "surah": 6,
+          "surahName": "Al-An'am",
+          "surahArabicName": "الأنعام",
+          "alislamAyah": 112,
+          "standardAyah": 111,
+          "alislamKey": "6:112",
+          "standardKey": "6:111",
+          "alislamUrl": "https://www.alislam.org/quran/app/6:112",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/006111.mp3",
+          "arabicText": "۞ وَلَوْ أَنَّنَا نَزَّلْنَآ إِلَيْهِمُ ٱلْمَلَٰٓئِكَةَ وَكَلَّمَهُمُ ٱلْمَوْتَىٰ وَحَشَرْنَا عَلَيْهِمْ كُلَّ شَىْءٍۢ قُبُلًۭا مَّا كَانُوا۟ لِيُؤْمِنُوٓا۟ إِلَّآ أَن يَشَآءَ ٱللَّهُ وَلَٰكِنَّ أَكْثَرَهُمْ يَجْهَلُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 5,
+          "complexityScore": 64.02,
+          "dimensions": {
+            "reading": 50.84,
+            "tajweed": 70.31,
+            "waqf": 41.79,
+            "morphology": 67.08,
+            "syntax": 50.28
+          },
+          "metrics": {
+            "wordCount": 22,
+            "letterCount": 99,
+            "diacriticCount": 100,
+            "avgWordLength": 4.5,
+            "pauseMarkCount": 1,
+            "ruleCount": 26
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_rub_hizb",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_inna_sisters",
+            "nahw_conditional",
+            "nahw_exception"
+          ],
+          "audioDurationMs": 43500,
+          "segments": [
+            [
+              1,
+              0,
+              1005
+            ],
+            [
+              2,
+              1005,
+              2845
+            ],
+            [
+              3,
+              2845,
+              4465
+            ],
+            [
+              5,
+              4465,
+              5945
+            ],
+            [
+              5,
+              5945,
+              9735
+            ],
+            [
+              6,
+              9735,
+              11085
+            ],
+            [
+              7,
+              11085,
+              12085
+            ],
+            [
+              8,
+              12085,
+              13255
+            ],
+            [
+              9,
+              13255,
+              14965
+            ],
+            [
+              8,
+              14965,
+              16155
+            ],
+            [
+              9,
+              16155,
+              17135
+            ],
+            [
+              10,
+              17135,
+              17675
+            ],
+            [
+              11,
+              17675,
+              19405
+            ],
+            [
+              12,
+              19405,
+              20015
+            ],
+            [
+              13,
+              20015,
+              21405
+            ],
+            [
+              14,
+              21405,
+              22235
+            ],
+            [
+              15,
+              22235,
+              25085
+            ],
+            [
+              16,
+              25085,
+              25925
+            ],
+            [
+              17,
+              25925,
+              26755
+            ],
+            [
+              13,
+              26755,
+              27115
+            ],
+            [
+              14,
+              27115,
+              27995
+            ],
+            [
+              15,
+              27995,
+              30525
+            ],
+            [
+              16,
+              30525,
+              32835
+            ],
+            [
+              17,
+              32835,
+              33165
+            ],
+            [
+              18,
+              33165,
+              36495
+            ],
+            [
+              19,
+              36495,
+              37535
+            ],
+            [
+              20,
+              37535,
+              39235
+            ],
+            [
+              21,
+              39235,
+              40425
+            ],
+            [
+              22,
+              40425,
+              43340
+            ]
+          ]
+        },
+        {
+          "rank": 5810,
+          "uniqueRank": 5698,
+          "surah": 45,
+          "surahName": "Al-Jathiyah",
+          "surahArabicName": "الجاثية",
+          "alislamAyah": 18,
+          "standardAyah": 17,
+          "alislamKey": "45:18",
+          "standardKey": "45:17",
+          "alislamUrl": "https://www.alislam.org/quran/app/45:18",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/045017.mp3",
+          "arabicText": "وَءَاتَيْنَٰهُم بَيِّنَٰتٍۢ مِّنَ ٱلْأَمْرِ ۖ فَمَا ٱخْتَلَفُوٓا۟ إِلَّا مِنۢ بَعْدِ مَا جَآءَهُمُ ٱلْعِلْمُ بَغْيًۢا بَيْنَهُمْ ۚ إِنَّ رَبَّكَ يَقْضِى بَيْنَهُمْ يَوْمَ ٱلْقِيَٰمَةِ فِيمَا كَانُوا۟ فِيهِ يَخْتَلِفُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 5,
+          "complexityScore": 64.05,
+          "dimensions": {
+            "reading": 48.88,
+            "tajweed": 71.8,
+            "waqf": 55.88,
+            "morphology": 57.82,
+            "syntax": 51.78
+          },
+          "metrics": {
+            "wordCount": 24,
+            "letterCount": 100,
+            "diacriticCount": 93,
+            "avgWordLength": 4.17,
+            "pauseMarkCount": 2,
+            "ruleCount": 27
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_iqlab",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "waqf_wasl_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_inna_sisters",
+            "nahw_conditional",
+            "nahw_exception"
+          ],
+          "audioDurationMs": 28610,
+          "segments": [
+            [
+              1,
+              0,
+              2295
+            ],
+            [
+              2,
+              2295,
+              3645
+            ],
+            [
+              3,
+              3645,
+              4765
+            ],
+            [
+              4,
+              4765,
+              5375
+            ],
+            [
+              5,
+              5375,
+              6185
+            ],
+            [
+              6,
+              6185,
+              8685
+            ],
+            [
+              7,
+              8685,
+              9475
+            ],
+            [
+              8,
+              9475,
+              10585
+            ],
+            [
+              9,
+              10585,
+              11165
+            ],
+            [
+              10,
+              11165,
+              11545
+            ],
+            [
+              11,
+              11545,
+              14315
+            ],
+            [
+              12,
+              14315,
+              15145
+            ],
+            [
+              13,
+              15145,
+              16735
+            ],
+            [
+              14,
+              16735,
+              18065
+            ],
+            [
+              15,
+              18065,
+              18925
+            ],
+            [
+              16,
+              18925,
+              19735
+            ],
+            [
+              17,
+              19735,
+              20575
+            ],
+            [
+              18,
+              20575,
+              21525
+            ],
+            [
+              19,
+              21525,
+              22085
+            ],
+            [
+              20,
+              22085,
+              23385
+            ],
+            [
+              21,
+              23385,
+              24135
+            ],
+            [
+              22,
+              24135,
+              24965
+            ],
+            [
+              23,
+              24965,
+              25715
+            ],
+            [
+              24,
+              25715,
+              28490
+            ]
+          ]
+        },
+        {
+          "rank": 5811,
+          "uniqueRank": 5699,
+          "surah": 14,
+          "surahName": "Ibrahim",
+          "surahArabicName": "إبراهيم",
+          "alislamAyah": 7,
+          "standardAyah": 6,
+          "alislamKey": "14:7",
+          "standardKey": "14:6",
+          "alislamUrl": "https://www.alislam.org/quran/app/14:7",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/014006.mp3",
+          "arabicText": "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ ٱذْكُرُوا۟ نِعْمَةَ ٱللَّهِ عَلَيْكُمْ إِذْ أَنجَىٰكُم مِّنْ ءَالِ فِرْعَوْنَ يَسُومُونَكُمْ سُوٓءَ ٱلْعَذَابِ وَيُذَبِّحُونَ أَبْنَآءَكُمْ وَيَسْتَحْيُونَ نِسَآءَكُمْ ۚ وَفِى ذَٰلِكُم بَلَآءٌۭ مِّن رَّبِّكُمْ عَظِيمٌۭ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 5,
+          "complexityScore": 64.06,
+          "dimensions": {
+            "reading": 53.11,
+            "tajweed": 80.02,
+            "waqf": 44.91,
+            "morphology": 64.4,
+            "syntax": 38.97
+          },
+          "metrics": {
+            "wordCount": 26,
+            "letterCount": 118,
+            "diacriticCount": 108,
+            "avgWordLength": 4.54,
+            "pauseMarkCount": 1,
+            "ruleCount": 25
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_demonstratives"
+          ],
+          "audioDurationMs": 36520,
+          "segments": [
+            [
+              1,
+              203,
+              723
+            ],
+            [
+              2,
+              723,
+              1573
+            ],
+            [
+              3,
+              1573,
+              2383
+            ],
+            [
+              4,
+              2383,
+              3513
+            ],
+            [
+              5,
+              3513,
+              4263
+            ],
+            [
+              6,
+              4263,
+              5103
+            ],
+            [
+              7,
+              5103,
+              6013
+            ],
+            [
+              8,
+              6013,
+              7113
+            ],
+            [
+              9,
+              7113,
+              7513
+            ],
+            [
+              10,
+              7513,
+              9323
+            ],
+            [
+              11,
+              9323,
+              10373
+            ],
+            [
+              12,
+              10373,
+              10933
+            ],
+            [
+              13,
+              10933,
+              11993
+            ],
+            [
+              14,
+              11993,
+              14363
+            ],
+            [
+              14,
+              14363,
+              16043
+            ],
+            [
+              15,
+              16043,
+              17873
+            ],
+            [
+              16,
+              17873,
+              18963
+            ],
+            [
+              17,
+              18963,
+              20683
+            ],
+            [
+              18,
+              20683,
+              23273
+            ],
+            [
+              19,
+              23273,
+              24973
+            ],
+            [
+              20,
+              24973,
+              28033
+            ],
+            [
+              21,
+              28033,
+              28693
+            ],
+            [
+              22,
+              28693,
+              30393
+            ],
+            [
+              23,
+              30393,
+              32533
+            ],
+            [
+              24,
+              32533,
+              33243
+            ],
+            [
+              25,
+              33243,
+              34553
+            ],
+            [
+              26,
+              34553,
+              36520
+            ]
+          ]
+        },
+        {
+          "rank": 5812,
+          "uniqueRank": 5700,
+          "surah": 3,
+          "surahName": "Ali 'Imran",
+          "surahArabicName": "آل عمران",
+          "alislamAyah": 146,
+          "standardAyah": 145,
+          "alislamKey": "3:146",
+          "standardKey": "3:145",
+          "alislamUrl": "https://www.alislam.org/quran/app/3:146",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/003145.mp3",
+          "arabicText": "وَمَا كَانَ لِنَفْسٍ أَن تَمُوتَ إِلَّا بِإِذْنِ ٱللَّهِ كِتَٰبًۭا مُّؤَجَّلًۭا ۗ وَمَن يُرِدْ ثَوَابَ ٱلدُّنْيَا نُؤْتِهِۦ مِنْهَا وَمَن يُرِدْ ثَوَابَ ٱلْءَاخِرَةِ نُؤْتِهِۦ مِنْهَا ۚ وَسَنَجْزِى ٱلشَّٰكِرِينَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 5,
+          "complexityScore": 64.08,
+          "dimensions": {
+            "reading": 48.0,
+            "tajweed": 71.14,
+            "waqf": 56.37,
+            "morphology": 64.43,
+            "syntax": 47.26
+          },
+          "metrics": {
+            "wordCount": 24,
+            "letterCount": 98,
+            "diacriticCount": 86,
+            "avgWordLength": 4.08,
+            "pauseMarkCount": 2,
+            "ruleCount": 26
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "waqf_jaiz",
+            "waqf_waqf_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_conditional",
+            "nahw_exception"
+          ],
+          "audioDurationMs": 27250,
+          "segments": [
+            [
+              1,
+              0,
+              775
+            ],
+            [
+              2,
+              775,
+              1435
+            ],
+            [
+              3,
+              1435,
+              2495
+            ],
+            [
+              4,
+              2495,
+              3655
+            ],
+            [
+              5,
+              3655,
+              4675
+            ],
+            [
+              6,
+              4675,
+              5485
+            ],
+            [
+              7,
+              5485,
+              6365
+            ],
+            [
+              8,
+              6365,
+              7345
+            ],
+            [
+              9,
+              7345,
+              8355
+            ],
+            [
+              10,
+              8355,
+              10985
+            ],
+            [
+              11,
+              10985,
+              11445
+            ],
+            [
+              12,
+              11445,
+              12555
+            ],
+            [
+              13,
+              12555,
+              13405
+            ],
+            [
+              14,
+              13405,
+              14585
+            ],
+            [
+              15,
+              14585,
+              15705
+            ],
+            [
+              16,
+              15705,
+              16655
+            ],
+            [
+              17,
+              16655,
+              17265
+            ],
+            [
+              18,
+              17265,
+              18435
+            ],
+            [
+              19,
+              18435,
+              19305
+            ],
+            [
+              20,
+              19305,
+              20705
+            ],
+            [
+              21,
+              20705,
+              21915
+            ],
+            [
+              22,
+              21915,
+              22975
+            ],
+            [
+              23,
+              22975,
+              24345
+            ],
+            [
+              24,
+              24345,
+              27170
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "slug": "syntax",
+      "title": "Advanced Syntax (Nahw) & Passages",
+      "arabicTitle": "النحو والآيات الطوال",
+      "description": "Complex legal, theological, and narrative passages with nested conditional, relative, and exception clauses and rich rhetorical architecture.",
+      "colorToken": "teal",
+      "minScore": 80,
+      "maxScore": 100,
+      "verseCount": 86,
+      "uniqueVerseCount": 86,
+      "rankStart": 6263,
+      "rankEnd": 6348,
+      "dataPath": "/data/tiers/tier-6.json",
+      "sampleVerses": [
+        {
+          "rank": 6263,
+          "uniqueRank": 6151,
+          "surah": 47,
+          "surahName": "Muhammad",
+          "surahArabicName": "محمد",
+          "alislamAyah": 16,
+          "standardAyah": 15,
+          "alislamKey": "47:16",
+          "standardKey": "47:15",
+          "alislamUrl": "https://www.alislam.org/quran/app/47:16",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/047015.mp3",
+          "arabicText": "مَّثَلُ ٱلْجَنَّةِ ٱلَّتِى وُعِدَ ٱلْمُتَّقُونَ ۖ فِيهَآ أَنْهَٰرٌۭ مِّن مَّآءٍ غَيْرِ ءَاسِنٍۢ وَأَنْهَٰرٌۭ مِّن لَّبَنٍۢ لَّمْ يَتَغَيَّرْ طَعْمُهُۥ وَأَنْهَٰرٌۭ مِّنْ خَمْرٍۢ لَّذَّةٍۢ لِّلشَّٰرِبِينَ وَأَنْهَٰرٌۭ مِّنْ عَسَلٍۢ مُّصَفًّۭى ۖ وَلَهُمْ فِيهَا مِن كُلِّ ٱلثَّمَرَٰتِ وَمَغْفِرَةٌۭ مِّن رَّبِّهِمْ ۖ كَمَنْ هُوَ خَٰلِدٌۭ فِى ٱلنَّارِ وَسُقُوا۟ مَآءً حَمِيمًۭا فَقَطَّعَ أَمْعَآءَهُمْ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 6,
+          "complexityScore": 80.06,
+          "dimensions": {
+            "reading": 65.17,
+            "tajweed": 94.8,
+            "waqf": 57.62,
+            "morphology": 78.09,
+            "syntax": 56.62
+          },
+          "metrics": {
+            "wordCount": 44,
+            "letterCount": 166,
+            "diacriticCount": 187,
+            "avgWordLength": 3.77,
+            "pauseMarkCount": 3,
+            "ruleCount": 26
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_wasl_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 65310,
+          "segments": [
+            [
+              1,
+              0,
+              675
+            ],
+            [
+              2,
+              675,
+              2635
+            ],
+            [
+              3,
+              2635,
+              3505
+            ],
+            [
+              4,
+              3505,
+              4185
+            ],
+            [
+              5,
+              4185,
+              7945
+            ],
+            [
+              6,
+              8085,
+              8775
+            ],
+            [
+              11,
+              8775,
+              11085
+            ],
+            [
+              12,
+              11085,
+              12075
+            ],
+            [
+              8,
+              12075,
+              13055
+            ],
+            [
+              9,
+              13055,
+              16275
+            ],
+            [
+              10,
+              16275,
+              16925
+            ],
+            [
+              11,
+              16925,
+              17885
+            ],
+            [
+              36,
+              17885,
+              18955
+            ],
+            [
+              12,
+              18955,
+              20145
+            ],
+            [
+              13,
+              20145,
+              21025
+            ],
+            [
+              14,
+              21025,
+              21925
+            ],
+            [
+              15,
+              21925,
+              22525
+            ],
+            [
+              16,
+              22525,
+              23935
+            ],
+            [
+              17,
+              23935,
+              25055
+            ],
+            [
+              18,
+              25055,
+              28345
+            ],
+            [
+              18,
+              28345,
+              29645
+            ],
+            [
+              19,
+              29645,
+              31165
+            ],
+            [
+              20,
+              31165,
+              31825
+            ],
+            [
+              21,
+              31825,
+              32925
+            ],
+            [
+              22,
+              32925,
+              34775
+            ],
+            [
+              23,
+              34775,
+              36275
+            ],
+            [
+              24,
+              36275,
+              37305
+            ],
+            [
+              25,
+              37305,
+              38045
+            ],
+            [
+              26,
+              38045,
+              41135
+            ],
+            [
+              27,
+              41135,
+              41935
+            ],
+            [
+              28,
+              41935,
+              42925
+            ],
+            [
+              29,
+              42925,
+              43825
+            ],
+            [
+              30,
+              43825,
+              44535
+            ],
+            [
+              31,
+              44535,
+              46065
+            ],
+            [
+              32,
+              46065,
+              47505
+            ],
+            [
+              33,
+              47505,
+              48635
+            ],
+            [
+              34,
+              48635,
+              50535
+            ],
+            [
+              35,
+              50565,
+              50995
+            ],
+            [
+              36,
+              50995,
+              51605
+            ],
+            [
+              37,
+              51605,
+              53275
+            ],
+            [
+              38,
+              53275,
+              53525
+            ],
+            [
+              39,
+              53525,
+              55335
+            ],
+            [
+              40,
+              55335,
+              56225
+            ],
+            [
+              41,
+              56225,
+              58545
+            ],
+            [
+              42,
+              58545,
+              59835
+            ],
+            [
+              43,
+              59835,
+              61635
+            ],
+            [
+              44,
+              61635,
+              65210
+            ]
+          ]
+        },
+        {
+          "rank": 6264,
+          "uniqueRank": 6152,
+          "surah": 49,
+          "surahName": "Al-Hujurat",
+          "surahArabicName": "الحجرات",
+          "alislamAyah": 12,
+          "standardAyah": 11,
+          "alislamKey": "49:12",
+          "standardKey": "49:11",
+          "alislamUrl": "https://www.alislam.org/quran/app/49:12",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/049011.mp3",
+          "arabicText": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌۭ مِّن قَوْمٍ عَسَىٰٓ أَن يَكُونُوا۟ خَيْرًۭا مِّنْهُمْ وَلَا نِسَآءٌۭ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيْرًۭا مِّنْهُنَّ ۖ وَلَا تَلْمِزُوٓا۟ أَنفُسَكُمْ وَلَا تَنَابَزُوا۟ بِٱلْأَلْقَٰبِ ۖ بِئْسَ ٱلِٱسْمُ ٱلْفُسُوقُ بَعْدَ ٱلْإِيمَٰنِ ۚ وَمَن لَّمْ يَتُبْ فَأُو۟لَٰٓئِكَ هُمُ ٱلظَّٰلِمُونَ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 6,
+          "complexityScore": 80.16,
+          "dimensions": {
+            "reading": 62.91,
+            "tajweed": 94.61,
+            "waqf": 61.22,
+            "morphology": 71.89,
+            "syntax": 63.33
+          },
+          "metrics": {
+            "wordCount": 39,
+            "letterCount": 156,
+            "diacriticCount": 149,
+            "avgWordLength": 4.0,
+            "pauseMarkCount": 3,
+            "ruleCount": 30
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "waqf_wasl_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_conditional",
+            "nahw_negation",
+            "nahw_vocative"
+          ],
+          "audioDurationMs": 59040,
+          "segments": [
+            [
+              1,
+              0,
+              3185
+            ],
+            [
+              2,
+              3185,
+              4275
+            ],
+            [
+              3,
+              4275,
+              5295
+            ],
+            [
+              4,
+              5295,
+              5915
+            ],
+            [
+              5,
+              5915,
+              6475
+            ],
+            [
+              6,
+              6475,
+              7395
+            ],
+            [
+              7,
+              7395,
+              9395
+            ],
+            [
+              8,
+              9395,
+              10205
+            ],
+            [
+              9,
+              10205,
+              10695
+            ],
+            [
+              10,
+              10695,
+              12475
+            ],
+            [
+              2,
+              12475,
+              13395
+            ],
+            [
+              11,
+              13395,
+              14405
+            ],
+            [
+              12,
+              14405,
+              15125
+            ],
+            [
+              13,
+              15125,
+              16895
+            ],
+            [
+              14,
+              16895,
+              17475
+            ],
+            [
+              15,
+              17475,
+              19965
+            ],
+            [
+              16,
+              19965,
+              21065
+            ],
+            [
+              17,
+              21065,
+              24185
+            ],
+            [
+              18,
+              24185,
+              26525
+            ],
+            [
+              19,
+              26525,
+              26735
+            ],
+            [
+              20,
+              26735,
+              29015
+            ],
+            [
+              21,
+              29015,
+              29735
+            ],
+            [
+              22,
+              29735,
+              32165
+            ],
+            [
+              23,
+              32195,
+              33445
+            ],
+            [
+              24,
+              33445,
+              35915
+            ],
+            [
+              25,
+              35915,
+              37925
+            ],
+            [
+              26,
+              37925,
+              38525
+            ],
+            [
+              27,
+              38525,
+              39885
+            ],
+            [
+              28,
+              39885,
+              43644
+            ],
+            [
+              29,
+              43645,
+              44575
+            ],
+            [
+              30,
+              44575,
+              45175
+            ],
+            [
+              31,
+              45175,
+              46345
+            ],
+            [
+              32,
+              46345,
+              46875
+            ],
+            [
+              33,
+              46875,
+              50515
+            ],
+            [
+              34,
+              50515,
+              50965
+            ],
+            [
+              35,
+              50965,
+              51525
+            ],
+            [
+              36,
+              51525,
+              52165
+            ],
+            [
+              37,
+              52165,
+              55135
+            ],
+            [
+              38,
+              55135,
+              55485
+            ],
+            [
+              39,
+              55485,
+              58850
+            ]
+          ]
+        },
+        {
+          "rank": 6265,
+          "uniqueRank": 6153,
+          "surah": 2,
+          "surahName": "Al-Baqarah",
+          "surahArabicName": "البقرة",
+          "alislamAyah": 229,
+          "standardAyah": 228,
+          "alislamKey": "2:229",
+          "standardKey": "2:228",
+          "alislamUrl": "https://www.alislam.org/quran/app/2:229",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/002228.mp3",
+          "arabicText": "وَٱلْمُطَلَّقَٰتُ يَتَرَبَّصْنَ بِأَنفُسِهِنَّ ثَلَٰثَةَ قُرُوٓءٍۢ ۚ وَلَا يَحِلُّ لَهُنَّ أَن يَكْتُمْنَ مَا خَلَقَ ٱللَّهُ فِىٓ أَرْحَامِهِنَّ إِن كُنَّ يُؤْمِنَّ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ ۚ وَبُعُولَتُهُنَّ أَحَقُّ بِرَدِّهِنَّ فِى ذَٰلِكَ إِنْ أَرَادُوٓا۟ إِصْلَٰحًۭا ۚ وَلَهُنَّ مِثْلُ ٱلَّذِى عَلَيْهِنَّ بِٱلْمَعْرُوفِ ۚ وَلِلرِّجَالِ عَلَيْهِنَّ دَرَجَةٌۭ ۗ وَٱللَّهُ عَزِيزٌ حَكِيمٌ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 6,
+          "complexityScore": 80.22,
+          "dimensions": {
+            "reading": 64.31,
+            "tajweed": 82.34,
+            "waqf": 69.08,
+            "morphology": 75.4,
+            "syntax": 66.84
+          },
+          "metrics": {
+            "wordCount": 40,
+            "letterCount": 175,
+            "diacriticCount": 174,
+            "avgWordLength": 4.38,
+            "pauseMarkCount": 5,
+            "ruleCount": 29
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "waqf_waqf_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_demonstratives",
+            "nahw_conditional",
+            "nahw_negation"
+          ],
+          "audioDurationMs": 50080,
+          "segments": [
+            [
+              1,
+              0,
+              1665
+            ],
+            [
+              2,
+              1665,
+              2985
+            ],
+            [
+              3,
+              2985,
+              5525
+            ],
+            [
+              4,
+              5525,
+              6525
+            ],
+            [
+              5,
+              6525,
+              8745
+            ],
+            [
+              6,
+              8745,
+              9275
+            ],
+            [
+              7,
+              9275,
+              10015
+            ],
+            [
+              8,
+              10015,
+              11245
+            ],
+            [
+              9,
+              11245,
+              11655
+            ],
+            [
+              10,
+              11655,
+              13005
+            ],
+            [
+              11,
+              13005,
+              13395
+            ],
+            [
+              12,
+              13395,
+              13985
+            ],
+            [
+              13,
+              13985,
+              14685
+            ],
+            [
+              14,
+              14685,
+              16045
+            ],
+            [
+              15,
+              16045,
+              18115
+            ],
+            [
+              16,
+              18115,
+              19125
+            ],
+            [
+              17,
+              19125,
+              20285
+            ],
+            [
+              18,
+              20285,
+              21835
+            ],
+            [
+              19,
+              21835,
+              22815
+            ],
+            [
+              20,
+              22815,
+              23765
+            ],
+            [
+              21,
+              23765,
+              24625
+            ],
+            [
+              22,
+              24625,
+              27355
+            ],
+            [
+              23,
+              27355,
+              28155
+            ],
+            [
+              24,
+              28155,
+              29895
+            ],
+            [
+              25,
+              29895,
+              30315
+            ],
+            [
+              26,
+              30315,
+              31035
+            ],
+            [
+              27,
+              31035,
+              31395
+            ],
+            [
+              28,
+              31395,
+              33465
+            ],
+            [
+              29,
+              33465,
+              34815
+            ],
+            [
+              30,
+              34815,
+              36605
+            ],
+            [
+              31,
+              36605,
+              37085
+            ],
+            [
+              32,
+              37085,
+              37845
+            ],
+            [
+              33,
+              37845,
+              39365
+            ],
+            [
+              34,
+              39365,
+              41634
+            ],
+            [
+              35,
+              41634,
+              43275
+            ],
+            [
+              36,
+              43275,
+              44935
+            ],
+            [
+              37,
+              44935,
+              46085
+            ],
+            [
+              38,
+              46085,
+              47005
+            ],
+            [
+              39,
+              47005,
+              47935
+            ],
+            [
+              40,
+              47935,
+              49960
+            ]
+          ]
+        },
+        {
+          "rank": 6266,
+          "uniqueRank": 6154,
+          "surah": 5,
+          "surahName": "Al-Ma'idah",
+          "surahArabicName": "المائدة",
+          "alislamAyah": 13,
+          "standardAyah": 12,
+          "alislamKey": "5:13",
+          "standardKey": "5:12",
+          "alislamUrl": "https://www.alislam.org/quran/app/5:13",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/005012.mp3",
+          "arabicText": "۞ وَلَقَدْ أَخَذَ ٱللَّهُ مِيثَٰقَ بَنِىٓ إِسْرَٰٓءِيلَ وَبَعَثْنَا مِنْهُمُ ٱثْنَىْ عَشَرَ نَقِيبًۭا ۖ وَقَالَ ٱللَّهُ إِنِّى مَعَكُمْ ۖ لَئِنْ أَقَمْتُمُ ٱلصَّلَوٰةَ وَءَاتَيْتُمُ ٱلزَّكَوٰةَ وَءَامَنتُم بِرُسُلِى وَعَزَّرْتُمُوهُمْ وَأَقْرَضْتُمُ ٱللَّهَ قَرْضًا حَسَنًۭا لَّأُكَفِّرَنَّ عَنكُمْ سَيِّـَٔاتِكُمْ وَلَأُدْخِلَنَّكُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ۚ فَمَن كَفَرَ بَعْدَ ذَٰلِكَ مِنكُمْ فَقَدْ ضَلَّ سَوَآءَ ٱلسَّبِيلِ",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 6,
+          "complexityScore": 80.23,
+          "dimensions": {
+            "reading": 67.6,
+            "tajweed": 93.72,
+            "waqf": 67.93,
+            "morphology": 72.66,
+            "syntax": 55.04
+          },
+          "metrics": {
+            "wordCount": 45,
+            "letterCount": 204,
+            "diacriticCount": 193,
+            "avgWordLength": 4.53,
+            "pauseMarkCount": 4,
+            "ruleCount": 28
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "waqf_wasl_awla",
+            "waqf_rub_hizb",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_demonstratives",
+            "nahw_conditional"
+          ],
+          "audioDurationMs": 76380,
+          "segments": [
+            [
+              1,
+              0,
+              905
+            ],
+            [
+              2,
+              905,
+              1565
+            ],
+            [
+              3,
+              1565,
+              2415
+            ],
+            [
+              4,
+              2415,
+              3465
+            ],
+            [
+              5,
+              3465,
+              5265
+            ],
+            [
+              6,
+              5265,
+              8165
+            ],
+            [
+              7,
+              8165,
+              9245
+            ],
+            [
+              8,
+              9245,
+              10145
+            ],
+            [
+              9,
+              10145,
+              10555
+            ],
+            [
+              10,
+              10555,
+              11375
+            ],
+            [
+              11,
+              11375,
+              12495
+            ],
+            [
+              12,
+              12495,
+              13655
+            ],
+            [
+              13,
+              13655,
+              14615
+            ],
+            [
+              14,
+              14615,
+              16245
+            ],
+            [
+              15,
+              16245,
+              17565
+            ],
+            [
+              16,
+              17565,
+              18095
+            ],
+            [
+              17,
+              18095,
+              19165
+            ],
+            [
+              18,
+              19165,
+              20315
+            ],
+            [
+              19,
+              20315,
+              21635
+            ],
+            [
+              20,
+              21635,
+              22825
+            ],
+            [
+              21,
+              22825,
+              25545
+            ],
+            [
+              22,
+              25545,
+              26515
+            ],
+            [
+              23,
+              26515,
+              28765
+            ],
+            [
+              21,
+              28785,
+              31255
+            ],
+            [
+              22,
+              31255,
+              32755
+            ],
+            [
+              23,
+              32755,
+              34885
+            ],
+            [
+              24,
+              34885,
+              36245
+            ],
+            [
+              25,
+              36245,
+              37085
+            ],
+            [
+              26,
+              37085,
+              37865
+            ],
+            [
+              27,
+              37865,
+              38515
+            ],
+            [
+              28,
+              38515,
+              40995
+            ],
+            [
+              29,
+              40995,
+              43145
+            ],
+            [
+              28,
+              43165,
+              45515
+            ],
+            [
+              29,
+              45515,
+              46975
+            ],
+            [
+              30,
+              46975,
+              48705
+            ],
+            [
+              31,
+              48705,
+              51265
+            ],
+            [
+              32,
+              51265,
+              54785
+            ],
+            [
+              31,
+              54785,
+              57415
+            ],
+            [
+              32,
+              57415,
+              59865
+            ],
+            [
+              33,
+              59865,
+              61035
+            ],
+            [
+              34,
+              61035,
+              61965
+            ],
+            [
+              35,
+              61965,
+              62745
+            ],
+            [
+              36,
+              62745,
+              65665
+            ],
+            [
+              37,
+              65685,
+              66815
+            ],
+            [
+              38,
+              66815,
+              67515
+            ],
+            [
+              39,
+              67515,
+              68135
+            ],
+            [
+              40,
+              68135,
+              68955
+            ],
+            [
+              41,
+              68955,
+              70285
+            ],
+            [
+              42,
+              70285,
+              70845
+            ],
+            [
+              43,
+              70845,
+              71505
+            ],
+            [
+              44,
+              71505,
+              73705
+            ],
+            [
+              45,
+              73705,
+              76300
+            ]
+          ]
+        },
+        {
+          "rank": 6267,
+          "uniqueRank": 6155,
+          "surah": 4,
+          "surahName": "An-Nisa",
+          "surahArabicName": "النساء",
+          "alislamAyah": 78,
+          "standardAyah": 77,
+          "alislamKey": "4:78",
+          "standardKey": "4:77",
+          "alislamUrl": "https://www.alislam.org/quran/app/4:78",
+          "audioUrl": "https://everyayah.com/data/Alafasy_128kbps/004077.mp3",
+          "arabicText": "أَلَمْ تَرَ إِلَى ٱلَّذِينَ قِيلَ لَهُمْ كُفُّوٓا۟ أَيْدِيَكُمْ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ فَلَمَّا كُتِبَ عَلَيْهِمُ ٱلْقِتَالُ إِذَا فَرِيقٌۭ مِّنْهُمْ يَخْشَوْنَ ٱلنَّاسَ كَخَشْيَةِ ٱللَّهِ أَوْ أَشَدَّ خَشْيَةًۭ ۚ وَقَالُوا۟ رَبَّنَا لِمَ كَتَبْتَ عَلَيْنَا ٱلْقِتَالَ لَوْلَآ أَخَّرْتَنَآ إِلَىٰٓ أَجَلٍۢ قَرِيبٍۢ ۗ قُلْ مَتَٰعُ ٱلدُّنْيَا قَلِيلٌۭ وَٱلْءَاخِرَةُ خَيْرٌۭ لِّمَنِ ٱتَّقَىٰ وَلَا تُظْلَمُونَ فَتِيلًا",
+          "isBismillah": false,
+          "isRepeatedBismillah": false,
+          "tier": 6,
+          "complexityScore": 80.37,
+          "dimensions": {
+            "reading": 68.66,
+            "tajweed": 85.72,
+            "waqf": 56.37,
+            "morphology": 72.24,
+            "syntax": 69.15
+          },
+          "metrics": {
+            "wordCount": 48,
+            "letterCount": 205,
+            "diacriticCount": 187,
+            "avgWordLength": 4.27,
+            "pauseMarkCount": 2,
+            "ruleCount": 30
+          },
+          "detectedRuleIds": [
+            "harakah_fathah",
+            "harakah_kasrah",
+            "harakah_dammah",
+            "harakah_sukun",
+            "harakah_shaddah",
+            "harakah_tanwin",
+            "harakah_dagger_alif",
+            "harakah_hamzat_wasl",
+            "harakah_maddah",
+            "tajweed_lam_shamsiyyah",
+            "tajweed_lam_qamariyyah",
+            "tajweed_qalqalah",
+            "tajweed_ghunnah",
+            "tajweed_idgham",
+            "tajweed_ikhfa",
+            "tajweed_izhar",
+            "tajweed_madd_tabii",
+            "tajweed_madd_farai",
+            "waqf_jaiz",
+            "waqf_waqf_awla",
+            "sarf_definite_al",
+            "sarf_attached_pronouns",
+            "sarf_sound_plural",
+            "sarf_verb_prefix_imperfect",
+            "sarf_derived_forms",
+            "nahw_prepositions",
+            "nahw_relative_pronouns",
+            "nahw_conditional",
+            "nahw_negation",
+            "nahw_vocative"
+          ],
+          "audioDurationMs": 56430,
+          "segments": [
+            [
+              1,
+              0,
+              605
+            ],
+            [
+              2,
+              605,
+              1055
+            ],
+            [
+              3,
+              1055,
+              1375
+            ],
+            [
+              4,
+              1375,
+              2415
+            ],
+            [
+              5,
+              2415,
+              3135
+            ],
+            [
+              6,
+              3135,
+              3725
+            ],
+            [
+              7,
+              3725,
+              5775
+            ],
+            [
+              8,
+              5775,
+              6995
+            ],
+            [
+              9,
+              6995,
+              7975
+            ],
+            [
+              10,
+              7975,
+              9085
+            ],
+            [
+              11,
+              9085,
+              9885
+            ],
+            [
+              12,
+              9885,
+              10955
+            ],
+            [
+              13,
+              10955,
+              12405
+            ],
+            [
+              14,
+              12405,
+              13035
+            ],
+            [
+              15,
+              13035,
+              14025
+            ],
+            [
+              16,
+              14025,
+              15105
+            ],
+            [
+              17,
+              15105,
+              15715
+            ],
+            [
+              18,
+              15715,
+              16555
+            ],
+            [
+              19,
+              16555,
+              18075
+            ],
+            [
+              20,
+              18075,
+              19145
+            ],
+            [
+              21,
+              19145,
+              22105
+            ],
+            [
+              20,
+              22135,
+              23265
+            ],
+            [
+              21,
+              23265,
+              24605
+            ],
+            [
+              22,
+              24605,
+              25695
+            ],
+            [
+              23,
+              25695,
+              26535
+            ],
+            [
+              24,
+              26535,
+              26965
+            ],
+            [
+              25,
+              26965,
+              27765
+            ],
+            [
+              26,
+              27765,
+              28915
+            ],
+            [
+              27,
+              28935,
+              30075
+            ],
+            [
+              28,
+              30075,
+              31035
+            ],
+            [
+              29,
+              31035,
+              31435
+            ],
+            [
+              30,
+              31435,
+              32325
+            ],
+            [
+              31,
+              32325,
+              33115
+            ],
+            [
+              32,
+              33115,
+              34225
+            ],
+            [
+              33,
+              34225,
+              36665
+            ],
+            [
+              34,
+              36665,
+              39255
+            ],
+            [
+              35,
+              39255,
+              41105
+            ],
+            [
+              36,
+              41105,
+              42615
+            ],
+            [
+              37,
+              42615,
+              43255
+            ],
+            [
+              5,
+              43255,
+              44745
+            ],
+            [
+              38,
+              44765,
+              45665
+            ],
+            [
+              39,
+              45665,
+              46485
+            ],
+            [
+              40,
+              46485,
+              47475
+            ],
+            [
+              41,
+              47475,
+              48365
+            ],
+            [
+              42,
+              48365,
+              50425
+            ],
+            [
+              43,
+              50425,
+              51225
+            ],
+            [
+              44,
+              51225,
+              51935
+            ],
+            [
+              45,
+              51935,
+              52805
+            ],
+            [
+              46,
+              52805,
+              53335
+            ],
+            [
+              47,
+              53335,
+              54565
+            ],
+            [
+              48,
+              54565,
+              56360
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "surahs": [
+    {
+      "number": 1,
+      "name": "Al-Fatihah",
+      "arabicName": "الفاتحة",
+      "englishTitle": "The Opening",
+      "revelationType": "Meccan",
+      "verseCount": 7,
+      "avgComplexity": 20.66,
+      "minComplexity": 12.57,
+      "maxComplexity": 40.19,
+      "easiestRank": 47
+    },
+    {
+      "number": 2,
+      "name": "Al-Baqarah",
+      "arabicName": "البقرة",
+      "englishTitle": "The Cow",
+      "revelationType": "Medinan",
+      "verseCount": 287,
+      "avgComplexity": 55.59,
+      "minComplexity": 25.25,
+      "maxComplexity": 100.0,
+      "easiestRank": 1418
+    },
+    {
+      "number": 3,
+      "name": "Ali 'Imran",
+      "arabicName": "آل عمران",
+      "englishTitle": "Family of Imran",
+      "revelationType": "Medinan",
+      "verseCount": 201,
+      "avgComplexity": 50.7,
+      "minComplexity": 25.17,
+      "maxComplexity": 95.48,
+      "easiestRank": 1406
+    },
+    {
+      "number": 4,
+      "name": "An-Nisa",
+      "arabicName": "النساء",
+      "englishTitle": "The Women",
+      "revelationType": "Medinan",
+      "verseCount": 177,
+      "avgComplexity": 55.53,
+      "minComplexity": 20.46,
+      "maxComplexity": 97.77,
+      "easiestRank": 715
+    },
+    {
+      "number": 5,
+      "name": "Al-Ma'idah",
+      "arabicName": "المائدة",
+      "englishTitle": "The Table Spread",
+      "revelationType": "Medinan",
+      "verseCount": 121,
+      "avgComplexity": 59.22,
+      "minComplexity": 30.45,
+      "maxComplexity": 98.41,
+      "easiestRank": 2088
+    },
+    {
+      "number": 6,
+      "name": "Al-An'am",
+      "arabicName": "الأنعام",
+      "englishTitle": "The Cattle",
+      "revelationType": "Meccan",
+      "verseCount": 166,
+      "avgComplexity": 52.84,
+      "minComplexity": 26.13,
+      "maxComplexity": 84.43,
+      "easiestRank": 1528
+    },
+    {
+      "number": 7,
+      "name": "Al-A'raf",
+      "arabicName": "الأعراف",
+      "englishTitle": "The Heights",
+      "revelationType": "Meccan",
+      "verseCount": 207,
+      "avgComplexity": 48.64,
+      "minComplexity": 13.99,
+      "maxComplexity": 80.89,
+      "easiestRank": 90
+    },
+    {
+      "number": 8,
+      "name": "Al-Anfal",
+      "arabicName": "الأنفال",
+      "englishTitle": "The Spoils of War",
+      "revelationType": "Medinan",
+      "verseCount": 76,
+      "avgComplexity": 50.42,
+      "minComplexity": 28.01,
+      "maxComplexity": 85.91,
+      "easiestRank": 1759
+    },
+    {
+      "number": 9,
+      "name": "At-Tawbah",
+      "arabicName": "التوبة",
+      "englishTitle": "The Repentance",
+      "revelationType": "Medinan",
+      "verseCount": 129,
+      "avgComplexity": 55.04,
+      "minComplexity": 32.25,
+      "maxComplexity": 83.88,
+      "easiestRank": 2307
+    },
+    {
+      "number": 10,
+      "name": "Yunus",
+      "arabicName": "يونس",
+      "englishTitle": "Jonah",
+      "revelationType": "Meccan",
+      "verseCount": 110,
+      "avgComplexity": 50.64,
+      "minComplexity": 18.56,
+      "maxComplexity": 79.02,
+      "easiestRank": 500
+    },
+    {
+      "number": 11,
+      "name": "Hud",
+      "arabicName": "هود",
+      "englishTitle": "Hud",
+      "revelationType": "Meccan",
+      "verseCount": 124,
+      "avgComplexity": 48.86,
+      "minComplexity": 24.22,
+      "maxComplexity": 75.89,
+      "easiestRank": 1218
+    },
+    {
+      "number": 12,
+      "name": "Yusuf",
+      "arabicName": "يوسف",
+      "englishTitle": "Joseph",
+      "revelationType": "Meccan",
+      "verseCount": 112,
+      "avgComplexity": 47.94,
+      "minComplexity": 23.58,
+      "maxComplexity": 78.34,
+      "easiestRank": 1138
+    },
+    {
+      "number": 13,
+      "name": "Ar-Ra'd",
+      "arabicName": "الرعد",
+      "englishTitle": "The Thunder",
+      "revelationType": "Medinan",
+      "verseCount": 44,
+      "avgComplexity": 54.93,
+      "minComplexity": 22.62,
+      "maxComplexity": 83.03,
+      "easiestRank": 993
+    },
+    {
+      "number": 14,
+      "name": "Ibrahim",
+      "arabicName": "إبراهيم",
+      "englishTitle": "Abraham",
+      "revelationType": "Meccan",
+      "verseCount": 53,
+      "avgComplexity": 48.69,
+      "minComplexity": 19.54,
+      "maxComplexity": 83.73,
+      "easiestRank": 602
+    },
+    {
+      "number": 15,
+      "name": "Al-Hijr",
+      "arabicName": "الحجر",
+      "englishTitle": "The Rocky Tract",
+      "revelationType": "Meccan",
+      "verseCount": 100,
+      "avgComplexity": 30.33,
+      "minComplexity": 17.12,
+      "maxComplexity": 52.63,
+      "easiestRank": 374
+    },
+    {
+      "number": 16,
+      "name": "An-Nahl",
+      "arabicName": "النحل",
+      "englishTitle": "The Bee",
+      "revelationType": "Meccan",
+      "verseCount": 129,
+      "avgComplexity": 47.07,
+      "minComplexity": 22.01,
+      "maxComplexity": 70.65,
+      "easiestRank": 916
+    },
+    {
+      "number": 17,
+      "name": "Al-Isra",
+      "arabicName": "الإسراء",
+      "englishTitle": "The Night Journey",
+      "revelationType": "Meccan",
+      "verseCount": 112,
+      "avgComplexity": 44.81,
+      "minComplexity": 21.4,
+      "maxComplexity": 65.55,
+      "easiestRank": 825
+    },
+    {
+      "number": 18,
+      "name": "Al-Kahf",
+      "arabicName": "الكهف",
+      "englishTitle": "The Cave",
+      "revelationType": "Meccan",
+      "verseCount": 111,
+      "avgComplexity": 43.49,
+      "minComplexity": 12.13,
+      "maxComplexity": 76.41,
+      "easiestRank": 33
+    },
+    {
+      "number": 19,
+      "name": "Maryam",
+      "arabicName": "مريم",
+      "englishTitle": "Mary",
+      "revelationType": "Meccan",
+      "verseCount": 99,
+      "avgComplexity": 35.09,
+      "minComplexity": 14.21,
+      "maxComplexity": 70.11,
+      "easiestRank": 98
+    },
+    {
+      "number": 20,
+      "name": "Taha",
+      "arabicName": "طه",
+      "englishTitle": "Ta-Ha",
+      "revelationType": "Meccan",
+      "verseCount": 136,
+      "avgComplexity": 35.09,
+      "minComplexity": 8.38,
+      "maxComplexity": 69.26,
+      "easiestRank": 2
+    },
+    {
+      "number": 21,
+      "name": "Al-Anbya",
+      "arabicName": "الأنبياء",
+      "englishTitle": "The Prophets",
+      "revelationType": "Meccan",
+      "verseCount": 113,
+      "avgComplexity": 39.96,
+      "minComplexity": 25.35,
+      "maxComplexity": 62.89,
+      "easiestRank": 1432
+    },
+    {
+      "number": 22,
+      "name": "Al-Hajj",
+      "arabicName": "الحج",
+      "englishTitle": "The Pilgrimage",
+      "revelationType": "Medinan",
+      "verseCount": 79,
+      "avgComplexity": 47.91,
+      "minComplexity": 15.06,
+      "maxComplexity": 90.76,
+      "easiestRank": 143
+    },
+    {
+      "number": 23,
+      "name": "Al-Mu'minun",
+      "arabicName": "المؤمنون",
+      "englishTitle": "The Believers",
+      "revelationType": "Meccan",
+      "verseCount": 119,
+      "avgComplexity": 34.65,
+      "minComplexity": 19.36,
+      "maxComplexity": 76.51,
+      "easiestRank": 579
+    },
+    {
+      "number": 24,
+      "name": "An-Nur",
+      "arabicName": "النور",
+      "englishTitle": "The Light",
+      "revelationType": "Medinan",
+      "verseCount": 65,
+      "avgComplexity": 54.54,
+      "minComplexity": 29.85,
+      "maxComplexity": 97.4,
+      "easiestRank": 1993
+    },
+    {
+      "number": 25,
+      "name": "Al-Furqan",
+      "arabicName": "الفرقان",
+      "englishTitle": "The Criterion",
+      "revelationType": "Meccan",
+      "verseCount": 78,
+      "avgComplexity": 39.62,
+      "minComplexity": 24.85,
+      "maxComplexity": 59.21,
+      "easiestRank": 1356
+    },
+    {
+      "number": 26,
+      "name": "Ash-Shu'ara",
+      "arabicName": "الشعراء",
+      "englishTitle": "The Poets",
+      "revelationType": "Meccan",
+      "verseCount": 228,
+      "avgComplexity": 27.92,
+      "minComplexity": 13.47,
+      "maxComplexity": 62.64,
+      "easiestRank": 73
+    },
+    {
+      "number": 27,
+      "name": "An-Naml",
+      "arabicName": "النمل",
+      "englishTitle": "The Ant",
+      "revelationType": "Meccan",
+      "verseCount": 94,
+      "avgComplexity": 42.04,
+      "minComplexity": 21.21,
+      "maxComplexity": 75.78,
+      "easiestRank": 804
+    },
+    {
+      "number": 28,
+      "name": "Al-Qasas",
+      "arabicName": "القصص",
+      "englishTitle": "The Stories",
+      "revelationType": "Meccan",
+      "verseCount": 89,
+      "avgComplexity": 49.28,
+      "minComplexity": 20.61,
+      "maxComplexity": 71.97,
+      "easiestRank": 739
+    },
+    {
+      "number": 29,
+      "name": "Al-'Ankabut",
+      "arabicName": "العنكبوت",
+      "englishTitle": "The Spider",
+      "revelationType": "Meccan",
+      "verseCount": 70,
+      "avgComplexity": 47.65,
+      "minComplexity": 25.16,
+      "maxComplexity": 68.56,
+      "easiestRank": 1404
+    },
+    {
+      "number": 30,
+      "name": "Ar-Rum",
+      "arabicName": "الروم",
+      "englishTitle": "The Romans",
+      "revelationType": "Meccan",
+      "verseCount": 61,
+      "avgComplexity": 45.69,
+      "minComplexity": 11.67,
+      "maxComplexity": 72.46,
+      "easiestRank": 23
+    },
+    {
+      "number": 31,
+      "name": "Luqman",
+      "arabicName": "لقمان",
+      "englishTitle": "Luqman",
+      "revelationType": "Meccan",
+      "verseCount": 35,
+      "avgComplexity": 48.54,
+      "minComplexity": 20.61,
+      "maxComplexity": 69.14,
+      "easiestRank": 740
+    },
+    {
+      "number": 32,
+      "name": "As-Sajdah",
+      "arabicName": "السجدة",
+      "englishTitle": "The Prostration",
+      "revelationType": "Meccan",
+      "verseCount": 31,
+      "avgComplexity": 43.92,
+      "minComplexity": 23.44,
+      "maxComplexity": 63.13,
+      "easiestRank": 1122
+    },
+    {
+      "number": 33,
+      "name": "Al-Ahzab",
+      "arabicName": "الأحزاب",
+      "englishTitle": "The Combined Forces",
+      "revelationType": "Medinan",
+      "verseCount": 74,
+      "avgComplexity": 50.62,
+      "minComplexity": 17.68,
+      "maxComplexity": 99.12,
+      "easiestRank": 417
+    },
+    {
+      "number": 34,
+      "name": "Saba",
+      "arabicName": "سبأ",
+      "englishTitle": "Sheba",
+      "revelationType": "Meccan",
+      "verseCount": 55,
+      "avgComplexity": 48.49,
+      "minComplexity": 27.3,
+      "maxComplexity": 73.54,
+      "easiestRank": 1663
+    },
+    {
+      "number": 35,
+      "name": "Fatir",
+      "arabicName": "فاطر",
+      "englishTitle": "Originator",
+      "revelationType": "Meccan",
+      "verseCount": 46,
+      "avgComplexity": 51.4,
+      "minComplexity": 19.54,
+      "maxComplexity": 74.6,
+      "easiestRank": 603
+    },
+    {
+      "number": 36,
+      "name": "Ya-Sin",
+      "arabicName": "يس",
+      "englishTitle": "Ya-Sin",
+      "revelationType": "Meccan",
+      "verseCount": 84,
+      "avgComplexity": 35.42,
+      "minComplexity": 16.8,
+      "maxComplexity": 58.22,
+      "easiestRank": 234
+    },
+    {
+      "number": 37,
+      "name": "As-Saffat",
+      "arabicName": "الصافات",
+      "englishTitle": "Those Who Set the Ranks",
+      "revelationType": "Meccan",
+      "verseCount": 183,
+      "avgComplexity": 25.45,
+      "minComplexity": 12.89,
+      "maxComplexity": 62.58,
+      "easiestRank": 53
+    },
+    {
+      "number": 38,
+      "name": "Sad",
+      "arabicName": "ص",
+      "englishTitle": "The Letter Sad",
+      "revelationType": "Meccan",
+      "verseCount": 89,
+      "avgComplexity": 33.93,
+      "minComplexity": 12.01,
+      "maxComplexity": 70.74,
+      "easiestRank": 30
+    },
+    {
+      "number": 39,
+      "name": "Az-Zumar",
+      "arabicName": "الزمر",
+      "englishTitle": "The Troops",
+      "revelationType": "Meccan",
+      "verseCount": 76,
+      "avgComplexity": 47.64,
+      "minComplexity": 22.61,
+      "maxComplexity": 75.59,
+      "easiestRank": 990
+    },
+    {
+      "number": 40,
+      "name": "Ghafir",
+      "arabicName": "غافر",
+      "englishTitle": "The Forgiver",
+      "revelationType": "Meccan",
+      "verseCount": 86,
+      "avgComplexity": 45.62,
+      "minComplexity": 22.04,
+      "maxComplexity": 76.59,
+      "easiestRank": 920
+    },
+    {
+      "number": 41,
+      "name": "Fussilat",
+      "arabicName": "فصلت",
+      "englishTitle": "Explained in Detail",
+      "revelationType": "Meccan",
+      "verseCount": 55,
+      "avgComplexity": 46.8,
+      "minComplexity": 19.99,
+      "maxComplexity": 72.87,
+      "easiestRank": 654
+    },
+    {
+      "number": 42,
+      "name": "Ash-Shura",
+      "arabicName": "الشورى",
+      "englishTitle": "The Consultation",
+      "revelationType": "Meccan",
+      "verseCount": 54,
+      "avgComplexity": 50.41,
+      "minComplexity": 25.52,
+      "maxComplexity": 78.71,
+      "easiestRank": 1458
+    },
+    {
+      "number": 43,
+      "name": "Az-Zukhruf",
+      "arabicName": "الزخرف",
+      "englishTitle": "The Ornaments of Gold",
+      "revelationType": "Meccan",
+      "verseCount": 90,
+      "avgComplexity": 37.68,
+      "minComplexity": 15.15,
+      "maxComplexity": 58.19,
+      "easiestRank": 150
+    },
+    {
+      "number": 44,
+      "name": "Ad-Dukhan",
+      "arabicName": "الدخان",
+      "englishTitle": "The Smoke",
+      "revelationType": "Meccan",
+      "verseCount": 60,
+      "avgComplexity": 29.86,
+      "minComplexity": 11.68,
+      "maxComplexity": 51.22,
+      "easiestRank": 24
+    },
+    {
+      "number": 45,
+      "name": "Al-Jathiyah",
+      "arabicName": "الجاثية",
+      "englishTitle": "The Crouching",
+      "revelationType": "Meccan",
+      "verseCount": 38,
+      "avgComplexity": 43.77,
+      "minComplexity": 15.24,
+      "maxComplexity": 64.05,
+      "easiestRank": 156
+    },
+    {
+      "number": 46,
+      "name": "Al-Ahqaf",
+      "arabicName": "الأحقاف",
+      "englishTitle": "The Wind-Curved Sandhills",
+      "revelationType": "Meccan",
+      "verseCount": 36,
+      "avgComplexity": 52.13,
+      "minComplexity": 27.12,
+      "maxComplexity": 79.14,
+      "easiestRank": 1640
+    },
+    {
+      "number": 47,
+      "name": "Muhammad",
+      "arabicName": "محمد",
+      "englishTitle": "Muhammad",
+      "revelationType": "Medinan",
+      "verseCount": 39,
+      "avgComplexity": 46.86,
+      "minComplexity": 18.79,
+      "maxComplexity": 80.06,
+      "easiestRank": 520
+    },
+    {
+      "number": 48,
+      "name": "Al-Fath",
+      "arabicName": "الفتح",
+      "englishTitle": "The Victory",
+      "revelationType": "Medinan",
+      "verseCount": 30,
+      "avgComplexity": 51.62,
+      "minComplexity": 23.56,
+      "maxComplexity": 88.8,
+      "easiestRank": 1135
+    },
+    {
+      "number": 49,
+      "name": "Al-Hujurat",
+      "arabicName": "الحجرات",
+      "englishTitle": "The Rooms",
+      "revelationType": "Medinan",
+      "verseCount": 19,
+      "avgComplexity": 55.43,
+      "minComplexity": 33.1,
+      "maxComplexity": 80.16,
+      "easiestRank": 2402
+    },
+    {
+      "number": 50,
+      "name": "Qaf",
+      "arabicName": "ق",
+      "englishTitle": "The Letter Qaf",
+      "revelationType": "Meccan",
+      "verseCount": 46,
+      "avgComplexity": 33.17,
+      "minComplexity": 17.16,
+      "maxComplexity": 51.59,
+      "easiestRank": 378
+    },
+    {
+      "number": 51,
+      "name": "Adh-Dhariyat",
+      "arabicName": "الذاريات",
+      "englishTitle": "The Winnowing Winds",
+      "revelationType": "Meccan",
+      "verseCount": 61,
+      "avgComplexity": 28.38,
+      "minComplexity": 14.43,
+      "maxComplexity": 43.15,
+      "easiestRank": 106
+    },
+    {
+      "number": 52,
+      "name": "At-Tur",
+      "arabicName": "الطور",
+      "englishTitle": "The Mount",
+      "revelationType": "Meccan",
+      "verseCount": 50,
+      "avgComplexity": 29.03,
+      "minComplexity": 11.99,
+      "maxComplexity": 59.68,
+      "easiestRank": 28
+    },
+    {
+      "number": 53,
+      "name": "An-Najm",
+      "arabicName": "النجم",
+      "englishTitle": "The Star",
+      "revelationType": "Meccan",
+      "verseCount": 63,
+      "avgComplexity": 25.59,
+      "minComplexity": 12.55,
+      "maxComplexity": 73.04,
+      "easiestRank": 46
+    },
+    {
+      "number": 54,
+      "name": "Al-Qamar",
+      "arabicName": "القمر",
+      "englishTitle": "The Moon",
+      "revelationType": "Meccan",
+      "verseCount": 56,
+      "avgComplexity": 28.83,
+      "minComplexity": 12.26,
+      "maxComplexity": 45.33,
+      "easiestRank": 35
+    },
+    {
+      "number": 55,
+      "name": "Ar-Rahman",
+      "arabicName": "الرحمن",
+      "englishTitle": "The Beneficent",
+      "revelationType": "Medinan",
+      "verseCount": 79,
+      "avgComplexity": 24.91,
+      "minComplexity": 11.19,
+      "maxComplexity": 55.28,
+      "easiestRank": 17
+    },
+    {
+      "number": 56,
+      "name": "Al-Waqi'ah",
+      "arabicName": "الواقعة",
+      "englishTitle": "The Inevitable",
+      "revelationType": "Meccan",
+      "verseCount": 97,
+      "avgComplexity": 22.15,
+      "minComplexity": 9.33,
+      "maxComplexity": 36.14,
+      "easiestRank": 5
+    },
+    {
+      "number": 57,
+      "name": "Al-Hadid",
+      "arabicName": "الحديد",
+      "englishTitle": "The Iron",
+      "revelationType": "Medinan",
+      "verseCount": 30,
+      "avgComplexity": 54.52,
+      "minComplexity": 31.42,
+      "maxComplexity": 76.9,
+      "easiestRank": 2202
+    },
+    {
+      "number": 58,
+      "name": "Al-Mujadila",
+      "arabicName": "المجادلة",
+      "englishTitle": "The Pleading Woman",
+      "revelationType": "Medinan",
+      "verseCount": 23,
+      "avgComplexity": 58.64,
+      "minComplexity": 36.01,
+      "maxComplexity": 88.35,
+      "easiestRank": 2769
+    },
+    {
+      "number": 59,
+      "name": "Al-Hashr",
+      "arabicName": "الحشر",
+      "englishTitle": "The Exile",
+      "revelationType": "Medinan",
+      "verseCount": 25,
+      "avgComplexity": 53.52,
+      "minComplexity": 34.47,
+      "maxComplexity": 80.79,
+      "easiestRank": 2577
+    },
+    {
+      "number": 60,
+      "name": "Al-Mumtahanah",
+      "arabicName": "الممتحنة",
+      "englishTitle": "She That Is to Be Examined",
+      "revelationType": "Medinan",
+      "verseCount": 14,
+      "avgComplexity": 64.93,
+      "minComplexity": 47.24,
+      "maxComplexity": 94.65,
+      "easiestRank": 4265
+    },
+    {
+      "number": 61,
+      "name": "As-Saf",
+      "arabicName": "الصف",
+      "englishTitle": "The Ranks",
+      "revelationType": "Medinan",
+      "verseCount": 15,
+      "avgComplexity": 47.08,
+      "minComplexity": 29.62,
+      "maxComplexity": 73.6,
+      "easiestRank": 1966
+    },
+    {
+      "number": 62,
+      "name": "Al-Jumu'ah",
+      "arabicName": "الجمعة",
+      "englishTitle": "The Congregation, Friday",
+      "revelationType": "Medinan",
+      "verseCount": 12,
+      "avgComplexity": 49.09,
+      "minComplexity": 33.0,
+      "maxComplexity": 57.59,
+      "easiestRank": 2388
+    },
+    {
+      "number": 63,
+      "name": "Al-Munafiqun",
+      "arabicName": "المنافقون",
+      "englishTitle": "The Hypocrites",
+      "revelationType": "Medinan",
+      "verseCount": 12,
+      "avgComplexity": 52.45,
+      "minComplexity": 34.54,
+      "maxComplexity": 64.81,
+      "easiestRank": 2588
+    },
+    {
+      "number": 64,
+      "name": "At-Taghabun",
+      "arabicName": "التغابن",
+      "englishTitle": "The Mutual Disillusion",
+      "revelationType": "Medinan",
+      "verseCount": 19,
+      "avgComplexity": 47.41,
+      "minComplexity": 20.37,
+      "maxComplexity": 70.97,
+      "easiestRank": 701
+    },
+    {
+      "number": 65,
+      "name": "At-Talaq",
+      "arabicName": "الطلاق",
+      "englishTitle": "The Divorce",
+      "revelationType": "Medinan",
+      "verseCount": 13,
+      "avgComplexity": 58.94,
+      "minComplexity": 20.38,
+      "maxComplexity": 81.44,
+      "easiestRank": 703
+    },
+    {
+      "number": 66,
+      "name": "At-Tahrim",
+      "arabicName": "التحريم",
+      "englishTitle": "The Prohibition",
+      "revelationType": "Medinan",
+      "verseCount": 13,
+      "avgComplexity": 54.59,
+      "minComplexity": 41.06,
+      "maxComplexity": 83.01,
+      "easiestRank": 3463
+    },
+    {
+      "number": 67,
+      "name": "Al-Mulk",
+      "arabicName": "الملك",
+      "englishTitle": "The Sovereignty",
+      "revelationType": "Meccan",
+      "verseCount": 31,
+      "avgComplexity": 39.96,
+      "minComplexity": 26.36,
+      "maxComplexity": 53.58,
+      "easiestRank": 1554
+    },
+    {
+      "number": 68,
+      "name": "Al-Qalam",
+      "arabicName": "القلم",
+      "englishTitle": "The Pen",
+      "revelationType": "Meccan",
+      "verseCount": 53,
+      "avgComplexity": 27.38,
+      "minComplexity": 13.32,
+      "maxComplexity": 48.14,
+      "easiestRank": 67
+    },
+    {
+      "number": 69,
+      "name": "Al-Haqqah",
+      "arabicName": "الحاقة",
+      "englishTitle": "The Reality",
+      "revelationType": "Meccan",
+      "verseCount": 53,
+      "avgComplexity": 24.7,
+      "minComplexity": 11.8,
+      "maxComplexity": 44.42,
+      "easiestRank": 25
+    },
+    {
+      "number": 70,
+      "name": "Al-Ma'arij",
+      "arabicName": "المعارج",
+      "englishTitle": "The Ascending Stairways",
+      "revelationType": "Meccan",
+      "verseCount": 45,
+      "avgComplexity": 25.4,
+      "minComplexity": 14.52,
+      "maxComplexity": 42.78,
+      "easiestRank": 109
+    },
+    {
+      "number": 71,
+      "name": "Nuh",
+      "arabicName": "نوح",
+      "englishTitle": "Noah",
+      "revelationType": "Meccan",
+      "verseCount": 29,
+      "avgComplexity": 30.77,
+      "minComplexity": 14.36,
+      "maxComplexity": 58.46,
+      "easiestRank": 103
+    },
+    {
+      "number": 72,
+      "name": "Al-Jinn",
+      "arabicName": "الجن",
+      "englishTitle": "The Jinn",
+      "revelationType": "Meccan",
+      "verseCount": 29,
+      "avgComplexity": 37.34,
+      "minComplexity": 22.74,
+      "maxComplexity": 51.98,
+      "easiestRank": 1005
+    },
+    {
+      "number": 73,
+      "name": "Al-Muzzammil",
+      "arabicName": "المزمل",
+      "englishTitle": "The Enshrouded One",
+      "revelationType": "Meccan",
+      "verseCount": 21,
+      "avgComplexity": 31.36,
+      "minComplexity": 16.02,
+      "maxComplexity": 98.3,
+      "easiestRank": 190
+    },
+    {
+      "number": 74,
+      "name": "Al-Muddaththir",
+      "arabicName": "المدثر",
+      "englishTitle": "The Cloaked One",
+      "revelationType": "Meccan",
+      "verseCount": 57,
+      "avgComplexity": 21.39,
+      "minComplexity": 10.0,
+      "maxComplexity": 90.34,
+      "easiestRank": 7
+    },
+    {
+      "number": 75,
+      "name": "Al-Qiyamah",
+      "arabicName": "القيامة",
+      "englishTitle": "The Resurrection",
+      "revelationType": "Meccan",
+      "verseCount": 41,
+      "avgComplexity": 21.38,
+      "minComplexity": 11.37,
+      "maxComplexity": 34.45,
+      "easiestRank": 19
+    },
+    {
+      "number": 76,
+      "name": "Al-Insan",
+      "arabicName": "الإنسان",
+      "englishTitle": "The Man",
+      "revelationType": "Medinan",
+      "verseCount": 32,
+      "avgComplexity": 33.09,
+      "minComplexity": 15.61,
+      "maxComplexity": 45.75,
+      "easiestRank": 172
+    },
+    {
+      "number": 77,
+      "name": "Al-Mursalat",
+      "arabicName": "المرسلات",
+      "englishTitle": "The Emissaries",
+      "revelationType": "Meccan",
+      "verseCount": 51,
+      "avgComplexity": 22.49,
+      "minComplexity": 12.35,
+      "maxComplexity": 33.11,
+      "easiestRank": 41
+    },
+    {
+      "number": 78,
+      "name": "An-Naba",
+      "arabicName": "النبأ",
+      "englishTitle": "The Tidings",
+      "revelationType": "Meccan",
+      "verseCount": 41,
+      "avgComplexity": 22.23,
+      "minComplexity": 12.85,
+      "maxComplexity": 47.93,
+      "easiestRank": 52
+    },
+    {
+      "number": 79,
+      "name": "An-Nazi'at",
+      "arabicName": "النازعات",
+      "englishTitle": "Those Who Drag Forth",
+      "revelationType": "Meccan",
+      "verseCount": 47,
+      "avgComplexity": 21.12,
+      "minComplexity": 9.88,
+      "maxComplexity": 35.54,
+      "easiestRank": 6
+    },
+    {
+      "number": 80,
+      "name": "'Abasa",
+      "arabicName": "عبس",
+      "englishTitle": "He Frowned",
+      "revelationType": "Meccan",
+      "verseCount": 43,
+      "avgComplexity": 19.43,
+      "minComplexity": 10.92,
+      "maxComplexity": 28.24,
+      "easiestRank": 10
+    },
+    {
+      "number": 81,
+      "name": "At-Takwir",
+      "arabicName": "التكوير",
+      "englishTitle": "The Overthrowing",
+      "revelationType": "Meccan",
+      "verseCount": 30,
+      "avgComplexity": 20.43,
+      "minComplexity": 14.56,
+      "maxComplexity": 32.5,
+      "easiestRank": 113
+    },
+    {
+      "number": 82,
+      "name": "Al-Infitar",
+      "arabicName": "الإنفطار",
+      "englishTitle": "The Cleaving",
+      "revelationType": "Meccan",
+      "verseCount": 20,
+      "avgComplexity": 22.49,
+      "minComplexity": 13.44,
+      "maxComplexity": 36.78,
+      "easiestRank": 71
+    },
+    {
+      "number": 83,
+      "name": "Al-Mutaffifin",
+      "arabicName": "المطففين",
+      "englishTitle": "The Defrauding",
+      "revelationType": "Meccan",
+      "verseCount": 37,
+      "avgComplexity": 25.41,
+      "minComplexity": 13.12,
+      "maxComplexity": 36.65,
+      "easiestRank": 62
+    },
+    {
+      "number": 84,
+      "name": "Al-Inshiqaq",
+      "arabicName": "الإنشقاق",
+      "englishTitle": "The Sundering",
+      "revelationType": "Meccan",
+      "verseCount": 26,
+      "avgComplexity": 22.44,
+      "minComplexity": 12.95,
+      "maxComplexity": 37.14,
+      "easiestRank": 55
+    },
+    {
+      "number": 85,
+      "name": "Al-Buruj",
+      "arabicName": "البروج",
+      "englishTitle": "The Mansions of the Stars",
+      "revelationType": "Meccan",
+      "verseCount": 23,
+      "avgComplexity": 23.82,
+      "minComplexity": 11.11,
+      "maxComplexity": 54.57,
+      "easiestRank": 14
+    },
+    {
+      "number": 86,
+      "name": "At-Tariq",
+      "arabicName": "الطارق",
+      "englishTitle": "The Nightcomer",
+      "revelationType": "Meccan",
+      "verseCount": 18,
+      "avgComplexity": 20.84,
+      "minComplexity": 9.2,
+      "maxComplexity": 28.26,
+      "easiestRank": 4
+    },
+    {
+      "number": 87,
+      "name": "Al-A'la",
+      "arabicName": "الأعلى",
+      "englishTitle": "The Most High",
+      "revelationType": "Meccan",
+      "verseCount": 20,
+      "avgComplexity": 21.48,
+      "minComplexity": 13.01,
+      "maxComplexity": 38.25,
+      "easiestRank": 59
+    },
+    {
+      "number": 88,
+      "name": "Al-Ghashiyah",
+      "arabicName": "الغاشية",
+      "englishTitle": "The Overwhelming",
+      "revelationType": "Meccan",
+      "verseCount": 27,
+      "avgComplexity": 18.99,
+      "minComplexity": 12.33,
+      "maxComplexity": 26.01,
+      "easiestRank": 40
+    },
+    {
+      "number": 89,
+      "name": "Al-Fajr",
+      "arabicName": "الفجر",
+      "englishTitle": "The Dawn",
+      "revelationType": "Meccan",
+      "verseCount": 31,
+      "avgComplexity": 22.81,
+      "minComplexity": 11.44,
+      "maxComplexity": 46.15,
+      "easiestRank": 20
+    },
+    {
+      "number": 90,
+      "name": "Al-Balad",
+      "arabicName": "البلد",
+      "englishTitle": "The City",
+      "revelationType": "Meccan",
+      "verseCount": 21,
+      "avgComplexity": 20.77,
+      "minComplexity": 5.17,
+      "maxComplexity": 35.3,
+      "easiestRank": 1
+    },
+    {
+      "number": 91,
+      "name": "Ash-Shams",
+      "arabicName": "الشمس",
+      "englishTitle": "The Sun",
+      "revelationType": "Meccan",
+      "verseCount": 16,
+      "avgComplexity": 21.07,
+      "minComplexity": 16.79,
+      "maxComplexity": 30.11,
+      "easiestRank": 232
+    },
+    {
+      "number": 92,
+      "name": "Al-Layl",
+      "arabicName": "الليل",
+      "englishTitle": "The Night",
+      "revelationType": "Meccan",
+      "verseCount": 22,
+      "avgComplexity": 21.62,
+      "minComplexity": 11.83,
+      "maxComplexity": 31.73,
+      "easiestRank": 26
+    },
+    {
+      "number": 93,
+      "name": "Ad-Duha",
+      "arabicName": "الضحى",
+      "englishTitle": "The Morning Hours",
+      "revelationType": "Meccan",
+      "verseCount": 12,
+      "avgComplexity": 19.73,
+      "minComplexity": 12.14,
+      "maxComplexity": 25.75,
+      "easiestRank": 34
+    },
+    {
+      "number": 94,
+      "name": "Ash-Sharh",
+      "arabicName": "الشرح",
+      "englishTitle": "The Relief",
+      "revelationType": "Meccan",
+      "verseCount": 9,
+      "avgComplexity": 18.43,
+      "minComplexity": 12.79,
+      "maxComplexity": 22.89,
+      "easiestRank": 49
+    },
+    {
+      "number": 95,
+      "name": "At-Tin",
+      "arabicName": "التين",
+      "englishTitle": "The Fig",
+      "revelationType": "Meccan",
+      "verseCount": 9,
+      "avgComplexity": 23.34,
+      "minComplexity": 12.39,
+      "maxComplexity": 35.13,
+      "easiestRank": 42
+    },
+    {
+      "number": 96,
+      "name": "Al-'Alaq",
+      "arabicName": "العلق",
+      "englishTitle": "The Clot",
+      "revelationType": "Meccan",
+      "verseCount": 20,
+      "avgComplexity": 22.09,
+      "minComplexity": 14.48,
+      "maxComplexity": 33.9,
+      "easiestRank": 108
+    },
+    {
+      "number": 97,
+      "name": "Al-Qadr",
+      "arabicName": "القدر",
+      "englishTitle": "The Power",
+      "revelationType": "Meccan",
+      "verseCount": 6,
+      "avgComplexity": 27.54,
+      "minComplexity": 21.95,
+      "maxComplexity": 37.25,
+      "easiestRank": 906
+    },
+    {
+      "number": 98,
+      "name": "Al-Bayyinah",
+      "arabicName": "البينة",
+      "englishTitle": "The Clear Proof",
+      "revelationType": "Medinan",
+      "verseCount": 9,
+      "avgComplexity": 39.77,
+      "minComplexity": 17.54,
+      "maxComplexity": 61.05,
+      "easiestRank": 404
+    },
+    {
+      "number": 99,
+      "name": "Az-Zalzalah",
+      "arabicName": "الزلزلة",
+      "englishTitle": "The Earthquake",
+      "revelationType": "Medinan",
+      "verseCount": 9,
+      "avgComplexity": 22.88,
+      "minComplexity": 19.9,
+      "maxComplexity": 28.5,
+      "easiestRank": 641
+    },
+    {
+      "number": 100,
+      "name": "Al-'Adiyat",
+      "arabicName": "العاديات",
+      "englishTitle": "The Courser",
+      "revelationType": "Meccan",
+      "verseCount": 12,
+      "avgComplexity": 21.78,
+      "minComplexity": 17.07,
+      "maxComplexity": 29.62,
+      "easiestRank": 370
+    },
+    {
+      "number": 101,
+      "name": "Al-Qari'ah",
+      "arabicName": "القارعة",
+      "englishTitle": "The Calamity",
+      "revelationType": "Meccan",
+      "verseCount": 12,
+      "avgComplexity": 18.78,
+      "minComplexity": 10.74,
+      "maxComplexity": 25.92,
+      "easiestRank": 9
+    },
+    {
+      "number": 102,
+      "name": "At-Takathur",
+      "arabicName": "التكاثر",
+      "englishTitle": "The Rivalry in World Increase",
+      "revelationType": "Meccan",
+      "verseCount": 9,
+      "avgComplexity": 19.27,
+      "minComplexity": 15.21,
+      "maxComplexity": 25.28,
+      "easiestRank": 152
+    },
+    {
+      "number": 103,
+      "name": "Al-'Asr",
+      "arabicName": "العصر",
+      "englishTitle": "The Declining Day",
+      "revelationType": "Meccan",
+      "verseCount": 4,
+      "avgComplexity": 22.95,
+      "minComplexity": 10.74,
+      "maxComplexity": 37.15,
+      "easiestRank": 8
+    },
+    {
+      "number": 104,
+      "name": "Al-Humazah",
+      "arabicName": "الهمزة",
+      "englishTitle": "The Traducer",
+      "revelationType": "Meccan",
+      "verseCount": 10,
+      "avgComplexity": 21.28,
+      "minComplexity": 13.46,
+      "maxComplexity": 30.94,
+      "easiestRank": 72
+    },
+    {
+      "number": 105,
+      "name": "Al-Fil",
+      "arabicName": "الفيل",
+      "englishTitle": "The Elephant",
+      "revelationType": "Meccan",
+      "verseCount": 6,
+      "avgComplexity": 24.16,
+      "minComplexity": 18.97,
+      "maxComplexity": 26.59,
+      "easiestRank": 534
+    },
+    {
+      "number": 106,
+      "name": "Quraysh",
+      "arabicName": "قريش",
+      "englishTitle": "Quraysh",
+      "revelationType": "Meccan",
+      "verseCount": 5,
+      "avgComplexity": 21.4,
+      "minComplexity": 8.93,
+      "maxComplexity": 37.1,
+      "easiestRank": 3
+    },
+    {
+      "number": 107,
+      "name": "Al-Ma'un",
+      "arabicName": "الماعون",
+      "englishTitle": "The Small Kindnesses",
+      "revelationType": "Meccan",
+      "verseCount": 8,
+      "avgComplexity": 21.65,
+      "minComplexity": 18.67,
+      "maxComplexity": 25.01,
+      "easiestRank": 505
+    },
+    {
+      "number": 108,
+      "name": "Al-Kawthar",
+      "arabicName": "الكوثر",
+      "englishTitle": "The Abundance",
+      "revelationType": "Meccan",
+      "verseCount": 4,
+      "avgComplexity": 22.04,
+      "minComplexity": 15.24,
+      "maxComplexity": 26.31,
+      "easiestRank": 154
+    },
+    {
+      "number": 109,
+      "name": "Al-Kafirun",
+      "arabicName": "الكافرون",
+      "englishTitle": "The Disbelievers",
+      "revelationType": "Meccan",
+      "verseCount": 7,
+      "avgComplexity": 22.66,
+      "minComplexity": 16.87,
+      "maxComplexity": 27.57,
+      "easiestRank": 355
+    },
+    {
+      "number": 110,
+      "name": "An-Nasr",
+      "arabicName": "النصر",
+      "englishTitle": "The Divine Support",
+      "revelationType": "Medinan",
+      "verseCount": 4,
+      "avgComplexity": 27.8,
+      "minComplexity": 23.78,
+      "maxComplexity": 31.45,
+      "easiestRank": 1158
+    },
+    {
+      "number": 111,
+      "name": "Al-Masad",
+      "arabicName": "المسد",
+      "englishTitle": "The Palm Fiber",
+      "revelationType": "Meccan",
+      "verseCount": 6,
+      "avgComplexity": 22.17,
+      "minComplexity": 17.65,
+      "maxComplexity": 25.96,
+      "easiestRank": 413
+    },
+    {
+      "number": 112,
+      "name": "Al-Ikhlas",
+      "arabicName": "الإخلاص",
+      "englishTitle": "The Sincerity",
+      "revelationType": "Meccan",
+      "verseCount": 5,
+      "avgComplexity": 17.01,
+      "minComplexity": 13.69,
+      "maxComplexity": 20.2,
+      "easiestRank": 76
+    },
+    {
+      "number": 113,
+      "name": "Al-Falaq",
+      "arabicName": "الفلق",
+      "englishTitle": "The Daybreak",
+      "revelationType": "Meccan",
+      "verseCount": 6,
+      "avgComplexity": 20.0,
+      "minComplexity": 15.82,
+      "maxComplexity": 26.21,
+      "easiestRank": 181
+    },
+    {
+      "number": 114,
+      "name": "An-Nas",
+      "arabicName": "الناس",
+      "englishTitle": "Mankind",
+      "revelationType": "Meccan",
+      "verseCount": 7,
+      "avgComplexity": 18.55,
+      "minComplexity": 13.44,
+      "maxComplexity": 23.89,
+      "easiestRank": 69
+    }
+  ],
+  "topRuleCounts": {
+    "harakah_fathah": 6328,
+    "tajweed_madd_tabii": 6268,
+    "harakah_kasrah": 6131,
+    "harakah_sukun": 6093,
+    "harakah_dammah": 5867,
+    "harakah_shaddah": 5732,
+    "sarf_attached_pronouns": 4967,
+    "harakah_hamzat_wasl": 4910,
+    "nahw_prepositions": 4637,
+    "sarf_definite_al": 4627,
+    "harakah_dagger_alif": 4479,
+    "sarf_verb_prefix_imperfect": 4155,
+    "harakah_tanwin": 4030,
+    "tajweed_ghunnah": 3849,
+    "sarf_derived_forms": 3742,
+    "tajweed_lam_qamariyyah": 3351,
+    "tajweed_idgham": 3139,
+    "tajweed_ikhfa": 3139,
+    "tajweed_lam_shamsiyyah": 3084,
+    "harakah_maddah": 3051,
+    "tajweed_madd_farai": 3051,
+    "sarf_sound_plural": 2855,
+    "tajweed_qalqalah": 2641,
+    "nahw_conditional": 2132,
+    "tajweed_izhar": 2112,
+    "nahw_inna_sisters": 1784,
+    "nahw_negation": 1681,
+    "waqf_jaiz": 1486,
+    "waqf_wasl_awla": 1294,
+    "nahw_relative_pronouns": 1242,
+    "nahw_demonstratives": 742,
+    "nahw_exception": 606,
+    "waqf_waqf_awla": 517,
+    "tajweed_iqlab": 506,
+    "nahw_vocative": 488,
+    "waqf_rub_hizb": 199,
+    "waqf_mamnu": 64,
+    "tajweed_muqattaat": 30,
+    "waqf_lazim": 22,
+    "waqf_sajdah": 15,
+    "waqf_muanaqah": 6
+  }
+}
