@@ -29,9 +29,10 @@ export function TopNav({ activeTab, activeTier, totalVerses, onSelectTab }: TopN
           <GlassButton
             size="md"
             material="clear"
+            tint={0.82}
             pull={false}
             onClick={() => onSelectTab('home')}
-            className="!px-3.5"
+            className="!px-3.5 !text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
             aria-label="Qawa'id Home"
           >
             <span className="inline-flex items-center gap-2.5">
@@ -48,18 +49,22 @@ export function TopNav({ activeTab, activeTier, totalVerses, onSelectTab }: TopN
 
         {/* Center: Floating WebGL2 Liquid Glass Segmented Navigation (Desktop/Tablet) */}
         <div className="hidden md:block pointer-events-auto">
-          <GlassTabs
-            aria-label="Primary navigation"
-            size="md"
-            value={currentTab}
-            onValueChange={(val) => onSelectTab(val as Exclude<NavTab, 'verse'>)}
-            options={[
-              { value: 'home', label: 'Today', icon: <Sparkles className="h-3.5 w-3.5" /> },
-              { value: 'path', label: 'Courses', icon: <Compass className="h-3.5 w-3.5" /> },
-              { value: 'rules', label: 'Grammar', icon: <BookOpen className="h-3.5 w-3.5" /> },
-              { value: 'progress', label: 'Progress', icon: <Award className="h-3.5 w-3.5" /> },
-            ]}
-          />
+          <div className="rounded-full bg-white/80 p-1 backdrop-blur-xl ring-1 ring-slate-900/[0.08] shadow-[0_8px_28px_-8px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]">
+            <GlassTabs
+              aria-label="Primary navigation"
+              size="md"
+              value={currentTab}
+              onValueChange={(val) => onSelectTab(val as Exclude<NavTab, 'verse'>)}
+              className="!bg-slate-900/[0.05]"
+              highlightClassName="bg-white shadow-[0_1px_4px_rgba(15,23,42,0.14)]"
+              options={[
+                { value: 'home', label: 'Today', icon: <Sparkles className="h-3.5 w-3.5" /> },
+                { value: 'path', label: 'Courses', icon: <Compass className="h-3.5 w-3.5" /> },
+                { value: 'rules', label: 'Grammar', icon: <BookOpen className="h-3.5 w-3.5" /> },
+                { value: 'progress', label: 'Progress', icon: <Award className="h-3.5 w-3.5" /> },
+              ]}
+            />
+          </div>
         </div>
 
         {/* Right: Floating Live Progress / Active Course Capsule */}
@@ -67,9 +72,10 @@ export function TopNav({ activeTab, activeTier, totalVerses, onSelectTab }: TopN
           <GlassButton
             size="md"
             material="clear"
+            tint={0.82}
             pull={false}
             onClick={() => onSelectTab('progress')}
-            className="!px-3.5"
+            className="!px-3.5 !text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
           >
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 tabular-nums">
               <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]" />

@@ -242,12 +242,24 @@ function AppShell() {
 
   return (
     <div
-      className="relative flex h-[100dvh] flex-col overflow-hidden text-slate-900 transition-colors duration-700"
-      style={{
-        backgroundColor: '#f3f5f8',
-        backgroundImage: `radial-gradient(65% 55% at 12% 0%, ${glowTheme.orbPrimary}1b 0%, transparent 62%), radial-gradient(58% 52% at 90% 18%, ${glowTheme.orbSecondary}15 0%, transparent 60%), radial-gradient(55% 48% at 50% 100%, #6366f10f 0%, transparent 62%)`,
-      }}
+      className="relative flex h-[100dvh] flex-col overflow-hidden text-slate-900 bg-[#f3f5f8]"
     >
+      {/* Serene Translucent Illuminated Qur'an Manuscript Backdrop (1503 CE Topkapı Mushaf, PD) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <img
+          src="/images/quran-backdrop.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-[0.17] scale-[1.02] select-none"
+        />
+        {/* Soft atmospheric ivory-pearl veil + tier-reactive radial wash (DOM-snapshottable for WebGL2 LiquidGlass) */}
+        <div
+          className="absolute inset-0 transition-colors duration-700"
+          style={{
+            backgroundImage: `radial-gradient(65% 55% at 12% 0%, ${glowTheme.orbPrimary}1a 0%, transparent 62%), radial-gradient(58% 52% at 90% 18%, ${glowTheme.orbSecondary}14 0%, transparent 60%), linear-gradient(180deg, rgba(244, 246, 249, 0.72) 0%, rgba(244, 246, 249, 0.56) 48%, rgba(244, 246, 249, 0.78) 100%)`,
+          }}
+        />
+      </div>
+
       {/* Full-Viewport Consumer Language Studio Scroll Surface with Floating Liquid Glass Top Chrome */}
       <main
         ref={mainScrollRef}

@@ -479,6 +479,8 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="clear"
+            tint={0.82}
+            className="!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
             icon={<ArrowLeft />}
             iconPosition="start"
             onClick={() => onBackToPath(verse.tier)}
@@ -492,7 +494,12 @@ export function VerseLessonView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <GlassButtonGroup size="md" material="clear">
+          <GlassButtonGroup
+            size="md"
+            material="clear"
+            tint={0.82}
+            className="!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
+          >
             <GlassButtonGroupItem
               disabled={!adjacent.prev}
               onClick={() => adjacent.prev && onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey)}
@@ -515,7 +522,12 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material={isBookmarked ? 'tinted' : 'clear'}
-            className={isBookmarked ? 'bg-amber-500 text-white' : ''}
+            tint={isBookmarked ? undefined : 0.82}
+            className={
+              isBookmarked
+                ? 'bg-amber-500 text-white'
+                : '!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900'
+            }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
             iconPosition="start"
             aria-pressed={isBookmarked}

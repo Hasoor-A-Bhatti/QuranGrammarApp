@@ -172,8 +172,8 @@ export function ProgressView({
               <GlassDialogTrigger
                 size="md"
                 material="clear"
-                tint={0.18}
-                className="text-white"
+                tint={0.14}
+                className="!text-white data-[glass-tone=light]:!text-white data-[glass-tone=dark]:!text-white border-white/30 bg-white/15"
                 icon={<RotateCcw />}
                 iconPosition="start"
               >
