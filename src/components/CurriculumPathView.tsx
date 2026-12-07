@@ -30,6 +30,14 @@ import { triggerHaptic } from '../utils/nativeIos';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+  GlassCard,
+} from './liquid-glass';
+import { Switch } from './liquid-glass/controls/Switch';
 
 interface CurriculumPathViewProps {
   curriculumIndex: CurriculumIndex | null;
@@ -434,10 +442,10 @@ export function CurriculumPathView({
             })}
           </div>
 
-          {/* Expanded Frosted Lesson Grammar Brief */}
+          {/* Expanded Frosted Apple Liquid Glass Lesson Grammar Brief */}
           {activeLesson && (
-            <div className={`surface-card ${tierTheme.cardTint} rounded-[24px] p-5 sm:p-6 space-y-4`}>
-              <div className="space-y-1 pb-3 border-b border-white/[0.08]">
+            <GlassCard className="rounded-[26px] p-5 sm:p-6 space-y-4" tint={0.22} blur={8}>
+              <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span className="inline-flex items-center gap-1.5 text-base font-extrabold text-white">
                     <BookOpen className="h-4 w-4 text-orange-400" />
@@ -447,7 +455,7 @@ export function CurriculumPathView({
                     {activeLesson.arabicTitle}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-medium text-zinc-300 max-w-3xl">
+                <p className="text-xs sm:text-sm font-medium text-zinc-200 max-w-3xl">
                   {activeLesson.objective}
                 </p>
               </div>
@@ -458,7 +466,7 @@ export function CurriculumPathView({
                     <span
                       key={pat}
                       dir="rtl"
-                      className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-white/15"
+                      className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-white/18"
                     >
                       {pat}
                     </span>
@@ -470,7 +478,7 @@ export function CurriculumPathView({
                 {activeLesson.keyGrammarPoints.map((pt, idx) => (
                   <li
                     key={pt}
-                    className="rounded-2xl bg-black/30 border border-white/10 p-3.5 text-xs font-medium leading-relaxed text-zinc-200 flex items-start gap-2.5"
+                    className="rounded-2xl bg-black/30 border border-white/12 p-3.5 text-xs font-medium leading-relaxed text-zinc-100 flex items-start gap-2.5"
                   >
                     <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${tierTheme.badgeSolid}`}>
                       {idx + 1}
@@ -479,7 +487,7 @@ export function CurriculumPathView({
                   </li>
                 ))}
               </ul>
-            </div>
+            </GlassCard>
           )}
         </section>
       )}
@@ -541,28 +549,17 @@ export function CurriculumPathView({
             </select>
           </div>
 
-          <div className="md:col-span-2 flex items-center justify-start md:justify-end">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={hideCompleted}
-              onClick={() => {
+          <div className="md:col-span-2 flex items-center justify-start md:justify-end px-1">
+            <Switch
+              size="sm"
+              color={tierTheme.accentHex}
+              checked={hideCompleted}
+              onChange={(next) => {
                 triggerHaptic('selection');
-                setHideCompleted((v) => !v);
+                setHideCompleted(next);
               }}
-              className={`inline-flex h-12 w-full md:w-auto items-center justify-center gap-2 rounded-2xl border px-4 text-xs font-bold transition cursor-pointer ${
-                hideCompleted
-                  ? 'bg-emerald-500 border-emerald-400 text-white shadow-[0_6px_20px_-4px_rgba(16,185,129,0.6)]'
-                  : 'bg-white/[0.06] border-white/[0.14] text-zinc-300 hover:text-white'
-              }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  hideCompleted ? 'bg-white' : 'bg-zinc-500'
-                }`}
-              />
-              Unstudied
-            </button>
+              label="Unstudied"
+            />
           </div>
         </div>
 
@@ -639,13 +636,14 @@ export function CurriculumPathView({
           </p>
           {hasActiveFilters && (
             <div className="flex justify-center">
-              <button
-                type="button"
+              <GlassButton
+                size="md"
+                material="tinted"
+                className="bg-sky-500 text-white"
                 onClick={clearAllFilters}
-                className="btn-3d btn-3d-blue px-5 py-2.5 text-xs"
               >
                 Clear Filters
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -767,32 +765,36 @@ export function CurriculumPathView({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
+              <GlassButtonGroup
+                size="md"
+                material="clear"
+                tint={0.26}
+                className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+              >
+                <GlassButtonGroupItem
                   disabled={safePage <= 1}
                   onClick={() => {
                     triggerHaptic('selection');
                     setPage((p) => Math.max(1, p - 1));
                   }}
-                  className="btn-3d btn-3d-dark px-4 py-2 text-xs"
+                  aria-label="Previous page"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                  Prev
-                </button>
-                <button
-                  type="button"
+                  <ChevronLeft />
+                  <span>Previous</span>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
                   disabled={safePage >= totalPages}
                   onClick={() => {
                     triggerHaptic('selection');
                     setPage((p) => Math.min(totalPages, p + 1));
                   }}
-                  className="btn-3d btn-3d-green px-4 py-2 text-xs"
+                  aria-label="Next page"
                 >
-                  Next
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
+                  <span>Next</span>
+                  <ChevronRight />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </div>
           )}
         </div>

@@ -43,7 +43,13 @@ import { getColorTheme, getTierTheme } from '../utils/theme';
 import { triggerHaptic } from '../utils/nativeIos';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern } from './GeometricPattern';
-import { GlassTabs } from './liquid-glass';
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+  GlassTabs,
+} from './liquid-glass';
 import { RangeSlider } from './liquid-glass/controls/RangeSlider';
 import { Switch } from './liquid-glass/controls/Switch';
 import { toast } from './liquid-glass/glass-toast';
@@ -469,53 +475,69 @@ export function VerseLessonView({
       {/* Bold 3D Tactile Lesson Action Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="clear"
+            tint={0.26}
+            className="!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            icon={<ArrowLeft />}
+            iconPosition="start"
             onClick={() => {
               triggerHaptic('selection');
               onBackToPath(verse.tier);
             }}
-            className="btn-3d btn-3d-dark px-3.5 py-2 text-xs"
           >
-            <ArrowLeft className="h-4 w-4" />
             Tier {verse.tier}
-          </button>
+          </GlassButton>
 
-          <span className={`rounded-xl px-2.5 py-1.5 text-xs font-black tabular-nums ${tierTheme.badge}`}>
+          <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold tabular-nums ${tierTheme.badge}`}>
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5">
-            <button
-              type="button"
+          <GlassButtonGroup
+            size="md"
+            material="clear"
+            tint={0.26}
+            className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+          >
+            <GlassButtonGroupItem
               disabled={!adjacent.prev}
               onClick={() => {
                 triggerHaptic('selection');
                 if (adjacent.prev) onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey);
               }}
               aria-label="Previous verse"
-              className="btn-3d btn-3d-dark h-10 w-10 !p-0"
+              reveal="Prev"
             >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
+              <ChevronLeft />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem
               disabled={!adjacent.next}
               onClick={() => {
                 triggerHaptic('selection');
                 if (adjacent.next) onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey);
               }}
               aria-label="Next verse"
-              className="btn-3d btn-3d-dark h-10 w-10 !p-0"
+              reveal="Next"
             >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+              <ChevronRight />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material={isBookmarked ? 'tinted' : 'clear'}
+            tint={isBookmarked ? undefined : 0.26}
+            className={
+              isBookmarked
+                ? '!px-3 sm:!px-3.5 bg-orange-500 text-white'
+                : '!px-3 sm:!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white'
+            }
+            icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
+            iconPosition="start"
             aria-pressed={isBookmarked}
             aria-label={isBookmarked ? 'Remove saved verse' : 'Save verse'}
             onClick={() => {
@@ -525,16 +547,20 @@ export function VerseLessonView({
                 description: `${verse.surahName} ${verse.alislamKey}`,
               });
             }}
-            className={`btn-3d h-10 px-3 sm:px-3.5 text-xs ${
-              isBookmarked ? 'btn-3d-orange' : 'btn-3d-dark'
-            }`}
           >
-            <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
             <span className="hidden sm:inline">{isBookmarked ? 'Saved' : 'Save'}</span>
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
+            className={
+              isCompleted
+                ? '!px-3.5 sm:!px-4 bg-emerald-500 text-white'
+                : '!px-3.5 sm:!px-4 bg-sky-500 text-white'
+            }
+            icon={<CheckCircle2 />}
+            iconPosition="start"
             aria-pressed={isCompleted}
             onClick={() => {
               triggerHaptic(!isCompleted ? 'success' : 'light');
@@ -545,13 +571,9 @@ export function VerseLessonView({
                 });
               }
             }}
-            className={`btn-3d h-10 px-4 text-xs ${
-              isCompleted ? 'btn-3d-green' : 'btn-3d-blue'
-            }`}
           >
-            <CheckCircle2 className="h-4 w-4" />
             {isCompleted ? 'Studied' : 'Mark Done'}
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -1156,31 +1178,35 @@ export function VerseLessonView({
         </a>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="clear"
+            tint={0.26}
+            className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            icon={<ArrowLeft />}
+            iconPosition="start"
             disabled={!adjacent.prev}
             onClick={() => {
               triggerHaptic('selection');
               if (adjacent.prev) onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey);
             }}
-            className="btn-3d btn-3d-dark px-4 py-2.5 text-xs"
           >
-            <ArrowLeft className="h-4 w-4" />
             Previous
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
+            className="bg-emerald-500 text-white"
+            icon={<ArrowRight />}
             disabled={!adjacent.next}
             onClick={() => {
               triggerHaptic('medium');
               if (adjacent.next) onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey);
             }}
-            className="btn-3d btn-3d-green px-5 py-2.5 text-xs"
           >
             Next Verse
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          </GlassButton>
         </div>
       </section>
     </div>

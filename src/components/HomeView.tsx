@@ -20,7 +20,7 @@ import { triggerHaptic } from '../utils/nativeIos';
 import { getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { GlassCard } from './liquid-glass';
+import { GlassActionButton, GlassButton, GlassCard } from './liquid-glass';
 
 interface HomeViewProps {
   curriculumIndex: CurriculumIndex | null;
@@ -176,32 +176,37 @@ export function HomeView({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handlePrimaryStart}
-                className="btn-3d btn-3d-white px-6 py-3 text-[13.5px]"
+              <GlassActionButton
+                material="tinted"
+                className="bg-white text-zinc-950"
+                pendingLabel="Opening"
+                successLabel="Ready"
+                resetAfter={900}
+                onAction={handlePrimaryStart}
               >
-                <Play className="h-4 w-4 fill-current text-emerald-600" />
                 {useSnapshot ? 'Continue Lesson' : 'Start Lesson 1'}
-              </button>
+              </GlassActionButton>
 
-              <button
-                type="button"
+              <GlassButton
+                size="lg"
+                material="clear"
+                tint={0.2}
+                className="!text-white data-[glass-tone=light]:!text-white data-[glass-tone=dark]:!text-white border-white/30 bg-white/14"
+                icon={<Compass />}
+                iconPosition="start"
                 onClick={() => {
                   triggerHaptic('selection');
                   onOpenTier(activeTierNum);
                 }}
-                className="btn-3d btn-3d-ghost-light px-5 py-3 text-[13px]"
               >
-                <Compass className="h-4 w-4" />
                 Courses
-              </button>
+              </GlassButton>
             </div>
           </div>
 
           {/* Right: Signature Apple iOS 26 Dark WebGL2 GlassCard refracting the Aurora */}
           <div className="lg:col-span-5">
-            <GlassCard className="rounded-[26px] p-5" tint={0.34} blur={6}>
+            <GlassCard className="rounded-[28px] p-5" tint={0.28} blur={7}>
               <button
                 type="button"
                 onClick={handlePrimaryStart}
@@ -429,62 +434,66 @@ export function HomeView({
           )}
         </div>
 
-        {/* Right: Solar-Ember Neon Glass Grammar Spotlight */}
-        <div className="lg:col-span-5 surface-card card-tint-amber rounded-[26px] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/20 border border-orange-400/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-              <BookOpen className="h-3.5 w-3.5" />
-              Grammar Spotlight
-            </span>
-          </div>
-
-          <h3 className="font-editorial text-xl font-extrabold tracking-tight text-white">
-            {t1FirstLesson?.title || 'First Complete Verses & Harakat'}
-          </h3>
-
-          {t1FirstLesson && t1FirstLesson.keyGrammarPoints.length > 0 && (
-            <ul className="space-y-2.5 pt-1">
-              {t1FirstLesson.keyGrammarPoints.slice(0, 2).map((point, idx) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-zinc-200"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[10px] font-extrabold text-white mt-0.5 shadow-[0_0_12px_rgba(249,115,22,0.6)]">
-                    {idx + 1}
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {t1FirstLesson && t1FirstLesson.patterns.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {t1FirstLesson.patterns.map((pat) => (
-                <span
-                  key={pat}
-                  dir="rtl"
-                  className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-orange-400/25"
-                >
-                  {pat}
-                </span>
-              ))}
+        {/* Right: Apple WebGL2 Liquid Glass Grammar Spotlight */}
+        <div className="lg:col-span-5">
+          <GlassCard className="rounded-[28px] p-5 sm:p-6 space-y-4" tint={0.24} blur={8}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/22 border border-orange-300/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-200">
+                <BookOpen className="h-3.5 w-3.5" />
+                Grammar Spotlight
+              </span>
             </div>
-          )}
 
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic('selection');
-                onOpenRule();
-              }}
-              className="btn-3d btn-3d-orange w-full py-3 text-xs"
-            >
-              <BookOpen className="h-4 w-4" />
-              Grammar Guide
-            </button>
-          </div>
+            <h3 className="font-editorial text-xl font-extrabold tracking-tight text-white">
+              {t1FirstLesson?.title || 'First Complete Verses & Harakat'}
+            </h3>
+
+            {t1FirstLesson && t1FirstLesson.keyGrammarPoints.length > 0 && (
+              <ul className="space-y-2.5 pt-1">
+                {t1FirstLesson.keyGrammarPoints.slice(0, 2).map((point, idx) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-zinc-200"
+                  >
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[10px] font-extrabold text-white mt-0.5 shadow-[0_0_12px_rgba(249,115,22,0.6)]">
+                      {idx + 1}
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {t1FirstLesson && t1FirstLesson.patterns.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {t1FirstLesson.patterns.map((pat) => (
+                  <span
+                    key={pat}
+                    dir="rtl"
+                    className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-white/18"
+                  >
+                    {pat}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="pt-2">
+              <GlassButton
+                size="lg"
+                material="tinted"
+                className="w-full bg-orange-500 text-white"
+                icon={<BookOpen />}
+                iconPosition="start"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  onOpenRule();
+                }}
+              >
+                Grammar Guide
+              </GlassButton>
+            </div>
+          </GlassCard>
         </div>
       </section>
     </div>
