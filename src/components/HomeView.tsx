@@ -106,10 +106,10 @@ export function HomeView({
         <div className="flex items-center gap-2.5">
           <BrandMark className="h-9 w-9" />
           <div className="flex items-baseline gap-2">
-            <span className="text-lg font-bold tracking-tight text-stone-900">
+            <span className="text-lg font-bold tracking-tight text-slate-900">
               Qawa&apos;id
             </span>
-            <span dir="rtl" lang="ar" className="font-arabic text-base text-[#1e4d3b]">
+            <span dir="rtl" lang="ar" className="font-arabic text-base text-emerald-700">
               قَوَاعِد
             </span>
           </div>
@@ -118,7 +118,7 @@ export function HomeView({
           <button
             type="button"
             onClick={onOpenProgress}
-            className="glass-control rounded-full px-3 py-1.5 text-xs font-semibold text-stone-700"
+            className="glass-control rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700"
           >
             {completedVerseKeys.length} read
           </button>
@@ -126,14 +126,14 @@ export function HomeView({
       </div>
 
       {/* Hero */}
-      <section className="glass-card rounded-[28px] p-6 sm:p-9">
+      <section className="glass-card glass-card-emerald rounded-[28px] p-6 sm:p-9">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <h1 className="text-3xl sm:text-[38px] font-bold tracking-tight leading-[1.14] text-stone-900">
+            <h1 className="text-3xl sm:text-[38px] font-bold tracking-tight leading-[1.14] text-slate-900">
               Learn Quranic Arabic, simplest verses first.
             </h1>
 
-            <p className="text-[15px] leading-relaxed text-stone-600 max-w-lg">
+            <p className="text-[15px] leading-relaxed text-slate-600 max-w-lg">
               All 6,348 verses ranked from basic letters and vowels in T1 up to advanced grammar
               and long passages in T6.
             </p>
@@ -142,7 +142,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={handlePrimaryStart}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1e4d3b] px-6 py-3 text-sm font-semibold text-[#faf7f2] shadow-xs hover:bg-[#163a2c] active:scale-[0.98] transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/25 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] transition cursor-pointer"
               >
                 <Play className="h-4 w-4 fill-current" />
                 {lastStudiedVerseKey ? 'Continue' : 'Start Lesson 1'}
@@ -151,9 +151,9 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onOpenRule()}
-                className="glass-control inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-stone-800 cursor-pointer"
+                className="glass-control inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-slate-800 cursor-pointer"
               >
-                <BookOpen className="h-4 w-4 text-[#1e4d3b]" />
+                <BookOpen className="h-4 w-4 text-emerald-600" />
                 Rules Guide
               </button>
             </div>
@@ -166,8 +166,8 @@ export function HomeView({
               onClick={handlePrimaryStart}
               className="group w-full glass-vellum rounded-[24px] p-6 text-left space-y-4 hover:-translate-y-0.5 transition cursor-pointer"
             >
-              <div className="flex items-center justify-between text-xs text-stone-500">
-                <span className="font-semibold text-[#1e4d3b]">
+              <div className="flex items-center justify-between text-xs text-slate-500">
+                <span className="font-semibold text-emerald-700">
                   {lastStudiedVerseKey ? 'Continue' : 'Verse #1'}
                 </span>
                 <span className="tabular-nums font-medium">{activePreviewMeta}</span>
@@ -182,27 +182,27 @@ export function HomeView({
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-stone-900/[0.06]">
-                <p className="text-xs font-medium text-stone-600 line-clamp-1">
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-900/[0.06]">
+                <p className="text-xs font-medium text-slate-600 line-clamp-1">
                   {activePreviewMeaning}
                 </p>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#1e4d3b] group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </button>
           </div>
         </div>
       </section>
 
-      {/* T1–T6 Tiers */}
+      {/* T1–T6 Coloured Liquid Glass Tier Cards */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-bold tracking-tight text-stone-900">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
             Curriculum Tiers
           </h2>
           <button
             type="button"
             onClick={() => onOpenTier(1)}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1e4d3b] hover:underline underline-offset-4 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline underline-offset-4 cursor-pointer shrink-0"
           >
             Browse all <ArrowRight className="h-4 w-4" />
           </button>
@@ -222,23 +222,23 @@ export function HomeView({
                 key={tier.tier}
                 type="button"
                 onClick={() => onOpenTier(tier.tier)}
-                className="group glass-card rounded-[24px] p-5 text-left flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 cursor-pointer"
+                className={`group glass-card ${theme.cardTint} rounded-[24px] p-5 text-left flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 cursor-pointer`}
               >
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${theme.badge}`}>
+                    <span className={`g2-squircle flex h-10 w-10 items-center justify-center rounded-2xl text-xs font-extrabold ${theme.iconBg}`}>
                       T{tier.tier}
                     </span>
-                    <span className="text-xs font-medium text-stone-500 tabular-nums">
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ${theme.badge}`}>
                       {total.toLocaleString()} verses
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-[16px] font-bold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                    <h3 className="text-[16px] font-bold text-slate-900 group-hover:text-slate-950 transition-colors">
                       {tier.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-stone-600 line-clamp-2">
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 line-clamp-2">
                       {tier.description}
                     </p>
                   </div>
@@ -246,11 +246,11 @@ export function HomeView({
 
                 {done > 0 && (
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-stone-500 tabular-nums">
+                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 tabular-nums">
                       <span>{done.toLocaleString()} studied</span>
                       <span>{pct}%</span>
                     </div>
-                    <div className="h-1 w-full overflow-hidden rounded-full bg-stone-900/[0.08]">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
                         style={{ width: `${Math.max(3, pct)}%` }}
@@ -266,30 +266,30 @@ export function HomeView({
 
       {/* First 5 Verses */}
       <section className="glass-card rounded-[26px] p-6 space-y-3">
-        <div className="flex items-baseline justify-between gap-3 pb-2 border-b border-stone-900/[0.06]">
+        <div className="flex items-baseline justify-between gap-3 pb-2 border-b border-slate-900/[0.06]">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-stone-900">
+            <h2 className="text-lg font-bold tracking-tight text-slate-900">
               Start Here
             </h2>
-            <p className="text-xs text-stone-500 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Simplest two-word verses in T1
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenTier(1)}
-            className="text-xs font-semibold text-[#1e4d3b] hover:underline underline-offset-4 cursor-pointer shrink-0"
+            className="text-xs font-semibold text-emerald-700 hover:underline underline-offset-4 cursor-pointer shrink-0"
           >
             View all T1 →
           </button>
         </div>
 
         {quickStartVerses.length === 0 ? (
-          <div className="py-8 text-center text-sm text-stone-500">
+          <div className="py-8 text-center text-sm text-slate-500">
             Loading starter verses...
           </div>
         ) : (
-          <div className="divide-y divide-stone-900/[0.06]">
+          <div className="divide-y divide-slate-900/[0.06]">
             {quickStartVerses.map((verse) => {
               const isDone = completedSet.has(verse.alislamKey);
               return (
@@ -297,26 +297,26 @@ export function HomeView({
                   key={verse.alislamKey}
                   type="button"
                   onClick={() => onOpenVerse(verse.tier, verse.alislamKey)}
-                  className="group flex w-full flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 px-2.5 -mx-2.5 rounded-2xl text-left hover:bg-[#faf7f2]/80 transition cursor-pointer"
+                  className="group flex w-full flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 px-2.5 -mx-2.5 rounded-2xl text-left hover:bg-white/65 transition cursor-pointer"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="text-xs font-bold text-stone-400 tabular-nums w-6 pt-0.5 shrink-0">
+                    <span className="text-xs font-bold text-slate-400 tabular-nums w-6 pt-0.5 shrink-0">
                       #{verse.uniqueRank ?? verse.rank}
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-semibold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                        <span className="truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
                           {verse.surahName}
                         </span>
-                        <span className="text-xs text-stone-500 tabular-nums">
+                        <span className="text-xs text-slate-500 tabular-nums">
                           {verse.alislamKey}
                         </span>
                         {isDone && (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#1e4d3b] shrink-0" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         )}
                       </div>
                       {verse.translationEn && (
-                        <p className="mt-0.5 text-xs text-stone-600 line-clamp-1">
+                        <p className="mt-0.5 text-xs text-slate-600 line-clamp-1">
                           {verse.translationEn}
                         </p>
                       )}

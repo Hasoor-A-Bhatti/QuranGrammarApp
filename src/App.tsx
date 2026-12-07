@@ -232,24 +232,28 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f0e8] pt-safe pb-safe text-stone-600">
-        <Loader2 className="h-5 w-5 animate-spin text-[#1e4d3b]" />
-        <p className="text-sm font-medium text-stone-700">Loading Qawa&apos;id...</p>
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#eef2f7] pt-safe pb-safe text-slate-600">
+        <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+        <p className="text-sm font-semibold text-slate-700">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f4f0e8] text-stone-900">
-      {/* Subtle quiet ambient wash behind translucent cards */}
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900">
+      {/* Luminous Apple Liquid Glass Ambient Mesh Background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-48 -left-32 h-[540px] w-[540px] rounded-full blur-[150px] opacity-[0.22] transition-colors duration-700"
+          className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full blur-[125px] opacity-[0.34] transition-colors duration-700"
           style={{ backgroundColor: glowTheme.orbPrimary }}
         />
         <div
-          className="absolute bottom-0 right-0 h-[480px] w-[480px] rounded-full blur-[160px] opacity-[0.18] transition-colors duration-700"
+          className="absolute top-1/3 -right-28 h-[520px] w-[520px] rounded-full blur-[135px] opacity-[0.26] transition-colors duration-700"
           style={{ backgroundColor: glowTheme.orbSecondary }}
+        />
+        <div
+          className="absolute -bottom-36 left-1/4 h-[500px] w-[500px] rounded-full blur-[140px] opacity-[0.22] transition-colors duration-700"
+          style={{ backgroundColor: '#6366f1' }}
         />
       </div>
 
@@ -269,18 +273,18 @@ function AppShell() {
         >
           {/* Defensive Banner if data JSONs are still being generated or unreachable */}
           {dataWarnings.length > 0 && (
-            <div className="mx-4 sm:mx-6 mt-4 rounded-2xl bg-[#f8f2e4]/95 px-4 py-3 ring-1 ring-[#9c6b1c]/25 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs text-stone-800">
-                <AlertCircle className="h-4 w-4 text-[#9c6b1c] shrink-0 mt-0.5" />
+            <div className="mx-4 sm:mx-6 mt-4 rounded-2xl bg-amber-50/90 px-4 py-3 ring-1 ring-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-xs text-amber-950">
+                <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold">Some curriculum datasets are still preparing:</div>
-                  <div className="text-stone-600">{dataWarnings.join(' • ')}</div>
+                  <div className="text-amber-800">{dataWarnings.join(' • ')}</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => loadCoreData(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#9c6b1c] px-3 py-1.5 text-xs font-semibold text-[#faf7f0] hover:bg-[#7f5614] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 transition cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Retry

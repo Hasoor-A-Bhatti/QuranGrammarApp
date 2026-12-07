@@ -110,11 +110,11 @@ export function RulesLexiconView({
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12">
         <div className="glass-card rounded-[26px] p-10 text-center space-y-2">
-          <BookOpen className="h-7 w-7 mx-auto text-[#1e4d3b]" />
-          <h1 className="font-display text-lg font-semibold text-stone-900">
-            Arabic Rules Lexicon is Preparing
+          <BookOpen className="h-7 w-7 mx-auto text-emerald-600" />
+          <h1 className="text-lg font-bold text-slate-900">
+            Arabic Rules Guide is Preparing
           </h1>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-slate-500">
             The reference catalog will appear automatically once loaded.
           </p>
         </div>
@@ -130,15 +130,15 @@ export function RulesLexiconView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Rules &amp; Alphabet
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-slate-500">
             28 Arabic letters and 51 reading, Tajweed, and grammar rules.
           </p>
         </div>
 
-        <span className="self-start sm:self-auto rounded-full bg-[#1e4d3b]/10 px-3.5 py-1.5 text-xs font-semibold text-[#173d2e] tabular-nums">
+        <span className="self-start sm:self-auto rounded-full bg-emerald-500/12 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-500/25 tabular-nums">
           {masteredRuleSet.size} / {rulesCatalog.rules.length} mastered
         </span>
       </div>
@@ -151,8 +151,8 @@ export function RulesLexiconView({
             onClick={() => setActiveCategory('all')}
             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
               activeCategory === 'all'
-                ? 'bg-stone-900 text-[#faf7f2] shadow-xs'
-                : 'glass-control text-stone-700 hover:text-stone-900'
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'glass-control text-slate-700 hover:text-slate-900'
             }`}
           >
             All Rules ({rulesCatalog.rules.length})
@@ -172,13 +172,13 @@ export function RulesLexiconView({
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 className={`shrink-0 flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-                  active ? theme.pillActive : 'glass-control text-stone-700 hover:text-stone-900'
+                  active ? theme.pillActive : 'glass-control text-slate-700 hover:text-slate-900'
                 }`}
               >
                 <span>{cat.title}</span>
                 <span
                   className={`text-[11px] tabular-nums ${
-                    active ? 'text-[#faf7f2]/80' : 'text-stone-400'
+                    active ? 'text-white/80' : 'text-slate-400'
                   }`}
                 >
                   {count}
@@ -189,20 +189,20 @@ export function RulesLexiconView({
         </div>
 
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search any letter, harakah, Tajweed rule, Waqf sign, or grammar term..."
-            className="w-full rounded-2xl bg-[#faf7f0]/90 py-2.5 pl-10 pr-9 text-sm text-stone-900 placeholder-stone-400 outline-none ring-1 ring-stone-900/[0.09] focus:bg-[#fffdf9] focus:ring-2 focus:ring-[#1e4d3b]/35 transition"
+            className="w-full rounded-2xl bg-white/80 py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-stone-400 hover:bg-stone-900/[0.07] hover:text-stone-900 cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.07] hover:text-slate-900 cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -215,49 +215,49 @@ export function RulesLexiconView({
         <section className="space-y-4">
           <div className="flex items-baseline justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-semibold text-stone-900">
+              <h2 className="text-xl font-bold text-slate-900">
                 Arabic Script &amp; Letter Forms
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-slate-500">
                 Select a letter to inspect its four joining shapes, makhraj, and Quranic example
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#9c6b1c]/12 px-2.5 py-1 text-[#6f4a0e]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800">
                 <Sun className="h-3 w-3" /> Sun (شمسية)
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#2a5078]/10 px-2.5 py-1 text-[#1f3d5c]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2.5 py-1 text-sky-800">
                 <Moon className="h-3 w-3" /> Moon (قمرية)
               </span>
             </div>
           </div>
 
           {selectedLetter && (
-            <div className="glass-card rounded-[26px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="glass-card glass-card-emerald rounded-[26px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <div className="lg:col-span-4 flex items-center gap-4">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#1e4d3b] text-[#faf7f0] shadow-sm">
+                <div className="g2-squircle flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25">
                   <span dir="rtl" lang="ar" className="font-arabic text-5xl leading-none">
                     {selectedLetter.letter}
                   </span>
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-baseline gap-2">
-                    <h3 className="font-display text-2xl font-semibold text-stone-900">
+                    <h3 className="text-2xl font-bold text-slate-900">
                       {selectedLetter.name}
                     </h3>
-                    <span dir="rtl" className="font-arabic text-xl text-stone-600">
+                    <span dir="rtl" className="font-arabic text-xl text-slate-600">
                       {selectedLetter.arabicName}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-stone-900/[0.06] px-2.5 py-0.5 text-xs font-semibold text-stone-700">
+                    <span className="rounded-full bg-slate-900/[0.06] px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                       /{selectedLetter.transliteration}/
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         selectedLetter.sunOrMoon === 'sun'
-                          ? 'bg-[#9c6b1c]/12 text-[#6f4a0e]'
-                          : 'bg-[#2a5078]/10 text-[#1f3d5c]'
+                          ? 'bg-amber-500/15 text-amber-800'
+                          : 'bg-sky-500/12 text-sky-800'
                       }`}
                     >
                       {selectedLetter.sunOrMoon === 'sun' ? (
@@ -267,7 +267,7 @@ export function RulesLexiconView({
                       )}
                       {selectedLetter.sunOrMoon === 'sun' ? 'Sun Letter' : 'Moon Letter'}
                     </span>
-                    <span className="rounded-full bg-[#1e4d3b]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#173d2e]">
+                    <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                       {selectedLetter.connectsNext ? 'Connects Both Sides' : 'Right-Joining Only'}
                     </span>
                   </div>
@@ -289,10 +289,10 @@ export function RulesLexiconView({
                     dir="ltr"
                     className="glass-vellum rounded-2xl p-2.5 text-center"
                   >
-                    <div dir="rtl" lang="ar" className="font-arabic text-2xl leading-[1.8] text-stone-900">
+                    <div dir="rtl" lang="ar" className="font-arabic text-2xl leading-[1.8] text-slate-900">
                       {glyph}
                     </div>
-                    <div className="text-[10px] font-semibold text-stone-500">
+                    <div className="text-[10px] font-semibold text-slate-500">
                       {label}
                     </div>
                   </div>
@@ -302,16 +302,16 @@ export function RulesLexiconView({
               {/* Makhraj & Example */}
               <div className="lg:col-span-4 space-y-2 text-xs">
                 <div className="glass-vellum rounded-2xl p-3.5 space-y-1">
-                  <div className="font-semibold text-stone-900">
-                    Makhraj: <span className="text-[#1e4d3b]">{selectedLetter.makhraj}</span>
+                  <div className="font-semibold text-slate-900">
+                    Makhraj: <span className="text-emerald-700">{selectedLetter.makhraj}</span>
                   </div>
-                  <p className="text-stone-600 leading-relaxed">{selectedLetter.pronunciationTip}</p>
+                  <p className="text-slate-600 leading-relaxed">{selectedLetter.pronunciationTip}</p>
                 </div>
-                <div className="flex items-center justify-between rounded-xl bg-stone-900/[0.04] px-3.5 py-2">
-                  <span className="text-[11px] font-medium text-stone-500">
+                <div className="flex items-center justify-between rounded-xl bg-slate-900/[0.04] px-3.5 py-2">
+                  <span className="text-[11px] font-medium text-slate-500">
                     Quran Example ({selectedLetter.exampleRef})
                   </span>
-                  <span dir="rtl" lang="ar" className="font-arabic text-xl text-stone-900">
+                  <span dir="rtl" lang="ar" className="font-arabic text-xl text-slate-900">
                     {selectedLetter.exampleWord}
                   </span>
                 </div>
@@ -334,18 +334,18 @@ export function RulesLexiconView({
                   dir="ltr"
                   className={`group rounded-2xl p-2.5 text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#1e4d3b] text-[#faf7f0] shadow-sm -translate-y-0.5'
-                      : 'glass-card text-stone-900'
+                      ? 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25 -translate-y-0.5'
+                      : 'glass-card text-slate-900'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[9px] font-semibold">
-                    <span className={isSelected ? 'text-[#faf7f0]/70' : 'text-stone-400'}>
+                    <span className={isSelected ? 'text-white/75' : 'text-slate-400'}>
                       {letter.order}
                     </span>
                     {letter.sunOrMoon === 'sun' ? (
-                      <Sun className={`h-2.5 w-2.5 ${isSelected ? 'text-[#e5c88c]' : 'text-[#9c6b1c]'}`} />
+                      <Sun className={`h-2.5 w-2.5 ${isSelected ? 'text-amber-200' : 'text-amber-500'}`} />
                     ) : (
-                      <Moon className={`h-2.5 w-2.5 ${isSelected ? 'text-[#c3d9ea]' : 'text-[#2a5078]'}`} />
+                      <Moon className={`h-2.5 w-2.5 ${isSelected ? 'text-sky-200' : 'text-sky-500'}`} />
                     )}
                   </div>
                   <div
@@ -357,7 +357,7 @@ export function RulesLexiconView({
                   </div>
                   <div
                     className={`truncate text-[10px] font-semibold ${
-                      isSelected ? 'text-[#faf7f0]/90' : 'text-stone-600'
+                      isSelected ? 'text-white/90' : 'text-slate-600'
                     }`}
                   >
                     {letter.name}
@@ -372,14 +372,14 @@ export function RulesLexiconView({
       {/* Grammar & Reading Rules Section */}
       {showRulesSection && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold tracking-tight text-stone-900">
+          <h2 className="text-lg font-bold tracking-tight text-slate-900">
             {activeCategory === 'all'
               ? `All Rules (${filteredRules.length})`
               : `${sortedCategories.find((c) => c.id === activeCategory)?.title || activeCategory} (${filteredRules.length})`}
           </h2>
 
           {filteredRules.length === 0 ? (
-            <div className="glass-card rounded-[26px] p-10 text-center text-sm text-stone-500">
+            <div className="glass-card rounded-[26px] p-10 text-center text-sm text-slate-500">
               No grammar rules match &ldquo;{searchQuery}&rdquo;.
             </div>
           ) : (
@@ -393,8 +393,8 @@ export function RulesLexiconView({
                   <article
                     key={rule.id}
                     data-rule-id={rule.id}
-                    className={`glass-card rounded-[24px] p-5 flex flex-col gap-3.5 transition-all ${
-                      isExpanded ? 'md:col-span-2 ring-1 ring-[#1e4d3b]/35' : ''
+                    className={`glass-card ${theme.cardTint} rounded-[24px] p-5 flex flex-col gap-3.5 transition-all ${
+                      isExpanded ? 'md:col-span-2 ring-1 ring-emerald-500/35' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -410,7 +410,7 @@ export function RulesLexiconView({
                           {rule.symbol && (
                             <span
                               dir="rtl"
-                              className="rounded-md bg-stone-900/[0.06] px-2 py-0.5 font-arabic text-base text-stone-800"
+                              className="rounded-md bg-slate-900/[0.06] px-2 py-0.5 font-arabic text-base text-slate-800"
                             >
                               {rule.symbol}
                             </span>
@@ -418,15 +418,15 @@ export function RulesLexiconView({
                         </div>
 
                         <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                          <h3 className="text-[16px] font-bold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                          <h3 className="text-[16px] font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                             {rule.title}
                           </h3>
-                          <span dir="rtl" lang="ar" className="font-arabic text-lg text-stone-500">
+                          <span dir="rtl" lang="ar" className="font-arabic text-lg text-slate-500">
                             {rule.arabicTitle}
                           </span>
                         </div>
 
-                        <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-stone-600">
+                        <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-600">
                           {rule.shortSummary}
                         </p>
                       </button>
@@ -438,8 +438,8 @@ export function RulesLexiconView({
                           aria-pressed={isMastered}
                           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                             isMastered
-                              ? 'bg-[#1e4d3b] text-[#faf7f2]'
-                              : 'glass-control text-stone-700'
+                              ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                              : 'glass-control text-slate-700'
                           }`}
                         >
                           <Check className="h-3 w-3" />
@@ -450,7 +450,7 @@ export function RulesLexiconView({
                           type="button"
                           onClick={() => onSelectRuleId(isExpanded ? null : rule.id)}
                           aria-label={isExpanded ? 'Collapse rule details' : 'Expand rule details'}
-                          className="glass-control flex h-8 w-8 items-center justify-center rounded-full text-stone-600 cursor-pointer"
+                          className="glass-control flex h-8 w-8 items-center justify-center rounded-full text-slate-600 cursor-pointer"
                         >
                           {isExpanded ? (
                             <ChevronUp className="h-4 w-4" />
@@ -462,31 +462,31 @@ export function RulesLexiconView({
                     </div>
 
                     {isExpanded && (
-                      <div className="pt-3.5 border-t border-stone-900/[0.08] space-y-4">
+                      <div className="pt-3.5 border-t border-slate-900/[0.08] space-y-4">
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
                           <div className="glass-vellum rounded-2xl p-4 space-y-1.5">
-                            <div className="font-display text-xs font-semibold text-stone-800">
+                            <div className="text-xs font-bold text-slate-800">
                               Explanation
                             </div>
-                            <p className="text-xs sm:text-[13px] leading-relaxed text-stone-600">
+                            <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
                               {rule.explanation}
                             </p>
                           </div>
 
                           <div className="glass-vellum rounded-2xl p-4 space-y-1.5">
-                            <div className="font-display text-xs font-semibold text-[#1e4d3b]">
+                            <div className="text-xs font-bold text-emerald-700">
                               How to Spot It
                             </div>
-                            <p className="text-xs sm:text-[13px] leading-relaxed text-stone-600">
+                            <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
                               {rule.howToSpot}
                             </p>
                           </div>
 
                           <div className="glass-vellum rounded-2xl p-4 space-y-1.5">
-                            <div className="font-display text-xs font-semibold text-[#8c5d14]">
+                            <div className="text-xs font-bold text-amber-700">
                               Pronunciation &amp; Application
                             </div>
-                            <p className="text-xs sm:text-[13px] leading-relaxed text-stone-600">
+                            <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
                               {rule.pronunciationGuide}
                             </p>
                           </div>
@@ -494,7 +494,7 @@ export function RulesLexiconView({
 
                         {rule.examples?.length > 0 && (
                           <div className="space-y-2">
-                            <div className="font-display text-xs font-semibold text-stone-600">
+                            <div className="text-xs font-bold text-slate-600">
                               Quranic Examples
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -503,12 +503,12 @@ export function RulesLexiconView({
                                   key={`${rule.id}-ex-${exIdx}`}
                                   className="glass-vellum rounded-2xl p-4 space-y-1.5"
                                 >
-                                  <div className="flex items-center justify-between text-[11px] font-medium text-stone-500">
+                                  <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
                                     <span>Alislam {ex.alislamKey}</span>
                                     {ex.highlight && (
                                       <span
                                         dir="rtl"
-                                        className="rounded-md bg-[#1e4d3b]/10 px-2 py-0.5 font-arabic text-sm text-[#173d2e]"
+                                        className="rounded-md bg-emerald-500/12 px-2 py-0.5 font-arabic text-sm text-emerald-800"
                                       >
                                         {ex.highlight}
                                       </span>
@@ -517,14 +517,14 @@ export function RulesLexiconView({
                                   <p
                                     dir="rtl"
                                     lang="ar"
-                                    className="font-arabic text-2xl leading-[2.3] text-right text-stone-900"
+                                    className="font-arabic text-2xl leading-[2.3] text-right text-slate-900"
                                   >
                                     {ex.arabic}
                                   </p>
-                                  <div className="text-xs text-stone-600">
+                                  <div className="text-xs text-slate-600">
                                     <span className="italic font-medium">{ex.transliteration}</span>
                                     {ex.meaning && (
-                                      <span className="text-stone-500"> — {ex.meaning}</span>
+                                      <span className="text-slate-500"> — {ex.meaning}</span>
                                     )}
                                   </div>
                                 </div>
@@ -537,7 +537,7 @@ export function RulesLexiconView({
                           <div className="flex flex-wrap items-center gap-1.5">
                             {rule.relatedRuleIds?.length > 0 && (
                               <>
-                                <span className="text-[11px] font-semibold text-stone-500 mr-1">
+                                <span className="text-[11px] font-semibold text-slate-500 mr-1">
                                   Related:
                                 </span>
                                 {rule.relatedRuleIds.map((relId) => {
@@ -547,7 +547,7 @@ export function RulesLexiconView({
                                       key={relId}
                                       type="button"
                                       onClick={() => onSelectRuleId(relId)}
-                                      className="rounded-full bg-stone-900/[0.05] px-2.5 py-1 text-[11px] font-medium text-stone-700 hover:bg-stone-900/[0.11] cursor-pointer"
+                                      className="rounded-full bg-slate-900/[0.05] px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-900/[0.11] cursor-pointer"
                                     >
                                       {relRule?.title || relId}
                                     </button>
@@ -565,7 +565,7 @@ export function RulesLexiconView({
                               ) as TierNumber;
                               onPracticeRuleInPath(rule.id, targetTier);
                             }}
-                            className="inline-flex items-center gap-2 rounded-full bg-[#1e4d3b] px-4 py-2.5 text-xs font-semibold text-[#faf7f0] shadow-xs hover:bg-[#163a2c] cursor-pointer transition"
+                            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-emerald-600/20 hover:from-emerald-700 hover:to-teal-700 cursor-pointer transition"
                           >
                             <Compass className="h-3.5 w-3.5" />
                             Practice Verses with This Rule

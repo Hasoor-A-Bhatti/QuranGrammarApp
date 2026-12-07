@@ -5,7 +5,7 @@
 export function BrandMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-[#1e4d3b] text-[#f4ede0] shadow-xs ring-1 ring-[#163a2c]/25 ${className}`}
+      className={`g2-squircle inline-flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25 ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -14,7 +14,6 @@ export function BrandMark({ className = 'h-9 w-9' }: { className?: string }) {
         className="h-[64%] w-[64%]"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Outer interlocked Rub el Hizb squares */}
         <rect
           x="7"
           y="7"
@@ -22,7 +21,7 @@ export function BrandMark({ className = 'h-9 w-9' }: { className?: string }) {
           height="18"
           rx="1.5"
           stroke="currentColor"
-          strokeWidth="1.65"
+          strokeWidth="1.7"
         />
         <rect
           x="7"
@@ -31,11 +30,10 @@ export function BrandMark({ className = 'h-9 w-9' }: { className?: string }) {
           height="18"
           rx="1.5"
           transform="rotate(45 16 16)"
-          stroke="#d8b572"
+          stroke="rgba(255,255,255,0.85)"
           strokeWidth="1.55"
         />
-        {/* Inner calligraphic dot */}
-        <circle cx="16" cy="16" r="2.2" fill="#e5c88c" />
+        <circle cx="16" cy="16" r="2.2" fill="white" />
       </svg>
     </span>
   );

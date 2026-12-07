@@ -74,10 +74,10 @@ export function Sidebar({
         >
           <BrandMark className="h-9 w-9" />
           <div className="min-w-0 flex-1 flex items-baseline gap-2">
-            <span className="text-[17px] font-bold tracking-tight text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+            <span className="text-[17px] font-bold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
               Qawa&apos;id
             </span>
-            <span dir="rtl" lang="ar" className="font-arabic text-base text-[#1e4d3b]/80">
+            <span dir="rtl" lang="ar" className="font-arabic text-base text-emerald-700/85">
               قَوَاعِد
             </span>
           </div>
@@ -95,11 +95,11 @@ export function Sidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#faf7f2] text-stone-900 font-semibold shadow-xs ring-1 ring-stone-900/[0.07]'
-                    : 'text-stone-600 hover:bg-[#faf7f2]/60 hover:text-stone-900'
+                    ? 'bg-white/90 text-slate-900 font-semibold shadow-sm ring-1 ring-slate-900/[0.06]'
+                    : 'text-slate-600 hover:bg-white/55 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`h-[17px] w-[17px] ${active ? 'text-[#1e4d3b]' : 'text-stone-400'}`} />
+                <Icon className={`h-[17px] w-[17px] ${active ? 'text-emerald-600' : 'text-slate-400'}`} />
                 <span>{label}</span>
               </button>
             );
@@ -109,12 +109,12 @@ export function Sidebar({
 
       {/* T1–T6 Tiers */}
       <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-[26px]">
-        <div className="flex items-center justify-between px-4 pt-4 pb-2.5 border-b border-stone-900/[0.06]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+        <div className="flex items-center justify-between px-4 pt-4 pb-2.5 border-b border-slate-900/[0.06]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Tiers
           </span>
           {completedVerseKeys.length > 0 && (
-            <span className="text-[11px] font-semibold text-[#1e4d3b] tabular-nums">
+            <span className="text-[11px] font-semibold text-emerald-700 tabular-nums">
               {completedVerseKeys.length} read
             </span>
           )}
@@ -138,21 +138,21 @@ export function Sidebar({
                 onClick={() => onSelectTier(t.tier)}
                 className={`group flex w-full flex-col gap-1.5 rounded-2xl px-3 py-2.5 text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#faf7f2] shadow-xs ring-1 ring-stone-900/[0.08]'
-                    : 'hover:bg-[#faf7f2]/60'
+                    ? `bg-white/90 shadow-sm ring-1 ${theme.ring}`
+                    : 'hover:bg-white/55'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${theme.badge}`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${theme.iconBg}`}
                   >
                     T{t.tier}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-semibold text-stone-900">
+                    <div className="truncate text-[13px] font-semibold text-slate-900">
                       {t.title}
                     </div>
-                    <div className="text-[11px] text-stone-500 tabular-nums">
+                    <div className="text-[11px] text-slate-500 tabular-nums">
                       {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
                     </div>
                   </div>
@@ -160,13 +160,13 @@ export function Sidebar({
 
                 {done > 0 && (
                   <div className="flex items-center gap-2 pl-9">
-                    <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-900/[0.08]">
+                    <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-slate-900/[0.08]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
                         style={{ width: `${Math.max(3, pct)}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-medium text-stone-500 tabular-nums">
+                    <span className="text-[10px] font-medium text-slate-500 tabular-nums">
                       {pct}%
                     </span>
                   </div>

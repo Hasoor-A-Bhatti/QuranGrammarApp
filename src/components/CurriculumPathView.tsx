@@ -208,10 +208,10 @@ export function CurriculumPathView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Reading Path
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-slate-500">
             Easiest verses in T1 to most complex passages in T6.
           </p>
         </div>
@@ -223,8 +223,8 @@ export function CurriculumPathView({
             onClick={() => setShowRepeatedBismillah(false)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               !showRepeatedBismillah
-                ? 'bg-stone-900 text-[#faf7f2] shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Unique (6,236)
@@ -234,8 +234,8 @@ export function CurriculumPathView({
             onClick={() => setShowRepeatedBismillah(true)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
               showRepeatedBismillah
-                ? 'bg-stone-900 text-[#faf7f2] shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             All (6,348)
@@ -272,12 +272,12 @@ export function CurriculumPathView({
               className={`shrink-0 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                 active
                   ? theme.pillActive
-                  : 'glass-control text-stone-700 hover:text-stone-900'
+                  : 'glass-control text-slate-700 hover:text-slate-900'
               }`}
             >
               <span
                 className={`flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold ${
-                  active ? 'bg-white/20 text-[#faf7f2]' : theme.badge
+                  active ? 'bg-white/20 text-white' : theme.badge
                 }`}
               >
                 T{t.tier}
@@ -286,7 +286,7 @@ export function CurriculumPathView({
                 <div className="text-xs font-semibold leading-tight">{t.title}</div>
                 <div
                   className={`text-[11px] tabular-nums ${
-                    active ? 'text-[#faf7f2]/80' : 'text-stone-500'
+                    active ? 'text-white/80' : 'text-slate-500'
                   }`}
                 >
                   {count > 0 ? `${count.toLocaleString()} verses` : `${t.minScore}–${t.maxScore}`}
@@ -298,21 +298,21 @@ export function CurriculumPathView({
       </div>
 
       {/* Active Tier Banner + Filters Toolbar */}
-      <div className="glass-card rounded-[26px] p-5 space-y-4">
+      <div className={`glass-card ${tierTheme.cardTint} rounded-[26px] p-5 space-y-4`}>
         {activeTierSummary && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-900/[0.06]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.06]">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tierTheme.badge}`}>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tierTheme.badgeSolid}`}>
                   T{activeTierSummary.tier}
                 </span>
-                <span className="text-sm font-bold text-stone-900">
+                <span className="text-sm font-bold text-slate-900">
                   {activeTierSummary.title}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-stone-600">{activeTierSummary.description}</p>
+              <p className="text-xs sm:text-sm text-slate-600">{activeTierSummary.description}</p>
             </div>
-            <div className="text-xs font-semibold text-stone-500 shrink-0 tabular-nums">
+            <div className="text-xs font-semibold text-slate-500 shrink-0 tabular-nums">
               {filteredVerses.length.toLocaleString()} verses
             </div>
           </div>
@@ -322,20 +322,20 @@ export function CurriculumPathView({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           {/* Search Input */}
           <div className="md:col-span-5 relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Arabic, English, Surah, key (20:31)..."
-              className="w-full rounded-2xl bg-[#faf7f0]/90 py-2.5 pl-10 pr-9 text-sm text-stone-900 placeholder-stone-400 outline-none ring-1 ring-stone-900/[0.09] focus:bg-[#fffdf9] focus:ring-2 focus:ring-[#1e4d3b]/35 transition"
+              className="w-full rounded-2xl bg-white/80 py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-stone-400 hover:bg-stone-900/[0.07] hover:text-stone-900 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.07] hover:text-slate-900 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -344,12 +344,12 @@ export function CurriculumPathView({
 
           {/* Rule Filter */}
           <div className="md:col-span-3 relative">
-            <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
+            <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <select
               value={ruleFilter}
               onChange={(e) => handleRuleChange(e.target.value)}
               aria-label="Filter by grammar rule"
-              className="w-full appearance-none rounded-2xl bg-[#faf7f0]/90 py-2.5 pl-9 pr-4 text-xs sm:text-sm font-medium text-stone-800 outline-none ring-1 ring-stone-900/[0.09] focus:bg-[#fffdf9] focus:ring-2 focus:ring-[#1e4d3b]/35 transition cursor-pointer"
+              className="w-full appearance-none rounded-2xl bg-white/80 py-2.5 pl-9 pr-4 text-xs sm:text-sm font-medium text-slate-800 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition cursor-pointer"
             >
               <option value="">All Detected Rules</option>
               {availableRulesInTier.map((r) => (
@@ -366,7 +366,7 @@ export function CurriculumPathView({
               value={surahFilter}
               onChange={(e) => handleSurahChange(e.target.value)}
               aria-label="Filter by Surah"
-              className="w-full appearance-none rounded-2xl bg-[#faf7f0]/90 py-2.5 px-3.5 text-xs sm:text-sm font-medium text-stone-800 outline-none ring-1 ring-stone-900/[0.09] focus:bg-[#fffdf9] focus:ring-2 focus:ring-[#1e4d3b]/35 transition cursor-pointer"
+              className="w-full appearance-none rounded-2xl bg-white/80 py-2.5 px-3.5 text-xs sm:text-sm font-medium text-slate-800 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition cursor-pointer"
             >
               <option value="">All Surahs</option>
               {(curriculumIndex?.surahs ?? []).map((s) => (
@@ -384,8 +384,8 @@ export function CurriculumPathView({
               onClick={() => setHideCompleted((v) => !v)}
               className={`w-full rounded-2xl px-3 py-2.5 text-xs font-semibold transition cursor-pointer ${
                 hideCompleted
-                  ? 'bg-[#1e4d3b] text-[#faf7f0] shadow-xs'
-                  : 'bg-[#faf7f0]/85 text-stone-700 ring-1 ring-stone-900/[0.09] hover:bg-[#fffdf9]'
+                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                  : 'bg-white/80 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white'
               }`}
             >
               {hideCompleted ? 'Unstudied Only ✓' : 'Hide Studied'}
@@ -397,26 +397,26 @@ export function CurriculumPathView({
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {ruleFilter && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e4d3b]/10 px-3 py-1 text-xs font-semibold text-[#173d2e]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-800">
                 Rule: {ruleMap.get(ruleFilter)?.title || formatRuleIdFallback(ruleFilter)}
                 <button
                   type="button"
                   onClick={() => handleRuleChange('')}
                   aria-label="Remove rule filter"
-                  className="hover:text-stone-950 cursor-pointer"
+                  className="hover:text-emerald-950 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               </span>
             )}
             {surahFilter && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a5078]/10 px-3 py-1 text-xs font-semibold text-[#1f3d5c]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-800">
                 Surah {surahFilter}
                 <button
                   type="button"
                   onClick={() => handleSurahChange('')}
                   aria-label="Remove surah filter"
-                  className="hover:text-stone-950 cursor-pointer"
+                  className="hover:text-sky-950 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -425,7 +425,7 @@ export function CurriculumPathView({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-semibold text-stone-500 hover:text-stone-900 underline underline-offset-4 cursor-pointer"
+              className="text-xs font-semibold text-slate-500 hover:text-slate-900 underline underline-offset-4 cursor-pointer"
             >
               Reset filters
             </button>
@@ -435,30 +435,30 @@ export function CurriculumPathView({
 
       {/* Verse List */}
       {loadingTier ? (
-        <div className="glass-card rounded-[26px] p-12 flex flex-col items-center justify-center gap-3 text-stone-500">
-          <Loader2 className="h-5 w-5 animate-spin text-[#1e4d3b]" />
+        <div className="glass-card rounded-[26px] p-12 flex flex-col items-center justify-center gap-3 text-slate-500">
+          <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
           <p className="text-sm font-medium">Loading T{selectedTier} verses...</p>
         </div>
       ) : tierError ? (
         <div className="glass-card rounded-[26px] p-8 text-center space-y-3">
-          <p className="text-base font-bold text-stone-800">
+          <p className="text-base font-bold text-slate-800">
             Could not load T{selectedTier}
           </p>
-          <p className="text-xs text-stone-500">{tierError}</p>
+          <p className="text-xs text-slate-500">{tierError}</p>
         </div>
       ) : pageVerses.length === 0 ? (
         <div className="glass-card rounded-[26px] p-10 text-center space-y-3">
-          <p className="text-base font-bold text-stone-900">
+          <p className="text-base font-bold text-slate-900">
             No matching verses in T{selectedTier}
           </p>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-slate-500">
             Try switching tiers or clearing your filters.
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={clearAllFilters}
-              className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-xs font-semibold text-[#faf7f2] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
             >
               Clear Filters
             </button>
@@ -486,40 +486,40 @@ export function CurriculumPathView({
                 role="button"
                 tabIndex={0}
                 className={`verse-row-cv group glass-card rounded-[24px] p-5 transition-all hover:-translate-y-0.5 cursor-pointer ${
-                  isCompleted ? 'ring-1 ring-[#1e4d3b]/30' : ''
+                  isCompleted ? 'ring-1 ring-emerald-500/35' : ''
                 }`}
               >
                 {/* Clean metadata row */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-900/[0.06]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-900/[0.06]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-lg bg-stone-900 text-[#faf7f2] px-2 py-0.5 text-xs font-bold tabular-nums">
+                    <span className="inline-flex items-center rounded-lg bg-slate-900 text-white px-2 py-0.5 text-xs font-bold tabular-nums">
                       #{displayRank}
                     </span>
-                    <span className="text-sm font-semibold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                    <span className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
                       {verse.surahName}
                     </span>
-                    <span className="text-xs font-medium text-stone-500 tabular-nums">
+                    <span className="text-xs font-medium text-slate-500 tabular-nums">
                       {verse.alislamKey}
                     </span>
                     {verse.isBismillah && (
-                      <span className="rounded-full bg-[#215c63]/10 px-2 py-0.5 text-[10px] font-semibold text-[#17444a]">
+                      <span className="rounded-full bg-teal-500/12 px-2 py-0.5 text-[10px] font-semibold text-teal-800">
                         Bismillah
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-medium text-stone-500 tabular-nums">
+                    <span className="text-xs font-medium text-slate-500 tabular-nums">
                       {verse.metrics.wordCount} {verse.metrics.wordCount === 1 ? 'word' : 'words'}
                     </span>
                     <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${tierTheme.badge}`}>
                       {verse.complexityScore.toFixed(1)}
                     </span>
                     {isBookmarked && (
-                      <Bookmark className="h-4 w-4 fill-[#9c6b1c] text-[#9c6b1c]" />
+                      <Bookmark className="h-4 w-4 fill-amber-500 text-amber-500" />
                     )}
                     {isCompleted && (
-                      <CheckCircle2 className="h-4 w-4 text-[#1e4d3b]" />
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     )}
                   </div>
                 </div>
@@ -533,7 +533,7 @@ export function CurriculumPathView({
                     align="right"
                   />
                   {verse.translationEn && (
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
                       {verse.translationEn}
                     </p>
                   )}
@@ -560,7 +560,7 @@ export function CurriculumPathView({
                       );
                     })}
                     {verse.detectedRuleIds.length > 4 && (
-                      <span className="text-[11px] font-medium text-stone-400 px-1">
+                      <span className="text-[11px] font-medium text-slate-400 px-1">
                         +{verse.detectedRuleIds.length - 4} more
                       </span>
                     )}
@@ -577,17 +577,17 @@ export function CurriculumPathView({
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-stone-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
               </button>
 
-              <div className="flex items-center gap-2 text-xs font-medium text-stone-600 tabular-nums">
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-600 tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-stone-400">·</span>
+                <span className="text-slate-400">·</span>
                 <span>
                   Verses {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}
@@ -599,7 +599,7 @@ export function CurriculumPathView({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-stone-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

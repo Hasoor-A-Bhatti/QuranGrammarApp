@@ -91,30 +91,33 @@ export function buildAppleG2Path(
   ].join(' ');
 }
 
+const TINT_STROKE_MAP: Record<string, string> = {
+  'glass-card-emerald': 'rgba(16,185,129,0.28)',
+  'glass-card-sky': 'rgba(14,165,233,0.28)',
+  'glass-card-amber': 'rgba(245,158,11,0.30)',
+  'glass-card-violet': 'rgba(139,92,246,0.28)',
+  'glass-card-rose': 'rgba(244,63,94,0.28)',
+  'glass-card-teal': 'rgba(20,184,166,0.28)',
+};
+
 function buildG2BorderSvgDataUri(
   w: number,
   h: number,
   radius: number,
-  isVellum: boolean
+  outerStroke: string
 ): string {
   const outerPath = buildAppleG2Path(w, h, radius, 0.5);
   const innerPath = buildAppleG2Path(w, h, radius, 1.5);
-  const strokeOuter = isVellum
-    ? 'rgba(41,33,22,0.10)'
-    : 'rgba(41,33,22,0.08)';
-  const strokeTop = isVellum
-    ? 'rgba(255,255,255,0.92)'
-    : 'rgba(255,253,248,0.92)';
 
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(w)}" height="${fmt(h)}" viewBox="0 0 ${fmt(w)} ${fmt(h)}" fill="none">` +
     `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
-    `<stop offset="0%" stop-color="${strokeTop}"/>` +
-    `<stop offset="35%" stop-color="rgba(255,255,255,0.28)"/>` +
-    `<stop offset="100%" stop-color="rgba(41,33,22,0.04)"/>` +
+    `<stop offset="0%" stop-color="rgba(255,255,255,0.98)"/>` +
+    `<stop offset="40%" stop-color="rgba(255,255,255,0.38)"/>` +
+    `<stop offset="100%" stop-color="rgba(15,23,42,0.04)"/>` +
     `</linearGradient></defs>` +
     `<path d="${innerPath}" stroke="url(#g)" stroke-width="1"/>` +
-    `<path d="${outerPath}" stroke="${strokeOuter}" stroke-width="1"/>` +
+    `<path d="${outerPath}" stroke="${outerStroke}" stroke-width="1"/>` +
     `</svg>`;
 
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
@@ -165,8 +168,14 @@ function applyG2ToElement(el: HTMLElement): void {
     el.classList.contains('glass-panel');
 
   if (isGlassSurface) {
-    const isVellum = el.classList.contains('glass-vellum');
-    const borderUri = buildG2BorderSvgDataUri(w, h, rawRadius, isVellum);
+    let outerStroke = 'rgba(15,23,42,0.08)';
+    for (const [cls, stroke] of Object.entries(TINT_STROKE_MAP)) {
+      if (el.classList.contains(cls)) {
+        outerStroke = stroke;
+        break;
+      }
+    }
+    const borderUri = buildG2BorderSvgDataUri(w, h, rawRadius, outerStroke);
     el.style.setProperty('--g2-border-svg', borderUri);
     el.setAttribute('data-g2-clipped', 'true');
   }

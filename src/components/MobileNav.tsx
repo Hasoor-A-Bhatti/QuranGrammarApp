@@ -30,12 +30,12 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
               aria-current={active ? 'page' : undefined}
               onClick={() => onSelectTab(id)}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors active:scale-95 ${
-                active ? 'text-[#1e4d3b]' : 'text-stone-500 active:text-stone-900'
+                active ? 'text-emerald-700' : 'text-slate-500 active:text-slate-900'
               }`}
             >
               <span
                 className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors ${
-                  active ? 'bg-[#1e4d3b]/12 text-[#1e4d3b]' : ''
+                  active ? 'bg-emerald-500/14 text-emerald-700' : ''
                 }`}
               >
                 <Icon className="h-[18px] w-[18px]" />
