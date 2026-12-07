@@ -19,7 +19,7 @@ import type {
 } from '../types/grammar';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { GlassButton } from './liquid-glass';
+import { GlassButton, GlassCard } from './liquid-glass';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -129,18 +129,21 @@ export function ProgressView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
-      {/* Pure Apple Liquid Glass Progress Hero */}
-      <section className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white">
-        <GeometricPattern variant="arch" color="#ffffff" opacity={0.09} />
-
-        {/* Giant Editorial Arabic Calligraphic Watermark */}
-        <span
-          aria-hidden="true"
-          dir="rtl"
-          className="pointer-events-none select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
-        >
-          إِنْجَاز
-        </span>
+      {/* Pure Apple WebGL2 Liquid Glass Progress Hero */}
+      <GlassCard
+        material="tinted"
+        blur={10}
+        className="relative rounded-[28px] p-5 sm:p-8 bg-[#090f22] text-white border border-white/28"
+      >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+          <GeometricPattern variant="arch" color="#ffffff" opacity={0.09} />
+          <span
+            dir="rtl"
+            className="select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
+          >
+            إِنْجَاز
+          </span>
+        </div>
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -167,9 +170,8 @@ export function ProgressView({
             <GlassDialog alert>
               <GlassDialogTrigger
                 size="md"
-                material="clear"
-                tint={0.22}
-                className="!text-white data-[glass-tone=light]:!text-white data-[glass-tone=dark]:!text-white border-white/25"
+                material="tinted"
+                className="bg-[#162242] !text-white"
                 icon={<RotateCcw />}
                 iconPosition="start"
               >
@@ -197,11 +199,11 @@ export function ProgressView({
             </GlassDialog>
           </div>
         </div>
-      </section>
+      </GlassCard>
 
-      {/* Crystal Glass Summary Strip — Strict 3-Colour Accents */}
+      {/* Real WebGL2 Liquid Glass Summary Strip — Strict 3-Colour Accents */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-1.5">
+        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff4d84]">
             <CheckCircle2 className="h-4 w-4" />
             Verses Read
@@ -212,9 +214,9 @@ export function ProgressView({
               /{totalTargetVerses.toLocaleString()}
             </span>
           </div>
-        </div>
+        </GlassCard>
 
-        <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-2">
+        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-2 bg-[#0b1226] text-white border border-white/24">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
             <Award className="h-4 w-4" />
             Completion
@@ -228,9 +230,9 @@ export function ProgressView({
               style={{ width: `${Math.max(overallPercent, completedVerseKeys.length > 0 ? 6 : 0)}%` }}
             />
           </div>
-        </div>
+        </GlassCard>
 
-        <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-1.5">
+        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff4d84]">
             <Bookmark className="h-4 w-4" />
             Saved Verses
@@ -238,9 +240,9 @@ export function ProgressView({
           <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
             {bookmarkedVerseKeys.length}
           </div>
-        </div>
+        </GlassCard>
 
-        <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-1.5">
+        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
             <BookOpen className="h-4 w-4" />
             Rules Mastered
@@ -249,7 +251,7 @@ export function ProgressView({
             {masteredRuleIds.length}
             <span className="text-base font-bold text-white/50">/{totalRulesCount}</span>
           </div>
-        </div>
+        </GlassCard>
       </section>
 
       {/* T1–T6 Progress Cards */}
@@ -527,9 +529,8 @@ export function ProgressView({
           <div className="flex justify-center pt-1">
             <GlassButton
               size="md"
-              material="clear"
-              tint={0.26}
-              className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+              material="tinted"
+              className="bg-[#162242] !text-white"
               onClick={() => setShowAllSurahs((v) => !v)}
             >
               {showAllSurahs ? 'Show fewer Surahs' : `Show all ${sortedSurahs.length} Surahs`}

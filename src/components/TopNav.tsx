@@ -29,15 +29,14 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
   const totalXp = completedVerseKeys.length * 10 + masteredRuleIds.length * 25;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#070b18]/62 backdrop-blur-2xl backdrop-saturate-200 border-b border-white/[0.12] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
+    <header className="sticky top-0 z-30 bg-[#f5f5f7]/78 backdrop-blur-2xl backdrop-saturate-200 border-b border-[#070b18]/[0.08] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Mobile Apple Liquid Glass Menu Trigger + Brand / Desktop Section Title */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="lg:hidden flex items-center gap-2 min-w-0">
             <GlassButton
               size="md"
-              material="clear"
-              tint={0.24}
+              material="tinted"
               pull={false}
               onClick={() => {
                 triggerHaptic('selection');
@@ -45,7 +44,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
               }}
               icon={<PanelLeft className="h-[18px] w-[18px]" />}
               aria-label="Open menu"
-              className="!px-2.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white shrink-0"
+              className="!px-2.5 bg-[#0b1226]/92 !text-white shrink-0"
             />
 
             <button
@@ -58,31 +57,30 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
               aria-label="Qawa'id Home"
             >
               <BrandMark className="h-6 w-6 rounded-lg shrink-0" />
-              <span className="font-editorial text-[16px] font-extrabold tracking-tight text-white truncate">
+              <span className="font-editorial text-[16px] font-extrabold tracking-tight text-[#070b18] truncate">
                 Qawa&apos;id
               </span>
             </button>
           </div>
 
           <div className="hidden lg:flex items-center gap-2.5 min-w-0">
-            <h1 className="font-editorial text-[19px] font-extrabold tracking-tight text-white truncate">
+            <h1 className="font-editorial text-[19px] font-extrabold tracking-tight text-[#070b18] truncate">
               {SECTION_TITLES[activeTab]}
             </h1>
           </div>
         </div>
 
-        {/* Right: Apple Liquid Glass Telemetry Capsule (Bright Orange Flame + Cobalt Blue XP) */}
+        {/* Right: Obsidian Navy Apple Liquid Glass Telemetry Capsule */}
         <div className="shrink-0 flex items-center gap-2">
           <GlassButton
             size="md"
-            material="clear"
-            tint={0.24}
+            material="tinted"
             pull={false}
             onClick={() => {
               triggerHaptic('selection');
               onSelectTab('progress');
             }}
-            className="!px-3 sm:!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            className="!px-3 sm:!px-3.5 bg-[#0b1226]/92 !text-white"
             aria-label="View learning progress"
           >
             <span className="inline-flex items-center gap-2.5 text-xs font-extrabold tabular-nums">

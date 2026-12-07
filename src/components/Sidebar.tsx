@@ -141,8 +141,7 @@ export function Sidebar({
           {isMobileDrawer && (
             <GlassButton
               size="md"
-              material="clear"
-              tint={0.22}
+              material="tinted"
               pull={false}
               icon={<X className="h-5 w-5" />}
               aria-label="Close menu"
@@ -150,7 +149,7 @@ export function Sidebar({
                 triggerHaptic('selection');
                 onCloseMobile();
               }}
-              className="!px-2.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white shrink-0"
+              className="!px-2.5 bg-[#162242] !text-white shrink-0"
             />
           )}
         </div>

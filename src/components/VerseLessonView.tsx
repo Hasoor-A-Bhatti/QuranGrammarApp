@@ -405,9 +405,8 @@ export function VerseLessonView({
           <div className="flex justify-center">
             <GlassButton
               size="md"
-              material="clear"
-              tint={0.26}
-              className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+              material="tinted"
+              className="bg-[#162242] !text-white"
               icon={<ArrowLeft />}
               iconPosition="start"
               onClick={() => onBackToPath(tier)}
@@ -458,15 +457,15 @@ export function VerseLessonView({
       {/* Lesson Progress Bar */}
       {lesson && lessonProgress && (
         <div className="space-y-1.5 px-0.5 pt-2">
-          <div className="flex items-center justify-between text-xs font-extrabold text-white/60 tabular-nums">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[#070b18]/65 tabular-nums">
             <span>Lesson {lesson.lessonNumber}</span>
-            <span className="text-white">
+            <span className="text-[#070b18]">
               {lessonProgress.index} / {lessonProgress.total}
             </span>
           </div>
-          <div className="duo-progress-track h-3.5 w-full">
+          <div className="duo-progress-track h-3.5 w-full !bg-[#070b18]/12">
             <div
-              className={`duo-progress-fill ${tierTheme.bar}`}
+              className="duo-progress-fill bg-[#e11d5a]"
               style={{
                 width: `${Math.max(6, Math.round((lessonProgress.index / lessonProgress.total) * 100))}%`,
               }}
@@ -480,9 +479,8 @@ export function VerseLessonView({
         <div className="flex items-center gap-2">
           <GlassButton
             size="md"
-            material="clear"
-            tint={0.26}
-            className="!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            material="tinted"
+            className="!px-3.5 bg-[#0b1226]/92 !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             onClick={() => {
@@ -493,7 +491,7 @@ export function VerseLessonView({
             Tier {verse.tier}
           </GlassButton>
 
-          <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold tabular-nums ${tierTheme.badge}`}>
+          <span className="rounded-full bg-[#0b1226]/90 border border-white/15 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums">
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
@@ -501,9 +499,8 @@ export function VerseLessonView({
         <div className="flex items-center gap-2">
           <GlassButtonGroup
             size="md"
-            material="clear"
-            tint={0.26}
-            className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            material="tinted"
+            className="bg-[#0b1226]/92 !text-white"
           >
             <GlassButtonGroupItem
               disabled={!adjacent.prev}
@@ -532,12 +529,11 @@ export function VerseLessonView({
 
           <GlassButton
             size="md"
-            material={isBookmarked ? 'tinted' : 'clear'}
-            tint={isBookmarked ? undefined : 0.26}
+            material="tinted"
             className={
               isBookmarked
                 ? '!px-3 sm:!px-3.5 bg-[#2563eb] text-white'
-                : '!px-3 sm:!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white'
+                : '!px-3 sm:!px-3.5 bg-[#0b1226]/92 !text-white'
             }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
             iconPosition="start"
@@ -560,7 +556,7 @@ export function VerseLessonView({
             className={
               isCompleted
                 ? '!px-3.5 sm:!px-4 bg-[#e11d5a] text-white'
-                : '!px-3.5 sm:!px-4 bg-white text-[#070b18]'
+                : '!px-3.5 sm:!px-4 bg-[#0b1226]/92 text-white'
             }
             icon={<CheckCircle2 />}
             iconPosition="start"
@@ -1178,9 +1174,8 @@ export function VerseLessonView({
         <div className="flex items-center gap-2.5">
           <GlassButton
             size="md"
-            material="clear"
-            tint={0.26}
-            className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+            material="tinted"
+            className="bg-[#0b1226]/92 !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             disabled={!adjacent.prev}

@@ -19,7 +19,7 @@ import type {
 } from '../types/grammar';
 import { getColorTheme } from '../utils/theme';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { GlassButton } from './liquid-glass';
+import { GlassButton, GlassCard } from './liquid-glass';
 import { toast } from './liquid-glass/glass-toast';
 
 interface RulesLexiconViewProps {
@@ -132,18 +132,21 @@ export function RulesLexiconView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
-      {/* Pure Apple Liquid Glass Grammar Reference Hero */}
-      <section className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white">
-        <GeometricPattern variant="lattice" color="#ffffff" opacity={0.09} />
-
-        {/* Giant Editorial Arabic Calligraphic Watermark */}
-        <span
-          aria-hidden="true"
-          dir="rtl"
-          className="pointer-events-none select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
-        >
-          قَوَاعِد
-        </span>
+      {/* Pure Apple WebGL2 Liquid Glass Grammar Reference Hero */}
+      <GlassCard
+        material="tinted"
+        blur={10}
+        className="relative rounded-[28px] p-5 sm:p-8 bg-[#090f22] text-white border border-white/28"
+      >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+          <GeometricPattern variant="lattice" color="#ffffff" opacity={0.09} />
+          <span
+            dir="rtl"
+            className="select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
+          >
+            قَوَاعِد
+          </span>
+        </div>
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
@@ -170,7 +173,7 @@ export function RulesLexiconView({
             sublabel="Rules"
           />
         </div>
-      </section>
+      </GlassCard>
 
       {/* Apple Liquid Glass Category Pills + Search */}
       <div className="surface-card rounded-[24px] p-4 sm:p-5 space-y-4">
@@ -234,14 +237,14 @@ export function RulesLexiconView({
       {showAlphabetSection && filteredAlphabet.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-xl font-bold text-[#070b18]">
               Arabic Alphabet
             </h2>
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#e11d5a]/20 border border-[#e11d5a]/40 px-2.5 py-1 text-[#ff7aa4]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#e11d5a]/14 border border-[#e11d5a]/35 px-2.5 py-1 text-[#b01244]">
                 <Sun className="h-3 w-3" /> Sun (شمسية)
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 px-2.5 py-1 text-[#93c5fd]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#2563eb]/14 border border-[#2563eb]/35 px-2.5 py-1 text-[#1d4ed8]">
                 <Moon className="h-3 w-3" /> Moon (قمرية)
               </span>
             </div>
@@ -349,8 +352,8 @@ export function RulesLexiconView({
                   dir="ltr"
                   className={`group rounded-2xl p-2.5 text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#e11d5a]/22 border border-[#e11d5a] ring-1 ring-[#e11d5a]/60 text-white shadow-[0_0_24px_rgba(225,29,90,0.28)] -translate-y-0.5'
-                      : 'bg-white/[0.06] border border-white/[0.14] text-white hover:bg-white/[0.12] hover:border-white/30'
+                      ? 'bg-[#e11d5a] border border-[#e11d5a] text-white shadow-[0_10px_24px_-4px_rgba(225,29,90,0.48)] -translate-y-0.5'
+                      : 'bg-[#0b1226]/90 border border-white/15 text-white hover:bg-[#101b3a] hover:border-white/30 shadow-[0_6px_16px_-6px_rgba(7,11,24,0.22)]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[9px] font-semibold">
@@ -387,7 +390,7 @@ export function RulesLexiconView({
       {/* Grammar & Reading Rules Section */}
       {showRulesSection && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold tracking-tight text-white">
+          <h2 className="text-lg font-bold tracking-tight text-[#070b18]">
             {activeCategory === 'all'
               ? `All Rules (${filteredRules.length})`
               : `${sortedCategories.find((c) => c.id === activeCategory)?.title || activeCategory} (${filteredRules.length})`}

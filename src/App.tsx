@@ -234,25 +234,25 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#070b18] pt-safe pb-safe text-white/75">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e11d5a] shadow-[0_8px_28px_rgba(225,29,90,0.5)] text-white">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f5f5f7] pt-safe pb-safe text-[#070b18]/75">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e11d5a] shadow-[0_8px_28px_rgba(225,29,90,0.45)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
-        <p className="text-base font-bold tracking-tight text-white">Loading Qawa&apos;id...</p>
+        <p className="text-base font-bold tracking-tight text-[#070b18]">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-[100dvh] overflow-hidden text-white bg-[#070b18]">
-      {/* Pure Flat Deep Blue Canvas + Crisp White Geometric Hairline Lattice (refracted live by Apple Liquid Glass, ZERO colour gradients) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070b18]" aria-hidden="true">
-        <GeometricPattern variant="rosette" color="#ffffff" opacity={0.075} />
+    <div className="relative flex h-[100dvh] overflow-hidden text-[#070b18] bg-[#f5f5f7]">
+      {/* Apple.com Light Canvas (#F5F5F7) + Crisp Obsidian Navy Architectural Hairlines for Live Glass Refraction */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f5f5f7]" aria-hidden="true">
+        <GeometricPattern variant="rosette" color="#070b18" opacity={0.085} />
         <div
-          className="absolute inset-0 opacity-[0.045]"
+          className="absolute inset-0 opacity-[0.048]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+              'linear-gradient(to right, #070b18 1px, transparent 1px), linear-gradient(to bottom, #070b18 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />

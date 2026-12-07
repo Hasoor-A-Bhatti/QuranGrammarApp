@@ -10,12 +10,12 @@ const config: CapacitorConfig = {
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     scrollEnabled: false,
-    backgroundColor: '#070b18',
+    backgroundColor: '#f5f5f7',
   },
   plugins: {
     StatusBar: {
-      // Capacitor Style.Dark maps to UIStatusBarStyle.lightContent (crisp white status bar text over deep blue #070b18).
-      style: 'DARK',
+      // Capacitor Style.Light maps to UIStatusBarStyle.darkContent (crisp dark status bar text over Apple light #f5f5f7).
+      style: 'LIGHT',
       overlaysWebView: true,
     },
     SplashScreen: {
@@ -26,7 +26,7 @@ const config: CapacitorConfig = {
     },
     Keyboard: {
       resize: KeyboardResize.Body,
-      style: KeyboardStyle.Dark,
+      style: KeyboardStyle.Light,
     },
   },
 };

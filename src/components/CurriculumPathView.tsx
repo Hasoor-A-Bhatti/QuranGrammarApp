@@ -291,19 +291,23 @@ export function CurriculumPathView({
         })}
       </div>
 
-      {/* Pure Apple Liquid Glass Unit Hero Banner */}
-      <section className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white">
-        <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
-
-        {activeTierSummary?.arabicTitle && (
-          <span
-            aria-hidden="true"
-            dir="rtl"
-            className="pointer-events-none select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.06]"
-          >
-            {activeTierSummary.arabicTitle.split(' ')[0]}
-          </span>
-        )}
+      {/* Pure Apple WebGL2 Liquid Glass Unit Hero Banner */}
+      <GlassCard
+        material="tinted"
+        blur={10}
+        className="relative rounded-[28px] p-5 sm:p-8 bg-[#090f22] text-white border border-white/28"
+      >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+          <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
+          {activeTierSummary?.arabicTitle && (
+            <span
+              dir="rtl"
+              className="select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.06]"
+            >
+              {activeTierSummary.arabicTitle.split(' ')[0]}
+            </span>
+          )}
+        </div>
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
@@ -348,20 +352,20 @@ export function CurriculumPathView({
             />
           </div>
         </div>
-      </section>
+      </GlassCard>
 
       {/* Pure Liquid Glass Lesson Cards (Lessons 1–6) */}
       {lessonsInTier.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-2 px-1">
-            <h2 className="text-lg font-extrabold tracking-tight text-white">
+            <h2 className="text-lg font-extrabold tracking-tight text-[#070b18]">
               Lessons
             </h2>
             {selectedLessonId && (
               <button
                 type="button"
                 onClick={() => setSelectedLessonId('')}
-                className="text-xs font-bold text-[#60a5fa] hover:text-[#93c5fd] transition cursor-pointer"
+                className="text-xs font-bold text-[#2563eb] hover:text-[#e11d5a] transition cursor-pointer"
               >
                 Show all 6
               </button>
@@ -376,15 +380,24 @@ export function CurriculumPathView({
               const isMastered = lPct === 100 && ls.verseCount > 0;
 
               return (
-                <button
+                <div
                   key={ls.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     triggerHaptic('selection');
                     setSelectedLessonId(active ? '' : ls.id);
                   }}
-                  className={`group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
-                    active ? `${tierTheme.cardTint} ring-1 ${tierTheme.ring}` : ''
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      triggerHaptic('selection');
+                      setSelectedLessonId(active ? '' : ls.id);
+                    }
+                  }}
+                  style={{ backgroundColor: '#0b1226' }}
+                  className={`group surface-card bg-[#0b1226] surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
+                    active ? `ring-2 ${tierTheme.ring} border-white/40` : ''
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -440,14 +453,18 @@ export function CurriculumPathView({
                       {lDone}/{ls.verseCount}
                     </span>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
 
           {/* Expanded Frosted Apple Liquid Glass Lesson Grammar Brief */}
           {activeLesson && (
-            <GlassCard className="rounded-[26px] p-5 sm:p-6 space-y-4" tint={0.2} blur={8}>
+            <GlassCard
+              material="tinted"
+              className="rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#0b1226] text-white border border-white/18"
+              blur={8}
+            >
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span className="inline-flex items-center gap-1.5 text-base font-extrabold text-white">
@@ -495,8 +512,12 @@ export function CurriculumPathView({
         </section>
       )}
 
-      {/* Pure Liquid Glass Filter Toolbar */}
-      <section className="surface-card rounded-[24px] p-4 sm:p-5 space-y-3">
+      {/* Pure Apple WebGL2 Liquid Glass Filter Toolbar */}
+      <GlassCard
+        material="tinted"
+        blur={10}
+        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#0b1226] text-white border border-white/24"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-5 relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
@@ -616,7 +637,7 @@ export function CurriculumPathView({
             </button>
           </div>
         )}
-      </section>
+      </GlassCard>
 
       {/* Pure Crystal Glass Verse Cards */}
       {loadingTier ? (
@@ -652,7 +673,7 @@ export function CurriculumPathView({
         </div>
       ) : (
         <div className="space-y-3.5">
-          <div className="px-1.5 text-xs font-bold text-white/60 tabular-nums">
+          <div className="px-1.5 text-xs font-bold text-[#070b18]/65 tabular-nums">
             {filteredVerses.length.toLocaleString()} verses
           </div>
 
@@ -756,11 +777,11 @@ export function CurriculumPathView({
 
           {totalPages > 1 && (
             <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white/60 tabular-nums">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#070b18]/65 tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-white/35">·</span>
+                <span className="text-[#070b18]/30">·</span>
                 <span>
                   {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}
@@ -770,9 +791,8 @@ export function CurriculumPathView({
 
               <GlassButtonGroup
                 size="md"
-                material="clear"
-                tint={0.26}
-                className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+                material="tinted"
+                className="bg-[#0b1226]/92 !text-white"
               >
                 <GlassButtonGroupItem
                   disabled={safePage <= 1}
