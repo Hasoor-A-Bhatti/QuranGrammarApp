@@ -2,13 +2,13 @@
 
 @layer base {
   :root {
-    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
 
-    /* Organic Sunlit Parchment & Botanical Ink Palette */
-    --paper-canvas: #f3eee5;
-    --paper-warm: #faf7f0;
+    /* Calm Sunlit Parchment & Botanical Ink Palette */
+    --paper-canvas: #f4f0e8;
+    --paper-warm: #faf7f2;
     --ink-primary: #1c1917;
     --ink-secondary: #57534e;
     --ink-muted: #78716c;
@@ -41,21 +41,14 @@
   }
 }
 
-/* Editorial serif display headings & Arabic calligraphy */
+/* Headings & Arabic calligraphy */
 .font-display {
   font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 45, 'WONK' 0;
+  letter-spacing: -0.02em;
 }
 
 .font-arabic {
   font-family: var(--font-arabic);
-}
-
-/* Tactile fine-grain paper texture overlay (ultra-subtle organic feel) */
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 220px 220px;
 }
 
 /* Organic Warm Frosted Glassmorphism with Apple G2 Continuous Corners */

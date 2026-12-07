@@ -8,10 +8,10 @@ interface MobileNavProps {
 
 export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
   const items: { id: Exclude<NavTab, 'verse'>; label: string; icon: typeof Home }[] = [
-    { id: 'home', label: 'Desk', icon: Home },
+    { id: 'home', label: 'Home', icon: Home },
     { id: 'path', label: 'Path', icon: Compass },
     { id: 'rules', label: 'Rules', icon: BookOpen },
-    { id: 'progress', label: 'Journal', icon: Award },
+    { id: 'progress', label: 'Progress', icon: Award },
   ];
 
   return (
@@ -19,7 +19,7 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
       aria-label="Mobile navigation"
       className="lg:hidden fixed inset-x-0 bottom-0 z-30 glass-dock rounded-t-3xl border-b-0 border-x-0 pb-safe select-none"
     >
-      <div className="grid grid-cols-4 h-[66px] px-2">
+      <div className="grid grid-cols-4 h-[64px] px-2">
         {items.map(({ id, label, icon: Icon }) => {
           const active =
             activeTab === id || (activeTab === 'verse' && id === 'path');
@@ -38,9 +38,9 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
                   active ? 'bg-[#1e4d3b]/12 text-[#1e4d3b]' : ''
                 }`}
               >
-                <Icon className="h-[19px] w-[19px]" />
+                <Icon className="h-[18px] w-[18px]" />
               </span>
-              <span className="text-[11px] font-semibold tracking-wide leading-none">
+              <span className="text-[11px] font-semibold leading-none">
                 {label}
               </span>
             </button>

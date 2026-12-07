@@ -19,15 +19,6 @@ interface SidebarProps {
   onSelectTier: (tier: TierNumber) => void;
 }
 
-const ROMAN_STAGE: Record<TierNumber, string> = {
-  1: 'I',
-  2: 'II',
-  3: 'III',
-  4: 'IV',
-  5: 'V',
-  6: 'VI',
-};
-
 const FALLBACK_TIERS: { tier: TierNumber; title: string; arabicTitle: string }[] = [
   { tier: 1, title: 'Reading & Harakat', arabicTitle: 'الحروف والحركات' },
   { tier: 2, title: 'Word Decoding', arabicTitle: 'القراءة والوصل' },
@@ -47,10 +38,10 @@ export function Sidebar({
   const { completedByTier, showRepeatedBismillah, completedVerseKeys } = useLearning();
 
   const navItems: { id: Exclude<NavTab, 'verse'>; label: string; icon: typeof Home }[] = [
-    { id: 'home', label: 'Study Desk', icon: Home },
+    { id: 'home', label: 'Home', icon: Home },
     { id: 'path', label: 'Reading Path', icon: Compass },
-    { id: 'rules', label: 'Rules & Script', icon: BookOpen },
-    { id: 'progress', label: 'Journal', icon: Award },
+    { id: 'rules', label: 'Rules', icon: BookOpen },
+    { id: 'progress', label: 'Progress', icon: Award },
   ];
 
   const tierList =
@@ -73,27 +64,22 @@ export function Sidebar({
         }));
 
   return (
-    <aside className="hidden lg:flex lg:w-[272px] xl:w-[292px] shrink-0 flex-col gap-3 p-3 select-none">
-      {/* Editorial Brand + Primary Navigation */}
+    <aside className="hidden lg:flex lg:w-[264px] xl:w-[280px] shrink-0 flex-col gap-3 p-3 select-none">
+      {/* Brand + Primary Navigation */}
       <div className="glass-panel rounded-[26px] p-4">
         <button
           type="button"
           onClick={() => onSelectTab('home')}
           className="mb-4 flex w-full items-center gap-3 text-left group cursor-pointer"
         >
-          <BrandMark className="h-10 w-10" />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-lg font-semibold tracking-tight text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
-                Qawa&apos;id
-              </span>
-              <span dir="rtl" lang="ar" className="font-arabic text-base text-[#1e4d3b]/80">
-                قَوَاعِد
-              </span>
-            </div>
-            <div className="text-[11px] font-medium text-stone-500">
-              Quranic Arabic Atelier
-            </div>
+          <BrandMark className="h-9 w-9" />
+          <div className="min-w-0 flex-1 flex items-baseline gap-2">
+            <span className="text-[17px] font-bold tracking-tight text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+              Qawa&apos;id
+            </span>
+            <span dir="rtl" lang="ar" className="font-arabic text-base text-[#1e4d3b]/80">
+              قَوَاعِد
+            </span>
           </div>
         </button>
 
@@ -109,11 +95,11 @@ export function Sidebar({
                 onClick={() => onSelectTab(id)}
                 className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#faf7f0]/95 text-stone-900 font-semibold shadow-xs ring-1 ring-stone-900/[0.08]'
-                    : 'text-stone-600 hover:bg-[#faf7f0]/55 hover:text-stone-900'
+                    ? 'bg-[#faf7f2] text-stone-900 font-semibold shadow-xs ring-1 ring-stone-900/[0.07]'
+                    : 'text-stone-600 hover:bg-[#faf7f2]/60 hover:text-stone-900'
                 }`}
               >
-                <Icon className={`h-[18px] w-[18px] ${active ? 'text-[#1e4d3b]' : 'text-stone-400'}`} />
+                <Icon className={`h-[17px] w-[17px] ${active ? 'text-[#1e4d3b]' : 'text-stone-400'}`} />
                 <span>{label}</span>
               </button>
             );
@@ -121,15 +107,17 @@ export function Sidebar({
         </nav>
       </div>
 
-      {/* Six-Stage Curriculum Ladder */}
+      {/* T1–T6 Tiers */}
       <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-[26px]">
-        <div className="flex items-baseline justify-between px-4 pt-4 pb-2.5 border-b border-stone-900/[0.06]">
-          <span className="font-display text-sm font-medium text-stone-800">
-            Curriculum Stages
+        <div className="flex items-center justify-between px-4 pt-4 pb-2.5 border-b border-stone-900/[0.06]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+            Tiers
           </span>
-          <span className="text-[11px] font-semibold text-[#1e4d3b] tabular-nums">
-            {completedVerseKeys.length} read
-          </span>
+          {completedVerseKeys.length > 0 && (
+            <span className="text-[11px] font-semibold text-[#1e4d3b] tabular-nums">
+              {completedVerseKeys.length} read
+            </span>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain p-2 space-y-1">
@@ -150,43 +138,39 @@ export function Sidebar({
                 onClick={() => onSelectTier(t.tier)}
                 className={`group flex w-full flex-col gap-1.5 rounded-2xl px-3 py-2.5 text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#faf7f0]/95 shadow-xs ring-1 ring-stone-900/[0.09]'
-                    : 'hover:bg-[#faf7f0]/60'
+                    ? 'bg-[#faf7f2] shadow-xs ring-1 ring-stone-900/[0.08]'
+                    : 'hover:bg-[#faf7f2]/60'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ${theme.badge}`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${theme.badge}`}
                   >
-                    {ROMAN_STAGE[t.tier]}
+                    T{t.tier}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-semibold text-stone-900">
                       {t.title}
                     </div>
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500">
-                      <span className="tabular-nums">
-                        {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
-                      </span>
-                      <span dir="rtl" lang="ar" className="font-arabic text-xs text-stone-600">
-                        {t.arabicTitle}
-                      </span>
+                    <div className="text-[11px] text-stone-500 tabular-nums">
+                      {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
                     </div>
                   </div>
                 </div>
 
-                {/* Hairline mastery progress */}
-                <div className="flex items-center gap-2 pl-9">
-                  <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-900/[0.08]">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
-                      style={{ width: `${pct}%` }}
-                    />
+                {done > 0 && (
+                  <div className="flex items-center gap-2 pl-9">
+                    <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-stone-900/[0.08]">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
+                        style={{ width: `${Math.max(3, pct)}%` }}
+                      />
+                    </div>
+                    <span className="text-[10px] font-medium text-stone-500 tabular-nums">
+                      {pct}%
+                    </span>
                   </div>
-                  <span className="text-[10px] font-medium text-stone-400 tabular-nums w-7 text-right">
-                    {pct}%
-                  </span>
-                </div>
+                )}
               </button>
             );
           })}

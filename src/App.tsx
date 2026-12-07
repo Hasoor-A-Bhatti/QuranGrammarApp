@@ -232,30 +232,25 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f3eee5] paper-grain pt-safe pb-safe text-stone-600">
-        <Loader2 className="h-6 w-6 animate-spin text-[#1e4d3b]" />
-        <p className="font-display text-base text-stone-800">Preparing Qawa&apos;id...</p>
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f4f0e8] pt-safe pb-safe text-stone-600">
+        <Loader2 className="h-5 w-5 animate-spin text-[#1e4d3b]" />
+        <p className="text-sm font-medium text-stone-700">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f3eee5] text-stone-900">
-      {/* Organic sunlit watercolor washes + subtle fine paper grain behind frosted glass */}
+    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#f4f0e8] text-stone-900">
+      {/* Subtle quiet ambient wash behind translucent cards */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-44 -left-32 h-[620px] w-[620px] rounded-full blur-[130px] opacity-[0.42] transition-colors duration-700"
+          className="absolute -top-48 -left-32 h-[540px] w-[540px] rounded-full blur-[150px] opacity-[0.22] transition-colors duration-700"
           style={{ backgroundColor: glowTheme.orbPrimary }}
         />
         <div
-          className="absolute top-1/4 -right-36 h-[560px] w-[560px] rounded-full blur-[140px] opacity-[0.38] transition-colors duration-700"
+          className="absolute bottom-0 right-0 h-[480px] w-[480px] rounded-full blur-[160px] opacity-[0.18] transition-colors duration-700"
           style={{ backgroundColor: glowTheme.orbSecondary }}
         />
-        <div
-          className="absolute -bottom-44 left-1/3 h-[540px] w-[540px] rounded-full blur-[150px] opacity-[0.32]"
-          style={{ backgroundColor: '#e4d2b4' }}
-        />
-        <div className="absolute inset-0 paper-grain" />
       </div>
 
       {/* Main Workspace: Editorial Desktop Rail + Frosted Study Pane */}

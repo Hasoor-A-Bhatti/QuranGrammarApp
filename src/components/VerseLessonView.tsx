@@ -8,7 +8,6 @@ import {
   ChevronRight,
   ExternalLink,
   Gauge,
-  Languages,
   Loader2,
   Pause,
   Play,
@@ -48,15 +47,6 @@ interface VerseLessonViewProps {
   onOpenVerse: (tier: TierNumber, alislamKey: string) => void;
   onOpenRule: (ruleId: string) => void;
 }
-
-const ROMAN_STAGE: Record<TierNumber, string> = {
-  1: 'I',
-  2: 'II',
-  3: 'III',
-  4: 'IV',
-  5: 'V',
-  6: 'VI',
-};
 
 const FONT_SCALES: ArabicFontScale[] = ['S', 'M', 'L', 'XL'];
 const HIGHLIGHT_MODES: { id: HighlightMode; label: string }[] = [
@@ -351,8 +341,8 @@ export function VerseLessonView({
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-stone-500">
-        <Loader2 className="h-6 w-6 animate-spin text-[#1e4d3b]" />
-        <p className="font-display text-base text-stone-700">Opening verse folio...</p>
+        <Loader2 className="h-5 w-5 animate-spin text-[#1e4d3b]" />
+        <p className="text-sm font-medium text-stone-700">Loading verse...</p>
       </div>
     );
   }
@@ -361,17 +351,17 @@ export function VerseLessonView({
     return (
       <div className="mx-auto max-w-xl px-4 sm:px-6 py-12">
         <div className="glass-card rounded-[26px] p-8 text-center space-y-4">
-          <h1 className="font-display text-xl font-semibold text-stone-900">
-            Verse Lesson Unavailable
+          <h1 className="text-xl font-bold text-stone-900">
+            Verse Unavailable
           </h1>
           <p className="text-sm text-stone-500">{error || 'This verse could not be loaded.'}</p>
           <button
             type="button"
             onClick={() => onBackToPath(tier)}
-            className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-[#faf7f0] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-[#faf7f2] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Reading Path
+            Back to Path
           </button>
         </div>
       </div>
@@ -394,7 +384,7 @@ export function VerseLessonView({
     duration > 0 ? duration : verse.audioDurationMs ? verse.audioDurationMs / 1000 : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-7 lg:px-10 py-6 sm:py-8 space-y-6">
+    <div className="mx-auto max-w-4xl px-4 sm:px-7 lg:px-10 py-7 sm:py-9 space-y-7">
       <audio
         ref={audioRef}
         src={verse.audioUrl}
@@ -412,7 +402,7 @@ export function VerseLessonView({
         }}
       />
 
-      {/* Quiet Editorial Breadcrumb & Verse Stepper */}
+      {/* Breadcrumb & Stepper */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <button
@@ -421,11 +411,11 @@ export function VerseLessonView({
             className="glass-control inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-stone-700 cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Stage {ROMAN_STAGE[verse.tier]} Path
+            T{verse.tier}
           </button>
 
-          <span className={`font-display rounded-full px-3 py-1 text-xs font-semibold ${tierTheme.badge}`}>
-            Rank #{showRepeatedBismillah ? verse.rank : verse.uniqueRank ?? verse.rank}
+          <span className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums ${tierTheme.badge}`}>
+            #{showRepeatedBismillah ? verse.rank : verse.uniqueRank ?? verse.rank}
           </span>
         </div>
 
@@ -445,36 +435,33 @@ export function VerseLessonView({
             onClick={() => adjacent.next && onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey)}
             className="glass-control inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            <span className="hidden sm:inline">Next Verse</span>
+            <span className="hidden sm:inline">Next</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Primary Reading Folio Card */}
+      {/* Primary Verse Reading Card */}
       <section className="glass-card rounded-[28px] p-5 sm:p-7 space-y-5">
-        {/* Surah Title & Study Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-stone-900/[0.07]">
+        {/* Surah Header & Study Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-900/[0.06]">
           <div className="space-y-1">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <h1 className="font-display text-2xl sm:text-[26px] font-semibold tracking-tight text-stone-900">
-                Surah {verse.surah}. {verse.surahName}
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+                {verse.surah}. {verse.surahName}
               </h1>
-              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-[#1e4d3b]">
+              <span dir="rtl" lang="ar" className="font-arabic text-xl text-[#1e4d3b]">
                 {verse.surahArabicName}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-stone-500">
-              <span className="rounded-md bg-stone-900 text-[#faf7f0] px-2 py-0.5 text-[11px] font-semibold tabular-nums">
-                Alislam {verse.alislamKey}
-              </span>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-stone-500 tabular-nums">
+              <span>Alislam {verse.alislamKey}</span>
               {verse.standardKey !== verse.alislamKey && (
-                <span className="rounded-md bg-stone-900/[0.06] px-2 py-0.5 text-[11px] text-stone-600 tabular-nums">
-                  Standard {verse.standardKey}
-                </span>
+                <>
+                  <span>·</span>
+                  <span>Standard {verse.standardKey}</span>
+                </>
               )}
-              <span>·</span>
-              <span className="tabular-nums">Complexity {verse.complexityScore.toFixed(1)} / 100</span>
             </div>
           </div>
 
@@ -499,8 +486,8 @@ export function VerseLessonView({
               aria-pressed={isCompleted}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                 isCompleted
-                  ? 'bg-[#1e4d3b] text-[#faf7f0] shadow-xs'
-                  : 'bg-stone-900 text-[#faf7f0] hover:bg-stone-800'
+                  ? 'bg-[#1e4d3b] text-[#faf7f2] shadow-xs'
+                  : 'bg-stone-900 text-[#faf7f2] hover:bg-stone-800'
               }`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -509,64 +496,58 @@ export function VerseLessonView({
           </div>
         </div>
 
-        {/* Display Controls Strip */}
+        {/* Display Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-stone-500">Annotations</span>
-            <div className="glass-pill inline-flex items-center rounded-full p-0.5">
-              {HIGHLIGHT_MODES.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setHighlightMode(m.id)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                    highlightMode === m.id
-                      ? 'bg-stone-900 text-[#faf7f0] shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
+          <div className="glass-pill inline-flex items-center rounded-full p-0.5">
+            {HIGHLIGHT_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setHighlightMode(m.id)}
+                className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                  highlightMode === m.id
+                    ? 'bg-stone-900 text-[#faf7f2] shadow-xs'
+                    : 'text-stone-600 hover:text-stone-900'
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-stone-500">Script</span>
-            <div className="glass-pill inline-flex items-center rounded-full p-0.5">
-              {FONT_SCALES.map((scale) => (
-                <button
-                  key={scale}
-                  type="button"
-                  onClick={() => setArabicFontScale(scale)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
-                    arabicFontScale === scale
-                      ? 'bg-[#1e4d3b] text-[#faf7f0] shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
-                >
-                  {scale}
-                </button>
-              ))}
-            </div>
+          <div className="glass-pill inline-flex items-center rounded-full p-0.5">
+            {FONT_SCALES.map((scale) => (
+              <button
+                key={scale}
+                type="button"
+                onClick={() => setArabicFontScale(scale)}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                  arabicFontScale === scale
+                    ? 'bg-[#1e4d3b] text-[#faf7f2] shadow-xs'
+                    : 'text-stone-600 hover:text-stone-900'
+                }`}
+              >
+                {scale}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Flowing Uthmani Calligraphy Sheet (High-Legibility Vellum Glass) */}
-        <div className="glass-vellum rounded-3xl p-5 sm:p-7 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-stone-400">
-            <span>
-              {isPlaying
-                ? 'Live sync active — tap any word to jump recitation'
-                : 'Tap any word to inspect its meaning, letters & harakat'}
-            </span>
-            <div className="flex items-center gap-2">
+        {/* Unified Arabic + Synced English Reading Surface */}
+        <div className="glass-vellum rounded-[24px] p-5 sm:p-7 space-y-5">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-stone-400">
+              <span>
+                {isPlaying
+                  ? 'Tap any word to jump recitation'
+                  : 'Tap any word to inspect letters & meaning'}
+              </span>
               {isAudioSyncActive && (
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                     syncState.isRepeatingPhrase
-                      ? 'bg-[#9c6b1c]/15 text-[#6f4a0e] ring-1 ring-[#9c6b1c]/30'
-                      : 'bg-[#1e4d3b]/12 text-[#173d2e] ring-1 ring-[#1e4d3b]/25'
+                      ? 'bg-[#9c6b1c]/15 text-[#6f4a0e]'
+                      : 'bg-[#1e4d3b]/12 text-[#173d2e]'
                   }`}
                 >
                   <span
@@ -574,115 +555,93 @@ export function VerseLessonView({
                       isPlaying ? 'animate-pulse' : ''
                     } ${syncState.isRepeatingPhrase ? 'bg-[#9c6b1c]' : 'bg-[#1e4d3b]'}`}
                   />
-                  {syncState.isRepeatingPhrase ? 'Repeating phrase' : 'Following live'}
+                  {syncState.isRepeatingPhrase ? 'Repeating' : 'Following'}
                 </span>
               )}
-              <span>Uthmani Script</span>
             </div>
+
+            <ArabicTextRenderer
+              text={verse.arabicText}
+              fontScale={arabicFontScale}
+              highlightMode={highlightMode}
+              interactive
+              selectedWordIndex={selectedWord?.index ?? 0}
+              onSelectWord={handleSelectWord}
+              activeSpokenWordIdx={syncState.activeSpokenWordIdx}
+              isAudioSyncActive={isAudioSyncActive}
+              isAudioPlaying={isPlaying}
+              isRepeatingPhrase={syncState.isRepeatingPhrase}
+              showLegend
+              align="right"
+            />
           </div>
 
-          <ArabicTextRenderer
-            text={verse.arabicText}
-            fontScale={arabicFontScale}
-            highlightMode={highlightMode}
-            interactive
-            selectedWordIndex={selectedWord?.index ?? 0}
-            onSelectWord={handleSelectWord}
-            activeSpokenWordIdx={syncState.activeSpokenWordIdx}
-            isAudioSyncActive={isAudioSyncActive}
-            isAudioPlaying={isPlaying}
-            isRepeatingPhrase={syncState.isRepeatingPhrase}
-            showLegend
-            align="right"
-          />
-        </div>
+          {(verse.translationEn || (verse.wordTranslations && verse.wordTranslations.length > 0)) && (
+            <div className="pt-4 border-t border-stone-900/[0.07] space-y-3">
+              {verse.wordTranslations && verse.wordTranslations.length > 0 && (
+                <div className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5 leading-relaxed">
+                  {analyzedWords
+                    .filter((w) => w.spokenWordIndex !== null)
+                    .map((word) => {
+                      const spokenIdx = word.spokenWordIndex as number;
+                      const phrase = verse.wordTranslations?.[spokenIdx - 1];
+                      if (!phrase) return null;
 
-        {/* Synchronized English Translation Strip (Right Underneath Arabic — Zero Scrolling Needed) */}
-        {(verse.translationEn || (verse.wordTranslations && verse.wordTranslations.length > 0)) && (
-          <div className="glass-vellum rounded-3xl p-4 sm:p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-600">
-                <Languages className="h-3.5 w-3.5 text-[#1e4d3b]" />
-                Synced English Meaning
-              </div>
-              {syncState.activeSpokenWordIdx !== null &&
-                syncState.activeSpokenWordIdx >= 1 &&
-                verse.wordTranslations?.[syncState.activeSpokenWordIdx - 1] && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e4d3b]/12 px-3 py-0.5 text-xs font-semibold text-[#173d2e] ring-1 ring-[#1e4d3b]/25">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1e4d3b] animate-pulse" />
-                    {verse.wordTranslations[syncState.activeSpokenWordIdx - 1]}
-                  </span>
-                )}
-            </div>
+                      const isSelectedWord = selectedWord?.index === word.index;
+                      const isCurrentSpoken =
+                        isAudioSyncActive &&
+                        syncState.activeSpokenWordIdx !== null &&
+                        syncState.activeSpokenWordIdx === spokenIdx;
+                      const isPastSpoken =
+                        isAudioSyncActive &&
+                        syncState.activeSpokenWordIdx !== null &&
+                        spokenIdx < syncState.activeSpokenWordIdx;
+                      const isUpcomingSpoken =
+                        isAudioSyncActive &&
+                        syncState.activeSpokenWordIdx !== null &&
+                        !isCurrentSpoken &&
+                        !isPastSpoken;
 
-            {verse.wordTranslations && verse.wordTranslations.length > 0 && (
-              <div className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5 leading-relaxed">
-                {analyzedWords
-                  .filter((w) => w.spokenWordIndex !== null)
-                  .map((word) => {
-                    const spokenIdx = word.spokenWordIndex as number;
-                    const phrase = verse.wordTranslations?.[spokenIdx - 1];
-                    if (!phrase) return null;
+                      let phraseCls = 'text-stone-700 hover:bg-stone-900/[0.05]';
+                      if (isCurrentSpoken) {
+                        phraseCls = syncState.isRepeatingPhrase
+                          ? 'bg-[#9c6b1c]/18 text-[#4c3007] font-semibold ring-1 ring-[#9c6b1c]/55'
+                          : 'bg-[#1e4d3b]/16 text-[#123326] font-semibold ring-1 ring-[#1e4d3b]/55';
+                      } else if (isSelectedWord) {
+                        phraseCls = isAudioSyncActive
+                          ? 'bg-[#faf7f2] text-stone-900 font-semibold ring-1 ring-stone-900/20'
+                          : 'bg-[#1e4d3b]/10 text-[#123326] font-semibold ring-1 ring-[#1e4d3b]/30';
+                      }
 
-                    const isSelectedWord = selectedWord?.index === word.index;
-                    const isCurrentSpoken =
-                      isAudioSyncActive &&
-                      syncState.activeSpokenWordIdx !== null &&
-                      syncState.activeSpokenWordIdx === spokenIdx;
-                    const isPastSpoken =
-                      isAudioSyncActive &&
-                      syncState.activeSpokenWordIdx !== null &&
-                      spokenIdx < syncState.activeSpokenWordIdx;
-                    const isUpcomingSpoken =
-                      isAudioSyncActive &&
-                      syncState.activeSpokenWordIdx !== null &&
-                      !isCurrentSpoken &&
-                      !isPastSpoken;
+                      return (
+                        <button
+                          key={`en-${word.index}`}
+                          type="button"
+                          onClick={() => handleSelectWord(word)}
+                          title={
+                            verse.wordTransliterations?.[spokenIdx - 1]
+                              ? `${word.text} (${verse.wordTransliterations[spokenIdx - 1]})`
+                              : word.text
+                          }
+                          className={`inline-flex items-center rounded-lg px-2 py-0.5 text-sm font-medium transition-all duration-150 cursor-pointer ${phraseCls} ${
+                            isUpcomingSpoken && !isSelectedWord ? 'opacity-40' : 'opacity-100'
+                          }`}
+                        >
+                          {phrase}
+                        </button>
+                      );
+                    })}
+                </div>
+              )}
 
-                    let phraseCls = 'text-stone-800 hover:bg-stone-900/[0.05]';
-                    if (isCurrentSpoken) {
-                      phraseCls = syncState.isRepeatingPhrase
-                        ? 'bg-[#9c6b1c]/18 text-[#4c3007] font-semibold ring-1 ring-[#9c6b1c]/55 scale-[1.03]'
-                        : 'bg-[#1e4d3b]/16 text-[#123326] font-semibold ring-1 ring-[#1e4d3b]/55 scale-[1.03]';
-                    } else if (isSelectedWord) {
-                      phraseCls = isAudioSyncActive
-                        ? 'bg-[#faf7f0] text-stone-900 font-semibold ring-1 ring-stone-900/25'
-                        : 'bg-[#1e4d3b]/10 text-[#123326] font-semibold ring-1 ring-[#1e4d3b]/35';
-                    }
-
-                    return (
-                      <button
-                        key={`en-${word.index}`}
-                        type="button"
-                        onClick={() => handleSelectWord(word)}
-                        title={
-                          verse.wordTransliterations?.[spokenIdx - 1]
-                            ? `${word.text} (${verse.wordTransliterations[spokenIdx - 1]})`
-                            : word.text
-                        }
-                        className={`inline-flex items-center rounded-lg px-2 py-0.5 text-sm font-medium transition-all duration-150 cursor-pointer ${phraseCls} ${
-                          isUpcomingSpoken && !isSelectedWord ? 'opacity-40' : 'opacity-100'
-                        }`}
-                      >
-                        {phrase}
-                      </button>
-                    );
-                  })}
-              </div>
-            )}
-
-            {verse.translationEn && (
-              <div className="pt-2.5 border-t border-stone-900/[0.06] flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
-                <p className="font-display italic text-[15px] leading-relaxed text-stone-700">
-                  &ldquo;{verse.translationEn}&rdquo;
+              {verse.translationEn && (
+                <p className="text-[15px] leading-relaxed text-stone-700">
+                  {verse.translationEn}
                 </p>
-                <span className="text-[11px] font-medium text-stone-400 shrink-0">
-                  Saheeh International
-                </span>
-              </div>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Integrated Recitation Audio Bar */}
         <div className="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-2.5">
@@ -769,19 +728,14 @@ export function VerseLessonView({
         </div>
       </section>
 
-      {/* Word-by-Word Letter & Diacritic Desk */}
+      {/* Word Breakdown */}
       {selectedWord && (
         <section className="glass-card rounded-[28px] p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-900/[0.07]">
-            <div>
-              <h2 className="font-display text-xl font-semibold text-stone-900">
-                Word {selectedWord.index + 1}{' '}
-                <span className="text-stone-400 font-normal">of {analyzedWords.length}</span>
-              </h2>
-              <p className="text-xs text-stone-500">
-                Letter-by-letter decomposition, articulation point, and diacritics
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-900/[0.06]">
+            <h2 className="text-base font-bold text-stone-900">
+              Word {selectedWord.index + 1}{' '}
+              <span className="text-stone-400 font-medium">of {analyzedWords.length}</span>
+            </h2>
 
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -806,7 +760,7 @@ export function VerseLessonView({
                 <button
                   type="button"
                   onClick={() => void seekAndPlayWord(selectedWord, true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-[#faf7f0] hover:bg-stone-800 active:scale-95 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-[#faf7f2] hover:bg-stone-800 active:scale-95 transition cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
                   Play Word
@@ -844,21 +798,21 @@ export function VerseLessonView({
                   verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1]) && (
                   <div className="flex flex-wrap items-baseline gap-2.5">
                     {verse.wordTranslations?.[selectedWord.spokenWordIndex - 1] && (
-                      <span className="font-display text-lg sm:text-xl font-semibold text-stone-900">
-                        &ldquo;{verse.wordTranslations[selectedWord.spokenWordIndex - 1]}&rdquo;
+                      <span className="text-lg font-bold text-stone-900">
+                        {verse.wordTranslations[selectedWord.spokenWordIndex - 1]}
                       </span>
                     )}
                     {verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1] && (
-                      <span className="rounded-full bg-[#1e4d3b]/10 px-2.5 py-0.5 text-xs font-semibold italic text-[#173d2e]">
+                      <span className="rounded-full bg-[#1e4d3b]/10 px-2.5 py-0.5 text-xs font-semibold text-[#173d2e]">
                         {verse.wordTransliterations[selectedWord.spokenWordIndex - 1]}
                       </span>
                     )}
                   </div>
                 )}
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                {selectedWord.features.length > 0 ? (
-                  selectedWord.features.map((f) => (
+              {selectedWord.features.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {selectedWord.features.map((f) => (
                     <span
                       key={f.label}
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -870,13 +824,9 @@ export function VerseLessonView({
                         {f.arabicLabel}
                       </span>
                     </span>
-                  ))
-                ) : (
-                  <span className="rounded-full bg-stone-900/[0.05] px-2.5 py-0.5 text-xs font-medium text-stone-600">
-                    Core Arabic letters &amp; basic harakat
-                  </span>
-                )}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div
@@ -899,6 +849,7 @@ export function VerseLessonView({
                 <div
                   key={`${idx}-${cluster.cluster}`}
                   dir="ltr"
+                  title={alphabetEntry?.makhraj}
                   className={`rounded-2xl p-3 ring-1 flex flex-col justify-between gap-2 ${
                     cluster.isWaqfSign
                       ? 'bg-[#edf2f7]/85 ring-[#2a5078]/25'
@@ -924,11 +875,8 @@ export function VerseLessonView({
                     <div className="text-xs font-semibold text-stone-900 truncate">
                       {alphabetEntry?.name || cluster.baseName}
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-stone-500">
-                      <span>{alphabetEntry?.transliteration || cluster.transliteration || '—'}</span>
-                      <span dir="rtl" className="font-arabic text-xs text-stone-600">
-                        {alphabetEntry?.arabicName || cluster.baseArabicName}
-                      </span>
+                    <div className="text-[11px] text-stone-500">
+                      {alphabetEntry?.transliteration || cluster.transliteration || '—'}
                     </div>
 
                     {cluster.diacritics.length > 0 && (
@@ -953,12 +901,6 @@ export function VerseLessonView({
                         ))}
                       </div>
                     )}
-
-                    {alphabetEntry?.makhraj && (
-                      <div className="pt-0.5 text-[10px] text-stone-400 truncate" title={alphabetEntry.makhraj}>
-                        {alphabetEntry.makhraj}
-                      </div>
-                    )}
                   </div>
                 </div>
               );
@@ -967,24 +909,16 @@ export function VerseLessonView({
         </section>
       )}
 
-      {/* Complexity Profile + Active Grammar Rules */}
+      {/* Complexity Breakdown + Active Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-5 glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
-          <div className="flex items-start justify-between gap-3 pb-3 border-b border-stone-900/[0.07]">
-            <div>
-              <h2 className="font-display text-lg font-semibold text-stone-900">
-                Linguistic Profile
-              </h2>
-              <p className="text-xs text-stone-500">Five-axis complexity breakdown</p>
-            </div>
-            <div className={`rounded-2xl px-3 py-1.5 text-center ${tierTheme.badge}`}>
-              <div className="font-display text-lg font-semibold leading-none tabular-nums">
-                {verse.complexityScore.toFixed(1)}
-              </div>
-              <div className="text-[10px] font-semibold mt-0.5">
-                Stage {ROMAN_STAGE[verse.tier]}
-              </div>
-            </div>
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-stone-900/[0.06]">
+            <h2 className="text-base font-bold text-stone-900">
+              Complexity
+            </h2>
+            <span className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums ${tierTheme.badge}`}>
+              T{verse.tier} · {verse.complexityScore.toFixed(1)}
+            </span>
           </div>
 
           <div className="space-y-3">
@@ -994,7 +928,7 @@ export function VerseLessonView({
                 <div key={dim.key} className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-medium">
                     <span className="text-stone-700">{dim.label}</span>
-                    <span className="text-stone-500 tabular-nums">{dim.value.toFixed(1)}</span>
+                    <span className="text-stone-500 tabular-nums">{dim.value.toFixed(0)}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-900/[0.08]">
                     <div
@@ -1007,123 +941,76 @@ export function VerseLessonView({
             })}
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-stone-900/[0.07]">
-            {[
-              { label: 'Words', value: verse.metrics.wordCount },
-              { label: 'Letters', value: verse.metrics.letterCount },
-              { label: 'Diacritics', value: verse.metrics.diacriticCount },
-              { label: 'Avg Word', value: verse.metrics.avgWordLength.toFixed(1) },
-              { label: 'Waqf', value: verse.metrics.pauseMarkCount },
-              { label: 'Rules', value: verse.metrics.ruleCount },
-            ].map((m) => (
-              <div
-                key={m.label}
-                className="glass-vellum rounded-xl p-2.5 text-center"
-              >
-                <div className="font-display text-base font-semibold text-stone-900 tabular-nums">
-                  {m.value}
-                </div>
-                <div className="text-[10px] font-medium text-stone-500">{m.label}</div>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-900/[0.06] text-xs text-stone-500 tabular-nums">
+            <span>{verse.metrics.wordCount} words</span>
+            <span>·</span>
+            <span>{verse.metrics.letterCount} letters</span>
+            <span>·</span>
+            <span>{verse.metrics.diacriticCount} marks</span>
+            <span>·</span>
+            <span>{verse.metrics.pauseMarkCount} waqf</span>
           </div>
         </div>
 
         {/* Active Rules in This Verse */}
         <div className="lg:col-span-7 glass-card rounded-[28px] p-5 sm:p-6 space-y-4">
-          <div className="pb-3 border-b border-stone-900/[0.07]">
-            <h2 className="font-display text-lg font-semibold text-stone-900">
-              Rules in This Verse ({verse.detectedRuleIds.length})
+          <div className="flex items-center justify-between pb-3 border-b border-stone-900/[0.06]">
+            <h2 className="text-base font-bold text-stone-900">
+              Rules ({verse.detectedRuleIds.length})
             </h2>
-            <p className="text-xs text-stone-500">
-              Click any rule to study its complete pronunciation and grammar guide
-            </p>
+            <span className="text-xs text-stone-400">Tap a rule to open guide</span>
           </div>
 
           {verse.detectedRuleIds.length === 0 ? (
             <div className="py-8 text-center text-sm text-stone-500">
-              Pure foundational letter reading practice.
+              Basic letter &amp; vowel reading.
             </div>
           ) : (
-            <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+            <div className="divide-y divide-stone-900/[0.06] max-h-[420px] overflow-y-auto pr-1">
               {verse.detectedRuleIds.map((ruleId) => {
                 const rule = ruleMap.get(ruleId);
-                const rTheme = getColorTheme(rule?.colorToken);
                 const mastered = masteredRuleSet.has(ruleId);
 
                 return (
                   <div
                     key={ruleId}
-                    className="glass-vellum rounded-2xl p-3.5 space-y-2"
+                    className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => onOpenRule(ruleId)}
-                        className="text-left group flex-1 min-w-0 cursor-pointer"
-                      >
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${rTheme.badge}`}>
-                            {rule?.category || ruleId.split('_')[0]}
+                    <button
+                      type="button"
+                      onClick={() => onOpenRule(ruleId)}
+                      className="text-left group flex-1 min-w-0 cursor-pointer space-y-0.5"
+                    >
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-sm font-semibold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                          {rule?.title || formatRuleIdFallback(ruleId)}
+                        </span>
+                        {rule?.arabicTitle && (
+                          <span dir="rtl" className="font-arabic text-base text-stone-500">
+                            {rule.arabicTitle}
                           </span>
-                          {rule?.symbol && (
-                            <span
-                              dir="rtl"
-                              className="rounded-md bg-stone-900/[0.05] px-1.5 py-0.5 font-arabic text-sm text-stone-800"
-                            >
-                              {rule.symbol}
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-1 flex items-baseline gap-2">
-                          <span className="font-display text-sm font-semibold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
-                            {rule?.title || formatRuleIdFallback(ruleId)}
-                          </span>
-                          {rule?.arabicTitle && (
-                            <span dir="rtl" className="font-arabic text-base text-stone-600">
-                              {rule.arabicTitle}
-                            </span>
-                          )}
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => toggleRuleMastered(ruleId)}
-                        aria-pressed={mastered}
-                        className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                          mastered
-                            ? 'bg-[#1e4d3b] text-[#faf7f0]'
-                            : 'bg-stone-900/[0.06] text-stone-600 hover:bg-stone-900/[0.11]'
-                        }`}
-                      >
-                        <Check className="h-3 w-3" />
-                        {mastered ? 'Mastered' : 'Mark'}
-                      </button>
-                    </div>
-
-                    {rule?.shortSummary && (
-                      <p className="text-xs leading-relaxed text-stone-600">
-                        {rule.shortSummary}
-                      </p>
-                    )}
-
-                    <div className="flex items-center justify-between pt-0.5">
-                      {rule?.howToSpot ? (
-                        <p className="text-[11px] text-stone-500 truncate pr-3">
-                          <span className="font-semibold text-stone-700">Spot it:</span> {rule.howToSpot}
+                        )}
+                      </div>
+                      {rule?.shortSummary && (
+                        <p className="text-xs leading-relaxed text-stone-500 line-clamp-2">
+                          {rule.shortSummary}
                         </p>
-                      ) : (
-                        <span />
                       )}
-                      <button
-                        type="button"
-                        onClick={() => onOpenRule(ruleId)}
-                        className="shrink-0 text-[11px] font-semibold text-[#1e4d3b] hover:underline underline-offset-4 cursor-pointer"
-                      >
-                        Read guide →
-                      </button>
-                    </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleRuleMastered(ruleId)}
+                      aria-pressed={mastered}
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                        mastered
+                          ? 'bg-[#1e4d3b] text-[#faf7f2]'
+                          : 'bg-stone-900/[0.06] text-stone-600 hover:bg-stone-900/[0.11]'
+                      }`}
+                    >
+                      <Check className="h-3 w-3" />
+                      {mastered ? 'Mastered' : 'Mark'}
+                    </button>
                   </div>
                 );
               })}
@@ -1141,7 +1028,7 @@ export function VerseLessonView({
           className="glass-control inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 hover:text-[#1e4d3b] transition"
         >
           <ExternalLink className="h-4 w-4 text-[#1e4d3b]" />
-          Open on Alislam.org ({verse.alislamKey})
+          Alislam.org ({verse.alislamKey})
         </a>
 
         <div className="flex items-center gap-2.5">
@@ -1159,9 +1046,9 @@ export function VerseLessonView({
             type="button"
             disabled={!adjacent.next}
             onClick={() => adjacent.next && onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1e4d3b] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#faf7f0] shadow-xs hover:bg-[#163a2c] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1e4d3b] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#faf7f2] shadow-xs hover:bg-[#163a2c] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
           >
-            Next Easiest Verse
+            Next Verse
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

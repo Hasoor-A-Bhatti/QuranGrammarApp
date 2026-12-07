@@ -30,15 +30,6 @@ interface RulesLexiconViewProps {
 
 type CategoryTab = 'all' | RuleCategoryId;
 
-const ROMAN_STAGE: Record<TierNumber, string> = {
-  1: 'I',
-  2: 'II',
-  3: 'III',
-  4: 'IV',
-  5: 'V',
-  6: 'VI',
-};
-
 export function RulesLexiconView({
   rulesCatalog,
   selectedRuleId,
@@ -131,40 +122,40 @@ export function RulesLexiconView({
     );
   }
 
-  const showAlphabetSection = activeCategory === 'all' || activeCategory === 'alphabet';
+  const showAlphabetSection = activeCategory === 'alphabet';
   const showRulesSection = activeCategory !== 'alphabet';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-7 lg:px-10 py-6 sm:py-9 space-y-7">
-      {/* Editorial Header */}
+    <div className="mx-auto max-w-5xl px-4 sm:px-7 lg:px-10 py-7 sm:py-10 space-y-7">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-stone-500">
-            28 Arabic Letters · 51 Reading, Tajweed &amp; Grammar Rules
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-stone-900">
-            Script &amp; Rules Lexicon
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+            Rules &amp; Alphabet
           </h1>
+          <p className="mt-1 text-sm text-stone-500">
+            28 Arabic letters and 51 reading, Tajweed, and grammar rules.
+          </p>
         </div>
 
         <span className="self-start sm:self-auto rounded-full bg-[#1e4d3b]/10 px-3.5 py-1.5 text-xs font-semibold text-[#173d2e] tabular-nums">
-          {masteredRuleSet.size} / {rulesCatalog.rules.length} rules mastered
+          {masteredRuleSet.size} / {rulesCatalog.rules.length} mastered
         </span>
       </div>
 
       {/* Category Tabs + Search */}
-      <div className="glass-card rounded-[26px] p-4 space-y-3.5">
+      <div className="glass-card rounded-[26px] p-4 sm:p-5 space-y-3.5">
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
               activeCategory === 'all'
-                ? 'bg-stone-900 text-[#faf7f0] shadow-xs'
+                ? 'bg-stone-900 text-[#faf7f2] shadow-xs'
                 : 'glass-control text-stone-700 hover:text-stone-900'
             }`}
           >
-            All Topics ({rulesCatalog.rules.length + rulesCatalog.alphabet.length})
+            All Rules ({rulesCatalog.rules.length})
           </button>
 
           {sortedCategories.map((cat) => {
@@ -180,20 +171,14 @@ export function RulesLexiconView({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`shrink-0 flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                className={`shrink-0 flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                   active ? theme.pillActive : 'glass-control text-stone-700 hover:text-stone-900'
                 }`}
               >
                 <span>{cat.title}</span>
                 <span
-                  dir="rtl"
-                  className={`font-arabic text-sm ${active ? 'text-[#faf7f0]/90' : 'text-stone-500'}`}
-                >
-                  {cat.arabicTitle}
-                </span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
-                    active ? 'bg-white/20 text-[#faf7f0]' : 'bg-stone-900/[0.06] text-stone-600'
+                  className={`text-[11px] tabular-nums ${
+                    active ? 'text-[#faf7f2]/80' : 'text-stone-400'
                   }`}
                 >
                   {count}
@@ -387,9 +372,9 @@ export function RulesLexiconView({
       {/* Grammar & Reading Rules Section */}
       {showRulesSection && (
         <section className="space-y-4">
-          <h2 className="font-display text-xl font-semibold text-stone-900">
+          <h2 className="text-lg font-bold tracking-tight text-stone-900">
             {activeCategory === 'all'
-              ? `Grammar & Recitation Rules (${filteredRules.length})`
+              ? `All Rules (${filteredRules.length})`
               : `${sortedCategories.find((c) => c.id === activeCategory)?.title || activeCategory} (${filteredRules.length})`}
           </h2>
 
@@ -408,7 +393,7 @@ export function RulesLexiconView({
                   <article
                     key={rule.id}
                     data-rule-id={rule.id}
-                    className={`glass-card rounded-[26px] p-5 flex flex-col gap-3.5 transition-all ${
+                    className={`glass-card rounded-[24px] p-5 flex flex-col gap-3.5 transition-all ${
                       isExpanded ? 'md:col-span-2 ring-1 ring-[#1e4d3b]/35' : ''
                     }`}
                   >
@@ -418,12 +403,9 @@ export function RulesLexiconView({
                         onClick={() => onSelectRuleId(isExpanded ? null : rule.id)}
                         className="text-left flex-1 min-w-0 cursor-pointer group"
                       >
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${theme.badge}`}>
-                            {rule.category}
-                          </span>
-                          <span className="rounded-full bg-stone-900/[0.05] px-2 py-0.5 text-[10px] font-semibold text-stone-600">
-                            Stage {ROMAN_STAGE[rule.tier as TierNumber] ?? rule.tier}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${theme.badge}`}>
+                            T{rule.tier}
                           </span>
                           {rule.symbol && (
                             <span
@@ -435,33 +417,33 @@ export function RulesLexiconView({
                           )}
                         </div>
 
-                        <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
-                          <h3 className="font-display text-lg font-semibold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
+                        <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                          <h3 className="text-[16px] font-bold text-stone-900 group-hover:text-[#1e4d3b] transition-colors">
                             {rule.title}
                           </h3>
-                          <span dir="rtl" lang="ar" className="font-arabic text-xl text-stone-600">
+                          <span dir="rtl" lang="ar" className="font-arabic text-lg text-stone-500">
                             {rule.arabicTitle}
                           </span>
                         </div>
 
-                        <p className="mt-1 text-xs sm:text-[13.5px] leading-relaxed text-stone-600">
+                        <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-stone-600">
                           {rule.shortSummary}
                         </p>
                       </button>
 
-                      <div className="flex flex-col items-end gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => toggleRuleMastered(rule.id)}
                           aria-pressed={isMastered}
                           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                             isMastered
-                              ? 'bg-[#1e4d3b] text-[#faf7f0]'
+                              ? 'bg-[#1e4d3b] text-[#faf7f2]'
                               : 'glass-control text-stone-700'
                           }`}
                         >
                           <Check className="h-3 w-3" />
-                          {isMastered ? 'Mastered' : 'Master'}
+                          {isMastered ? 'Done' : 'Mark'}
                         </button>
 
                         <button
