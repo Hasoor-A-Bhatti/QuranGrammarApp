@@ -233,7 +233,7 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#08090f] pt-safe pb-safe text-zinc-300">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#12192b] pt-safe pb-safe text-zinc-300">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-[0_0_32px_rgba(16,185,129,0.55)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
@@ -244,18 +244,18 @@ function AppShell() {
 
   return (
     <div
-      className="relative flex h-[100dvh] flex-col overflow-hidden text-zinc-50 bg-[#08090f]"
+      className="relative flex h-[100dvh] flex-col overflow-hidden text-zinc-50 bg-[#12192b]"
     >
       {/* Living Electric Aurora Mesh Backdrop (refracted live through Apple iOS 26 WebGL2 Liquid Glass) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
           className="aurora-drift absolute -inset-[12%] transition-all duration-1000"
           style={{
-            backgroundImage: `radial-gradient(52% 44% at 14% 8%, ${glowTheme.orbPrimary}38 0%, transparent 62%), radial-gradient(48% 42% at 88% 18%, ${glowTheme.orbSecondary}30 0%, transparent 60%), radial-gradient(56% 45% at 50% 96%, ${glowTheme.orbPrimary}22 0%, transparent 65%)`,
+            backgroundImage: `radial-gradient(56% 48% at 14% 8%, ${glowTheme.orbPrimary}44 0%, transparent 62%), radial-gradient(52% 46% at 88% 18%, ${glowTheme.orbSecondary}3a 0%, transparent 60%), radial-gradient(62% 52% at 50% 94%, ${glowTheme.orbPrimary}2e 0%, transparent 66%), linear-gradient(180deg, rgba(24, 34, 58, 0.55) 0%, rgba(16, 23, 42, 0.35) 55%, rgba(12, 18, 34, 0.65) 100%)`,
           }}
         />
         <div
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute inset-0 opacity-[0.055]"
           style={{
             backgroundImage:
               'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',

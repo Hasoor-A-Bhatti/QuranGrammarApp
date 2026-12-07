@@ -20,7 +20,7 @@ export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
   const totalXp = completedVerseKeys.length * 10 + masteredRuleIds.length * 25;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#08090f]/72 backdrop-blur-2xl backdrop-saturate-180 border-b border-white/[0.08] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
+    <header className="sticky top-0 z-30 bg-[#12192b]/74 backdrop-blur-2xl backdrop-saturate-180 border-b border-white/[0.11] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Apple Dark Liquid Glass Brand Capsule */}
         <div className="min-w-0">
