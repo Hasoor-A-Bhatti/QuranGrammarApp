@@ -84,8 +84,8 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
             aria-label="View learning progress"
           >
             <span className="inline-flex items-center gap-2.5 text-xs font-extrabold tabular-nums">
-              <span className="inline-flex items-center gap-1 text-[#ff4d84]">
-                <Flame className="h-3.5 w-3.5 fill-[#e11d5a] text-[#e11d5a]" />
+              <span className="inline-flex items-center gap-1 text-[#60a5fa]">
+                <Flame className="h-3.5 w-3.5 fill-[#3b82f6] text-[#3b82f6]" />
                 {completedVerseKeys.length}
               </span>
               <span className="inline-flex items-center gap-1 text-[#60a5fa]">

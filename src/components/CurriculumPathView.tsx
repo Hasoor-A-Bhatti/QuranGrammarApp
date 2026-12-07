@@ -365,7 +365,7 @@ export function CurriculumPathView({
               <button
                 type="button"
                 onClick={() => setSelectedLessonId('')}
-                className="text-xs font-bold text-[#2563eb] hover:text-[#e11d5a] transition cursor-pointer"
+                className="text-xs font-bold text-[#2563eb] hover:text-[#3b82f6] transition cursor-pointer"
               >
                 Show all 6
               </button>
@@ -405,7 +405,7 @@ export function CurriculumPathView({
                     <div
                       className="duo-node h-12 w-12 shrink-0"
                       style={{
-                        backgroundColor: isMastered ? '#e11d5a' : tierTheme.solidHex,
+                        backgroundColor: isMastered ? '#3b82f6' : tierTheme.solidHex,
                         color: tierTheme.solidHex === '#ffffff' && !isMastered ? '#070b18' : '#ffffff',
                         boxShadow: active || isMastered ? tierTheme.glowShadow : 'none',
                       }}
@@ -433,7 +433,7 @@ export function CurriculumPathView({
                         </span>
                       </div>
 
-                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#ff4d84] transition-colors">
+                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#60a5fa] transition-colors">
                         {ls.title}
                       </h3>
                       <p dir="rtl" lang="ar" className="font-arabic text-base text-white/60 line-clamp-1">
@@ -468,7 +468,7 @@ export function CurriculumPathView({
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span className="inline-flex items-center gap-1.5 text-base font-extrabold text-white">
-                    <BookOpen className="h-4 w-4 text-[#e11d5a]" />
+                    <BookOpen className="h-4 w-4 text-[#3b82f6]" />
                     Lesson {activeLesson.lessonNumber}: {activeLesson.title}
                   </span>
                   <span dir="rtl" lang="ar" className="font-arabic text-xl text-white/75">
@@ -576,7 +576,7 @@ export function CurriculumPathView({
           <div className="md:col-span-2 flex items-center justify-start md:justify-end px-1">
             <Switch
               size="sm"
-              color="#e11d5a"
+              color="#3b82f6"
               checked={hideCompleted}
               onChange={(next) => {
                 triggerHaptic('selection');
@@ -631,7 +631,7 @@ export function CurriculumPathView({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-bold text-[#ff4d84] hover:text-[#ff7aa4] cursor-pointer ml-1"
+              className="text-xs font-bold text-[#60a5fa] hover:text-[#93c5fd] cursor-pointer ml-1"
             >
               Reset
             </button>
@@ -642,7 +642,7 @@ export function CurriculumPathView({
       {/* Pure Crystal Glass Verse Cards */}
       {loadingTier ? (
         <div className="surface-card rounded-[24px] p-12 flex flex-col items-center justify-center gap-3 text-white/65">
-          <Loader2 className="h-6 w-6 animate-spin text-[#e11d5a]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#3b82f6]" />
           <p className="text-sm font-bold">Loading Tier {selectedTier}...</p>
         </div>
       ) : tierError ? (
@@ -698,7 +698,7 @@ export function CurriculumPathView({
                 role="button"
                 tabIndex={0}
                 className={`group surface-card surface-card-interactive rounded-[24px] p-4 sm:p-5 cursor-pointer ${
-                  isCompleted ? 'border-[#e11d5a]/55' : ''
+                  isCompleted ? 'border-[#3b82f6]/55' : ''
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.10]">
@@ -711,7 +711,7 @@ export function CurriculumPathView({
                         L{verse.lessonNumber}
                       </span>
                     )}
-                    <span className="text-sm font-bold text-white group-hover:text-[#ff4d84] transition-colors">
+                    <span className="text-sm font-bold text-white group-hover:text-[#60a5fa] transition-colors">
                       {verse.surahName}
                     </span>
                     <span className="text-xs font-medium text-white/60 tabular-nums">
@@ -725,7 +725,7 @@ export function CurriculumPathView({
                         <Bookmark className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
                       )}
                       {isCompleted && (
-                        <CheckCircle2 className="h-4 w-4 text-[#e11d5a]" />
+                        <CheckCircle2 className="h-4 w-4 text-[#3b82f6]" />
                       )}
                     </div>
                   )}

@@ -4,7 +4,7 @@ import type { ColorToken, TierNumber } from '../types/grammar';
  * Strict 3-Colour Palette:
  *   1. Deep & Bright Apple Blue  (#070B18 / #2563EB / #3B82F6)
  *   2. Pure White                (#FFFFFF / frosted white crystal)
- *   3. Bright Electric Orange    (#E11D5A)
+ *   3. Bright Electric Orange    (#3B82F6)
  * Zero gradients on any glassified card or badge.
  */
 export interface ColorTheme {
@@ -34,22 +34,22 @@ export interface ColorTheme {
 }
 
 const ORANGE_THEME: ColorTheme = {
-  badge: 'bg-[#e11d5a]/18 text-[#ff7aa4] border border-[#e11d5a]/40',
-  badgeSolid: 'bg-[#e11d5a] text-white',
-  pillActive: 'bg-[#e11d5a] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(225,29,90,0.55)]',
-  ring: 'ring-[#e11d5a]/65',
-  text: 'text-[#ff4d84]',
-  bar: 'bg-[#e11d5a]',
-  softBg: 'bg-[#e11d5a]/14',
+  badge: 'bg-[#3b82f6]/18 text-[#93c5fd] border border-[#3b82f6]/40',
+  badgeSolid: 'bg-[#3b82f6] text-white',
+  pillActive: 'bg-[#3b82f6] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(59,130,246,0.55)]',
+  ring: 'ring-[#3b82f6]/65',
+  text: 'text-[#60a5fa]',
+  bar: 'bg-[#3b82f6]',
+  softBg: 'bg-[#3b82f6]/14',
   cardTint: 'card-tint-amber',
-  iconBg: 'bg-[#e11d5a] text-white shadow-[0_6px_18px_-4px_rgba(225,29,90,0.5)]',
-  orbPrimary: '#e11d5a',
+  iconBg: 'bg-[#3b82f6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.5)]',
+  orbPrimary: '#3b82f6',
   orbSecondary: '#3b82f6',
   jewelGradient: 'none',
-  solidHex: '#e11d5a',
-  lipHex: '#b01244',
-  glowShadow: '0 8px 24px -4px rgba(225, 29, 90, 0.55)',
-  accentHex: '#e11d5a',
+  solidHex: '#3b82f6',
+  lipHex: '#1d4ed8',
+  glowShadow: '0 8px 24px -4px rgba(59, 130, 246, 0.55)',
+  accentHex: '#3b82f6',
   patternVariant: 'rosette',
 };
 
@@ -64,7 +64,7 @@ const BLUE_THEME: ColorTheme = {
   cardTint: 'card-tint-sky',
   iconBg: 'bg-[#2563eb] text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.5)]',
   orbPrimary: '#3b82f6',
-  orbSecondary: '#e11d5a',
+  orbSecondary: '#3b82f6',
   jewelGradient: 'none',
   solidHex: '#2563eb',
   lipHex: '#1d4ed8',
@@ -84,7 +84,7 @@ const WHITE_THEME: ColorTheme = {
   cardTint: 'card-tint-white',
   iconBg: 'bg-white text-[#070b18] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
   orbPrimary: '#3b82f6',
-  orbSecondary: '#e11d5a',
+  orbSecondary: '#3b82f6',
   jewelGradient: 'none',
   solidHex: '#ffffff',
   lipHex: '#cbd5e1',

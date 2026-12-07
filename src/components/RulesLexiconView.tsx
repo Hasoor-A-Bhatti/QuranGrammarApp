@@ -111,7 +111,7 @@ export function RulesLexiconView({
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12">
         <div className="surface-card rounded-[24px] p-10 text-center space-y-2">
-          <BookOpen className="h-7 w-7 mx-auto text-[#ff4d84]" />
+          <BookOpen className="h-7 w-7 mx-auto text-[#60a5fa]" />
           <h1 className="text-lg font-bold text-white">
             Arabic Rules Guide is Preparing
           </h1>
@@ -167,7 +167,7 @@ export function RulesLexiconView({
             percent={rulesMasteryPct}
             size={76}
             strokeWidth={6}
-            progressColor="#e11d5a"
+            progressColor="#3b82f6"
             trackColor="rgba(255,255,255,0.18)"
             label={`${masteredRuleSet.size}/${rulesCatalog.rules.length}`}
             sublabel="Rules"
@@ -241,7 +241,7 @@ export function RulesLexiconView({
               Arabic Alphabet
             </h2>
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#e11d5a]/14 border border-[#e11d5a]/35 px-2.5 py-1 text-[#b01244]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#3b82f6]/14 border border-[#3b82f6]/35 px-2.5 py-1 text-[#1d4ed8]">
                 <Sun className="h-3 w-3" /> Sun (شمسية)
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#2563eb]/14 border border-[#2563eb]/35 px-2.5 py-1 text-[#1d4ed8]">
@@ -253,7 +253,7 @@ export function RulesLexiconView({
           {selectedLetter && (
             <div className="surface-card rounded-[24px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <div className="lg:col-span-4 flex items-center gap-4">
-                <div className="g2-squircle flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#e11d5a] border border-white/25 text-white shadow-[0_10px_28px_-4px_rgba(225,29,90,0.55)]">
+                <div className="g2-squircle flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#3b82f6] border border-white/25 text-white shadow-[0_10px_28px_-4px_rgba(59,130,246,0.55)]">
                   <span dir="rtl" lang="ar" className="font-arabic text-5xl leading-none">
                     {selectedLetter.letter}
                   </span>
@@ -274,7 +274,7 @@ export function RulesLexiconView({
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                         selectedLetter.sunOrMoon === 'sun'
-                          ? 'bg-[#e11d5a]/20 border-[#e11d5a]/40 text-[#ff7aa4]'
+                          ? 'bg-[#3b82f6]/20 border-[#3b82f6]/40 text-[#93c5fd]'
                           : 'bg-[#3b82f6]/20 border-[#3b82f6]/40 text-[#93c5fd]'
                       }`}
                     >
@@ -321,7 +321,7 @@ export function RulesLexiconView({
               <div className="lg:col-span-4 space-y-2 text-xs">
                 <div className="surface-vellum rounded-2xl p-3.5 space-y-1">
                   <div className="font-semibold text-white">
-                    Makhraj: <span className="text-[#ff4d84]">{selectedLetter.makhraj}</span>
+                    Makhraj: <span className="text-[#60a5fa]">{selectedLetter.makhraj}</span>
                   </div>
                   <p className="text-white/75 leading-relaxed">{selectedLetter.pronunciationTip}</p>
                 </div>
@@ -352,16 +352,16 @@ export function RulesLexiconView({
                   dir="ltr"
                   className={`group rounded-2xl p-2.5 text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#e11d5a] border border-[#e11d5a] text-white shadow-[0_10px_24px_-4px_rgba(225,29,90,0.48)] -translate-y-0.5'
+                      ? 'bg-[#3b82f6] border border-[#3b82f6] text-white shadow-[0_10px_24px_-4px_rgba(59,130,246,0.48)] -translate-y-0.5'
                       : 'bg-[#0b1226]/90 border border-white/15 text-white hover:bg-[#101b3a] hover:border-white/30 shadow-[0_6px_16px_-6px_rgba(7,11,24,0.22)]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[9px] font-semibold">
-                    <span className={isSelected ? 'text-[#ff7aa4]' : 'text-white/50'}>
+                    <span className={isSelected ? 'text-[#93c5fd]' : 'text-white/50'}>
                       {letter.order}
                     </span>
                     {letter.sunOrMoon === 'sun' ? (
-                      <Sun className={`h-2.5 w-2.5 ${isSelected ? 'text-[#ff7aa4]' : 'text-[#ff4d84]'}`} />
+                      <Sun className={`h-2.5 w-2.5 ${isSelected ? 'text-[#93c5fd]' : 'text-[#60a5fa]'}`} />
                     ) : (
                       <Moon className={`h-2.5 w-2.5 ${isSelected ? 'text-[#93c5fd]' : 'text-[#60a5fa]'}`} />
                     )}
@@ -412,7 +412,7 @@ export function RulesLexiconView({
                     key={rule.id}
                     data-rule-id={rule.id}
                     className={`surface-card surface-card-interactive rounded-[22px] p-5 flex flex-col gap-3.5 transition-all ${
-                      isExpanded ? 'md:col-span-2 ring-1 ring-[#e11d5a]/60 border-[#e11d5a]/45 shadow-[0_0_32px_rgba(225,29,90,0.14)]' : ''
+                      isExpanded ? 'md:col-span-2 ring-1 ring-[#3b82f6]/60 border-[#3b82f6]/45 shadow-[0_0_32px_rgba(59,130,246,0.14)]' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -436,7 +436,7 @@ export function RulesLexiconView({
                         </div>
 
                         <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                          <h3 className="text-[16px] font-bold text-white group-hover:text-[#ff4d84] transition-colors">
+                          <h3 className="text-[16px] font-bold text-white group-hover:text-[#60a5fa] transition-colors">
                             {rule.title}
                           </h3>
                           <span dir="rtl" lang="ar" className="font-arabic text-lg text-white/60">
@@ -461,7 +461,7 @@ export function RulesLexiconView({
                           aria-pressed={isMastered}
                           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                             isMastered
-                              ? 'bg-[#e11d5a] text-white shadow-[0_4px_16px_rgba(225,29,90,0.45)]'
+                              ? 'bg-[#3b82f6] text-white shadow-[0_4px_16px_rgba(59,130,246,0.45)]'
                               : 'apple-pill-btn text-white/80 hover:text-white'
                           }`}
                         >
@@ -506,7 +506,7 @@ export function RulesLexiconView({
                           </div>
 
                           <div className="surface-vellum rounded-2xl p-4 space-y-1.5">
-                            <div className="text-xs font-bold text-[#ff4d84]">
+                            <div className="text-xs font-bold text-[#60a5fa]">
                               Pronunciation &amp; Application
                             </div>
                             <p className="text-xs sm:text-[13px] leading-relaxed text-white/80">
@@ -531,7 +531,7 @@ export function RulesLexiconView({
                                     {ex.highlight && (
                                       <span
                                         dir="rtl"
-                                        className="rounded-md bg-[#e11d5a]/20 border border-[#e11d5a]/40 px-2 py-0.5 font-arabic text-sm text-[#ff7aa4]"
+                                        className="rounded-md bg-[#3b82f6]/20 border border-[#3b82f6]/40 px-2 py-0.5 font-arabic text-sm text-[#93c5fd]"
                                       >
                                         {ex.highlight}
                                       </span>
@@ -583,7 +583,7 @@ export function RulesLexiconView({
                           <GlassButton
                             size="md"
                             material="tinted"
-                            className="bg-[#e11d5a] text-white shadow-[0_8px_24px_-6px_rgba(225,29,90,0.55)]"
+                            className="bg-[#3b82f6] text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,0.55)]"
                             icon={<ArrowRight />}
                             onClick={() => {
                               const targetTier = (

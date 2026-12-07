@@ -13,7 +13,7 @@
     --brand-blue: #2563eb;
     --brand-blue-light: #3b82f6;
     --brand-white: #ffffff;
-    --brand-orange: #e11d5a;
+    --brand-orange: #3b82f6;
 
     color-scheme: dark;
   }
@@ -68,7 +68,7 @@
 
 /* =========================================================================
    10000% Pure Apple Liquid Glass — Strict 3-Colour System (Zero Gradients!)
-   Palette: Deep/Bright Blue (#070B18 / #2563EB) · Pure White · Bright Orange (#E11D5A)
+   Palette: Deep/Bright Blue (#070B18 / #2563EB) · Pure White · Bright Orange (#3B82F6)
    ========================================================================= */
 @layer components {
   /* High-Refraction Obsidian Navy Apple Liquid Glass Card — opposing specular rim shine, ZERO gradients */
@@ -187,12 +187,12 @@
 
   .btn-3d-orange,
   .btn-3d-green {
-    background-color: #e11d5a;
+    background-color: #3b82f6;
     border-color: rgba(255, 255, 255, 0.32);
     color: #ffffff;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.42),
-      0 10px 26px -6px rgba(225, 29, 90, 0.5);
+      0 10px 26px -6px rgba(59, 130, 246, 0.5);
   }
 
   .btn-3d-blue,
@@ -279,13 +279,13 @@
   .card-tint-amber,
   .card-tint-emerald,
   .card-tint-rose {
-    background-color: rgba(225, 29, 90, 0.11);
-    border-color: rgba(225, 29, 90, 0.42);
+    background-color: rgba(59, 130, 246, 0.11);
+    border-color: rgba(59, 130, 246, 0.42);
   }
   .card-tint-amber:hover,
   .card-tint-emerald:hover,
   .card-tint-rose:hover {
-    border-color: rgba(225, 29, 90, 0.68);
+    border-color: rgba(59, 130, 246, 0.68);
   }
 
   .card-tint-sky,
@@ -356,10 +356,10 @@
   .duo-input:focus,
   .duo-input:focus-within {
     background-color: rgba(255, 255, 255, 0.13);
-    border-color: #e11d5a;
+    border-color: #3b82f6;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.36),
-      0 0 0 3px rgba(225, 29, 90, 0.22);
+      0 0 0 3px rgba(59, 130, 246, 0.22);
     outline: none;
   }
 }

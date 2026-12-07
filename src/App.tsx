@@ -235,7 +235,7 @@ function AppShell() {
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f5f5f7] pt-safe pb-safe text-[#070b18]/75">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e11d5a] shadow-[0_8px_28px_rgba(225,29,90,0.45)] text-white">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3b82f6] shadow-[0_8px_28px_rgba(59,130,246,0.45)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
         <p className="text-base font-bold tracking-tight text-[#070b18]">Loading Qawa&apos;id...</p>
@@ -284,9 +284,9 @@ function AppShell() {
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-[#e11d5a]/16 border border-[#e11d5a]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-[#3b82f6]/16 border border-[#3b82f6]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 text-xs text-white">
-                <AlertCircle className="h-4 w-4 text-[#ff4d84] shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 text-[#60a5fa] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Some curriculum datasets are still preparing:</div>
                   <div className="text-white/75">{dataWarnings.join(' • ')}</div>
