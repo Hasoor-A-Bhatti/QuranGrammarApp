@@ -43,19 +43,19 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
                 triggerHaptic('selection');
                 onSelectTab(id);
               }}
-              className="relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full py-1.5 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] active:scale-[0.97] transition-transform"
+              className="relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full py-1.5 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-[0.96] transition-transform"
             >
               {active && (
                 <span
                   data-glass-highlight=""
-                  className="pointer-events-none absolute inset-0 rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.14)] [[data-glass-moving]_&]:opacity-0"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-white/[0.16] ring-1 ring-white/25 shadow-[0_4px_14px_rgba(0,0,0,0.4)] [[data-glass-moving]_&]:opacity-0"
                 />
               )}
               <span
                 className={`relative z-20 flex flex-col items-center gap-1 transition-colors ${
                   active
-                    ? 'text-[#0284c7] [[data-glass-traveling]_&]:text-[#52525b]'
-                    : 'text-[#52525b]'
+                    ? 'text-white [[data-glass-traveling]_&]:text-zinc-400'
+                    : 'text-zinc-400'
                 }`}
               >
                 <Icon className="h-[19px] w-[19px] stroke-[2.2]" />

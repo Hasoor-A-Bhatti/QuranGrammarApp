@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Compass,
@@ -97,9 +98,6 @@ export function HomeView({
   const useSnapshot = Boolean(rawSnapshot && snapshotWordCount > 0 && snapshotWordCount <= 12);
 
   const firstStarterVerse = quickStartVerses[0] ?? null;
-  const matchedSnapshotVerse = useSnapshot
-    ? quickStartVerses.find((v) => v.alislamKey === lastStudiedVerseKey) ?? null
-    : null;
   const activePreviewArabic = useSnapshot
     ? rawSnapshot!.arabicText
     : firstStarterVerse?.arabicText || 'ٱللَّهُ ٱلصَّمَدُ';
@@ -109,6 +107,9 @@ export function HomeView({
     : firstStarterVerse
       ? `${firstStarterVerse.surahName} · ${firstStarterVerse.alislamKey}`
       : 'Al-Ikhlas · 112:3';
+  const matchedSnapshotVerse = useSnapshot
+    ? quickStartVerses.find((v) => v.alislamKey === rawSnapshot?.alislamKey) ?? null
+    : null;
   const activePreviewMeaning = useSnapshot
     ? matchedSnapshotVerse?.translationEn || ''
     : firstStarterVerse?.translationEn || 'Allāh, the Eternal Refuge.';
@@ -127,24 +128,33 @@ export function HomeView({
   const t1FirstLesson = curriculumIndex?.tiers.find((t) => t.tier === 1)?.lessons?.[0] ?? null;
 
   return (
-    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 space-y-6 sm:space-y-9">
-      {/* 1. Bold Babbel × Duolingo Active Unit Hero */}
+    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 space-y-7 sm:space-y-10">
+      {/* 1. Luminous Aurora "Story Hero" + Floating Apple Dark WebGL2 GlassCard */}
       <section
-        className="jewel-stage rounded-[26px] p-5 sm:p-8 lg:p-9 text-white"
-        style={{
-          backgroundImage: activeTheme.jewelGradient,
-          borderBottomColor: activeTheme.lipHex,
-        }}
+        className="jewel-stage rounded-[30px] p-5 sm:p-8 lg:p-10 text-white"
+        style={{ backgroundImage: activeTheme.jewelGradient }}
       >
-        <GeometricPattern variant={activeTheme.patternVariant} color="#ffffff" opacity={0.14} />
+        <GeometricPattern variant={activeTheme.patternVariant} color="#ffffff" opacity={0.11} />
+
+        {/* Giant Editorial Arabic Calligraphic Watermark */}
+        <span
+          aria-hidden="true"
+          dir="rtl"
+          className="pointer-events-none select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[210px] leading-none text-white/[0.08]"
+        >
+          {activeTierSummary?.arabicTitle?.split(' ')[0] || 'قَوَاعِد'}
+        </span>
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* Left: Clean Unit Briefing + 3D Tactile CTAs */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-black/20 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
-                <Sparkles className="h-3.5 w-3.5 text-[#ffc800]" />
+          {/* Left: Story Briefing + Glowing Pill Actions */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex items-center justify-between sm:justify-start gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-bold tracking-wide text-white">
+                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 Tier {activeTierNum}
+              </span>
+              <span className="text-xs font-semibold text-white/80 tabular-nums">
+                {activeTierDone} / {activeTierTotal} verses
               </span>
             </div>
 
@@ -154,27 +164,24 @@ export function HomeView({
                 size={68}
                 strokeWidth={6}
                 progressColor="#ffffff"
-                trackColor="rgba(0,0,0,0.22)"
+                trackColor="rgba(255,255,255,0.2)"
                 label={`${activeTierPct}%`}
                 sublabel={`T${activeTierNum}`}
               />
-              <div className="min-w-0">
-                <h1 className="font-editorial text-[24px] sm:text-3xl lg:text-[36px] font-extrabold tracking-tight leading-[1.12] text-white">
-                  {activeLesson
-                    ? `Lesson ${activeLesson.lessonNumber}: ${activeLesson.title}`
-                    : 'First Complete Verses & Harakat'}
-                </h1>
-              </div>
+              <h1 className="font-editorial text-[26px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-white">
+                {activeLesson
+                  ? `Lesson ${activeLesson.lessonNumber}: ${activeLesson.title}`
+                  : 'First Complete Verses & Harakat'}
+              </h1>
             </div>
 
-            {/* Duolingo 3D Tactile Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={handlePrimaryStart}
-                className="btn-3d btn-3d-white px-6 py-3 text-[13.5px] !text-[#1f2937]"
+                className="btn-3d btn-3d-white px-6 py-3 text-[13.5px]"
               >
-                <Play className="h-4 w-4 fill-current text-[#58cc02]" />
+                <Play className="h-4 w-4 fill-current text-emerald-600" />
                 {useSnapshot ? 'Continue Lesson' : 'Start Lesson 1'}
               </button>
 
@@ -192,48 +199,41 @@ export function HomeView({
             </div>
           </div>
 
-          {/* Right: Signature Apple WebGL2 Liquid GlassCard over Saturated Hero Art */}
+          {/* Right: Signature Apple iOS 26 Dark WebGL2 GlassCard refracting the Aurora */}
           <div className="lg:col-span-5">
-            <GlassCard className="rounded-[24px] p-5" tint={0.86} blur={5}>
+            <GlassCard className="rounded-[26px] p-5" tint={0.34} blur={6}>
               <button
                 type="button"
                 onClick={handlePrimaryStart}
-                className="group w-full text-left text-[#1f2937] cursor-pointer outline-none"
+                className="group w-full text-left text-white cursor-pointer outline-none"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-black uppercase tracking-wider text-[#3d8b00]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#58cc02] border-b-2 border-[#46a302] text-white">
+                  <span className="inline-flex items-center gap-2 font-bold text-emerald-300">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400 text-zinc-950 shadow-[0_0_16px_rgba(52,211,153,0.7)]">
                       <Play className="h-3 w-3 fill-current ml-0.5" />
                     </span>
                     {useSnapshot ? 'Resume Verse' : 'First Verse'}
                   </span>
-                  <span className="rounded-lg bg-black/[0.06] px-2.5 py-0.5 text-[11px] font-extrabold text-[#374151] tabular-nums">
+                  <span className="rounded-full bg-white/12 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white/90 tabular-nums">
                     {activePreviewMeta}
                   </span>
                 </div>
 
-                <div className="py-4 min-h-[84px] flex items-center justify-center">
-                  <div className="w-full">
-                    <ArabicTextRenderer
-                      text={activePreviewArabic}
-                      fontScale={activePreviewWordCount <= 4 ? 'L' : 'M'}
-                      highlightMode="clean"
-                      align="center"
-                    />
-                  </div>
+                <div className="py-5 min-h-[96px] flex items-center justify-center">
+                  <ArabicTextRenderer
+                    text={activePreviewArabic}
+                    fontScale={activePreviewWordCount <= 4 ? 'L' : 'M'}
+                    highlightMode="clean"
+                    align="center"
+                    className="w-full"
+                  />
                 </div>
 
-                <div
-                  className={`flex items-center gap-3 pt-3 border-t border-black/[0.08] ${
-                    activePreviewMeaning ? 'justify-between' : 'justify-end'
-                  }`}
-                >
-                  {activePreviewMeaning && (
-                    <p className="text-xs sm:text-[13.5px] font-bold text-[#374151] line-clamp-1">
-                      {activePreviewMeaning}
-                    </p>
-                  )}
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#e7f9d3] px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-[#3d8b00] shrink-0">
+                <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-white/15">
+                  <p className="text-xs sm:text-[13.5px] font-medium text-white/85 line-clamp-1">
+                    {activePreviewMeaning || 'Open interactive verse study'}
+                  </p>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/18 px-3 py-1 text-[11px] font-bold text-white shrink-0 group-hover:bg-white/26 transition">
                     Open <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
@@ -243,15 +243,25 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 2. Your 6-Tier Course Journey — Bold Babbel Colour-Blocked Cards */}
+      {/* 2. Viral "Album Cover" Course Deck — Swipeable Snap Carousel on iPhone, Bento Grid on Desktop */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#1f2937]">
+        <div className="flex items-center justify-between gap-4 px-0.5">
+          <h2 className="font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight text-white">
             Courses
           </h2>
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic('selection');
+              onOpenTier(1);
+            }}
+            className="inline-flex items-center gap-1 text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer"
+          >
+            All 6 Tiers <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory -mx-3.5 px-3.5 md:mx-0 md:px-0 pb-2 md:pb-0">
           {(curriculumIndex?.tiers ?? []).map((tier) => {
             const theme = getTierTheme(tier.tier, tier.colorToken);
             const total = tier.uniqueVerseCount || tier.verseCount;
@@ -267,78 +277,71 @@ export function HomeView({
                   triggerHaptic('selection');
                   onOpenTier(tier.tier);
                 }}
-                className="group surface-card surface-card-interactive rounded-[22px] overflow-hidden text-left flex flex-col w-full items-stretch cursor-pointer"
+                style={{ backgroundImage: theme.jewelGradient }}
+                className="group jewel-stage snap-start shrink-0 w-[80vw] max-w-[305px] md:w-full md:max-w-none rounded-[26px] p-5 text-left flex flex-col items-stretch justify-between min-h-[230px] text-white hover:-translate-y-1 active:scale-[0.98] cursor-pointer"
               >
-                {/* Bold Saturated Colour-Blocked Header */}
-                <div
-                  className="relative w-full h-28 sm:h-32 p-4 sm:p-5 flex flex-col justify-between text-white overflow-hidden border-b-4"
-                  style={{
-                    backgroundImage: theme.jewelGradient,
-                    borderBottomColor: theme.lipHex,
-                  }}
+                <GeometricPattern variant={theme.patternVariant} color="#ffffff" opacity={0.12} />
+
+                {/* Oversized Translucent Arabic Silhouette */}
+                <span
+                  aria-hidden="true"
+                  dir="rtl"
+                  className="pointer-events-none select-none font-arabic absolute -right-2 top-8 text-[96px] leading-none text-white/[0.11] transition-transform duration-300 group-hover:scale-105"
                 >
-                  <GeometricPattern
-                    variant={theme.patternVariant}
-                    color="#ffffff"
-                    opacity={0.14}
-                  />
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-black/20 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
-                      TIER {tier.tier}
+                  {tier.arabicTitle.split(' ')[0]}
+                </span>
+
+                {/* Top Editorial Bar */}
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-white">
+                    0{tier.tier} · Tier {tier.tier}
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/18 backdrop-blur-md border border-white/25 text-white group-hover:bg-white group-hover:text-zinc-950 transition-all">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+
+                {/* Middle Bold Typography */}
+                <div className="relative z-10 my-4 space-y-1.5">
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="font-arabic text-2xl leading-snug text-white/95 line-clamp-1"
+                  >
+                    {tier.arabicTitle}
+                  </p>
+                  <h3 className="text-[18px] font-extrabold tracking-tight leading-snug text-white">
+                    {tier.title}
+                  </h3>
+                  <p className="text-xs font-medium leading-relaxed text-white/80 line-clamp-2">
+                    {tier.description}
+                  </p>
+                </div>
+
+                {/* Bottom Frosted Progress Strip */}
+                <div className="relative z-10 space-y-2 pt-3 border-t border-white/18">
+                  <div className="flex items-center justify-between text-[11.5px] font-bold text-white/90 tabular-nums">
+                    <span>
+                      {lessonCount} lessons · {total.toLocaleString()} verses
+                    </span>
+                    <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[11px]">
+                      {done > 0 ? `${pct}%` : 'Start'}
                     </span>
                   </div>
 
-                  <div className="relative z-10 flex items-end justify-between gap-3">
-                    <p
-                      dir="rtl"
-                      lang="ar"
-                      className="font-arabic text-2xl sm:text-[26px] leading-snug text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.18)] line-clamp-1"
-                    >
-                      {tier.arabicTitle}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Crisp White Babbel Course Body */}
-                <div className="w-full flex-1 p-5 flex flex-col justify-between gap-4 bg-white">
-                  <div className="space-y-1.5">
-                    <h3 className="text-[17px] font-black tracking-tight text-[#1f2937] group-hover:text-[#1899d6] transition-colors">
-                      {tier.title}
-                    </h3>
-                    <p className="text-[13px] font-semibold leading-relaxed text-[#6b7280] line-clamp-2">
-                      {tier.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5 pt-3 border-t-2 border-[#f1f1f1]">
-                    <div className="flex items-center justify-between text-xs font-extrabold text-[#6b7280] tabular-nums">
-                      <span>
-                        {lessonCount} lessons · {total.toLocaleString()} verses
-                      </span>
-                      <span
-                        className={`rounded-lg px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ${
-                          done > 0 ? theme.badge : 'bg-[#f3f4f6] text-[#4b5563]'
-                        }`}
-                      >
-                        {done > 0 ? `${pct}%` : 'Start →'}
-                      </span>
-                    </div>
-
-                    {/* Chunky 6-Segment Progress Track */}
-                    <div className="grid grid-cols-6 gap-1.5" aria-hidden="true">
-                      {Array.from({ length: lessonCount }).map((_, idx) => {
-                        const segThreshold = ((idx + 1) / lessonCount) * 100;
-                        const filled = pct >= segThreshold || (done > 0 && idx === 0);
-                        return (
-                          <span
-                            key={idx}
-                            className={`h-2.5 rounded-full transition-colors ${
-                              filled ? theme.bar : 'bg-[#e5e5e5]'
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
+                  <div className="grid grid-cols-6 gap-1.5" aria-hidden="true">
+                    {Array.from({ length: lessonCount }).map((_, idx) => {
+                      const segThreshold = ((idx + 1) / lessonCount) * 100;
+                      const filled = pct >= segThreshold || (done > 0 && idx === 0);
+                      return (
+                        <span
+                          key={idx}
+                          className={`h-1.5 rounded-full transition-colors ${
+                            filled ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]' : 'bg-black/25'
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
                 </div>
               </button>
@@ -347,29 +350,29 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4. Daily Study Split — Up Next Verses + Babbel Editorial Grammar Note */}
+      {/* 3. Obsidian Glass Bento Split — Quick Verses + Neon Spotlight Rule */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Up Next in Tier 1 Lesson 1 */}
-        <div className="lg:col-span-7 surface-card rounded-[22px] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-[#f1f1f1]">
-            <h2 className="text-lg font-black tracking-tight text-[#1f2937]">
+        {/* Left: Up Next Verses */}
+        <div className="lg:col-span-7 surface-card rounded-[26px] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+            <h2 className="text-lg font-extrabold tracking-tight text-white">
               Up Next
             </h2>
             <button
               type="button"
               onClick={() => onOpenTier(1)}
-              className="text-xs font-black uppercase tracking-wide text-[#1899d6] hover:underline underline-offset-4 cursor-pointer shrink-0"
+              className="text-xs font-bold text-emerald-300 hover:text-emerald-200 transition cursor-pointer shrink-0"
             >
               View all →
             </button>
           </div>
 
           {quickStartVerses.length === 0 ? (
-            <div className="py-8 text-center text-sm font-bold text-[#6b7280]">
+            <div className="py-8 text-center text-sm font-medium text-zinc-400">
               Loading starter verses...
             </div>
           ) : (
-            <div className="divide-y-2 divide-[#f3f4f6]">
+            <div className="divide-y divide-white/[0.07]">
               {quickStartVerses.map((verse) => {
                 const isDone = completedSet.has(verse.alislamKey);
                 return (
@@ -380,29 +383,29 @@ export function HomeView({
                       triggerHaptic('light');
                       onOpenVerse(verse.tier, verse.alislamKey);
                     }}
-                    className="group flex w-full flex-col items-stretch sm:flex-row sm:items-center justify-between gap-3 py-3.5 px-2.5 -mx-2.5 rounded-2xl text-left hover:bg-[#f7f7f7] transition cursor-pointer"
+                    className="group flex w-full flex-col items-stretch sm:flex-row sm:items-center justify-between gap-3 py-3.5 px-3 -mx-3 rounded-2xl text-left hover:bg-white/[0.06] transition cursor-pointer"
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-black tabular-nums mt-0.5 ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold tabular-nums mt-0.5 ${
                           isDone
-                            ? 'bg-[#58cc02] text-white border-b-2 border-[#46a302]'
-                            : 'bg-[#e7f9d3] text-[#3d8b00] border border-[#b8ee80]'
+                            ? 'bg-emerald-500 text-white shadow-[0_0_14px_rgba(16,185,129,0.55)]'
+                            : 'bg-emerald-500/18 text-emerald-300 border border-emerald-400/30'
                         }`}
                       >
                         {isDone ? <CheckCircle2 className="h-4 w-4" /> : verse.uniqueRank ?? verse.rank}
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="truncate text-sm font-extrabold text-[#1f2937] group-hover:text-[#1899d6] transition-colors">
+                          <span className="truncate text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
                             {verse.surahName}
                           </span>
-                          <span className="text-xs font-bold text-[#9ca3af] tabular-nums">
+                          <span className="text-xs font-medium text-zinc-400 tabular-nums">
                             {verse.alislamKey}
                           </span>
                         </div>
                         {verse.translationEn && (
-                          <p className="mt-0.5 text-xs font-semibold text-[#6b7280] line-clamp-1">
+                          <p className="mt-0.5 text-xs text-zinc-400 line-clamp-1">
                             {verse.translationEn}
                           </p>
                         )}
@@ -413,11 +416,11 @@ export function HomeView({
                       <span
                         dir="rtl"
                         lang="ar"
-                        className="font-arabic text-xl sm:text-2xl text-[#1f2937] leading-none"
+                        className="font-arabic text-xl sm:text-2xl text-white leading-none"
                       >
                         {verse.arabicText}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-[#9ca3af] group-hover:text-[#58cc02] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-4 w-4 text-zinc-500 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </button>
                 );
@@ -426,27 +429,27 @@ export function HomeView({
           )}
         </div>
 
-        {/* Right: Babbel-Orange Editorial Grammar Tip Card */}
-        <div className="lg:col-span-5 surface-card card-tint-amber rounded-[22px] p-5 sm:p-6 space-y-4">
+        {/* Right: Solar-Ember Neon Glass Grammar Spotlight */}
+        <div className="lg:col-span-5 surface-card card-tint-amber rounded-[26px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#ff5a00] border-b-2 border-[#cc4700] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/20 border border-orange-400/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
               <BookOpen className="h-3.5 w-3.5" />
               Grammar Spotlight
             </span>
           </div>
 
-          <h3 className="font-editorial text-xl font-extrabold tracking-tight text-[#1f2937]">
+          <h3 className="font-editorial text-xl font-extrabold tracking-tight text-white">
             {t1FirstLesson?.title || 'First Complete Verses & Harakat'}
           </h3>
 
           {t1FirstLesson && t1FirstLesson.keyGrammarPoints.length > 0 && (
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 pt-1">
               {t1FirstLesson.keyGrammarPoints.slice(0, 2).map((point, idx) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-xs font-bold leading-relaxed text-[#374151]"
+                  className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-zinc-200"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-[#ff5a00] text-[10px] font-black text-white mt-0.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[10px] font-extrabold text-white mt-0.5 shadow-[0_0_12px_rgba(249,115,22,0.6)]">
                     {idx + 1}
                   </span>
                   <span>{point}</span>
@@ -461,7 +464,7 @@ export function HomeView({
                 <span
                   key={pat}
                   dir="rtl"
-                  className="rounded-xl bg-white px-3 py-1.5 font-arabic text-base text-[#1f2937] border-2 border-[#ffc399]"
+                  className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-orange-400/25"
                 >
                   {pat}
                 </span>
@@ -479,7 +482,7 @@ export function HomeView({
               className="btn-3d btn-3d-orange w-full py-3 text-xs"
             >
               <BookOpen className="h-4 w-4" />
-              Open Full Grammar Guide
+              Grammar Guide
             </button>
           </div>
         </div>

@@ -27,11 +27,11 @@ export async function initNativeIOS(): Promise<void> {
   initialized = true;
 
   await Promise.allSettled([
-    // Style.Light = UIStatusBarStyle.darkContent (dark status bar text over light #f3f5f8 webview)
-    StatusBar.setStyle({ style: Style.Light }),
+    // Style.Dark = UIStatusBarStyle.lightContent (crisp white status bar text over obsidian #08090f webview)
+    StatusBar.setStyle({ style: Style.Dark }),
     StatusBar.setOverlaysWebView({ overlay: true }),
     Keyboard.setResizeMode({ mode: KeyboardResize.Body }),
-    Keyboard.setStyle({ style: KeyboardStyle.Light }),
+    Keyboard.setStyle({ style: KeyboardStyle.Dark }),
     Keyboard.setAccessoryBarVisible({ isVisible: false }),
     Haptics.selectionStart().then(() => {
       selectionGeneratorPrepared = true;

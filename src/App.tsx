@@ -233,29 +233,38 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f7f7f7] pt-safe pb-safe text-[#4b5563]">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#58cc02] border-b-4 border-[#46a302] text-white">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#08090f] pt-safe pb-safe text-zinc-300">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-[0_0_32px_rgba(16,185,129,0.55)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
-        <p className="text-base font-extrabold tracking-tight text-[#1f2937]">Loading Qawa&apos;id...</p>
+        <p className="text-base font-bold tracking-tight text-white">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
     <div
-      className="relative flex h-[100dvh] flex-col overflow-hidden text-[#1f2937] bg-[#f7f7f7]"
+      className="relative flex h-[100dvh] flex-col overflow-hidden text-zinc-50 bg-[#08090f]"
     >
-      {/* Subtle Vibrant Tier-Reactive Ambient Wash (gives WebGL2 Liquid Glass rich colour to refract) */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 transition-colors duration-700"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `radial-gradient(65% 48% at 10% 0%, ${glowTheme.orbPrimary}18 0%, transparent 60%), radial-gradient(58% 48% at 92% 16%, ${glowTheme.orbSecondary}14 0%, transparent 58%)`,
-        }}
-      />
+      {/* Living Electric Aurora Mesh Backdrop (refracted live through Apple iOS 26 WebGL2 Liquid Glass) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="aurora-drift absolute -inset-[12%] transition-all duration-1000"
+          style={{
+            backgroundImage: `radial-gradient(52% 44% at 14% 8%, ${glowTheme.orbPrimary}38 0%, transparent 62%), radial-gradient(48% 42% at 88% 18%, ${glowTheme.orbSecondary}30 0%, transparent 60%), radial-gradient(56% 45% at 50% 96%, ${glowTheme.orbPrimary}22 0%, transparent 65%)`,
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+          }}
+        />
+      </div>
 
-      {/* Full-Viewport Language Studio Scroll Surface with Sticky Apple Liquid Glass Top Bar */}
+      {/* Full-Viewport Scroll Surface with Sticky Apple Dark Liquid Glass Top Bar */}
       <main
         ref={mainScrollRef}
         className="ios-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-clip overscroll-contain pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] md:pb-14"
@@ -269,12 +278,12 @@ function AppShell() {
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-[#fff5ec] border-2 border-[#ffb88a] border-b-4 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs text-[#9a3412]">
-                <AlertCircle className="h-4 w-4 text-[#ff5a00] shrink-0 mt-0.5" />
+            <div className="rounded-2xl bg-orange-500/14 border border-orange-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-xs text-orange-100">
+                <AlertCircle className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-extrabold">Some curriculum datasets are still preparing:</div>
-                  <div className="font-semibold text-[#c2410c]">{dataWarnings.join(' • ')}</div>
+                  <div className="font-bold">Some curriculum datasets are still preparing:</div>
+                  <div className="text-orange-200/80">{dataWarnings.join(' • ')}</div>
                 </div>
               </div>
               <button

@@ -19,7 +19,6 @@ import type {
 } from '../types/grammar';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { GlassButton } from './liquid-glass';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -131,15 +130,22 @@ export function ProgressView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
-      {/* Bold Saturated Macaw Blue Progress Banner */}
+      {/* Electric Aurora Cobalt Progress Banner */}
       <section
-        className="jewel-stage rounded-[24px] p-5 sm:p-8 text-white"
-        style={{
-          backgroundImage: progressJewel.jewelGradient,
-          borderBottomColor: progressJewel.lipHex,
-        }}
+        className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white"
+        style={{ backgroundImage: progressJewel.jewelGradient }}
       >
-        <GeometricPattern variant="arch" color="#ffffff" opacity={0.14} />
+        <GeometricPattern variant="arch" color="#ffffff" opacity={0.11} />
+
+        {/* Giant Editorial Arabic Calligraphic Watermark */}
+        <span
+          aria-hidden="true"
+          dir="rtl"
+          className="pointer-events-none select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.08]"
+        >
+          إِنْجَاز
+        </span>
+
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <MasteryRing
@@ -147,7 +153,7 @@ export function ProgressView({
               size={84}
               strokeWidth={7}
               progressColor="#ffffff"
-              trackColor="rgba(0,0,0,0.22)"
+              trackColor="rgba(255,255,255,0.2)"
               label={`${overallPercent}%`}
               sublabel="Course"
             />
@@ -155,7 +161,7 @@ export function ProgressView({
               <h1 className="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 Progress
               </h1>
-              <p className="text-sm font-semibold text-white/90 tabular-nums">
+              <p className="text-sm font-semibold text-white/85 tabular-nums">
                 {completedVerseKeys.length.toLocaleString()} / {totalTargetVerses.toLocaleString()} verses · {masteredRuleIds.length} rules
               </p>
             </div>
@@ -167,7 +173,7 @@ export function ProgressView({
                 size="md"
                 material="clear"
                 tint={0.14}
-                className="!text-white data-[glass-tone=light]:!text-white data-[glass-tone=dark]:!text-white border-white/30 bg-black/20"
+                className="!text-white data-[glass-tone=light]:!text-white data-[glass-tone=dark]:!text-white border-white/30 bg-black/25"
                 icon={<RotateCcw />}
                 iconPosition="start"
               >
@@ -197,62 +203,62 @@ export function ProgressView({
         </div>
       </section>
 
-      {/* Bold Duolingo Summary Strip */}
+      {/* Luminous Bento Summary Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <div className="surface-card card-tint-emerald rounded-[22px] p-4 sm:p-5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-[#3d8b00]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-300">
             <CheckCircle2 className="h-4 w-4" />
             Verses Read
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#1f2937] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
             {completedVerseKeys.length.toLocaleString()}
-            <span className="text-base font-bold text-[#9ca3af]">
+            <span className="text-base font-bold text-zinc-400">
               /{totalTargetVerses.toLocaleString()}
             </span>
           </div>
         </div>
 
         <div className="surface-card card-tint-sky rounded-[22px] p-4 sm:p-5 space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-[#0d7eb5]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-300">
             <Award className="h-4 w-4" />
             Completion
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#1f2937] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
             {overallPercent}%
           </div>
           <div className="duo-progress-track h-2.5 w-full">
             <div
-              className="duo-progress-fill bg-[#1cb0f6]"
+              className="duo-progress-fill bg-gradient-to-r from-sky-400 to-blue-400"
               style={{ width: `${Math.max(overallPercent, completedVerseKeys.length > 0 ? 6 : 0)}%` }}
             />
           </div>
         </div>
 
         <div className="surface-card card-tint-amber rounded-[22px] p-4 sm:p-5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-[#c74200]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-orange-300">
             <Bookmark className="h-4 w-4" />
             Saved Verses
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#1f2937] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
             {bookmarkedVerseKeys.length}
           </div>
         </div>
 
         <div className="surface-card card-tint-violet rounded-[22px] p-4 sm:p-5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-[#7e22ce]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-violet-300">
             <BookOpen className="h-4 w-4" />
             Rules Mastered
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#1f2937] tabular-nums">
+          <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
             {masteredRuleIds.length}
-            <span className="text-base font-bold text-[#9ca3af]">/{totalRulesCount}</span>
+            <span className="text-base font-bold text-zinc-400">/{totalRulesCount}</span>
           </div>
         </div>
       </section>
 
-      {/* T1–T6 Coloured Progress Cards */}
+      {/* T1–T6 Luminous Progress Cards */}
       <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
-        <h2 className="text-base font-bold text-slate-900 pb-2 border-b border-slate-900/[0.06]">
+        <h2 className="text-base font-bold text-white pb-2 border-b border-white/[0.08]">
           T1–T6 Progress
         </h2>
 
@@ -278,10 +284,10 @@ export function ProgressView({
                       T{tier.tier}
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-slate-900">
+                      <div className="truncate text-sm font-semibold text-white">
                         {tier.title}
                       </div>
-                      <div className="text-[11px] font-medium text-slate-500 tabular-nums">
+                      <div className="text-[11px] font-medium text-zinc-400 tabular-nums">
                         {done.toLocaleString()} / {total.toLocaleString()} ({pct}%)
                       </div>
                     </div>
@@ -290,13 +296,13 @@ export function ProgressView({
                   <button
                     type="button"
                     onClick={() => onOpenTier(tier.tier)}
-                    className="apple-pill-btn shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-800 cursor-pointer"
+                    className="apple-pill-btn shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:text-white cursor-pointer"
                   >
                     Open <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.1]">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
                     style={{ width: `${Math.max(pct, done > 0 ? 2 : 0)}%` }}
@@ -311,15 +317,15 @@ export function ProgressView({
       {/* Saved Verses + Mastered Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-900/[0.06]">
-            <h2 className="text-base font-bold text-slate-900">Saved Verses</h2>
-            <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-800 tabular-nums">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+            <h2 className="text-base font-bold text-white">Saved Verses</h2>
+            <span className="rounded-full bg-orange-500/18 border border-orange-400/35 px-2.5 py-0.5 text-xs font-semibold text-orange-300 tabular-nums">
               {bookmarkedVerseKeys.length}
             </span>
           </div>
 
           {bookmarkedVerseKeys.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-500">
+            <div className="py-8 text-center text-sm text-zinc-400">
               No verses saved yet.
             </div>
           ) : (
@@ -338,12 +344,12 @@ export function ProgressView({
                       className="flex-1 min-w-0 text-left group cursor-pointer space-y-1"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-slate-900 text-white px-2 py-0.5 text-[11px] font-semibold tabular-nums">
+                        <span className="rounded-md bg-white/[0.10] border border-white/[0.14] text-white px-2 py-0.5 text-[11px] font-semibold tabular-nums">
                           {key}
                         </span>
                         {snap ? (
                           <>
-                            <span className="text-xs font-semibold text-slate-900 group-hover:text-emerald-700">
+                            <span className="text-xs font-semibold text-white group-hover:text-emerald-300 transition-colors">
                               {snap.surahName}
                             </span>
                             <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getTierTheme(snap.tier).badge}`}>
@@ -351,7 +357,9 @@ export function ProgressView({
                             </span>
                           </>
                         ) : (
-                          <span className="text-xs font-semibold text-slate-700">Open Verse</span>
+                          <span className="text-xs font-semibold text-zinc-300 group-hover:text-white transition-colors">
+                            Open Verse
+                          </span>
                         )}
                       </div>
 
@@ -359,7 +367,7 @@ export function ProgressView({
                         <p
                           dir="rtl"
                           lang="ar"
-                          className="font-arabic text-xl leading-[2.1] text-right text-slate-900 line-clamp-1"
+                          className="font-arabic text-xl leading-[2.1] text-right text-white line-clamp-1"
                         >
                           {snap.arabicText}
                         </p>
@@ -373,7 +381,7 @@ export function ProgressView({
                         toast('Bookmark removed');
                       }}
                       aria-label={`Remove bookmark ${key}`}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-400 hover:bg-rose-500/18 hover:text-rose-300 transition cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -385,15 +393,15 @@ export function ProgressView({
         </div>
 
         <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-900/[0.06]">
-            <h2 className="text-base font-bold text-slate-900">Mastered Rules</h2>
-            <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 tabular-nums">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+            <h2 className="text-base font-bold text-white">Mastered Rules</h2>
+            <span className="rounded-full bg-emerald-500/18 border border-emerald-400/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-300 tabular-nums">
               {masteredRuleIds.length}
             </span>
           </div>
 
           {masteredRuleIds.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-500">
+            <div className="py-8 text-center text-sm text-zinc-400">
               No rules marked mastered yet.
             </div>
           ) : (
@@ -406,7 +414,7 @@ export function ProgressView({
                     key={ruleId}
                     type="button"
                     onClick={() => onOpenRule(ruleId)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:brightness-95 cursor-pointer ${theme.badge}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:brightness-110 cursor-pointer ${theme.badge}`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{rule?.title || formatRuleIdFallback(ruleId)}</span>
@@ -418,23 +426,23 @@ export function ProgressView({
         </div>
       </section>
 
-      {/* Surah Complexity Index with 48px LiquidGlass Search + Sort Toolbar */}
+      {/* Surah Complexity Index with Dark Smoked-Glass Search + Sort Toolbar */}
       <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-white">
             Surahs by Complexity
           </h2>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <div className="sm:w-64 relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9ca3af]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
               <input
                 type="search"
                 value={surahQuery}
                 onChange={(e) => setSurahQuery(e.target.value)}
                 placeholder="Filter Surah..."
                 aria-label="Filter Surahs"
-                className="duo-input h-11 w-full pl-10 pr-3.5 text-sm placeholder:font-semibold placeholder:text-[#9ca3af]"
+                className="duo-input h-11 w-full pl-10 pr-3.5 text-sm text-white placeholder:font-semibold placeholder:text-zinc-400"
               />
             </div>
 
@@ -443,7 +451,7 @@ export function ProgressView({
                 aria-label="Sort Surahs"
                 value={surahSort}
                 onChange={(e) => setSurahSort((e.target.value as SurahSortKey) || 'avgAsc')}
-                className="duo-input h-11 w-full px-3.5 text-sm cursor-pointer"
+                className="duo-input h-11 w-full px-3.5 text-sm text-white cursor-pointer"
               >
                 {SURAH_SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -458,7 +466,7 @@ export function ProgressView({
         <div className="surface-vellum overflow-x-auto rounded-2xl">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-900/[0.07] text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-900/[0.025]">
+              <tr className="border-b border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-zinc-400 bg-white/[0.03]">
                 <th className="py-3 pl-4 pr-2">#</th>
                 <th className="py-3 px-2">Surah</th>
                 <th className="py-3 px-2 hidden sm:table-cell">Period</th>
@@ -467,7 +475,7 @@ export function ProgressView({
                 <th className="py-3 pl-2 pr-4 text-right hidden md:table-cell">Easiest Rank</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900/[0.05] text-xs">
+            <tbody className="divide-y divide-white/[0.06] text-xs">
               {visibleSurahs.map((surah) => {
                 const estTier = estimateTierForComplexity(surah.minComplexity);
                 const avgTheme = getTierTheme(estimateTierForComplexity(surah.avgComplexity));
@@ -475,42 +483,42 @@ export function ProgressView({
                   <tr
                     key={surah.number}
                     onClick={() => onOpenTier(estTier, { surah: surah.number })}
-                    className="hover:bg-emerald-500/[0.06] transition-colors cursor-pointer"
+                    className="hover:bg-emerald-500/[0.08] transition-colors cursor-pointer"
                   >
-                    <td className="py-2.5 pl-4 pr-2 font-semibold text-slate-500 tabular-nums">
+                    <td className="py-2.5 pl-4 pr-2 font-semibold text-zinc-400 tabular-nums">
                       {surah.number}
                     </td>
                     <td className="py-2.5 px-2">
                       <div className="flex items-baseline gap-2">
-                        <span className="font-semibold text-slate-900">{surah.name}</span>
-                        <span dir="rtl" lang="ar" className="font-arabic text-base text-slate-600">
+                        <span className="font-semibold text-white">{surah.name}</span>
+                        <span dir="rtl" lang="ar" className="font-arabic text-base text-zinc-200">
                           {surah.arabicName}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500">{surah.englishTitle}</div>
+                      <div className="text-[11px] text-zinc-400">{surah.englishTitle}</div>
                     </td>
                     <td className="py-2.5 px-2 hidden sm:table-cell">
-                      <span className="rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                      <span className="rounded-full bg-white/[0.07] border border-white/[0.10] px-2 py-0.5 text-[10px] font-medium text-zinc-300">
                         {surah.revelationType}
                       </span>
                     </td>
-                    <td className="py-2.5 px-2 text-right font-semibold text-slate-700 tabular-nums">
+                    <td className="py-2.5 px-2 text-right font-semibold text-zinc-200 tabular-nums">
                       {surah.verseCount}
                     </td>
                     <td className="py-2.5 px-3 min-w-[150px]">
                       <div className="flex items-center gap-2">
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/[0.08]">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.1]">
                           <div
                             className={`h-full rounded-full ${avgTheme.bar}`}
                             style={{ width: `${Math.min(100, Math.max(4, surah.avgComplexity))}%` }}
                           />
                         </div>
-                        <span className="font-semibold text-slate-800 tabular-nums w-9 text-right">
+                        <span className="font-semibold text-zinc-200 tabular-nums w-9 text-right">
                           {surah.avgComplexity.toFixed(1)}
                         </span>
                       </div>
                     </td>
-                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-emerald-700 tabular-nums hidden md:table-cell">
+                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-emerald-300 tabular-nums hidden md:table-cell">
                       #{surah.easiestRank}
                     </td>
                   </tr>
@@ -522,14 +530,13 @@ export function ProgressView({
 
         {!surahQuery.trim() && sortedSurahs.length > 12 && (
           <div className="flex justify-center pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
-              className="bg-white text-slate-700"
+            <button
+              type="button"
               onClick={() => setShowAllSurahs((v) => !v)}
+              className="btn-3d btn-3d-dark px-5 py-2.5 text-xs"
             >
               {showAllSurahs ? 'Show fewer Surahs' : `Show all ${sortedSurahs.length} Surahs`}
-            </GlassButton>
+            </button>
           </div>
         )}
       </section>
