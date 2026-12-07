@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "generatedAt": "2026-12-02T10:25:00Z",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-07T12:22:19Z",
   "categories": [
     {
       "id": "alphabet",
@@ -2589,6 +2589,178 @@
         "nahw_negation",
         "nahw_relative_pronouns"
       ]
+    },
+    {
+      "id": "textbook_three_cases",
+      "category": "nahw",
+      "tier": 2,
+      "title": "The Three Cases (Raf', Nasb, Jarr)",
+      "arabicTitle": "الإِعْرَابُ (الرَّفْعُ وَالنَّصْبُ وَالجَرُّ)",
+      "symbol": "ـُ / ـَ / ـِ",
+      "shortSummary": "Final vowel endings identify whether a noun is the Subject (Raf'), Direct Object (Nasb), or after a Preposition/Idafah (Jarr).",
+      "explanation": "From Alan Jones (L3) & Haywood/Nahmad (Ch. 4): Arabic is an inflected language where case endings carry sentence structure. Nominative (-u/-un) marks subjects and nominal predicates; Accusative (-a/-an) marks direct objects, adverbs, and Khabar Kana; Genitive (-i/-in) follows every preposition and serves as the second term of Idafah.",
+      "howToSpot": "Look at the final vowel on every noun: Dammah (-u/-un) = Subject; Fathah (-a/-an) = Object/Adverb; Kasrah (-i/-in) = after preposition or Muḍāf Ilayhi.",
+      "pronunciationGuide": "Pronounce full case endings in connected recitation; in pause (Waqf) at the end of a verse, short vowels and Tanwin drop except Fathatan (-an), which becomes a long -ā.",
+      "colorToken": "sky",
+      "textbookRef": "Alan Jones L3 · Haywood & Nahmad Ch. 4",
+      "examples": [
+        {
+          "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+          "highlight": "ٱلْحَمْدُ ... لِلَّهِ",
+          "transliteration": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
+          "meaning": "Praise (Nom.) is to Allah (Gen.), Lord (Gen.) of the worlds.",
+          "alislamKey": "1:2"
+        }
+      ],
+      "relatedRuleIds": [
+        "tanwin_damm",
+        "tanwin_fath",
+        "tanwin_kasr"
+      ]
+    },
+    {
+      "id": "textbook_subjunctive_jussive",
+      "category": "nahw",
+      "tier": 4,
+      "title": "Subjunctive & Jussive Verb Moods",
+      "arabicTitle": "نَصْبُ وَجَزْمُ الفِعْلِ المُضَارِعِ",
+      "symbol": "أَنْ يَفْعَلَ / لَمْ يَفْعَلْ",
+      "shortSummary": "Particles like أَنْ/لَنْ put imperfect verbs in the Subjunctive (-a), while لَمْ/لَا/إِنْ clip them into the Jussive (Sukun or dropped Nūn).",
+      "explanation": "From Alan Jones (L18, L20) & Haywood/Nahmad (Ch. 15–16): The Arabic Imperfect has three primary moods. Indicative (-u) states facts; Subjunctive (-a, triggered by أَنْ، لَنْ، كَيْ، حَتَّىٰ، لِـ) expresses intention, 'that', or 'will never'; Jussive (Sukun, triggered by لَمْ، لَمَّا، prohibitive لَا، indirect command لِـ، and conditionals) negates the past, forbids actions, or builds conditionals.",
+      "howToSpot": "Scan immediately before any imperfect verb for أَنْ/لَنْ/لِـ (Subjunctive: final Fathah or dropped ن) or لَمْ/لَا/فَلْـ (Jussive: final Sukun, dropped ن, or clipped weak vowel).",
+      "pronunciationGuide": "Hold crisp Sukun on Jussive verb endings; when followed by Hamzat al-Wasl, a Jussive Sukun takes a temporary connecting Kasrah (لَمْ يَكُنِ ٱلَّذِينَ).",
+      "colorToken": "violet",
+      "textbookRef": "Alan Jones L18 & L20 · Haywood & Nahmad Ch. 15–16",
+      "examples": [
+        {
+          "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "highlight": "لَمْ يَلِدْ",
+          "transliteration": "lam yalid wa-lam yūlad",
+          "meaning": "He neither begets nor is born.",
+          "alislamKey": "112:4"
+        }
+      ],
+      "relatedRuleIds": []
+    },
+    {
+      "id": "textbook_passive_voice",
+      "category": "sarf",
+      "tier": 4,
+      "title": "The Passive Voice (Al-Majhul)",
+      "arabicTitle": "الفِعْلُ المَبْنِيُّ لِلْمَجْهُولِ",
+      "symbol": "فُعِلَ / يُفْعَلُ",
+      "shortSummary": "Internal vowel melodies u–i (Past) and u–a (Present) turn any transitive verb passive without auxiliary verbs.",
+      "explanation": "From Alan Jones (L33) & Haywood/Nahmad (Ch. 18): Arabic forms the passive internally. In the Perfect, vowel the verb u–i (خَلَقَ 'created' → خُلِقَ 'was created'; كَتَبَ → كُتِبَ 'was prescribed'). In the Imperfect, vowel the prefix with u and the penultimate letter with a (يُقَالُ 'is said', تُرْجَعُونَ 'you will be returned').",
+      "howToSpot": "A Dammah on the first letter of a Perfect verb (كُتِبَ، قُتِلَ، خُلِقَ) or Dammah-prefix + Fathah-stem on an Imperfect verb (يُؤْمَرُونَ، يُظْلَمُونَ).",
+      "pronunciationGuide": "Pronounce the opening Dammah clearly — changing a single vowel from كَتَبَ (kataba) to كُتِبَ (kutiba) flips active to passive.",
+      "colorToken": "rose",
+      "textbookRef": "Alan Jones L33 · Haywood & Nahmad Ch. 18",
+      "examples": [
+        {
+          "arabic": "كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ",
+          "highlight": "كُتِبَ",
+          "transliteration": "kutiba ʿalaykumu ṣ-ṣiyām",
+          "meaning": "Fasting has been prescribed for you.",
+          "alislamKey": "2:184"
+        }
+      ],
+      "relatedRuleIds": []
+    },
+    {
+      "id": "textbook_weak_verbs",
+      "category": "sarf",
+      "tier": 5,
+      "title": "Weak & Irregular Verbs (Hollow, Defective, Doubled, Assimilated)",
+      "arabicTitle": "الأَفْعَالُ المُعْتَلَّةُ وَالمُضَعَّفَةُ",
+      "symbol": "قَالَ / هَدَىٰ / وَجَدَ / ضَلَّ",
+      "shortSummary": "Roots containing و, ي, Hamza, or doubled radicals undergo predictable vowel shortening and contraction.",
+      "explanation": "From Alan Jones (L22, L24, L26, L28, L30) & Haywood/Nahmad (Ch. 24–30): Weak verbs follow systematic phonetic rules: Assimilated (وَعَدَ → يَعِدُ) drop initial و; Hollow (قَالَ/يَقُولُ/قُلْ) shorten their middle long vowel before Sukun; Defective (دَعَا/يَدْعُو، هَدَىٰ/يَهْدِى) clip their final vowel in Jussive/Imperative; Doubled (ضَلَّ/ضَلَلْتُ) merge identical radicals with Shaddah.",
+      "howToSpot": "Look for seemingly 'two-letter' verbs (قُلْ، يَكُنْ، لَمْ تَرَ، هَبْ) or verbs ending in Alif/Alif Maqṣūrah (دَعَا، هَدَىٰ) — always reconstruct the 3rd root letter!",
+      "pronunciationGuide": "Keep shortened vowels crisp (قُلْ qul, not qūl) and preserve the full two-beat Shaddah on doubled roots (ضَلَّ ḍalla).",
+      "colorToken": "rose",
+      "textbookRef": "Alan Jones L22–30 · Haywood & Nahmad Ch. 24–30",
+      "examples": [
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "highlight": "قُلْ",
+          "transliteration": "qul huwa llāhu aḥad",
+          "meaning": "Say, 'He is Allah, One.'",
+          "alislamKey": "112:2"
+        }
+      ],
+      "relatedRuleIds": []
+    },
+    {
+      "id": "textbook_elative_exceptive",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Elatives (Af'alu) & Exceptive Clauses (Illa)",
+      "arabicTitle": "أَفْعَلُ التَّفْضِيلِ وَالِاسْتِثْنَاءُ",
+      "symbol": "أَفْعَلُ مِنْ / مَا ... إِلَّا",
+      "shortSummary": "Express 'greater/greatest' with Diptote أَفْعَلُ and 'only / except' with إِلَّا and غَيْر.",
+      "explanation": "From Alan Jones (L25, L27) & Haywood/Nahmad (Ch. 40, 51): Pattern أَفْعَلُ (أَكْبَرُ، أَعْلَمُ، أَحْسَنُ) plus irregular خَيْرٌ/شَرٌّ forms comparatives (with مِنْ) and superlatives (with الـ or Idafah). Negative + إِلَّا creates rhetorical restriction ('nothing except / only').",
+      "howToSpot": "Diptote أَفْعَلُ without Tanwin followed by مِنْ or a genitive noun; or negation (مَا/لَا/إِنْ) paired later in the clause with إِلَّا.",
+      "pronunciationGuide": "Do not add Tanwin to Elatives on the أَفْعَلُ pattern (read أَكْبَرُ akbaru, never akbarun).",
+      "colorToken": "rose",
+      "textbookRef": "Alan Jones L25 & L27 · Haywood & Nahmad Ch. 40 & 51",
+      "examples": [
+        {
+          "arabic": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+          "highlight": "خَيْرٌ مِّنْ",
+          "transliteration": "laylatu l-qadri khayrun min alfi shahr",
+          "meaning": "The Night of Decree is better than a thousand months.",
+          "alislamKey": "97:4"
+        }
+      ],
+      "relatedRuleIds": []
+    },
+    {
+      "id": "textbook_advanced_accusatives",
+      "category": "nahw",
+      "tier": 5,
+      "title": "Advanced Accusatives (Hal, Tamyiz, Maf'ul Mutlaq, Absolute La)",
+      "arabicTitle": "الحَالُ وَالتَّمْيِيزُ وَالمَفْعُولُ المُطْلَقُ",
+      "symbol": "ـًا / لَا رَيْبَ / إِيَّاكَ",
+      "shortSummary": "Accusative nouns go far beyond direct objects: they convey manner (Hal), emphasis (Maf'ul Mutlaq), specification (Tamyiz), and categorical denial.",
+      "explanation": "From Alan Jones (L35) & Haywood/Nahmad (Ch. 45): Arabic uses the Accusative case as its adverbial powerhouse. Mafʿūl Muṭlaq echoes the verb's own Maṣdar for emphasis; Ḥāl describes the condition during an action; Tamyīz clarifies an ambiguous quantity/quality; لَا النَّافِيَةُ لِلْجِنْسِ negates an entire category (لَا رَيْبَ = 'no doubt whatsoever').",
+      "howToSpot": "Indefinite Accusative nouns/participles answering 'how?' (Ḥāl), 'in what respect?' (Tamyīz), or echoing the verb's root (Mafʿūl Muṭlaq); or لَا + indefinite singular noun ending in bare Fathah (ـَ).",
+      "pronunciationGuide": "Notice that لَا رَيْبَ (lā rayba) has NO Tanwin — that missing Tanwin is the signature of absolute categorical negation.",
+      "colorToken": "rose",
+      "textbookRef": "Alan Jones L35 · Haywood & Nahmad Ch. 45",
+      "examples": [
+        {
+          "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "highlight": "إِيَّاكَ",
+          "transliteration": "iyyāka naʿbudu wa-iyyāka nastaʿīn",
+          "meaning": "You alone we worship and You alone we ask for help.",
+          "alislamKey": "1:5"
+        }
+      ],
+      "relatedRuleIds": []
+    },
+    {
+      "id": "textbook_conditionals_energetic",
+      "category": "nahw",
+      "tier": 6,
+      "title": "Conditionals (In, Law, Lawla) & Energetic Mood (Nun al-Tawkid)",
+      "arabicTitle": "الشَّرْطُ وَلَوْلَا وَنُونُ التَّوْكِيدِ",
+      "symbol": "إِنْ ... فَـ / لَوْ ... لَـ / لَـ...ـنَّ",
+      "shortSummary": "Master real & hypothetical conditional architectures plus solemn Energetic verbs and Quranic oaths.",
+      "explanation": "From Alan Jones (L36, L38, L39, L40) & Haywood/Nahmad (Ch. 16, 32, 35, 50): Real conditionals (إِنْ، مَنْ، مَا) govern two clauses in the Jussive/Perfect and introduce non-verbal results with فَـ. Hypothetical لَوْ marks results with لَـ; لَوْلَا means 'were it not for' (before nouns) or 'why not?' (before verbs). Energetic verbs (لَـ + verb + ـنَّ) deliver solemn oath certainty.",
+      "howToSpot": "Clause pairs opened by إِنْ/مَنْ/لَوْ/لَوْلَا followed by فَـ or لَـ; or verbs framed by opening لَـ and suffixed doubled ـنَّ (لَتُسْـَٔلُنَّ، لَيَطْغَىٰ).",
+      "pronunciationGuide": "Hold full two-beat Ghunnah nasalization on the doubled Nūn al-Tawkīd (ـنَّ) in Energetic verbs.",
+      "colorToken": "teal",
+      "textbookRef": "Alan Jones L36–40 · Haywood & Nahmad Ch. 16, 32, 35, 50",
+      "examples": [
+        {
+          "arabic": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
+          "highlight": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ",
+          "transliteration": "fa-dhkurūnī adhkurkum",
+          "meaning": "So remember Me; I will remember you.",
+          "alislamKey": "2:153"
+        }
+      ],
+      "relatedRuleIds": []
     }
   ],
   "highFrequencyWords": [

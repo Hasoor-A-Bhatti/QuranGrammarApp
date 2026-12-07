@@ -1,9 +1,9 @@
 import {
   Bookmark,
+  BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Filter,
   Loader2,
   Search,
   X,
@@ -25,6 +25,16 @@ import type {
 import { normalizeArabicForSearch } from '../utils/arabicAnalysis';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
+import { GeometricPattern, MasteryRing } from './GeometricPattern';
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from './liquid-glass';
+import { Switch } from './liquid-glass/controls/Switch';
+import { GlassInput } from './liquid-glass/glass-input';
+import { GlassSelect } from './liquid-glass/glass-select';
 
 interface CurriculumPathViewProps {
   curriculumIndex: CurriculumIndex | null;
@@ -38,7 +48,16 @@ interface CurriculumPathViewProps {
   onOpenRule: (ruleId: string) => void;
 }
 
-const PAGE_SIZE = 36;
+const PAGE_SIZE = 30;
+
+const TIER_SHORT_LABELS: Record<TierNumber, string> = {
+  1: 'Reading & Vowels',
+  2: 'Cases & Plurals',
+  3: 'Imperfect & Inna',
+  4: 'Derived & Moods',
+  5: 'Weak Verbs',
+  6: 'Conditionals',
+};
 
 export function CurriculumPathView({
   curriculumIndex,
@@ -51,17 +70,13 @@ export function CurriculumPathView({
   onOpenVerse,
   onOpenRule,
 }: CurriculumPathViewProps) {
-  const {
-    showRepeatedBismillah,
-    setShowRepeatedBismillah,
-    completedSet,
-    bookmarkedSet,
-  } = useLearning();
+  const { completedSet, bookmarkedSet, completedByTier } = useLearning();
 
   const [tierData, setTierData] = useState<TierData | null>(null);
   const [loadingTier, setLoadingTier] = useState(true);
   const [tierError, setTierError] = useState<string | null>(null);
 
+  const [selectedLessonId, setSelectedLessonId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
   const [ruleFilter, setRuleFilter] = useState<string>(initialRuleFilter || '');
   const [surahFilter, setSurahFilter] = useState<string>(
@@ -69,6 +84,10 @@ export function CurriculumPathView({
   );
   const [hideCompleted, setHideCompleted] = useState(false);
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setSelectedLessonId('');
+  }, [selectedTier]);
 
   useEffect(() => {
     setRuleFilter(initialRuleFilter || '');
@@ -100,10 +119,9 @@ export function CurriculumPathView({
     };
   }, [selectedTier]);
 
-  // Reset pagination whenever filters or tier change
   useEffect(() => {
     setPage(1);
-  }, [selectedTier, searchQuery, ruleFilter, surahFilter, showRepeatedBismillah, hideCompleted]);
+  }, [selectedTier, selectedLessonId, searchQuery, ruleFilter, surahFilter, hideCompleted]);
 
   const ruleMap = useMemo(() => buildRuleMap(rulesCatalog), [rulesCatalog]);
 
@@ -112,12 +130,33 @@ export function CurriculumPathView({
     [curriculumIndex, selectedTier]
   );
 
-  // Collect rules present in this tier for the filter dropdown
+  const lessonsInTier = useMemo(
+    () => tierData?.lessons ?? activeTierSummary?.lessons ?? [],
+    [tierData, activeTierSummary]
+  );
+
+  const activeLesson = useMemo(
+    () => lessonsInTier.find((l) => l.id === selectedLessonId) ?? null,
+    [lessonsInTier, selectedLessonId]
+  );
+
+  // Completed count per lesson in this tier
+  const completedByLesson = useMemo(() => {
+    const map: Record<string, number> = {};
+    if (!tierData) return map;
+    for (const v of tierData.verses) {
+      if (v.lessonId && completedSet.has(v.alislamKey)) {
+        map[v.lessonId] = (map[v.lessonId] || 0) + 1;
+      }
+    }
+    return map;
+  }, [tierData, completedSet]);
+
   const availableRulesInTier = useMemo(() => {
     if (!tierData) return [];
     const counts = new Map<string, number>();
     for (const v of tierData.verses) {
-      if (!showRepeatedBismillah && v.isRepeatedBismillah) continue;
+      if (selectedLessonId && v.lessonId !== selectedLessonId) continue;
       for (const r of v.detectedRuleIds) {
         counts.set(r, (counts.get(r) || 0) + 1);
       }
@@ -129,7 +168,29 @@ export function CurriculumPathView({
         label: ruleMap.get(id)?.title || formatRuleIdFallback(id),
       }))
       .sort((a, b) => b.count - a.count);
-  }, [tierData, showRepeatedBismillah, ruleMap]);
+  }, [tierData, selectedLessonId, ruleMap]);
+
+  const ruleSelectOptions = useMemo(
+    () => [
+      { value: '__all__', label: 'All Detected Rules' },
+      ...availableRulesInTier.map((r) => ({
+        value: r.id,
+        label: `${r.label} (${r.count})`,
+      })),
+    ],
+    [availableRulesInTier]
+  );
+
+  const surahSelectOptions = useMemo(
+    () => [
+      { value: '__all__', label: 'All Surahs' },
+      ...(curriculumIndex?.surahs ?? []).map((s) => ({
+        value: String(s.number),
+        label: `${s.number}. ${s.name}`,
+      })),
+    ],
+    [curriculumIndex]
+  );
 
   const filteredVerses = useMemo<SortedVerse[]>(() => {
     if (!tierData) return [];
@@ -140,7 +201,7 @@ export function CurriculumPathView({
     const surahNum = surahFilter ? Number(surahFilter) : null;
 
     return tierData.verses.filter((verse) => {
-      if (!showRepeatedBismillah && verse.isRepeatedBismillah) return false;
+      if (selectedLessonId && verse.lessonId !== selectedLessonId) return false;
       if (hideCompleted && completedSet.has(verse.alislamKey)) return false;
       if (ruleFilter && !verse.detectedRuleIds.includes(ruleFilter)) return false;
       if (surahNum && verse.surah !== surahNum) return false;
@@ -166,10 +227,10 @@ export function CurriculumPathView({
     });
   }, [
     tierData,
+    selectedLessonId,
     searchQuery,
     ruleFilter,
     surahFilter,
-    showRepeatedBismillah,
     hideCompleted,
     completedSet,
   ]);
@@ -182,18 +243,24 @@ export function CurriculumPathView({
   }, [filteredVerses, safePage]);
 
   const tierTheme = getTierTheme(selectedTier, activeTierSummary?.colorToken);
+  const tierTotal = activeTierSummary?.uniqueVerseCount || tierData?.verses.length || 0;
+  const tierDone = completedByTier[selectedTier] || 0;
+  const tierPct = tierTotal > 0 ? Math.min(100, Math.round((tierDone / tierTotal) * 100)) : 0;
 
   const handleRuleChange = (nextRule: string) => {
-    setRuleFilter(nextRule);
-    onChangeFilters({ rule: nextRule || null, surah: surahFilter ? Number(surahFilter) : null });
+    const cleaned = nextRule === '__all__' ? '' : nextRule;
+    setRuleFilter(cleaned);
+    onChangeFilters({ rule: cleaned || null, surah: surahFilter ? Number(surahFilter) : null });
   };
 
   const handleSurahChange = (nextSurah: string) => {
-    setSurahFilter(nextSurah);
-    onChangeFilters({ rule: ruleFilter || null, surah: nextSurah ? Number(nextSurah) : null });
+    const cleaned = nextSurah === '__all__' ? '' : nextSurah;
+    setSurahFilter(cleaned);
+    onChangeFilters({ rule: ruleFilter || null, surah: cleaned ? Number(cleaned) : null });
   };
 
   const clearAllFilters = () => {
+    setSelectedLessonId('');
     setSearchQuery('');
     setRuleFilter('');
     setSurahFilter('');
@@ -201,201 +268,300 @@ export function CurriculumPathView({
     onChangeFilters({ rule: null, surah: null });
   };
 
-  const hasActiveFilters = Boolean(searchQuery || ruleFilter || surahFilter || hideCompleted);
+  const hasActiveFilters = Boolean(
+    selectedLessonId || searchQuery || ruleFilter || surahFilter || hideCompleted
+  );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-7 lg:px-10 py-7 sm:py-10 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Reading Path
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Easiest verses in T1 to most complex passages in T6.
-          </p>
-        </div>
-
-        {/* Toggle Unique vs All 6,348 */}
-        <div className="glass-pill inline-flex items-center rounded-full p-1 self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setShowRepeatedBismillah(false)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-              !showRepeatedBismillah
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Unique (6,236)
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowRepeatedBismillah(true)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-              showRepeatedBismillah
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            All (6,348)
-          </button>
-        </div>
-      </div>
-
-      {/* T1–T6 Selector Pills */}
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-10 space-y-7">
+      {/* Compact Course Tier Switcher */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        {(curriculumIndex?.tiers ?? [1, 2, 3, 4, 5, 6].map((n) => ({
-          tier: n as TierNumber,
-          slug: `tier-${n}`,
-          title: `Tier ${n}`,
-          arabicTitle: '',
-          description: '',
-          colorToken: undefined,
-          minScore: 0,
-          maxScore: 100,
-          verseCount: 0,
-          uniqueVerseCount: 0,
-          rankStart: 0,
-          rankEnd: 0,
-          dataPath: '',
-        }))).map((t) => {
-          const theme = getTierTheme(t.tier, t.colorToken);
-          const active = selectedTier === t.tier;
-          const count = showRepeatedBismillah ? t.verseCount : t.uniqueVerseCount || t.verseCount;
+        {([1, 2, 3, 4, 5, 6] as TierNumber[]).map((tNum) => {
+          const summary = curriculumIndex?.tiers.find((x) => x.tier === tNum);
+          const theme = getTierTheme(tNum, summary?.colorToken);
+          const active = selectedTier === tNum;
 
           return (
             <button
-              key={t.tier}
+              key={tNum}
               type="button"
-              onClick={() => onChangeTier(t.tier)}
-              className={`shrink-0 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+              onClick={() => onChangeTier(tNum)}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                 active
                   ? theme.pillActive
-                  : 'glass-control text-slate-700 hover:text-slate-900'
+                  : 'apple-pill-btn text-slate-700 hover:text-slate-900'
               }`}
             >
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold ${
-                  active ? 'bg-white/20 text-white' : theme.badge
+                className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                  active ? 'bg-white/25 text-white' : theme.badge
                 }`}
               >
-                T{t.tier}
+                {tNum}
               </span>
-              <div>
-                <div className="text-xs font-semibold leading-tight">{t.title}</div>
-                <div
-                  className={`text-[11px] tabular-nums ${
-                    active ? 'text-white/80' : 'text-slate-500'
-                  }`}
-                >
-                  {count > 0 ? `${count.toLocaleString()} verses` : `${t.minScore}–${t.maxScore}`}
-                </div>
-              </div>
+              <span>{TIER_SHORT_LABELS[tNum]}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active Tier Banner + Filters Toolbar */}
-      <div className={`glass-card ${tierTheme.cardTint} rounded-[26px] p-5 space-y-4`}>
-        {activeTierSummary && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.06]">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5">
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tierTheme.badgeSolid}`}>
-                  T{activeTierSummary.tier}
-                </span>
-                <span className="text-sm font-bold text-slate-900">
-                  {activeTierSummary.title}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600">{activeTierSummary.description}</p>
-            </div>
-            <div className="text-xs font-semibold text-slate-500 shrink-0 tabular-nums">
-              {filteredVerses.length.toLocaleString()} verses
-            </div>
-          </div>
-        )}
+      {/* Jewel Architectural Course Header */}
+      <section
+        className="jewel-stage rounded-[28px] p-6 sm:p-8 text-white"
+        style={{ backgroundImage: tierTheme.jewelGradient }}
+      >
+        <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.14} />
 
-        {/* Filter Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-          {/* Search Input */}
-          <div className="md:col-span-5 relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Arabic, English, Surah, key (20:31)..."
-              className="w-full rounded-2xl bg-white/80 py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition"
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-white/18 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/25">
+                Course Tier {selectedTier}
+              </span>
+              <span className="rounded-full bg-black/22 px-3 py-0.5 text-[11px] font-semibold text-white/90 tabular-nums">
+                {lessonsInTier.length} Lessons · {tierTotal.toLocaleString()} Standalone Verses
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                {activeTierSummary?.title || `Tier ${selectedTier}`}
+              </h1>
+              {activeTierSummary?.arabicTitle && (
+                <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/85">
+                  {activeTierSummary.arabicTitle}
+                </span>
+              )}
+            </div>
+
+            <p className="text-sm text-white/80 leading-relaxed">
+              {activeTierSummary?.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 self-start md:self-center">
+            <MasteryRing
+              percent={tierPct}
+              size={78}
+              strokeWidth={6}
+              progressColor="#ffffff"
+              trackColor="rgba(255,255,255,0.22)"
+              label={`${tierPct}%`}
+              sublabel="Done"
             />
-            {searchQuery && (
+          </div>
+        </div>
+      </section>
+
+      {/* Babbel-Style 6-Lesson Chapter Track */}
+      {lessonsInTier.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                Course Lessons
+              </h2>
+              <p className="text-xs text-slate-500">
+                Select a lesson to focus its grammar brief and curated verses
+              </p>
+            </div>
+            {selectedLessonId && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-900/[0.07] hover:text-slate-900 cursor-pointer"
+                onClick={() => setSelectedLessonId('')}
+                className="text-xs font-semibold text-emerald-700 hover:underline underline-offset-4 cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                Show all {lessonsInTier.length} lessons
               </button>
             )}
           </div>
 
-          {/* Rule Filter */}
-          <div className="md:col-span-3 relative">
-            <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <select
-              value={ruleFilter}
-              onChange={(e) => handleRuleChange(e.target.value)}
-              aria-label="Filter by grammar rule"
-              className="w-full appearance-none rounded-2xl bg-white/80 py-2.5 pl-9 pr-4 text-xs sm:text-sm font-medium text-slate-800 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition cursor-pointer"
-            >
-              <option value="">All Detected Rules</option>
-              {availableRulesInTier.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.label} ({r.count})
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {lessonsInTier.map((ls) => {
+              const active = selectedLessonId === ls.id;
+              const lDone = completedByLesson[ls.id] || 0;
+              const lPct = ls.verseCount > 0 ? Math.min(100, Math.round((lDone / ls.verseCount) * 100)) : 0;
+
+              return (
+                <button
+                  key={ls.id}
+                  type="button"
+                  onClick={() => setSelectedLessonId(active ? '' : ls.id)}
+                  className={`group surface-card surface-card-interactive rounded-[22px] p-4 text-left flex flex-col justify-between gap-3 cursor-pointer ${
+                    active
+                      ? `${tierTheme.cardTint} ring-2 ${tierTheme.ring} -translate-y-0.5`
+                      : ''
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tabular-nums ${
+                          active ? tierTheme.badgeSolid : tierTheme.badge
+                        }`}
+                      >
+                        Lesson {ls.lessonNumber}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
+                        {ls.verseCount}v · {ls.minWords}–{ls.maxWords}w
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-[14.5px] font-bold leading-snug text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        {ls.title}
+                      </h3>
+                      <p dir="rtl" lang="ar" className="font-arabic text-base text-slate-500 mt-0.5 line-clamp-1">
+                        {ls.arabicTitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 pt-2 border-t border-slate-900/[0.06]">
+                    <div className="flex items-center justify-between text-[10.5px] font-medium text-slate-500">
+                      <span className="truncate pr-2">{ls.textbookRefs[0]}</span>
+                      <span className="tabular-nums shrink-0 font-semibold">
+                        {lDone}/{ls.verseCount}
+                      </span>
+                    </div>
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${tierTheme.bar}`}
+                        style={{ width: `${lPct}%` }}
+                      />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Surah Filter */}
+          {/* Active Lesson Textbook Grammar Brief */}
+          {activeLesson && (
+            <div className={`surface-card ${tierTheme.cardTint} rounded-[24px] p-5 sm:p-6 space-y-4`}>
+              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-900/[0.07]">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                      <BookOpen className="h-4 w-4 text-emerald-600" />
+                      Lesson {activeLesson.lessonNumber}: {activeLesson.title}
+                    </span>
+                    <span dir="rtl" lang="ar" className="font-arabic text-lg text-slate-500">
+                      {activeLesson.arabicTitle}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed max-w-3xl">
+                    {activeLesson.objective}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {activeLesson.textbookRefs.map((ref) => (
+                    <span
+                      key={ref}
+                      className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-900/[0.07]"
+                    >
+                      {ref}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {activeLesson.patterns.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeLesson.patterns.map((pat) => (
+                    <span
+                      key={pat}
+                      dir="rtl"
+                      className="rounded-xl bg-white px-3 py-1.5 font-arabic text-base text-slate-900 ring-1 ring-slate-900/[0.08]"
+                    >
+                      {pat}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {activeLesson.keyGrammarPoints.map((pt, idx) => (
+                  <li
+                    key={pt}
+                    className="surface-vellum rounded-2xl p-3.5 text-xs leading-relaxed text-slate-700 flex items-start gap-2.5"
+                  >
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${tierTheme.badge}`}>
+                      {idx + 1}
+                    </span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Unified 48px WebGL2 LiquidGlass Filter Toolbar */}
+      <section className="surface-card rounded-[24px] p-4 sm:p-5 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div className="md:col-span-5">
+            <GlassInput
+              size="lg"
+              value={searchQuery}
+              onValueChange={setSearchQuery}
+              start={<Search className="h-4 w-4 text-slate-400" />}
+              placeholder="Search Arabic, English, Surah, 112:3..."
+              clearLabel="Clear verse search"
+              aria-label="Search verses"
+            />
+          </div>
+
+          <div className="md:col-span-3">
+            <GlassSelect
+              label={<span className="sr-only">Filter by grammar rule</span>}
+              placeholder="All Detected Rules"
+              value={ruleFilter || '__all__'}
+              onValueChange={(v) => handleRuleChange(v ?? '__all__')}
+              options={ruleSelectOptions}
+              className="!w-full !gap-0"
+            />
+          </div>
+
           <div className="md:col-span-2">
-            <select
-              value={surahFilter}
-              onChange={(e) => handleSurahChange(e.target.value)}
-              aria-label="Filter by Surah"
-              className="w-full appearance-none rounded-2xl bg-white/80 py-2.5 px-3.5 text-xs sm:text-sm font-medium text-slate-800 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 transition cursor-pointer"
-            >
-              <option value="">All Surahs</option>
-              {(curriculumIndex?.surahs ?? []).map((s) => (
-                <option key={s.number} value={s.number}>
-                  {s.number}. {s.name}
-                </option>
-              ))}
-            </select>
+            <GlassSelect
+              label={<span className="sr-only">Filter by Surah</span>}
+              placeholder="All Surahs"
+              value={surahFilter || '__all__'}
+              onValueChange={(v) => handleSurahChange(v ?? '__all__')}
+              options={surahSelectOptions}
+              className="!w-full !gap-0"
+            />
           </div>
 
-          {/* Hide Studied */}
-          <div className="md:col-span-2 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setHideCompleted((v) => !v)}
-              className={`w-full rounded-2xl px-3 py-2.5 text-xs font-semibold transition cursor-pointer ${
-                hideCompleted
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                  : 'bg-white/80 text-slate-700 ring-1 ring-slate-900/[0.08] hover:bg-white'
-              }`}
-            >
-              {hideCompleted ? 'Unstudied Only ✓' : 'Hide Studied'}
-            </button>
+          <div className="md:col-span-2 flex items-center justify-start md:justify-end px-1">
+            <Switch
+              size="sm"
+              color={tierTheme.accentHex}
+              checked={hideCompleted}
+              onChange={setHideCompleted}
+              label="Unstudied"
+            />
           </div>
         </div>
 
-        {/* Active Filter Chips */}
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
+            {activeLesson && (
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tierTheme.badge}`}>
+                Lesson {activeLesson.lessonNumber}: {activeLesson.title}
+                <button
+                  type="button"
+                  onClick={() => setSelectedLessonId('')}
+                  aria-label="Remove lesson filter"
+                  className="hover:opacity-70 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            )}
             {ruleFilter && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-800">
                 Rule: {ruleMap.get(ruleFilter)?.title || formatRuleIdFallback(ruleFilter)}
@@ -427,51 +593,59 @@ export function CurriculumPathView({
               onClick={clearAllFilters}
               className="text-xs font-semibold text-slate-500 hover:text-slate-900 underline underline-offset-4 cursor-pointer"
             >
-              Reset filters
+              Reset all
             </button>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Verse List */}
+      {/* Curated Standalone Verse Cards */}
       {loadingTier ? (
-        <div className="glass-card rounded-[26px] p-12 flex flex-col items-center justify-center gap-3 text-slate-500">
+        <div className="surface-card rounded-[24px] p-12 flex flex-col items-center justify-center gap-3 text-slate-500">
           <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
-          <p className="text-sm font-medium">Loading T{selectedTier} verses...</p>
+          <p className="text-sm font-medium">Loading Tier {selectedTier} lessons...</p>
         </div>
       ) : tierError ? (
-        <div className="glass-card rounded-[26px] p-8 text-center space-y-3">
-          <p className="text-base font-bold text-slate-800">
-            Could not load T{selectedTier}
-          </p>
+        <div className="surface-card rounded-[24px] p-8 text-center space-y-3">
+          <p className="text-base font-bold text-slate-800">Could not load Tier {selectedTier}</p>
           <p className="text-xs text-slate-500">{tierError}</p>
         </div>
       ) : pageVerses.length === 0 ? (
-        <div className="glass-card rounded-[26px] p-10 text-center space-y-3">
+        <div className="surface-card rounded-[24px] p-10 text-center space-y-4">
           <p className="text-base font-bold text-slate-900">
-            No matching verses in T{selectedTier}
+            No matching verses in Tier {selectedTier}
           </p>
           <p className="text-xs text-slate-500">
-            Try switching tiers or clearing your filters.
+            Try switching lessons or clearing your filters.
           </p>
           {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={clearAllFilters}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
-            >
-              Clear Filters
-            </button>
+            <div className="flex justify-center">
+              <GlassButton
+                size="md"
+                material="tinted"
+                className="bg-slate-900 text-white"
+                onClick={clearAllFilters}
+              >
+                Clear Filters
+              </GlassButton>
+            </div>
           )}
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between px-1 text-xs font-semibold text-slate-500 tabular-nums">
+            <span>
+              {activeLesson
+                ? `Lesson ${activeLesson.lessonNumber} · ${filteredVerses.length} verses`
+                : `Tier ${selectedTier} · ${filteredVerses.length.toLocaleString()} verses`}
+            </span>
+            <span>Sorted shortest &amp; clearest first</span>
+          </div>
+
           {pageVerses.map((verse) => {
             const isCompleted = completedSet.has(verse.alislamKey);
             const isBookmarked = bookmarkedSet.has(verse.alislamKey);
-            const displayRank = showRepeatedBismillah
-              ? verse.rank
-              : verse.uniqueRank ?? verse.rank;
+            const displayRank = verse.uniqueRank ?? verse.rank;
 
             return (
               <div
@@ -485,35 +659,31 @@ export function CurriculumPathView({
                 }}
                 role="button"
                 tabIndex={0}
-                className={`verse-row-cv group glass-card rounded-[24px] p-5 transition-all hover:-translate-y-0.5 cursor-pointer ${
+                className={`verse-row-cv group surface-card surface-card-interactive rounded-[22px] p-5 hover:-translate-y-0.5 cursor-pointer ${
                   isCompleted ? 'ring-1 ring-emerald-500/35' : ''
                 }`}
               >
-                {/* Clean metadata row */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-900/[0.06]">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center rounded-lg bg-slate-900 text-white px-2 py-0.5 text-xs font-bold tabular-nums">
                       #{displayRank}
                     </span>
+                    {verse.lessonNumber && (
+                      <span className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tabular-nums ${tierTheme.badge}`}>
+                        L{verse.lessonNumber}
+                      </span>
+                    )}
                     <span className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
                       {verse.surahName}
                     </span>
-                    <span className="text-xs font-medium text-slate-500 tabular-nums">
+                    <span className="text-xs font-medium text-slate-400 tabular-nums">
                       {verse.alislamKey}
                     </span>
-                    {verse.isBismillah && (
-                      <span className="rounded-full bg-teal-500/12 px-2 py-0.5 text-[10px] font-semibold text-teal-800">
-                        Bismillah
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex items-center gap-2.5">
                     <span className="text-xs font-medium text-slate-500 tabular-nums">
                       {verse.metrics.wordCount} {verse.metrics.wordCount === 1 ? 'word' : 'words'}
-                    </span>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${tierTheme.badge}`}>
-                      {verse.complexityScore.toFixed(1)}
                     </span>
                     {isBookmarked && (
                       <Bookmark className="h-4 w-4 fill-amber-500 text-amber-500" />
@@ -524,7 +694,6 @@ export function CurriculumPathView({
                   </div>
                 </div>
 
-                {/* Arabic Verse Preview + English Meaning */}
                 <div className="py-2.5 space-y-1.5">
                   <ArabicTextRenderer
                     text={verse.arabicText}
@@ -539,7 +708,6 @@ export function CurriculumPathView({
                   )}
                 </div>
 
-                {/* Subtle Rule Chips (capped at 4 to keep cards calm) */}
                 {verse.detectedRuleIds.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-2">
                     {verse.detectedRuleIds.slice(0, 4).map((ruleId) => {
@@ -570,24 +738,13 @@ export function CurriculumPathView({
             );
           })}
 
-          {/* Pagination Footer */}
           {totalPages > 1 && (
-            <div className="glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                disabled={safePage <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                Previous
-              </button>
-
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-600 tabular-nums">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-500 tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-slate-400">·</span>
+                <span className="text-slate-300">·</span>
                 <span>
                   Verses {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}
@@ -595,15 +752,25 @@ export function CurriculumPathView({
                 </span>
               </div>
 
-              <button
-                type="button"
-                disabled={safePage >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="glass-control inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-              >
-                Next
-                <ChevronRight className="h-4 w-4" />
-              </button>
+              <GlassButtonGroup size="md" material="tinted" className="bg-white text-slate-800">
+                <GlassButtonGroupItem
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  aria-label="Previous page"
+                >
+                  <ChevronLeft />
+                  <span>Previous</span>
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  aria-label="Next page"
+                >
+                  <span>Next</span>
+                  <ChevronRight />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </div>
           )}
         </div>

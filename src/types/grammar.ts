@@ -66,6 +66,7 @@ export interface GrammarRule {
   howToSpot: string;
   pronunciationGuide: string;
   colorToken: ColorToken;
+  textbookRef?: string;
   examples: RuleExample[];
   relatedRuleIds: string[];
 }
@@ -98,6 +99,21 @@ export interface VerseMetrics {
 /** [spokenWordIndex1Based, startMs, endMs] relative to the verse MP3 start */
 export type WordSegment = [number, number, number];
 
+export interface TierLesson {
+  id: string;
+  tier: TierNumber;
+  lessonNumber: number;
+  title: string;
+  arabicTitle: string;
+  objective: string;
+  textbookRefs: string[];
+  patterns: string[];
+  keyGrammarPoints: string[];
+  verseCount: number;
+  minWords: number;
+  maxWords: number;
+}
+
 export interface SortedVerse {
   rank: number;
   uniqueRank: number | null;
@@ -123,6 +139,10 @@ export interface SortedVerse {
   dimensions: VerseDimensions;
   metrics: VerseMetrics;
   detectedRuleIds: string[];
+  lessonId?: string;
+  lessonNumber?: number;
+  lessonTitle?: string;
+  textbookRefs?: string[];
 }
 
 export interface TierSummary {
@@ -139,6 +159,7 @@ export interface TierSummary {
   rankStart: number;
   rankEnd: number;
   dataPath: string;
+  lessons?: TierLesson[];
   sampleVerses?: SortedVerse[];
 }
 
@@ -161,6 +182,8 @@ export interface CurriculumIndex {
   totalVerses: number;
   uniqueCurriculumVerses: number;
   repeatedBismillahCount: number;
+  totalLessons?: number;
+  maxVerseWords?: number;
   tiers: TierSummary[];
   surahs: SurahComplexitySummary[];
   topRuleCounts: Record<string, number>;
@@ -170,6 +193,7 @@ export interface TierData {
   tier: TierNumber;
   slug: string;
   title: string;
+  lessons?: TierLesson[];
   verses: SortedVerse[];
 }
 

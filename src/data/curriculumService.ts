@@ -8,7 +8,7 @@ import type {
   TierNumber,
 } from '../types/grammar';
 
-const DATA_VERSION = '2026-12-06-ordering-v2';
+const DATA_VERSION = '2026-12-07-retailored-v3';
 
 let indexPromise: Promise<CurriculumIndex> | null = null;
 let rulesPromise: Promise<ArabicRulesCatalog> | null = null;

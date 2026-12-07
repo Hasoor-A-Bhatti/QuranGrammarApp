@@ -21,7 +21,8 @@ const G2_P3Y = 0.07612;
 const G2_Q1X = 0.372288;
 const G2_Q1Y = 0.177614;
 
-const CARD_SELECTOR = '.glass-card, .glass-vellum, .glass-panel, .g2-squircle';
+const CARD_SELECTOR =
+  '.surface-card, .surface-vellum, .jewel-stage, .g2-squircle';
 
 function fmt(n: number): string {
   return Number.isInteger(n) ? String(n) : n.toFixed(2);
@@ -92,12 +93,12 @@ export function buildAppleG2Path(
 }
 
 const TINT_STROKE_MAP: Record<string, string> = {
-  'glass-card-emerald': 'rgba(16,185,129,0.28)',
-  'glass-card-sky': 'rgba(14,165,233,0.28)',
-  'glass-card-amber': 'rgba(245,158,11,0.30)',
-  'glass-card-violet': 'rgba(139,92,246,0.28)',
-  'glass-card-rose': 'rgba(244,63,94,0.28)',
-  'glass-card-teal': 'rgba(20,184,166,0.28)',
+  'card-tint-emerald': 'rgba(16,185,129,0.24)',
+  'card-tint-sky': 'rgba(14,165,233,0.24)',
+  'card-tint-amber': 'rgba(245,158,11,0.26)',
+  'card-tint-violet': 'rgba(139,92,246,0.24)',
+  'card-tint-rose': 'rgba(244,63,94,0.24)',
+  'card-tint-teal': 'rgba(20,184,166,0.24)',
 };
 
 function buildG2BorderSvgDataUri(
@@ -133,7 +134,14 @@ function supportsNativeCornerShape(): boolean {
   );
 }
 
-function isScrollableContainer(el: HTMLElement): boolean {
+function isGlassOrScrollable(el: HTMLElement): boolean {
+  if (el.hasAttribute('data-glass-host') || el.closest('[data-glass-host]') === el) {
+    return true;
+  }
+  // Never clip a container that directly hosts an overhanging WebGL2 LiquidGlass control
+  if (el.querySelector(':scope > [data-glass-host], [data-glass-host]')) {
+    return true;
+  }
   return (
     el.classList.contains('overflow-y-auto') ||
     el.classList.contains('overflow-x-auto') ||
@@ -144,7 +152,7 @@ function isScrollableContainer(el: HTMLElement): boolean {
 const lastDims = new WeakMap<HTMLElement, string>();
 
 function applyG2ToElement(el: HTMLElement): void {
-  if (isScrollableContainer(el)) return;
+  if (isGlassOrScrollable(el)) return;
 
   const w = el.offsetWidth;
   const h = el.offsetHeight;
@@ -162,12 +170,12 @@ function applyG2ToElement(el: HTMLElement): void {
   const clipPath = buildAppleG2Path(w, h, rawRadius, 0);
   el.style.clipPath = `path("${clipPath}")`;
 
-  const isGlassSurface =
-    el.classList.contains('glass-card') ||
-    el.classList.contains('glass-vellum') ||
-    el.classList.contains('glass-panel');
+  const isSurface =
+    el.classList.contains('surface-card') ||
+    el.classList.contains('surface-vellum') ||
+    el.classList.contains('jewel-stage');
 
-  if (isGlassSurface) {
+  if (isSurface) {
     let outerStroke = 'rgba(15,23,42,0.08)';
     for (const [cls, stroke] of Object.entries(TINT_STROKE_MAP)) {
       if (el.classList.contains(cls)) {
@@ -228,7 +236,7 @@ export function initAppleG2Curves(): () => void {
   });
 
   const trackElement = (el: HTMLElement) => {
-    if (observed.has(el) || isScrollableContainer(el)) return;
+    if (observed.has(el) || isGlassOrScrollable(el)) return;
     observed.add(el);
     resizeObserver.observe(el);
     schedule(el);

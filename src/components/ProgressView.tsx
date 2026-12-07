@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ArrowUpDown,
   Award,
   Bookmark,
   BookOpen,
@@ -8,7 +7,6 @@ import {
   RotateCcw,
   Search,
   Trash2,
-  X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useLearning } from '../context/LearningContext';
@@ -20,6 +18,20 @@ import type {
   TierNumber,
 } from '../types/grammar';
 import { getColorTheme, getTierTheme } from '../utils/theme';
+import { GeometricPattern, MasteryRing } from './GeometricPattern';
+import { GlassButton } from './liquid-glass';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+  GlassDialogTrigger,
+} from './liquid-glass/glass-dialog';
+import { GlassInput } from './liquid-glass/glass-input';
+import { GlassSelect } from './liquid-glass/glass-select';
+import { toast } from './liquid-glass/glass-toast';
 
 interface ProgressViewProps {
   curriculumIndex: CurriculumIndex | null;
@@ -30,6 +42,13 @@ interface ProgressViewProps {
 }
 
 type SurahSortKey = 'avgAsc' | 'avgDesc' | 'numberAsc' | 'versesDesc';
+
+const SURAH_SORT_OPTIONS = [
+  { value: 'avgAsc', label: 'Easiest First' },
+  { value: 'avgDesc', label: 'Most Complex First' },
+  { value: 'numberAsc', label: 'Surah 1 → 114' },
+  { value: 'versesDesc', label: 'Most Verses' },
+];
 
 function estimateTierForComplexity(score: number): TierNumber {
   if (score < 18) return 1;
@@ -61,22 +80,19 @@ export function ProgressView({
   const [surahQuery, setSurahQuery] = useState('');
   const [surahSort, setSurahSort] = useState<SurahSortKey>('avgAsc');
   const [showAllSurahs, setShowAllSurahs] = useState(false);
-  const [confirmReset, setConfirmReset] = useState(false);
 
   const ruleMap = useMemo(() => buildRuleMap(rulesCatalog), [rulesCatalog]);
 
   const totalTargetVerses = curriculumIndex
-    ? showRepeatedBismillah
-      ? curriculumIndex.totalVerses
-      : curriculumIndex.uniqueCurriculumVerses
-    : 6236;
+    ? curriculumIndex.uniqueCurriculumVerses
+    : 1382;
 
   const overallPercent =
     totalTargetVerses > 0
       ? Math.min(100, Math.round((completedVerseKeys.length / totalTargetVerses) * 1000) / 10)
       : 0;
 
-  const totalRulesCount = rulesCatalog?.rules.length ?? 51;
+  const totalRulesCount = rulesCatalog?.rules.length ?? 58;
   const rulesPercent =
     totalRulesCount > 0
       ? Math.min(100, Math.round((masteredRuleIds.length / totalRulesCount) * 100))
@@ -117,57 +133,79 @@ export function ProgressView({
       ? sortedSurahs
       : sortedSurahs.slice(0, 12);
 
+  const progressJewel = getTierTheme(2);
+
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-7 lg:px-10 py-7 sm:py-10 space-y-7">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Progress
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Your studied verses, bookmarks, and mastered rules.
-          </p>
-        </div>
-
-        <div>
-          {!confirmReset ? (
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="glass-control inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-600 hover:text-rose-600 cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reset
-            </button>
-          ) : (
-            <div className="flex items-center gap-2 rounded-full bg-rose-50/90 px-3.5 py-1.5 ring-1 ring-rose-300/60">
-              <span className="text-xs font-semibold text-rose-800">Clear local progress?</span>
-              <button
-                type="button"
-                onClick={() => {
-                  resetProgress();
-                  setConfirmReset(false);
-                }}
-                className="rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer"
-              >
-                Confirm
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-900/10 cursor-pointer"
-              >
-                Cancel
-              </button>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-10 space-y-7">
+      {/* Jewel Progress Header + Native Apple LiquidGlass Alert Dialog for Reset */}
+      <section
+        className="jewel-stage rounded-[28px] p-6 sm:p-8 text-white"
+        style={{ backgroundImage: progressJewel.jewelGradient }}
+      >
+        <GeometricPattern variant="arch" color="#ffffff" opacity={0.14} />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-5">
+            <MasteryRing
+              percent={overallPercent}
+              size={84}
+              strokeWidth={7}
+              progressColor="#38bdf8"
+              trackColor="rgba(255,255,255,0.2)"
+              label={`${overallPercent}%`}
+              sublabel="Course"
+            />
+            <div className="space-y-1">
+              <span className="inline-block rounded-full bg-white/18 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/25">
+                Your Mastery
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Progress &amp; Bookmarks
+              </h1>
+              <p className="text-sm text-white/80">
+                {completedVerseKeys.length.toLocaleString()} of {totalTargetVerses.toLocaleString()} curated verses studied · {masteredRuleIds.length}/{totalRulesCount} rules mastered
+              </p>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
 
-      {/* Summary Strip */}
+          <div className="self-start md:self-center">
+            <GlassDialog alert>
+              <GlassDialogTrigger
+                size="md"
+                material="clear"
+                tint={0.18}
+                className="text-white"
+                icon={<RotateCcw />}
+                iconPosition="start"
+              >
+                Reset
+              </GlassDialogTrigger>
+              <GlassDialogContent>
+                <GlassDialogTitle>Reset local progress?</GlassDialogTitle>
+                <GlassDialogDescription>
+                  This clears all studied verses, saved bookmarks, and mastered rules stored on this
+                  device.
+                </GlassDialogDescription>
+                <GlassDialogFooter>
+                  <GlassDialogClose variant="quiet">Cancel</GlassDialogClose>
+                  <GlassDialogClose
+                    variant="destructive"
+                    onClick={() => {
+                      resetProgress();
+                      toast('Local progress cleared');
+                    }}
+                  >
+                    Reset Progress
+                  </GlassDialogClose>
+                </GlassDialogFooter>
+              </GlassDialogContent>
+            </GlassDialog>
+          </div>
+        </div>
+      </section>
+
+      {/* Coloured Summary Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="glass-card glass-card-emerald rounded-[24px] p-5 space-y-1">
+        <div className="surface-card card-tint-emerald rounded-[22px] p-5 space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Verses Read
@@ -180,7 +218,7 @@ export function ProgressView({
           </div>
         </div>
 
-        <div className="glass-card glass-card-sky rounded-[24px] p-5 space-y-1.5">
+        <div className="surface-card card-tint-sky rounded-[22px] p-5 space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-700">
             <Award className="h-3.5 w-3.5" />
             Completion
@@ -196,7 +234,7 @@ export function ProgressView({
           </div>
         </div>
 
-        <div className="glass-card glass-card-amber rounded-[24px] p-5 space-y-1">
+        <div className="surface-card card-tint-amber rounded-[22px] p-5 space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700">
             <Bookmark className="h-3.5 w-3.5" />
             Saved Verses
@@ -207,7 +245,7 @@ export function ProgressView({
           <div className="text-xs text-slate-500">Bookmarked</div>
         </div>
 
-        <div className="glass-card glass-card-violet rounded-[24px] p-5 space-y-1">
+        <div className="surface-card card-tint-violet rounded-[22px] p-5 space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-700">
             <BookOpen className="h-3.5 w-3.5" />
             Rules Mastered
@@ -220,8 +258,8 @@ export function ProgressView({
         </div>
       </section>
 
-      {/* T1–T6 Progress */}
-      <section className="glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+      {/* T1–T6 Coloured Progress Cards */}
+      <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
         <h2 className="text-base font-bold text-slate-900 pb-2 border-b border-slate-900/[0.06]">
           T1–T6 Progress
         </h2>
@@ -238,7 +276,7 @@ export function ProgressView({
             return (
               <div
                 key={tier.tier}
-                className={`glass-card ${theme.cardTint} rounded-[22px] p-4 space-y-2.5`}
+                className={`surface-card ${theme.cardTint} rounded-[20px] p-4 space-y-2.5`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -260,7 +298,7 @@ export function ProgressView({
                   <button
                     type="button"
                     onClick={() => onOpenTier(tier.tier)}
-                    className="glass-control shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-800 cursor-pointer"
+                    className="apple-pill-btn shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-800 cursor-pointer"
                   >
                     Open <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -280,7 +318,7 @@ export function ProgressView({
 
       {/* Saved Verses + Mastered Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-900/[0.06]">
             <h2 className="text-base font-bold text-slate-900">Saved Verses</h2>
             <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-800 tabular-nums">
@@ -300,7 +338,7 @@ export function ProgressView({
                 return (
                   <div
                     key={key}
-                    className="glass-vellum rounded-2xl p-3.5 flex items-center justify-between gap-3"
+                    className="surface-vellum rounded-2xl p-3.5 flex items-center justify-between gap-3"
                   >
                     <button
                       type="button"
@@ -338,7 +376,10 @@ export function ProgressView({
 
                     <button
                       type="button"
-                      onClick={() => removeBookmarkByKey(key)}
+                      onClick={() => {
+                        removeBookmarkByKey(key);
+                        toast('Bookmark removed');
+                      }}
                       aria-label={`Remove bookmark ${key}`}
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer"
                     >
@@ -351,7 +392,7 @@ export function ProgressView({
           )}
         </div>
 
-        <div className="lg:col-span-5 glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-900/[0.06]">
             <h2 className="text-base font-bold text-slate-900">Mastered Rules</h2>
             <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 tabular-nums">
@@ -385,53 +426,39 @@ export function ProgressView({
         </div>
       </section>
 
-      {/* Surah Complexity Index */}
-      <section className="glass-card rounded-[26px] p-5 sm:p-6 space-y-4">
+      {/* Surah Complexity Index with 48px LiquidGlass Search + Sort Toolbar */}
+      <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <h2 className="text-base font-bold text-slate-900">
             Surahs by Complexity
           </h2>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 sm:flex-initial sm:w-56">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="sm:w-64">
+              <GlassInput
+                size="lg"
                 value={surahQuery}
-                onChange={(e) => setSurahQuery(e.target.value)}
+                onValueChange={setSurahQuery}
+                start={<Search className="h-4 w-4 text-slate-400" />}
                 placeholder="Filter Surah..."
-                className="w-full rounded-full bg-white/85 py-2 pl-8 pr-7 text-xs font-medium text-slate-900 placeholder-slate-400 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40"
+                clearLabel="Clear Surah filter"
+                aria-label="Filter Surahs"
               />
-              {surahQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSurahQuery('')}
-                  aria-label="Clear Surah search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-800 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
             </div>
 
-            <div className="relative">
-              <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-              <select
+            <div className="sm:w-52">
+              <GlassSelect
+                label={<span className="sr-only">Sort Surahs</span>}
                 value={surahSort}
-                onChange={(e) => setSurahSort(e.target.value as SurahSortKey)}
-                aria-label="Sort Surahs"
-                className="appearance-none rounded-full bg-white/85 py-2 pl-8 pr-4 text-xs font-semibold text-slate-800 outline-none ring-1 ring-slate-900/[0.08] focus:bg-white focus:ring-2 focus:ring-emerald-500/40 cursor-pointer"
-              >
-                <option value="avgAsc">Easiest First</option>
-                <option value="avgDesc">Most Complex First</option>
-                <option value="numberAsc">Surah 1 → 114</option>
-                <option value="versesDesc">Most Verses</option>
-              </select>
+                onValueChange={(v) => setSurahSort((v as SurahSortKey) || 'avgAsc')}
+                options={SURAH_SORT_OPTIONS}
+                className="!w-full !gap-0"
+              />
             </div>
           </div>
         </div>
 
-        <div className="glass-vellum overflow-x-auto rounded-2xl">
+        <div className="surface-vellum overflow-x-auto rounded-2xl">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-900/[0.07] text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-900/[0.025]">
@@ -501,13 +528,14 @@ export function ProgressView({
 
         {!surahQuery.trim() && sortedSurahs.length > 12 && (
           <div className="flex justify-center pt-1">
-            <button
-              type="button"
+            <GlassButton
+              size="md"
+              material="tinted"
+              className="bg-white text-slate-700"
               onClick={() => setShowAllSurahs((v) => !v)}
-              className="glass-control rounded-full px-4 py-2 text-xs font-semibold text-slate-700 cursor-pointer"
             >
               {showAllSurahs ? 'Show fewer Surahs' : `Show all ${sortedSurahs.length} Surahs`}
-            </button>
+            </GlassButton>
           </div>
         )}
       </section>

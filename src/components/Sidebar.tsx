@@ -20,12 +20,12 @@ interface SidebarProps {
 }
 
 const FALLBACK_TIERS: { tier: TierNumber; title: string; arabicTitle: string }[] = [
-  { tier: 1, title: 'Reading & Harakat', arabicTitle: 'الحروف والحركات' },
-  { tier: 2, title: 'Word Decoding', arabicTitle: 'القراءة والوصل' },
-  { tier: 3, title: 'Core Tajweed', arabicTitle: 'أحكام التجويد' },
-  { tier: 4, title: 'Waqf & Cadence', arabicTitle: 'الوقف والابتداء' },
-  { tier: 5, title: 'Morphology (Sarf)', arabicTitle: 'الصرف والتراكيب' },
-  { tier: 6, title: 'Advanced Syntax', arabicTitle: 'النحو والآيات الطوال' },
+  { tier: 1, title: 'Reading, Script & First Sentences', arabicTitle: 'الحروف والجمل البسيطة' },
+  { tier: 2, title: 'Cases, Plurals, Pronouns & First Verbs', arabicTitle: 'الإعراب والجموع والإضافة والماضي' },
+  { tier: 3, title: 'Imperfect Tense, Kana, Inna & Particles', arabicTitle: 'المضارع وكان وإنَّ والاستفهام والنداء' },
+  { tier: 4, title: 'Derived Verbs, Moods, Passive & Relatives', arabicTitle: 'الأفعال المزيدة والنصب والجزم والمجهول' },
+  { tier: 5, title: 'Weak Verbs, Elatives & Accusative Syntax', arabicTitle: 'الأفعال المعتلة وأفعل التفضيل والمنصوبات' },
+  { tier: 6, title: 'Conditionals, Energetic, Oaths & Classical Syntax', arabicTitle: 'الشرط والتوكيد والقسم والأساليب القرآنية' },
 ];
 
 export function Sidebar({
@@ -64,53 +64,61 @@ export function Sidebar({
         }));
 
   return (
-    <aside className="hidden lg:flex lg:w-[264px] xl:w-[280px] shrink-0 flex-col gap-3 p-3 select-none">
-      {/* Brand + Primary Navigation */}
-      <div className="glass-panel rounded-[26px] p-4">
-        <button
-          type="button"
-          onClick={() => onSelectTab('home')}
-          className="mb-4 flex w-full items-center gap-3 text-left group cursor-pointer"
-        >
-          <BrandMark className="h-9 w-9" />
-          <div className="min-w-0 flex-1 flex items-baseline gap-2">
-            <span className="text-[17px] font-bold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
-              Qawa&apos;id
-            </span>
-            <span dir="rtl" lang="ar" className="font-arabic text-base text-emerald-700/85">
-              قَوَاعِد
-            </span>
-          </div>
-        </button>
+    <aside className="hidden lg:flex lg:w-[264px] xl:w-[276px] shrink-0 flex-col p-3 select-none">
+      {/* Unified full-height macOS Tahoe sidebar panel */}
+      <div className="surface-sidebar flex min-h-0 flex-1 flex-col rounded-[24px] overflow-hidden">
+        {/* Brand + Primary Source List */}
+        <div className="p-3.5 pb-3">
+          <button
+            type="button"
+            onClick={() => onSelectTab('home')}
+            className="mb-3.5 flex w-full items-center gap-2.5 px-1.5 py-1 text-left group cursor-pointer"
+          >
+            <BrandMark className="h-8 w-8" />
+            <div className="min-w-0 flex-1 flex items-baseline gap-2">
+              <span className="text-[16px] font-bold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
+                Qawa&apos;id
+              </span>
+              <span dir="rtl" lang="ar" className="font-arabic text-base text-emerald-700/85">
+                قَوَاعِد
+              </span>
+            </div>
+          </button>
 
-        <nav className="space-y-0.5" aria-label="Primary navigation">
-          {navItems.map(({ id, label, icon: Icon }) => {
-            const active =
-              activeTab === id || (activeTab === 'verse' && id === 'path');
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-current={active ? 'page' : undefined}
-                onClick={() => onSelectTab(id)}
-                className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-medium transition-all cursor-pointer ${
-                  active
-                    ? 'bg-white/90 text-slate-900 font-semibold shadow-sm ring-1 ring-slate-900/[0.06]'
-                    : 'text-slate-600 hover:bg-white/55 hover:text-slate-900'
-                }`}
-              >
-                <Icon className={`h-[17px] w-[17px] ${active ? 'text-emerald-600' : 'text-slate-400'}`} />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+          <nav className="space-y-0.5" aria-label="Primary navigation">
+            {navItems.map(({ id, label, icon: Icon }) => {
+              const active =
+                activeTab === id || (activeTab === 'verse' && id === 'path');
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => onSelectTab(id)}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] transition-all cursor-pointer ${
+                    active
+                      ? 'bg-white text-slate-900 font-semibold shadow-[0_1px_3px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/[0.06]'
+                      : 'text-slate-600 font-medium hover:bg-slate-900/[0.045] hover:text-slate-900'
+                  }`}
+                >
+                  <Icon
+                    className={`h-[16px] w-[16px] ${
+                      active ? 'text-emerald-600' : 'text-slate-400'
+                    }`}
+                  />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
-      {/* T1–T6 Tiers */}
-      <div className="glass-panel flex min-h-0 flex-1 flex-col rounded-[26px]">
-        <div className="flex items-center justify-between px-4 pt-4 pb-2.5 border-b border-slate-900/[0.06]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        {/* Hairline Section Divider */}
+        <div className="mx-3.5 border-t border-slate-900/[0.07]" />
+
+        {/* T1–T6 Tiers Source List */}
+        <div className="flex items-center justify-between px-4 pt-3 pb-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Tiers
           </span>
           {completedVerseKeys.length > 0 && (
@@ -120,7 +128,7 @@ export function Sidebar({
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain p-2 space-y-1">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-2.5 pb-3 space-y-0.5">
           {tierList.map((t) => {
             const theme = getTierTheme(t.tier, t.colorToken);
             const totalForTier = showRepeatedBismillah
@@ -136,15 +144,15 @@ export function Sidebar({
                 key={t.tier}
                 type="button"
                 onClick={() => onSelectTier(t.tier)}
-                className={`group flex w-full flex-col gap-1.5 rounded-2xl px-3 py-2.5 text-left transition-all cursor-pointer ${
+                className={`group flex w-full flex-col gap-1.5 rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer ${
                   isSelected
-                    ? `bg-white/90 shadow-sm ring-1 ${theme.ring}`
-                    : 'hover:bg-white/55'
+                    ? `bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)] ring-1 ${theme.ring}`
+                    : 'hover:bg-slate-900/[0.04]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${theme.iconBg}`}
+                    className={`g2-squircle flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold ${theme.iconBg}`}
                   >
                     T{t.tier}
                   </span>
@@ -159,7 +167,7 @@ export function Sidebar({
                 </div>
 
                 {done > 0 && (
-                  <div className="flex items-center gap-2 pl-9">
+                  <div className="flex items-center gap-2 pl-8">
                     <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-slate-900/[0.08]">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}

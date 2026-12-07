@@ -13,7 +13,7 @@
     height: 100%;
     height: 100dvh;
     font-family: var(--font-sans);
-    background-color: #eef2f7;
+    background-color: #f3f5f8;
     color: #0f172a;
     overflow-x: clip;
     overscroll-behavior-y: none;
@@ -31,7 +31,7 @@
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .font-arabic {
@@ -39,255 +39,146 @@
   font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
 }
 
-/* Apple Liquid Glass frosted glassmorphism + G2 continuous curvature */
+/* Native Consumer Language-App Surface Hierarchy + Apple G2 Continuous Curvature */
 @layer components {
-  .glass-panel {
+  /* Crisp elevated white editorial surface */
+  .surface-card {
     position: relative;
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.74) 0%,
-      rgba(255, 255, 255, 0.50) 55%,
-      rgba(248, 250, 252, 0.64) 100%
-    );
-    backdrop-filter: blur(34px) saturate(210%);
-    -webkit-backdrop-filter: blur(34px) saturate(210%);
-    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.075);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.98),
-      inset 0 -1px 0 rgba(15, 23, 42, 0.04),
-      0 18px 44px -12px rgba(15, 23, 42, 0.11),
-      0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-
-  /* High-legibility frosted white surface for Arabic calligraphy & reading cards */
-  .glass-vellum {
-    position: relative;
-    background: linear-gradient(
-      165deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(248, 250, 252, 0.76) 100%
-    );
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
-    border: 1px solid rgba(255, 255, 255, 0.86);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.98),
-      0 8px 24px -10px rgba(15, 23, 42, 0.08),
-      0 1px 3px rgba(15, 23, 42, 0.04);
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 8px 24px -12px rgba(15, 23, 42, 0.08);
     transition:
-      background 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .glass-dock {
-    background: linear-gradient(
-      155deg,
-      rgba(255, 255, 255, 0.82) 0%,
-      rgba(255, 255, 255, 0.62) 52%,
-      rgba(241, 245, 249, 0.76) 100%
-    );
-    backdrop-filter: blur(42px) saturate(225%);
-    -webkit-backdrop-filter: blur(42px) saturate(225%);
-    border: 1px solid rgba(255, 255, 255, 0.86);
+  .surface-card-interactive:hover {
+    border-color: rgba(15, 23, 42, 0.14);
     box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 1),
-      inset 0 -1px 0 rgba(15, 23, 42, 0.05),
-      0 20px 48px -10px rgba(15, 23, 42, 0.15),
-      0 4px 12px rgba(15, 23, 42, 0.06);
+      0 3px 10px rgba(15, 23, 42, 0.05),
+      0 18px 36px -14px rgba(15, 23, 42, 0.14);
   }
 
-  .glass-card {
+  /* Architectural jewel stage / course cover card (deep rich colour + inner highlight) */
+  .jewel-stage {
     position: relative;
-    background: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.52) 100%
-    );
-    backdrop-filter: blur(26px) saturate(195%);
-    -webkit-backdrop-filter: blur(26px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.80);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
-      0 10px 28px -8px rgba(15, 23, 42, 0.09),
-      0 1px 4px rgba(15, 23, 42, 0.04);
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 20px 50px -18px rgba(15, 23, 42, 0.34),
+      0 4px 12px rgba(15, 23, 42, 0.1);
     transition:
-      background 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .glass-card:hover {
-    background: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.90) 0%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
+  .jewel-stage-interactive:hover {
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 1),
-      0 16px 36px -10px rgba(15, 23, 42, 0.13),
-      0 2px 8px rgba(15, 23, 42, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 26px 56px -16px rgba(15, 23, 42, 0.42),
+      0 6px 16px rgba(15, 23, 42, 0.14);
   }
 
-  /* Luminous Coloured Liquid Glass Cards (Emerald, Sky, Amber, Violet, Rose, Teal) */
-  .glass-card-emerald {
-    background: linear-gradient(
-      148deg,
-      rgba(236, 253, 245, 0.82) 0%,
-      rgba(209, 250, 229, 0.50) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(16, 185, 129, 0.24);
-  }
-  .glass-card-emerald:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(236, 253, 245, 0.92) 0%,
-      rgba(209, 250, 229, 0.66) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  /* High-contrast recessed paper surface for Arabic calligraphy, letter tiles & tables */
+  .surface-vellum {
+    position: relative;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.065);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  .glass-card-sky {
-    background: linear-gradient(
-      148deg,
-      rgba(240, 249, 255, 0.84) 0%,
-      rgba(224, 242, 254, 0.54) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(14, 165, 233, 0.24);
+  /* Refined tinted accent surfaces for metrics & rules */
+  .card-tint-emerald {
+    background: linear-gradient(150deg, #ecfdf5 0%, #f6fef9 50%, #ffffff 100%);
+    border-color: rgba(16, 185, 129, 0.22);
   }
-  .glass-card-sky:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(240, 249, 255, 0.94) 0%,
-      rgba(224, 242, 254, 0.70) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  .card-tint-emerald:hover {
+    border-color: rgba(16, 185, 129, 0.4);
   }
 
-  .glass-card-amber {
-    background: linear-gradient(
-      148deg,
-      rgba(255, 251, 235, 0.84) 0%,
-      rgba(254, 243, 199, 0.54) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(245, 158, 11, 0.26);
+  .card-tint-sky {
+    background: linear-gradient(150deg, #f0f9ff 0%, #f6fbff 50%, #ffffff 100%);
+    border-color: rgba(14, 165, 233, 0.22);
   }
-  .glass-card-amber:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(255, 251, 235, 0.94) 0%,
-      rgba(254, 243, 199, 0.70) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  .card-tint-sky:hover {
+    border-color: rgba(14, 165, 233, 0.4);
   }
 
-  .glass-card-violet {
-    background: linear-gradient(
-      148deg,
-      rgba(245, 243, 255, 0.84) 0%,
-      rgba(237, 233, 254, 0.54) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(139, 92, 246, 0.24);
+  .card-tint-amber {
+    background: linear-gradient(150deg, #fffbeb 0%, #fffdf5 50%, #ffffff 100%);
+    border-color: rgba(245, 158, 11, 0.25);
   }
-  .glass-card-violet:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(245, 243, 255, 0.94) 0%,
-      rgba(237, 233, 254, 0.70) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  .card-tint-amber:hover {
+    border-color: rgba(245, 158, 11, 0.42);
   }
 
-  .glass-card-rose {
-    background: linear-gradient(
-      148deg,
-      rgba(255, 241, 242, 0.84) 0%,
-      rgba(255, 228, 230, 0.54) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(244, 63, 94, 0.24);
+  .card-tint-violet {
+    background: linear-gradient(150deg, #f5f3ff 0%, #faf8ff 50%, #ffffff 100%);
+    border-color: rgba(139, 92, 246, 0.22);
   }
-  .glass-card-rose:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(255, 241, 242, 0.94) 0%,
-      rgba(255, 228, 230, 0.70) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  .card-tint-violet:hover {
+    border-color: rgba(139, 92, 246, 0.4);
   }
 
-  .glass-card-teal {
-    background: linear-gradient(
-      148deg,
-      rgba(240, 253, 250, 0.84) 0%,
-      rgba(204, 251, 241, 0.52) 55%,
-      rgba(255, 255, 255, 0.68) 100%
-    );
-    border-color: rgba(20, 184, 166, 0.25);
+  .card-tint-rose {
+    background: linear-gradient(150deg, #fff1f2 0%, #fff7f8 50%, #ffffff 100%);
+    border-color: rgba(244, 63, 94, 0.22);
   }
-  .glass-card-teal:hover {
-    background: linear-gradient(
-      148deg,
-      rgba(240, 253, 250, 0.94) 0%,
-      rgba(204, 251, 241, 0.68) 55%,
-      rgba(255, 255, 255, 0.82) 100%
-    );
+  .card-tint-rose:hover {
+    border-color: rgba(244, 63, 94, 0.4);
   }
 
-  .glass-pill {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.54) 100%
-    );
-    backdrop-filter: blur(22px) saturate(190%);
-    -webkit-backdrop-filter: blur(22px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.82);
+  .card-tint-teal {
+    background: linear-gradient(150deg, #f0fdfa 0%, #f6fefc 50%, #ffffff 100%);
+    border-color: rgba(20, 184, 166, 0.22);
+  }
+  .card-tint-teal:hover {
+    border-color: rgba(20, 184, 166, 0.4);
+  }
+
+  /* Floating iOS 26 / macOS Tahoe Liquid Glass capsule fallback (enhanced by WebGL2 GlassLens/GlassTabs) */
+  .mobile-glass-dock {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(28px) saturate(195%);
+    -webkit-backdrop-filter: blur(28px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
     box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
-      0 4px 14px -4px rgba(15, 23, 42, 0.09);
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 14px 36px -8px rgba(15, 23, 42, 0.18),
+      0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
-  .glass-control {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.76) 0%,
-      rgba(241, 245, 249, 0.54) 100%
-    );
-    backdrop-filter: blur(18px) saturate(185%);
-    -webkit-backdrop-filter: blur(18px) saturate(185%);
-    border: 1px solid rgba(255, 255, 255, 0.80);
-    box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
-      0 3px 10px -3px rgba(15, 23, 42, 0.08);
+  /* Clean inline pill control for dense lists */
+  .apple-pill-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   }
 
-  .glass-control:hover {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(248, 250, 252, 0.76) 100%
-    );
+  .apple-pill-btn:hover {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.18);
   }
 
   /* Native CSS Apple G2 continuous curvature (superellipse 1.65 ≈ iOS/macOS 60% corner smoothing) */
+  /* Strictly scoped to plain surfaces & squircles — never applied to [data-glass-host] */
   @supports (corner-shape: squircle) {
-    .glass-card,
-    .glass-panel,
-    .glass-vellum,
-    .glass-dock,
-    .glass-control,
-    .g2-squircle {
+    .surface-card:not([data-glass-host]),
+    .surface-vellum:not([data-glass-host]),
+    .jewel-stage:not([data-glass-host]),
+    .g2-squircle:not([data-glass-host]) {
       corner-shape: squircle;
       corner-shape: superellipse(1.65);
     }
   }
 
-  /* Cross-browser Apple G2 fallback (Safari / Firefox): crisp SVG G2 hairline rim + specular highlight */
+  /* Cross-browser Apple G2 fallback (Safari / Firefox): crisp SVG G2 hairline rim */
   .supports-g2-clip [data-g2-clipped='true'] {
     border-color: transparent;
   }
@@ -319,7 +210,7 @@
   }
 }
 
-/* Crisp light scrollbars */
+/* Crisp macOS scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -330,7 +221,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.16);
+  background: rgba(15, 23, 42, 0.15);
   border-radius: 9999px;
 }
 
@@ -384,38 +275,4 @@
     animation: none;
     height: 60%;
   }
-}
-
-/* Clean Liquid Glass audio scrubber slider */
-input[type='range'].audio-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-input[type='range'].audio-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 15px;
-  width: 15px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 2px solid #059669;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
-  transition: transform 0.14s ease;
-}
-
-input[type='range'].audio-slider:hover::-webkit-slider-thumb,
-input[type='range'].audio-slider:active::-webkit-slider-thumb {
-  transform: scale(1.22);
-}
-
-input[type='range'].audio-slider::-moz-range-thumb {
-  height: 15px;
-  width: 15px;
-  border: 2px solid #059669;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
 }

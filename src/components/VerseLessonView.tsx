@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  BookOpen,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -19,6 +20,7 @@ import { useLearning } from '../context/LearningContext';
 import {
   buildAlphabetMap,
   buildRuleMap,
+  fetchTierData,
   findVerseByKey,
   formatRuleIdFallback,
   getAdjacentVerses,
@@ -28,6 +30,7 @@ import type {
   ArabicRulesCatalog,
   HighlightMode,
   SortedVerse,
+  TierLesson,
   TierNumber,
 } from '../types/grammar';
 import {
@@ -38,6 +41,17 @@ import {
 } from '../utils/arabicAnalysis';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
+import { GeometricPattern } from './GeometricPattern';
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+  GlassTabs,
+} from './liquid-glass';
+import { RangeSlider } from './liquid-glass/controls/RangeSlider';
+import { Switch } from './liquid-glass/controls/Switch';
+import { toast } from './liquid-glass/glass-toast';
 
 interface VerseLessonViewProps {
   tier: TierNumber;
@@ -48,12 +62,18 @@ interface VerseLessonViewProps {
   onOpenRule: (ruleId: string) => void;
 }
 
-const FONT_SCALES: ArabicFontScale[] = ['S', 'M', 'L', 'XL'];
-const HIGHLIGHT_MODES: { id: HighlightMode; label: string }[] = [
-  { id: 'clean', label: 'Clean' },
-  { id: 'harakat', label: 'Harakat' },
-  { id: 'tajweed', label: 'Tajweed' },
-  { id: 'waqf', label: 'Waqf' },
+const FONT_SCALE_OPTIONS: { value: ArabicFontScale; label: string }[] = [
+  { value: 'S', label: 'S' },
+  { value: 'M', label: 'M' },
+  { value: 'L', label: 'L' },
+  { value: 'XL', label: 'XL' },
+];
+
+const HIGHLIGHT_MODE_OPTIONS: { value: HighlightMode; label: string }[] = [
+  { value: 'clean', label: 'Clean' },
+  { value: 'harakat', label: 'Harakat' },
+  { value: 'tajweed', label: 'Tajweed' },
+  { value: 'waqf', label: 'Waqf' },
 ];
 
 function formatSeconds(sec: number): string {
@@ -87,6 +107,8 @@ export function VerseLessonView({
   } = useLearning();
 
   const [verse, setVerse] = useState<SortedVerse | null>(null);
+  const [lesson, setLesson] = useState<TierLesson | null>(null);
+  const [lessonProgress, setLessonProgress] = useState<{ index: number; total: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [adjacent, setAdjacent] = useState<{ prev: SortedVerse | null; next: SortedVerse | null }>({
@@ -137,6 +159,7 @@ export function VerseLessonView({
   useEffect(() => {
     if (!verse) {
       setAdjacent({ prev: null, next: null });
+      setLesson(null);
       return;
     }
     let cancelled = false;
@@ -147,6 +170,28 @@ export function VerseLessonView({
       .catch(() => {
         if (!cancelled) setAdjacent({ prev: null, next: null });
       });
+
+    if (verse.lessonId) {
+      fetchTierData(verse.tier)
+        .then((td) => {
+          if (cancelled) return;
+          setLesson(td.lessons?.find((l) => l.id === verse.lessonId) ?? null);
+          const sameLesson = td.verses.filter((v) => v.lessonId === verse.lessonId);
+          const pos = sameLesson.findIndex((v) => v.alislamKey === verse.alislamKey);
+          setLessonProgress(
+            pos >= 0 ? { index: pos + 1, total: sameLesson.length } : null
+          );
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setLesson(null);
+            setLessonProgress(null);
+          }
+        });
+    } else {
+      setLesson(null);
+      setLessonProgress(null);
+    }
 
     return () => {
       cancelled = true;
@@ -350,19 +395,23 @@ export function VerseLessonView({
   if (error || !verse) {
     return (
       <div className="mx-auto max-w-xl px-4 sm:px-6 py-12">
-        <div className="glass-card rounded-[26px] p-8 text-center space-y-4">
+        <div className="surface-card rounded-[24px] p-8 text-center space-y-4">
           <h1 className="text-xl font-bold text-slate-900">
             Verse Unavailable
           </h1>
           <p className="text-sm text-slate-500">{error || 'This verse could not be loaded.'}</p>
-          <button
-            type="button"
-            onClick={() => onBackToPath(tier)}
-            className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Path
-          </button>
+          <div className="flex justify-center">
+            <GlassButton
+              size="md"
+              material="tinted"
+              className="bg-slate-900 text-white"
+              icon={<ArrowLeft />}
+              iconPosition="start"
+              onClick={() => onBackToPath(tier)}
+            >
+              Back to Path
+            </GlassButton>
+          </div>
         </div>
       </div>
     );
@@ -384,7 +433,7 @@ export function VerseLessonView({
     duration > 0 ? duration : verse.audioDurationMs ? verse.audioDurationMs / 1000 : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-7 lg:px-10 py-7 sm:py-9 space-y-7">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-3 pb-10 space-y-6">
       <audio
         ref={audioRef}
         src={verse.audioUrl}
@@ -402,59 +451,126 @@ export function VerseLessonView({
         }}
       />
 
-      {/* Breadcrumb & Stepper */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
+      {/* Babbel-Style Top Lesson Progress Track */}
+      {lesson && lessonProgress && (
+        <div className="space-y-1.5 px-1">
+          <div className="flex items-center justify-between text-[11.5px] font-semibold text-slate-500">
+            <span>
+              T{lesson.tier} Lesson {lesson.lessonNumber} · {lesson.title}
+            </span>
+            <span className="tabular-nums">
+              {lessonProgress.index} / {lessonProgress.total}
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
+            <div
+              className={`h-full rounded-full transition-all duration-500 ${tierTheme.bar}`}
+              style={{
+                width: `${Math.max(4, Math.round((lessonProgress.index / lessonProgress.total) * 100))}%`,
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Floating macOS Liquid Glass Toolbar (clears TopNav cleanly on scroll) */}
+      <div className="sticky top-[62px] z-20 flex flex-wrap items-center justify-between gap-2.5 py-1">
+        <div className="flex items-center gap-2">
+          <GlassButton
+            size="md"
+            material="clear"
+            icon={<ArrowLeft />}
+            iconPosition="start"
             onClick={() => onBackToPath(verse.tier)}
-            className="glass-control inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 cursor-pointer"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            T{verse.tier}
-          </button>
+            Tier {verse.tier}
+          </GlassButton>
 
           <span className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums ${tierTheme.badge}`}>
-            #{showRepeatedBismillah ? verse.rank : verse.uniqueRank ?? verse.rank}
+            #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={!adjacent.prev}
-            onClick={() => adjacent.prev && onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey)}
-            className="glass-control inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        <div className="flex flex-wrap items-center gap-2">
+          <GlassButtonGroup size="md" material="clear">
+            <GlassButtonGroupItem
+              disabled={!adjacent.prev}
+              onClick={() => adjacent.prev && onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey)}
+              aria-label="Previous verse"
+              reveal="Prev"
+            >
+              <ChevronLeft />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem
+              disabled={!adjacent.next}
+              onClick={() => adjacent.next && onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey)}
+              aria-label="Next verse"
+              reveal="Next"
+            >
+              <ChevronRight />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
+
+          <GlassButton
+            size="md"
+            material={isBookmarked ? 'tinted' : 'clear'}
+            className={isBookmarked ? 'bg-amber-500 text-white' : ''}
+            icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
+            iconPosition="start"
+            aria-pressed={isBookmarked}
+            onClick={() => {
+              toggleVerseBookmarked(verse);
+              toast(isBookmarked ? 'Removed from saved' : 'Verse saved', {
+                description: `${verse.surahName} ${verse.alislamKey}`,
+              });
+            }}
           >
-            <ChevronLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Prev</span>
-          </button>
-          <button
-            type="button"
-            disabled={!adjacent.next}
-            onClick={() => adjacent.next && onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey)}
-            className="glass-control inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            {isBookmarked ? 'Saved' : 'Save'}
+          </GlassButton>
+
+          <GlassButton
+            size="md"
+            material="tinted"
+            className={isCompleted ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}
+            icon={<CheckCircle2 />}
+            iconPosition="start"
+            aria-pressed={isCompleted}
+            onClick={() => {
+              toggleVerseCompleted(verse);
+              if (!isCompleted) {
+                toast.success('Verse marked studied', {
+                  description: `${verse.surahName} ${verse.alislamKey}`,
+                });
+              }
+            }}
           >
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
+            {isCompleted ? 'Studied' : 'Mark Studied'}
+          </GlassButton>
         </div>
       </div>
 
-      {/* Primary Verse Reading Card */}
-      <section className={`glass-card ${tierTheme.cardTint} rounded-[28px] p-5 sm:p-7 space-y-5`}>
-        {/* Surah Header & Study Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-900/[0.06]">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-baseline gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+      {/* Illuminated Verse Reading Sheet with Jewel Crown Header */}
+      <section className="surface-card rounded-[28px] overflow-hidden">
+        {/* Jewel Architectural Crown Header */}
+        <div
+          className="relative px-5 sm:px-7 py-5 text-white overflow-hidden"
+          style={{ backgroundImage: tierTheme.jewelGradient }}
+        >
+          <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.14} />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 {verse.surah}. {verse.surahName}
               </h1>
-              <span dir="rtl" lang="ar" className="font-arabic text-xl text-emerald-700">
+              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/90">
                 {verse.surahArabicName}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 tabular-nums">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/85 tabular-nums">
+              <span className="rounded-full bg-white/15 px-2.5 py-0.5 ring-1 ring-white/20">
+                {verse.metrics.wordCount} words
+              </span>
               <span>Alislam {verse.alislamKey}</span>
               {verse.standardKey !== verse.alislamKey && (
                 <>
@@ -464,77 +580,31 @@ export function VerseLessonView({
               )}
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => toggleVerseBookmarked(verse)}
-              aria-pressed={isBookmarked}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                isBookmarked
-                  ? 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/35'
-                  : 'glass-control text-slate-700'
-              }`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-500' : ''}`} />
-              {isBookmarked ? 'Saved' : 'Save'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => toggleVerseCompleted(verse)}
-              aria-pressed={isCompleted}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-                isCompleted
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/25'
-                  : 'bg-slate-900 text-white hover:bg-slate-800'
-              }`}
-            >
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {isCompleted ? 'Studied' : 'Mark Studied'}
-            </button>
-          </div>
         </div>
 
-        {/* Display Controls */}
+        <div className="p-5 sm:p-7 space-y-5 bg-white">
+
+        {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (40px row) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="glass-pill inline-flex items-center rounded-full p-0.5">
-            {HIGHLIGHT_MODES.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setHighlightMode(m.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                  highlightMode === m.id
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <GlassTabs
+            aria-label="Highlight mode"
+            size="md"
+            value={highlightMode}
+            onValueChange={(v) => setHighlightMode(v as HighlightMode)}
+            options={HIGHLIGHT_MODE_OPTIONS}
+          />
 
-          <div className="glass-pill inline-flex items-center rounded-full p-0.5">
-            {FONT_SCALES.map((scale) => (
-              <button
-                key={scale}
-                type="button"
-                onClick={() => setArabicFontScale(scale)}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
-                  arabicFontScale === scale
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {scale}
-              </button>
-            ))}
-          </div>
+          <GlassTabs
+            aria-label="Arabic font size"
+            size="md"
+            value={arabicFontScale}
+            onValueChange={(v) => setArabicFontScale(v as ArabicFontScale)}
+            options={FONT_SCALE_OPTIONS}
+          />
         </div>
 
-        {/* Unified Arabic + Synced English Reading Surface */}
-        <div className="glass-vellum rounded-[24px] p-5 sm:p-7 space-y-5">
+        {/* Unified High-Contrast Arabic + Synced English Reading Surface */}
+        <div className="surface-vellum rounded-[22px] p-5 sm:p-7 space-y-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-400">
               <span>
@@ -643,35 +713,39 @@ export function VerseLessonView({
           )}
         </div>
 
-        {/* Integrated Recitation Audio Bar */}
-        <div className="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+        {/* Native Apple Music-Style Recitation Bar with WebGL2 RangeSlider */}
+        <div className="rounded-2xl bg-white/90 border border-slate-900/[0.07] p-3.5 sm:p-4 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={toggleAudio}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25 hover:from-emerald-600 hover:to-teal-700 active:scale-95 transition cursor-pointer"
-              aria-label={isPlaying ? 'Pause recitation' : 'Play verse recitation'}
-            >
-              {audioLoading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : isPlaying ? (
-                <Pause className="h-5 w-5" />
-              ) : (
-                <Play className="h-5 w-5 ml-0.5 fill-current" />
-              )}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <GlassButton
+                size="md"
+                material="tinted"
+                className="w-10 !px-0 bg-emerald-600 text-white"
+                onClick={toggleAudio}
+                aria-label={isPlaying ? 'Pause recitation' : 'Play verse recitation'}
+                icon={
+                  audioLoading ? (
+                    <Loader2 className="animate-spin" />
+                  ) : isPlaying ? (
+                    <Pause />
+                  ) : (
+                    <Play className="fill-current" />
+                  )
+                }
+              />
 
-            <button
-              type="button"
-              onClick={replayAudio}
-              aria-label="Replay verse"
-              title="Replay verse"
-              className="glass-control flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-700 cursor-pointer"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
+              <GlassButton
+                size="md"
+                material="tinted"
+                className="w-10 !px-0 bg-slate-100 text-slate-700"
+                onClick={replayAudio}
+                aria-label="Replay verse"
+                title="Replay verse"
+                icon={<RotateCcw />}
+              />
+            </div>
 
-            <div className="min-w-0 flex-1 space-y-1">
+            <div className="min-w-[180px] flex-1 space-y-1">
               <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                 <span className="inline-flex items-center gap-1.5 truncate">
                   <Volume2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
@@ -689,35 +763,39 @@ export function VerseLessonView({
                 </span>
               </div>
 
-              <input
-                type="range"
-                min={0}
-                max={effectiveTotalSec || 1}
-                step={0.05}
-                value={Math.min(currentTime, effectiveTotalSec || 1)}
-                onChange={(e) => {
-                  const nextTime = Number(e.target.value);
-                  if (audioRef.current) audioRef.current.currentTime = nextTime;
-                  setCurrentTime(nextTime);
-                }}
-                aria-label="Seek recitation audio"
-                className="audio-slider w-full h-1.5 rounded-full bg-slate-900/12"
-              />
+              <div className="[&>div]:!max-w-none">
+                <RangeSlider
+                  size="sm"
+                  color="#059669"
+                  label=""
+                  showValue={false}
+                  min={0}
+                  max={Math.max(effectiveTotalSec, 1)}
+                  step={0.05}
+                  value={Math.min(currentTime, Math.max(effectiveTotalSec, 1))}
+                  onChange={(nextTime) => {
+                    if (audioRef.current) audioRef.current.currentTime = nextTime;
+                    setCurrentTime(nextTime);
+                  }}
+                />
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setPlaybackRate((r) => (r === 1 ? 0.75 : 1))}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer shrink-0 ${
+            <GlassButton
+              size="md"
+              material="tinted"
+              className={
                 playbackRate === 0.75
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                  : 'glass-control text-slate-700'
-              }`}
+                  ? 'bg-emerald-600 text-white shrink-0'
+                  : 'bg-slate-100 text-slate-700 shrink-0'
+              }
+              icon={<Gauge />}
+              iconPosition="start"
+              onClick={() => setPlaybackRate((r) => (r === 1 ? 0.75 : 1))}
               title="Toggle slow speed for reading practice"
             >
-              <Gauge className="h-3.5 w-3.5" />
-              {playbackRate === 0.75 ? '0.75× Slow' : '1.0×'}
-            </button>
+              {playbackRate === 0.75 ? '0.75×' : '1.0×'}
+            </GlassButton>
           </div>
 
           {audioError && (
@@ -726,72 +804,65 @@ export function VerseLessonView({
             </p>
           )}
         </div>
+        </div>
       </section>
 
-      {/* Word Breakdown */}
+      {/* Word Breakdown Inspector */}
       {selectedWord && (
-        <section className="glass-card rounded-[28px] p-5 sm:p-6 space-y-4">
+        <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-900/[0.06]">
             <h2 className="text-base font-bold text-slate-900">
               Word {selectedWord.index + 1}{' '}
               <span className="text-slate-400 font-medium">of {analyzedWords.length}</span>
             </h2>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setAutoFollowInspector((v) => !v)}
-                aria-pressed={autoFollowInspector}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  autoFollowInspector
-                    ? 'bg-emerald-500/12 text-emerald-800 ring-1 ring-emerald-500/25'
-                    : 'glass-control text-slate-600'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    autoFollowInspector ? 'bg-emerald-500' : 'bg-slate-400'
-                  }`}
-                />
-                Auto-Follow
-              </button>
+            {/* Unified 32px Control Row */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Switch
+                size="sm"
+                color="#059669"
+                checked={autoFollowInspector}
+                onChange={setAutoFollowInspector}
+                label="Auto-Follow"
+              />
 
               {selectedWord.spokenWordIndex !== null && (
-                <button
-                  type="button"
+                <GlassButton
+                  size="sm"
+                  material="tinted"
+                  className="bg-slate-900 text-white"
+                  icon={<Volume2 />}
+                  iconPosition="start"
                   onClick={() => void seekAndPlayWord(selectedWord, true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 active:scale-95 transition cursor-pointer"
                 >
-                  <Volume2 className="h-3.5 w-3.5" />
                   Play Word
-                </button>
+                </GlassButton>
               )}
 
-              <button
-                type="button"
-                disabled={selectedWord.index <= 0}
-                onClick={() => setSelectedWordIndex((i) => Math.max(0, i - 1))}
-                className="glass-control inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-                Prev
-              </button>
-              <button
-                type="button"
-                disabled={selectedWord.index >= analyzedWords.length - 1}
-                onClick={() =>
-                  setSelectedWordIndex((i) => Math.min(analyzedWords.length - 1, i + 1))
-                }
-                className="glass-control inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
-              >
-                Next
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
+              <GlassButtonGroup size="sm" material="tinted" className="bg-white text-slate-700">
+                <GlassButtonGroupItem
+                  disabled={selectedWord.index <= 0}
+                  onClick={() => setSelectedWordIndex((i) => Math.max(0, i - 1))}
+                  aria-label="Previous word"
+                >
+                  <ChevronLeft />
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  disabled={selectedWord.index >= analyzedWords.length - 1}
+                  onClick={() =>
+                    setSelectedWordIndex((i) => Math.min(analyzedWords.length - 1, i + 1))
+                  }
+                  aria-label="Next word"
+                >
+                  <ChevronRight />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </div>
           </div>
 
           {/* Selected Word Spotlight */}
-          <div className="glass-vellum rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="surface-vellum rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-2">
               {selectedWord.spokenWordIndex !== null &&
                 (verse.wordTranslations?.[selectedWord.spokenWordIndex - 1] ||
@@ -855,7 +926,7 @@ export function VerseLessonView({
                       ? 'bg-sky-50/85 ring-sky-500/25'
                       : cluster.isHamzatWasl
                         ? 'bg-teal-50/85 ring-teal-500/25'
-                        : 'glass-vellum ring-slate-900/[0.06]'
+                        : 'surface-vellum ring-slate-900/[0.06]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -909,9 +980,61 @@ export function VerseLessonView({
         </section>
       )}
 
+      {/* Textbook Lesson Context Card (Alan Jones + Haywood & Nahmad) */}
+      {lesson && (
+        <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-3.5">
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-900/[0.06]">
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                  <BookOpen className="h-4 w-4 text-emerald-600" />
+                  T{lesson.tier} Lesson {lesson.lessonNumber}: {lesson.title}
+                </span>
+                <span dir="rtl" lang="ar" className="font-arabic text-base text-slate-500">
+                  {lesson.arabicTitle}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">{lesson.objective}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {lesson.textbookRefs.map((ref) => (
+                <span
+                  key={ref}
+                  className="rounded-full bg-slate-900/[0.05] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600"
+                >
+                  {ref}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {lesson.patterns.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {lesson.patterns.map((pat) => (
+                <span
+                  key={pat}
+                  dir="rtl"
+                  className="rounded-lg bg-slate-50 px-2.5 py-1 font-arabic text-sm text-slate-800 ring-1 ring-slate-900/[0.07]"
+                >
+                  {pat}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <ul className="space-y-1 text-xs sm:text-[13px] text-slate-600 list-disc pl-4">
+            {lesson.keyGrammarPoints.map((pt) => (
+              <li key={pt} className="leading-relaxed">
+                {pt}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Complexity Breakdown + Active Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
+        <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-5">
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-900/[0.06]">
             <h2 className="text-base font-bold text-slate-900">
               Complexity
@@ -953,7 +1076,7 @@ export function VerseLessonView({
         </div>
 
         {/* Active Rules in This Verse */}
-        <div className="lg:col-span-7 glass-card rounded-[28px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-900/[0.06]">
             <h2 className="text-base font-bold text-slate-900">
               Rules ({verse.detectedRuleIds.length})
@@ -1000,12 +1123,19 @@ export function VerseLessonView({
 
                     <button
                       type="button"
-                      onClick={() => toggleRuleMastered(ruleId)}
+                      onClick={() => {
+                        toggleRuleMastered(ruleId);
+                        if (!mastered) {
+                          toast.success('Rule mastered', {
+                            description: rule?.title || formatRuleIdFallback(ruleId),
+                          });
+                        }
+                      }}
                       aria-pressed={mastered}
                       className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                         mastered
                           ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                          : 'bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.11]'
+                          : 'apple-pill-btn text-slate-600'
                       }`}
                     >
                       <Check className="h-3 w-3" />
@@ -1019,38 +1149,44 @@ export function VerseLessonView({
         </div>
       </section>
 
-      {/* External Reference & Next Verse Footer */}
-      <section className="glass-panel rounded-[26px] p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <a
-          href={verse.alislamUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="glass-control inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:text-emerald-700 transition"
+      {/* External Reference & Next Verse Footer (40px row) */}
+      <section className="pt-2 flex flex-wrap items-center justify-between gap-3">
+        <GlassButton
+          asChild
+          size="md"
+          material="tinted"
+          className="bg-white text-slate-800"
+          icon={<ExternalLink />}
+          iconPosition="start"
         >
-          <ExternalLink className="h-4 w-4 text-emerald-600" />
-          Alislam.org ({verse.alislamKey})
-        </a>
+          <a href={verse.alislamUrl} target="_blank" rel="noopener noreferrer">
+            Alislam.org ({verse.alislamKey})
+          </a>
+        </GlassButton>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
+            className="bg-white text-slate-800"
+            icon={<ArrowLeft />}
+            iconPosition="start"
             disabled={!adjacent.prev}
             onClick={() => adjacent.prev && onOpenVerse(adjacent.prev.tier, adjacent.prev.alislamKey)}
-            className="flex-1 sm:flex-initial glass-control inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            <ArrowLeft className="h-4 w-4" />
             Previous
-          </button>
+          </GlassButton>
 
-          <button
-            type="button"
+          <GlassButton
+            size="md"
+            material="tinted"
+            className="bg-emerald-600 text-white"
+            icon={<ArrowRight />}
             disabled={!adjacent.next}
             onClick={() => adjacent.next && onOpenVerse(adjacent.next.tier, adjacent.next.alislamKey)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-emerald-600/25 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
           >
             Next Verse
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          </GlassButton>
         </div>
       </section>
     </div>

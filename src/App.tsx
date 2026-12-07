@@ -2,10 +2,11 @@ import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CurriculumPathView } from './components/CurriculumPathView';
 import { HomeView } from './components/HomeView';
+import { GlassToaster } from './components/liquid-glass/glass-toast';
 import { MobileNav } from './components/MobileNav';
 import { ProgressView } from './components/ProgressView';
 import { RulesLexiconView } from './components/RulesLexiconView';
-import { Sidebar, type NavTab } from './components/Sidebar';
+import { TopNav, type NavTab } from './components/TopNav';
 import { VerseLessonView } from './components/VerseLessonView';
 import { LearningProvider } from './context/LearningContext';
 import { fetchArabicRules, fetchCurriculumIndex } from './data/curriculumService';
@@ -240,40 +241,29 @@ function AppShell() {
   }
 
   return (
-    <div className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#eef2f7] text-slate-900">
-      {/* Luminous Apple Liquid Glass Ambient Mesh Background */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full blur-[125px] opacity-[0.34] transition-colors duration-700"
-          style={{ backgroundColor: glowTheme.orbPrimary }}
-        />
-        <div
-          className="absolute top-1/3 -right-28 h-[520px] w-[520px] rounded-full blur-[135px] opacity-[0.26] transition-colors duration-700"
-          style={{ backgroundColor: glowTheme.orbSecondary }}
-        />
-        <div
-          className="absolute -bottom-36 left-1/4 h-[500px] w-[500px] rounded-full blur-[140px] opacity-[0.22] transition-colors duration-700"
-          style={{ backgroundColor: '#6366f1' }}
-        />
-      </div>
-
-      {/* Main Workspace: Editorial Desktop Rail + Frosted Study Pane */}
-      <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
-        <Sidebar
+    <div
+      className="relative flex h-[100dvh] flex-col overflow-hidden text-slate-900 transition-colors duration-700"
+      style={{
+        backgroundColor: '#f3f5f8',
+        backgroundImage: `radial-gradient(65% 55% at 12% 0%, ${glowTheme.orbPrimary}1b 0%, transparent 62%), radial-gradient(58% 52% at 90% 18%, ${glowTheme.orbSecondary}15 0%, transparent 60%), radial-gradient(55% 48% at 50% 100%, #6366f10f 0%, transparent 62%)`,
+      }}
+    >
+      {/* Full-Viewport Consumer Language Studio Scroll Surface with Floating Liquid Glass Top Chrome */}
+      <main
+        ref={mainScrollRef}
+        className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] md:pb-14"
+      >
+        <TopNav
           activeTab={route.tab}
-          activeTier={route.tab === 'path' || route.tab === 'verse' ? route.tier : null}
-          tiers={curriculumIndex?.tiers ?? []}
+          activeTier={activeTierForGlow}
+          totalVerses={curriculumIndex?.uniqueCurriculumVerses ?? 1382}
           onSelectTab={navigateTab}
-          onSelectTier={(tier) => openTier(tier)}
         />
 
-        <main
-          ref={mainScrollRef}
-          className="relative min-w-0 flex-1 overflow-y-auto overscroll-contain lg:my-3 lg:mr-3 lg:rounded-[28px] lg:glass-panel pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-8"
-        >
-          {/* Defensive Banner if data JSONs are still being generated or unreachable */}
-          {dataWarnings.length > 0 && (
-            <div className="mx-4 sm:mx-6 mt-4 rounded-2xl bg-amber-50/90 px-4 py-3 ring-1 ring-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+        {/* Defensive Banner if data JSONs are still being generated or unreachable */}
+        {dataWarnings.length > 0 && (
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
+            <div className="rounded-2xl bg-amber-50/90 px-4 py-3 ring-1 ring-amber-400/35 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 text-xs text-amber-950">
                 <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
@@ -290,72 +280,75 @@ function AppShell() {
                 Retry
               </button>
             </div>
-          )}
+          </div>
+        )}
 
-          {route.tab === 'home' && (
-            <HomeView
-              curriculumIndex={curriculumIndex}
-              rulesCatalog={rulesCatalog}
-              onOpenTier={(tier) => openTier(tier)}
-              onOpenVerse={openVerse}
-              onOpenRule={openRule}
-              onOpenProgress={() => navigateTab('progress')}
-            />
-          )}
+        {route.tab === 'home' && (
+          <HomeView
+            curriculumIndex={curriculumIndex}
+            rulesCatalog={rulesCatalog}
+            onOpenTier={(tier) => openTier(tier)}
+            onOpenVerse={openVerse}
+            onOpenRule={openRule}
+            onOpenProgress={() => navigateTab('progress')}
+          />
+        )}
 
-          {route.tab === 'path' && (
-            <CurriculumPathView
-              curriculumIndex={curriculumIndex}
-              rulesCatalog={rulesCatalog}
-              selectedTier={route.tier}
-              initialRuleFilter={route.pathRuleFilter}
-              initialSurahFilter={route.pathSurahFilter}
-              onChangeTier={(nextTier) =>
-                openTier(nextTier, {
-                  rule: route.pathRuleFilter,
-                  surah: route.pathSurahFilter,
-                })
-              }
-              onChangeFilters={(filters) => openTier(route.tier, filters)}
-              onOpenVerse={openVerse}
-              onOpenRule={(ruleId) => openRule(ruleId)}
-            />
-          )}
+        {route.tab === 'path' && (
+          <CurriculumPathView
+            curriculumIndex={curriculumIndex}
+            rulesCatalog={rulesCatalog}
+            selectedTier={route.tier}
+            initialRuleFilter={route.pathRuleFilter}
+            initialSurahFilter={route.pathSurahFilter}
+            onChangeTier={(nextTier) =>
+              openTier(nextTier, {
+                rule: route.pathRuleFilter,
+                surah: route.pathSurahFilter,
+              })
+            }
+            onChangeFilters={(filters) => openTier(route.tier, filters)}
+            onOpenVerse={openVerse}
+            onOpenRule={(ruleId) => openRule(ruleId)}
+          />
+        )}
 
-          {route.tab === 'verse' && route.alislamKey && (
-            <VerseLessonView
-              tier={route.tier}
-              alislamKey={route.alislamKey}
-              rulesCatalog={rulesCatalog}
-              onBackToPath={(tier) => openTier(tier)}
-              onOpenVerse={openVerse}
-              onOpenRule={(ruleId) => openRule(ruleId)}
-            />
-          )}
+        {route.tab === 'verse' && route.alislamKey && (
+          <VerseLessonView
+            tier={route.tier}
+            alislamKey={route.alislamKey}
+            rulesCatalog={rulesCatalog}
+            onBackToPath={(tier) => openTier(tier)}
+            onOpenVerse={openVerse}
+            onOpenRule={(ruleId) => openRule(ruleId)}
+          />
+        )}
 
-          {route.tab === 'rules' && (
-            <RulesLexiconView
-              rulesCatalog={rulesCatalog}
-              selectedRuleId={route.ruleId}
-              onSelectRuleId={(ruleId) => openRule(ruleId || undefined)}
-              onPracticeRuleInPath={(ruleId, tier) => openTier(tier, { rule: ruleId })}
-            />
-          )}
+        {route.tab === 'rules' && (
+          <RulesLexiconView
+            rulesCatalog={rulesCatalog}
+            selectedRuleId={route.ruleId}
+            onSelectRuleId={(ruleId) => openRule(ruleId || undefined)}
+            onPracticeRuleInPath={(ruleId, tier) => openTier(tier, { rule: ruleId })}
+          />
+        )}
 
-          {route.tab === 'progress' && (
-            <ProgressView
-              curriculumIndex={curriculumIndex}
-              rulesCatalog={rulesCatalog}
-              onOpenTier={(tier, filters) => openTier(tier, filters)}
-              onOpenVerse={openVerse}
-              onOpenRule={(ruleId) => openRule(ruleId)}
-            />
-          )}
-        </main>
-      </div>
+        {route.tab === 'progress' && (
+          <ProgressView
+            curriculumIndex={curriculumIndex}
+            rulesCatalog={rulesCatalog}
+            onOpenTier={(tier, filters) => openTier(tier, filters)}
+            onOpenVerse={openVerse}
+            onOpenRule={(ruleId) => openRule(ruleId)}
+          />
+        )}
+      </main>
 
-      {/* Mobile Floating Liquid Glass Bottom Dock */}
+      {/* Mobile Floating iOS 26 Liquid Glass Capsule Dock */}
       <MobileNav activeTab={route.tab} onSelectTab={navigateTab} />
+
+      {/* Root Liquid Glass Notifications */}
+      <GlassToaster side="bottom" align="end" offset={16} gather={false} />
     </div>
   );
 }
