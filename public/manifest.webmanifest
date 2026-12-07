@@ -4,7 +4,7 @@
   "description": "Learn to read Arabic and master Quranic grammar progressively across all 6,348 verses.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1528",
-  "theme_color": "#0b1528",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
   "icons": []
 }

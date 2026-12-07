@@ -148,7 +148,7 @@ export function ProgressView({
               percent={overallPercent}
               size={84}
               strokeWidth={7}
-              progressColor="#ff5a1f"
+              progressColor="#e11d5a"
               trackColor="rgba(255,255,255,0.18)"
               label={`${overallPercent}%`}
               sublabel="Course"
@@ -202,7 +202,7 @@ export function ProgressView({
       {/* Crystal Glass Summary Strip — Strict 3-Colour Accents */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff7643]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff4d84]">
             <CheckCircle2 className="h-4 w-4" />
             Verses Read
           </div>
@@ -231,7 +231,7 @@ export function ProgressView({
         </div>
 
         <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff7643]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#ff4d84]">
             <Bookmark className="h-4 w-4" />
             Saved Verses
           </div>
@@ -315,7 +315,7 @@ export function ProgressView({
         <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/15">
             <h2 className="text-base font-bold text-white">Saved Verses</h2>
-            <span className="rounded-full bg-[#ff5a1f]/20 border border-[#ff5a1f]/40 px-2.5 py-0.5 text-xs font-semibold text-[#ff8659] tabular-nums">
+            <span className="rounded-full bg-[#e11d5a]/20 border border-[#e11d5a]/40 px-2.5 py-0.5 text-xs font-semibold text-[#ff7aa4] tabular-nums">
               {bookmarkedVerseKeys.length}
             </span>
           </div>
@@ -345,7 +345,7 @@ export function ProgressView({
                         </span>
                         {snap ? (
                           <>
-                            <span className="text-xs font-semibold text-white group-hover:text-[#ff7643] transition-colors">
+                            <span className="text-xs font-semibold text-white group-hover:text-[#ff4d84] transition-colors">
                               {snap.surahName}
                             </span>
                             <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getTierTheme(snap.tier).badge}`}>
@@ -377,7 +377,7 @@ export function ProgressView({
                         toast('Bookmark removed');
                       }}
                       aria-label={`Remove bookmark ${key}`}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/50 hover:bg-[#ff5a1f]/20 hover:text-[#ff7643] transition cursor-pointer"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/50 hover:bg-[#e11d5a]/20 hover:text-[#ff4d84] transition cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -391,7 +391,7 @@ export function ProgressView({
         <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/15">
             <h2 className="text-base font-bold text-white">Mastered Rules</h2>
-            <span className="rounded-full bg-[#ff5a1f]/20 border border-[#ff5a1f]/40 px-2.5 py-0.5 text-xs font-semibold text-[#ff8659] tabular-nums">
+            <span className="rounded-full bg-[#e11d5a]/20 border border-[#e11d5a]/40 px-2.5 py-0.5 text-xs font-semibold text-[#ff7aa4] tabular-nums">
               {masteredRuleIds.length}
             </span>
           </div>
@@ -513,7 +513,7 @@ export function ProgressView({
                         </span>
                       </div>
                     </td>
-                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-[#ff7643] tabular-nums hidden md:table-cell">
+                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-[#ff4d84] tabular-nums hidden md:table-cell">
                       #{surah.easiestRank}
                     </td>
                   </tr>

@@ -2,9 +2,9 @@ import type { ColorToken, TierNumber } from '../types/grammar';
 
 /**
  * Strict 3-Colour Palette:
- *   1. Deep & Bright Apple Blue  (#0B1528 / #2563EB / #3B82F6)
+ *   1. Deep & Bright Apple Blue  (#070B18 / #2563EB / #3B82F6)
  *   2. Pure White                (#FFFFFF / frosted white crystal)
- *   3. Bright Electric Orange    (#FF5A1F)
+ *   3. Bright Electric Orange    (#E11D5A)
  * Zero gradients on any glassified card or badge.
  */
 export interface ColorTheme {
@@ -34,22 +34,22 @@ export interface ColorTheme {
 }
 
 const ORANGE_THEME: ColorTheme = {
-  badge: 'bg-[#ff5a1f]/18 text-[#ff8659] border border-[#ff5a1f]/40',
-  badgeSolid: 'bg-[#ff5a1f] text-white',
-  pillActive: 'bg-[#ff5a1f] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(255,90,31,0.55)]',
-  ring: 'ring-[#ff5a1f]/65',
-  text: 'text-[#ff7643]',
-  bar: 'bg-[#ff5a1f]',
-  softBg: 'bg-[#ff5a1f]/14',
+  badge: 'bg-[#e11d5a]/18 text-[#ff7aa4] border border-[#e11d5a]/40',
+  badgeSolid: 'bg-[#e11d5a] text-white',
+  pillActive: 'bg-[#e11d5a] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(225,29,90,0.55)]',
+  ring: 'ring-[#e11d5a]/65',
+  text: 'text-[#ff4d84]',
+  bar: 'bg-[#e11d5a]',
+  softBg: 'bg-[#e11d5a]/14',
   cardTint: 'card-tint-amber',
-  iconBg: 'bg-[#ff5a1f] text-white shadow-[0_6px_18px_-4px_rgba(255,90,31,0.5)]',
-  orbPrimary: '#ff5a1f',
+  iconBg: 'bg-[#e11d5a] text-white shadow-[0_6px_18px_-4px_rgba(225,29,90,0.5)]',
+  orbPrimary: '#e11d5a',
   orbSecondary: '#3b82f6',
   jewelGradient: 'none',
-  solidHex: '#ff5a1f',
-  lipHex: '#cc4212',
-  glowShadow: '0 8px 24px -4px rgba(255, 90, 31, 0.55)',
-  accentHex: '#ff5a1f',
+  solidHex: '#e11d5a',
+  lipHex: '#b01244',
+  glowShadow: '0 8px 24px -4px rgba(225, 29, 90, 0.55)',
+  accentHex: '#e11d5a',
   patternVariant: 'rosette',
 };
 
@@ -64,7 +64,7 @@ const BLUE_THEME: ColorTheme = {
   cardTint: 'card-tint-sky',
   iconBg: 'bg-[#2563eb] text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.5)]',
   orbPrimary: '#3b82f6',
-  orbSecondary: '#ff5a1f',
+  orbSecondary: '#e11d5a',
   jewelGradient: 'none',
   solidHex: '#2563eb',
   lipHex: '#1d4ed8',
@@ -75,16 +75,16 @@ const BLUE_THEME: ColorTheme = {
 
 const WHITE_THEME: ColorTheme = {
   badge: 'bg-white/12 text-white border border-white/25',
-  badgeSolid: 'bg-white text-[#0b1528]',
-  pillActive: 'bg-white text-[#0b1528] border border-white shadow-[0_6px_22px_-4px_rgba(255,255,255,0.38)]',
+  badgeSolid: 'bg-white text-[#070b18]',
+  pillActive: 'bg-white text-[#070b18] border border-white shadow-[0_6px_22px_-4px_rgba(255,255,255,0.38)]',
   ring: 'ring-white/60',
   text: 'text-white',
   bar: 'bg-white',
   softBg: 'bg-white/10',
   cardTint: 'card-tint-white',
-  iconBg: 'bg-white text-[#0b1528] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
+  iconBg: 'bg-white text-[#070b18] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
   orbPrimary: '#3b82f6',
-  orbSecondary: '#ff5a1f',
+  orbSecondary: '#e11d5a',
   jewelGradient: 'none',
   solidHex: '#ffffff',
   lipHex: '#cbd5e1',

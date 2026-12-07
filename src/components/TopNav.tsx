@@ -29,7 +29,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
   const totalXp = completedVerseKeys.length * 10 + masteredRuleIds.length * 25;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#0b1528]/62 backdrop-blur-2xl backdrop-saturate-200 border-b border-white/[0.12] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
+    <header className="sticky top-0 z-30 bg-[#070b18]/62 backdrop-blur-2xl backdrop-saturate-200 border-b border-white/[0.12] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Mobile Apple Liquid Glass Menu Trigger + Brand / Desktop Section Title */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -86,8 +86,8 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
             aria-label="View learning progress"
           >
             <span className="inline-flex items-center gap-2.5 text-xs font-extrabold tabular-nums">
-              <span className="inline-flex items-center gap-1 text-[#ff7643]">
-                <Flame className="h-3.5 w-3.5 fill-[#ff5a1f] text-[#ff5a1f]" />
+              <span className="inline-flex items-center gap-1 text-[#ff4d84]">
+                <Flame className="h-3.5 w-3.5 fill-[#e11d5a] text-[#e11d5a]" />
                 {completedVerseKeys.length}
               </span>
               <span className="inline-flex items-center gap-1 text-[#60a5fa]">

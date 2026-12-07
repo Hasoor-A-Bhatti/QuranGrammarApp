@@ -9,11 +9,11 @@
     --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
 
     /* Strict 3-Colour System: Deep Blue + Pure White + Bright Orange */
-    --brand-blue-bg: #0b1528;
+    --brand-blue-bg: #070b18;
     --brand-blue: #2563eb;
     --brand-blue-light: #3b82f6;
     --brand-white: #ffffff;
-    --brand-orange: #ff5a1f;
+    --brand-orange: #e11d5a;
 
     color-scheme: dark;
   }
@@ -24,7 +24,7 @@
     height: 100%;
     height: 100dvh;
     font-family: var(--font-sans);
-    background-color: #0b1528;
+    background-color: #070b18;
     color: #ffffff;
     overflow: hidden;
     overscroll-behavior: none;
@@ -68,7 +68,7 @@
 
 /* =========================================================================
    10000% Pure Apple Liquid Glass — Strict 3-Colour System (Zero Gradients!)
-   Palette: Deep/Bright Blue (#0B1528 / #2563EB) · Pure White · Bright Orange (#FF5A1F)
+   Palette: Deep/Bright Blue (#070B18 / #2563EB) · Pure White · Bright Orange (#E11D5A)
    ========================================================================= */
 @layer components {
   /* Pure Optical Apple Liquid Glass Card — flat translucent fill, heavy optical blur, dual-rim specular bevel, ZERO gradients */
@@ -106,7 +106,7 @@
   /* Pure Apple Liquid Glass Sidebar & Full-Screen Mobile Glass Menu (ZERO gradients) */
   .surface-sidebar {
     position: relative;
-    background-color: rgba(11, 21, 40, 0.78);
+    background-color: rgba(7, 11, 24, 0.78);
     backdrop-filter: blur(56px) saturate(220%) brightness(1.06);
     -webkit-backdrop-filter: blur(56px) saturate(220%) brightness(1.06);
     border: 1px solid rgba(255, 255, 255, 0.24);
@@ -171,12 +171,12 @@
 
   .btn-3d-orange,
   .btn-3d-green {
-    background-color: #ff5a1f;
+    background-color: #e11d5a;
     border-color: rgba(255, 255, 255, 0.32);
     color: #ffffff;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.42),
-      0 10px 26px -6px rgba(255, 90, 31, 0.5);
+      0 10px 26px -6px rgba(225, 29, 90, 0.5);
   }
 
   .btn-3d-blue,
@@ -193,7 +193,7 @@
   .btn-3d-gold {
     background-color: #ffffff;
     border-color: #ffffff;
-    color: #0b1528;
+    color: #070b18;
     box-shadow: 0 10px 26px -8px rgba(255, 255, 255, 0.32);
   }
 
@@ -252,7 +252,7 @@
   /* Recessed Deep-Blue Smoked Glass Surface for Arabic Calligraphy & Letter Tiles */
   .surface-vellum {
     position: relative;
-    background-color: rgba(7, 14, 28, 0.58);
+    background-color: rgba(4, 7, 16, 0.58);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -263,13 +263,13 @@
   .card-tint-amber,
   .card-tint-emerald,
   .card-tint-rose {
-    background-color: rgba(255, 90, 31, 0.11);
-    border-color: rgba(255, 90, 31, 0.42);
+    background-color: rgba(225, 29, 90, 0.11);
+    border-color: rgba(225, 29, 90, 0.42);
   }
   .card-tint-amber:hover,
   .card-tint-emerald:hover,
   .card-tint-rose:hover {
-    border-color: rgba(255, 90, 31, 0.68);
+    border-color: rgba(225, 29, 90, 0.68);
   }
 
   .card-tint-sky,
@@ -331,17 +331,17 @@
   }
 
   .duo-input option {
-    background-color: #0b1528;
+    background-color: #070b18;
     color: #ffffff;
   }
 
   .duo-input:focus,
   .duo-input:focus-within {
     background-color: rgba(255, 255, 255, 0.13);
-    border-color: #ff5a1f;
+    border-color: #e11d5a;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.36),
-      0 0 0 3px rgba(255, 90, 31, 0.22);
+      0 0 0 3px rgba(225, 29, 90, 0.22);
     outline: none;
   }
 }

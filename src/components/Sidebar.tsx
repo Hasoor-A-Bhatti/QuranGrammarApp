@@ -122,7 +122,7 @@ export function Sidebar({
             <BrandMark className={isMobileDrawer ? 'h-9 w-9 shrink-0' : 'h-8 w-8 shrink-0'} />
             <div className="min-w-0 flex items-baseline gap-2">
               <span
-                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#ff7643] transition-colors ${
+                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#ff4d84] transition-colors ${
                   isMobileDrawer ? 'text-[20px]' : 'text-[17px]'
                 }`}
               >
@@ -131,7 +131,7 @@ export function Sidebar({
               <span
                 dir="rtl"
                 lang="ar"
-                className="font-arabic text-base font-bold text-[#ff7643] leading-none"
+                className="font-arabic text-base font-bold text-[#ff4d84] leading-none"
               >
                 قَوَاعِد
               </span>
@@ -176,7 +176,7 @@ export function Sidebar({
               >
                 <Icon
                   className={`${isMobileDrawer ? 'h-5 w-5' : 'h-[17px] w-[17px]'} shrink-0 ${
-                    active ? 'text-[#ff5a1f]' : 'text-white/55'
+                    active ? 'text-[#e11d5a]' : 'text-white/55'
                   }`}
                 />
                 <span>{label}</span>
@@ -199,7 +199,7 @@ export function Sidebar({
           Courses
         </span>
         {completedVerseKeys.length > 0 && (
-          <span className="text-[11px] font-bold text-[#ff7643] tabular-nums">
+          <span className="text-[11px] font-bold text-[#ff4d84] tabular-nums">
             {completedVerseKeys.length} studied
           </span>
         )}
@@ -284,8 +284,8 @@ export function Sidebar({
           className="flex w-full items-center justify-between gap-2 rounded-2xl bg-white/[0.09] hover:bg-white/[0.15] border border-white/[0.2] px-4 py-3 text-xs font-extrabold text-white transition cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
           aria-label="View learning progress"
         >
-          <span className="inline-flex items-center gap-1.5 text-[#ff7643] tabular-nums">
-            <Flame className="h-4 w-4 fill-[#ff5a1f] text-[#ff5a1f]" />
+          <span className="inline-flex items-center gap-1.5 text-[#ff4d84] tabular-nums">
+            <Flame className="h-4 w-4 fill-[#e11d5a] text-[#e11d5a]" />
             <span>{completedVerseKeys.length}</span>
             <span className="font-semibold text-white/65">studied</span>
           </span>

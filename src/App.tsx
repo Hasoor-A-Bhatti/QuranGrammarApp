@@ -234,8 +234,8 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#0b1528] pt-safe pb-safe text-white/75">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ff5a1f] shadow-[0_8px_28px_rgba(255,90,31,0.5)] text-white">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#070b18] pt-safe pb-safe text-white/75">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e11d5a] shadow-[0_8px_28px_rgba(225,29,90,0.5)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
         <p className="text-base font-bold tracking-tight text-white">Loading Qawa&apos;id...</p>
@@ -244,9 +244,9 @@ function AppShell() {
   }
 
   return (
-    <div className="relative flex h-[100dvh] overflow-hidden text-white bg-[#0b1528]">
+    <div className="relative flex h-[100dvh] overflow-hidden text-white bg-[#070b18]">
       {/* Pure Flat Deep Blue Canvas + Crisp White Geometric Hairline Lattice (refracted live by Apple Liquid Glass, ZERO colour gradients) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0b1528]" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070b18]" aria-hidden="true">
         <GeometricPattern variant="rosette" color="#ffffff" opacity={0.075} />
         <div
           className="absolute inset-0 opacity-[0.045]"
@@ -284,12 +284,12 @@ function AppShell() {
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-orange-500/14 border border-orange-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs text-orange-100">
-                <AlertCircle className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
+            <div className="rounded-2xl bg-[#e11d5a]/16 border border-[#e11d5a]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-xs text-white">
+                <AlertCircle className="h-4 w-4 text-[#ff4d84] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Some curriculum datasets are still preparing:</div>
-                  <div className="text-orange-200/80">{dataWarnings.join(' • ')}</div>
+                  <div className="text-white/75">{dataWarnings.join(' • ')}</div>
                 </div>
               </div>
               <button

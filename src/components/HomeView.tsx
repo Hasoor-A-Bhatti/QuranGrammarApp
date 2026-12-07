@@ -146,7 +146,7 @@ export function HomeView({
           {/* Left: Story Briefing + Crisp Actions */}
           <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center justify-between sm:justify-start gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5a1f] px-3.5 py-1 text-xs font-bold tracking-wide text-white shadow-[0_6px_20px_-4px_rgba(255,90,31,0.55)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e11d5a] px-3.5 py-1 text-xs font-bold tracking-wide text-white shadow-[0_6px_20px_-4px_rgba(225,29,90,0.55)]">
                 <Sparkles className="h-3.5 w-3.5 text-white" />
                 Tier {activeTierNum}
               </span>
@@ -160,7 +160,7 @@ export function HomeView({
                 percent={activeTierPct}
                 size={68}
                 strokeWidth={6}
-                progressColor="#ff5a1f"
+                progressColor="#e11d5a"
                 trackColor="rgba(255,255,255,0.18)"
                 label={`${activeTierPct}%`}
                 sublabel={`T${activeTierNum}`}
@@ -175,7 +175,7 @@ export function HomeView({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <GlassActionButton
                 material="tinted"
-                className="bg-[#ff5a1f] text-white"
+                className="bg-[#e11d5a] text-white"
                 pendingLabel="Opening"
                 successLabel="Ready"
                 resetAfter={900}
@@ -211,7 +211,7 @@ export function HomeView({
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-2 font-bold text-white">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ff5a1f] text-white shadow-[0_0_16px_rgba(255,90,31,0.55)]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e11d5a] text-white shadow-[0_0_16px_rgba(225,29,90,0.55)]">
                       <Play className="h-3 w-3 fill-current ml-0.5" />
                     </span>
                     {useSnapshot ? 'Resume Verse' : 'First Verse'}
@@ -235,7 +235,7 @@ export function HomeView({
                   <p className="text-xs sm:text-[13.5px] font-medium text-white/80 line-clamp-1">
                     {activePreviewMeaning || 'Open interactive verse study'}
                   </p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-bold text-white shrink-0 group-hover:bg-[#ff5a1f] group-hover:border-[#ff5a1f] transition">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-bold text-white shrink-0 group-hover:bg-[#e11d5a] group-hover:border-[#e11d5a] transition">
                     Open <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
@@ -299,7 +299,7 @@ export function HomeView({
                   >
                     0{tier.tier} · Tier {tier.tier}
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-hover:text-[#0b1528] transition-all">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-hover:text-[#070b18] transition-all">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -392,7 +392,7 @@ export function HomeView({
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold tabular-nums mt-0.5 ${
                           isDone
-                            ? 'bg-[#ff5a1f] text-white shadow-[0_0_14px_rgba(255,90,31,0.5)]'
+                            ? 'bg-[#e11d5a] text-white shadow-[0_0_14px_rgba(225,29,90,0.5)]'
                             : 'bg-[#3b82f6]/18 text-[#93c5fd] border border-[#3b82f6]/40'
                         }`}
                       >
@@ -400,7 +400,7 @@ export function HomeView({
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="truncate text-sm font-bold text-white group-hover:text-[#ff7643] transition-colors">
+                          <span className="truncate text-sm font-bold text-white group-hover:text-[#ff4d84] transition-colors">
                             {verse.surahName}
                           </span>
                           <span className="text-xs font-medium text-white/60 tabular-nums">
@@ -423,7 +423,7 @@ export function HomeView({
                       >
                         {verse.arabicText}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-white/45 group-hover:text-[#ff7643] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-4 w-4 text-white/45 group-hover:text-[#ff4d84] group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </button>
                 );
@@ -436,7 +436,7 @@ export function HomeView({
         <div className="lg:col-span-5">
           <GlassCard className="rounded-[28px] p-5 sm:p-6 space-y-4" tint={0.22} blur={8}>
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5a1f]/18 border border-[#ff5a1f]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#ff8659]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e11d5a]/18 border border-[#e11d5a]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#ff7aa4]">
                 <BookOpen className="h-3.5 w-3.5" />
                 Grammar Spotlight
               </span>
@@ -453,7 +453,7 @@ export function HomeView({
                     key={point}
                     className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-white/85"
                   >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ff5a1f] text-[10px] font-extrabold text-white mt-0.5 shadow-[0_0_12px_rgba(255,90,31,0.5)]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e11d5a] text-[10px] font-extrabold text-white mt-0.5 shadow-[0_0_12px_rgba(225,29,90,0.5)]">
                       {idx + 1}
                     </span>
                     <span>{point}</span>
@@ -480,7 +480,7 @@ export function HomeView({
               <GlassButton
                 size="lg"
                 material="tinted"
-                className="w-full bg-[#ff5a1f] text-white"
+                className="w-full bg-[#e11d5a] text-white"
                 icon={<BookOpen />}
                 iconPosition="start"
                 onClick={() => {
