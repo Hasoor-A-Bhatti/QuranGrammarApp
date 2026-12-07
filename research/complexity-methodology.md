@@ -47,167 +47,144 @@ Direct inspection of `data/source/quran-uthmani.json` revealed **69 distinct Uni
 
 ---
 
-## 3. Feature Extraction & Five-Dimension Scoring Model
+## 3. Feature Extraction, v2.0.0 Five-Dimension Scoring & Pedagogical Staircase
 
-Every verse is evaluated across **41 canonical rule IDs** (matching `docs/ARCHITECTURE.md` Section 3: 9 Harakat, 11 Tajweed, 8 Waqf, 5 Sarf, 8 Nahw) and scored on **five transparent `0–100` dimensions** using smooth concave power-root scaling:
+Every verse is evaluated across **41 canonical rule IDs** (matching `docs/ARCHITECTURE.md` Section 3: 9 Harakat, 11 Tajweed, 8 Waqf, 5 Sarf, 8 Nahw) and scored on **five transparent `0–100` dimensions** using a strictly monotonic two-regime saturation curve (`sat_tail`):
 
-$$\text{sat\_pow}(x; R, p, M) = \min\!\left(M,\; M \cdot \left(\frac{x}{R}\right)^{p}\right)$$
+- Below the 97th–98th percentile benchmark `ref`, each dimension climbs smoothly via power-root scaling (`p ≈ 0.49–0.52`) to `main_max`.
+- Above `ref` up to `tail_ref` (Ayat al-Dayn), a smooth `log1p` tail covers the remaining headroom so Ayat al-Dayn stands uniquely at `100.00` without compressing 40–80 word Tier 6 passages.
 
-Unlike raw `log1p(x)` (which jumps steeply at `x = 1..3` and saturates prematurely on long verses), power-root scaling (`p ≈ 0.47–0.52`) keeps genuinely simple 1–3 word verses cleanly inside Tier 1 (`0–18`) while preventing ceiling pile-up at the top end (`90–100`).
+### Key v2.0.0 Linguistic & Pedagogical Improvements
 
-### Dimension Breakdown & Composite Formula
+1. **Fixed Alif/Hamza Normalization & Grammar Detectors:**
+   - `normalize_skeleton` folds `ٱ / أ / إ / آ → ا`, fixing lookup matching for `إِلَىٰ` (430+ occurrences), `أُو۟لَٰٓئِكَ` (200+ occurrences), and noun exclusion sets.
+   - Fixed `sarf_derived_forms` false positives on broken plurals (`أَفْعَال` like `أَتْرَابًۭا`, `أَبْصَٰرُهَا`), definite sun-letter `ٱل + ت/ط/د` (`ٱلدِّينِ`, `ٱلتِّينِ`), and doubled-root Form I nouns (`رَبَّكَ`), while properly catching 3-letter Form II past/imperative verbs (`كَذَّبَ`, `عَلَّمَ`, `فَحَدِّثْ`).
+   - Fixed `sarf_verb_prefix_imperfect` false positives on nouns/tanwin words (`لِيَوْمِ`, `وَنَمَارِقُ`, `نُذْرًا`, `نَظَرَ`) and Form IV past verbs (`أَتْبَعَ`), and excluded proper nouns (`هَٰرُونَ`, `سِينِينَ`) from `sarf_sound_plural`.
+   - Improved prefixed preposition detection (`بِـ` / `لِـ` governing genitive nouns like `لِإِيلَٰفِ`, `بِرَبِّ`, `لِيَوْمِ`) and `إِنِّى / أَنِّى` Inna detection.
+   - Separated structural quarter-hizb bookmarks (`۞`, `waqf_rub_hizb`) from true recitation pause/sajdah marks (`ۖ ۗ ۘ ۙ ۚ ۛ ۩` + Saktah `ۜ`) so `۞` no longer inflates Waqf scores.
+   - Added Quran-wide corpus word frequency (lexical familiarity/rarity), maximum single-word length (agglutination), tricky medial/final Hamza seats, broken plural patterns, and passive verb patterns.
 
-$$\text{rawComposite} = 0.24 \cdot R + 0.22 \cdot T + 0.12 \cdot W + 0.20 \cdot M + 0.22 \cdot S$$
+2. **Pedagogical Prerequisite Staircase (Strict Child-Level Tier 1 → Mastery Tier 6):**
+   - A flat weighted average previously allowed very short 2-word verses with **Iqlab** (`كِرَامٍۭ بَرَرَةٍۢ`), **Ikhfa** (`قُمْ فَأَنذِرْ`), **Idgham** (`خَافِضَةٌۭ رَّافِعَةٌ`), **6-count Madd Lazim** (`ٱلْحَآقَّةُ`), **Saktah** (`وَقِيلَ مَنْ ۜ رَاقٍۢ`), **Form X derived verbs** (`أَفَبِعَذَابِنَا يَسْتَعْجِلُونَ`), or **Exception clauses** (`قُمِ ٱلَّيْلَ إِلَّا قَلِيلًۭا`) to leak into Tier 1.
+   - v2.0.0 enforces smooth prerequisite floors (`lift_above_floor`, preventing flat boundary ties) so:
+     - **Tier 1 (`0–18`)** is strictly child/beginner-level (`≤5` words, `≤7` letters/word): **0%** Idgham/Ikhfa/Iqlab/Madd Far'i/Muqatta'at/rare Uthmani marks, **0%** Waqf pause signs, **0%** derived verb forms II–X, and **0%** complex syntax (`conditional`, `relative`, `exception`, `inna`). Within Tier 1, purest zero-shaddah / zero-wasl harakat verses (`هَٰرُونَ أَخِى`, `وَهُوَ يَخْشَىٰ`, `وَطُورِ سِينِينَ`, `فَحَشَرَ فَنَادَىٰ`) appear first, gradually introducing basic definite `ٱلْ`, simple shaddah, and foundational short Surahs (`1:1–1:4`, `112:2–4`, `113:2`, `114:2–4`, `103:2`).
+     - **Tier 2 (`18–32`)** has **0%** Waqf pause signs, **0%** Madd Lazim, **0%** Muqatta'at, and **0%** rare recitation marks.
+     - **Tier 3 (`32–48`)** houses Core Tajweed & Articulation (including all Huruf Muqatta'at, Madd Lazim Kalimi, Saktah, and multi-rule Nun/Tanwin/Mim/Madd Far'i verses).
+     - **Tiers 4–6 (`48–100`)** build smoothly through Quranic Waqf cadence (`T4`), dense Sarf morphology & multi-clause architecture (`T5`), and the longest, most syntactically complex legal/theological passages (`T6`, culminating uniquely in Ayat al-Dayn `2:283` at `100.00`).
 
-$$\text{complexityScore} = \text{clamp}\!\left(1.12 \cdot \text{rawComposite},\; 0,\; 100\right)$$
+### Composite Formula
 
-1. **Reading & Harakat (`reading`, weight `0.24`):**
-   - Power-root scaled lexical word count (`ref=95, p=0.48, max=44`) and letter count (`ref=410, p=0.48, max=26`), excluding standalone Waqf/Sajdah/Rub-Hizb tokens.
-   - Average word length penalty above `2.8` letters (`max=10`).
-   - Complex orthography density (`ref=100, p=0.50, max=20`): weighted count of Shaddah (`0.9`), Hamzat al-Wasl (`0.7`), Dagger Alif (`0.8`), Hamza seats `ء أ إ ؤ ئ ٔ` (`1.1`), Tanwin (`0.7`), Uthmani silent zeros `۟ ۠` (`1.2`), Maddah (`1.5`), and rare Tajweed marks `ۜ ۣ ۨ ۪ ۫ ۬` (`3.5`).
+$$\text{rawComposite} = 0.2262 \cdot R + 0.2088 \cdot T + 0.1300 \cdot W + 0.2088 \cdot M + 0.2262 \cdot S$$
 
-2. **Tajweed & Phonetics (`tajweed`, weight `0.22`):**
-   - Weighted phonological rule units (`ref=95, p=0.47, max=70`) + overall Tajweed variety (`max=16`) + advanced Tier-3 Tajweed rule variety (`max=14`):
-     - Lower weight (fluency level): Madd Tabi'i (`0.45`), Lam Qamariyyah (`0.7`), Lam Shamsiyyah (`0.9`), Mim Izhar Shafawi (`0.8`).
-     - Core Tajweed weight: Qalqalah Kubra on verse-end stop (`1.3`), Qalqalah Sughra (`1.8`), Ghunnah `نّ`/`مّ` (`1.9`), Nun/Tanwin Izhar (`2.1`), Mim Idgham (`2.2`), Mim Ikhfa (`2.5`), Nun/Tanwin Idgham (`2.6`), Nun/Tanwin Ikhfa (`2.8`), Madd Far'i (`3.0`), Iqlab (`3.4`), Madd Lazim Kalimi `ٓ + C + ّ` (`4.5`).
-   - **Huruf Muqatta'at Phonetic Floor (30 verses across 29 Surahs, including Surah 42:1 & 42:2):**  
-     Standalone disjointed letters (`الٓمٓ`, `يسٓ`, `حمٓ`, `طه`, `طسٓمٓ`, `عٓسٓقٓ`, `الٓمٓصٓ`, `كٓهيعٓصٓ`) are **never** ranked as Tier 1 beginner reading exercises because they cannot be sounded out phonetically from harakat—they require specialized letter-name recitation, 6-count Madd Lazim Harfi, and hidden inter-letter Idgham/Ikhfa. Standalone Muqatta'at receive a Tajweed floor (`42–72`) and composite score floor (`24.5` for `طه`, `28.5` for `يسٓ`/`حمٓ`, `37.1–41.0` for multi-maddah sequences like `الٓمٓ` and `كٓهيعٓصٓ`), placing them naturally in **Tiers 2–3**.
-
-3. **Waqf & Punctuation (`waqf`, weight `0.12`):**
-   - `0.0` when no Quranic pause/structural signs are present.
-   - When present: `26.0 + sat_pow(weighted_marks, ref=32, p=0.52, max=60) + min(14, variety * 4.0)`, weighting `waqf_jaiz` (`2.2`), `waqf_wasl_awla` (`2.4`), `waqf_waqf_awla` (`2.6`), `waqf_mamnu` (`3.0`), `waqf_lazim` (`3.6`), `waqf_muanaqah` (`2.2` per dot / `4.4` per pair), `waqf_sajdah` (`3.5`), `waqf_rub_hizb` (`1.4`), and standalone saktah `ۜ` (`4.0`).
-
-4. **Morphology / Sarf (`morphology`, weight `0.20`):**
-   - Weighted morphological features (`ref=85, p=0.49, max=58`): definite article `ال` (`0.8`, excluding relative pronouns), attached possessive/object pronouns (`1.8`, with root-letter exclusions and exact `هُۥ`/`هِۦ` detection), sound masculine/feminine plurals (`2.2`, excluding imperfect plural verbs), dual endings (`2.4`), imperfect verb prefixes (`2.0`, with noun exclusion list), and derived verb/participle/masdar patterns Forms II–X (`2.6`, plus `+1.4` bonus for Forms V–X).
-   - Lexical diversity (`sat_pow(unique_stems, ref=82, p=0.49, max=24)`) + Sarf rule variety (`min(18, variety * 3.6)`).
-
-5. **Syntax / Nahw (`syntax`, weight `0.22`):**
-   - Weighted syntactic constructions (`ref=72, p=0.49, max=50`): prepositions / Harf Jarr (`1.4`), Inna & sisters (`2.2`), relative pronouns (`2.8`), demonstratives (`2.0`), conditional & interrogative particles (`3.0`), negation particles including contextual negative `مَا` (`2.1`), vocatives (`2.2`), exception `إِلَّا` (`3.2`), and coordinating/subordinating conjunctions (`1.1`).
-   - Syntactic variety (`min(24, variety * 3.6)`) + multi-word clause span (`sat_pow(wordCount - 1, ref=90, p=0.49, max=26)`).
+$$\text{complexityScore} = \text{clamp}\!\left(1.036 \cdot \text{rawComposite},\; 0,\; 100\right) \quad \text{(with Tier 1 micro-progression \& smooth prerequisite floors)}$$
 
 ---
 
-## 4. Six-Tier Curriculum Distribution
+## 4. Six-Tier Curriculum Distribution (v2.0.0)
 
 Using the exact score boundaries defined in `docs/ARCHITECTURE.md` Section 2:
 
 | Tier | Slug | Title | Score Band | Total Verses | Unique Verses | Global Rank Range | Avg Words (Unique) |
 |---:|---|---|---|---:|---:|---|---:|
-| **1** | `foundations` | Reading & Harakat Foundations | `0 – 18` | 446 | 334 | `1 – 446` | 2.8 |
-| **2** | `fluency` | Word Decoding & Joining | `18 – 32` | 1,828 | 1,828 | `447 – 2,274` | 5.0 |
-| **3** | `tajweed` | Core Tajweed & Articulation | `32 – 48` | 2,080 | 2,080 | `2,275 – 4,354` | 10.7 |
-| **4** | `waqf` | Punctuation, Waqf & Cadence | `48 – 64` | 1,453 | 1,453 | `4,355 – 5,807` | 18.4 |
-| **5** | `morphology` | Morphology (Sarf) & Structures | `64 – 80` | 455 | 455 | `5,808 – 6,262` | 30.3 |
-| **6** | `syntax` | Advanced Syntax (Nahw) & Passages | `80 – 100` | 86 | 86 | `6,263 – 6,348` | 53.3 |
+| **1** | `foundations` | Reading & Harakat Foundations | `0 – 18` | 340 | 228 | `1 – 340` | 2.9 |
+| **2** | `fluency` | Word Decoding & Joining | `18 – 32` | 1,472 | 1,472 | `341 – 1,812` | 4.8 |
+| **3** | `tajweed` | Core Tajweed & Articulation | `32 – 48` | 1,948 | 1,948 | `1,813 – 3,760` | 9.2 |
+| **4** | `waqf` | Punctuation, Waqf & Cadence | `48 – 64` | 2,109 | 2,109 | `3,761 – 5,869` | 16.5 |
+| **5** | `morphology` | Morphology (Sarf) & Structures | `64 – 80` | 394 | 394 | `5,870 – 6,263` | 31.2 |
+| **6** | `syntax` | Advanced Syntax (Nahw) & Passages | `80 – 100` | 85 | 85 | `6,264 – 6,348` | 53.6 |
 | **All** | — | **Complete Holy Quran** | **`0 – 100`** | **6,348** | **6,236** | **`1 – 6,348`** | **12.4** |
 
-> **Note on Bismillah (`1:1` and 112 prefixes):** Canonical `1:1` (`بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ`) scores `16.82` (Tier 1, `uniqueRank=241`), immediately followed by the 112 repeated Bismillah prefixes (`uniqueRank=null`), keeping all 113 Bismillahs cleanly grouped while allowing the learner UI to toggle unique vs. complete 6,348-verse mode.
+> **Note on Bismillah (`1:1` and 112 prefixes):** Canonical `1:1` (`بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ`) scores `17.61` (Tier 1, `uniqueRank=225`), immediately followed by the 112 repeated Bismillah prefixes (`uniqueRank=null`), keeping all 113 Bismillahs cleanly grouped in Tier 1.
 
 ### Iconic Benchmark Verses
 
 | Benchmark Verse | Alislam Key (Std) | Unique Rank | Score | Tier | Words | Rules |
 |---|---|---:|---:|---:|---:|---:|
-| Bismillah (`بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ`) | `1:1` (`1:1`) | 241 | 16.82 | 1 | 4 | 9 |
-| Al-Fatihah Opening (`ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ`) | `1:2` (`1:2`) | 588 | 20.26 | 2 | 4 | 12 |
-| Al-Ikhlas v.1 (`قُلْ هُوَ ٱللَّهُ أَحَدٌ`) | `112:2` (`112:1`) | 77 | 13.69 | 1 | 4 | 9 |
-| Al-Kawthar v.1 (`إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ`) | `108:2` (`108:1`) | 1,439 | 26.31 | 2 | 3 | 16 |
-| Muqatta'at (`الٓمٓ`) | `2:2` (`2:1`) | 2,800 | 37.10 | 3 | 1 | 3 |
-| Al-Fatihah Closing (`صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ…`) | `1:7` (`1:7`) | 3,238 | 40.19 | 3 | 9 | 21 |
-| Ayat an-Nur / Light Verse | `24:36` (`24:35`) | 6,175 | 82.97 | 6 | 48 | 30 |
-| Ayat al-Kursi / Throne Verse | `2:256` (`2:255`) | 6,181 | 83.60 | 6 | 50 | 30 |
+| `هَٰرُونَ أَخِى` (Easiest Verse) | `20:31` (`20:30`) | 1 | 4.00 | 1 | 2 | 5 |
+| Al-Fatihah v.4 (`مَٰلِكِ يَوْمِ ٱلدِّينِ`) | `1:4` (`1:4`) | 63 | 10.61 | 1 | 3 | 9 |
+| Al-Ikhlas v.1 (`قُلْ هُوَ ٱللَّهُ أَحَدٌ`) | `112:2` (`112:1`) | 92 | 12.21 | 1 | 4 | 9 |
+| Al-Fatihah Opening (`ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ`) | `1:2` (`1:2`) | 208 | 16.99 | 1 | 4 | 12 |
+| Bismillah (`بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ`) | `1:1` (`1:1`) | 225 | 17.61 | 1 | 4 | 10 |
+| Al-Kawthar v.1 (`إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ`) | `108:2` (`108:1`) | 1,429 | 28.17 | 2 | 3 | 16 |
+| Madd Lazim (`ٱلْحَآقَّةُ`) | `69:2` (`69:1`) | 2,629 | 37.31 | 3 | 1 | 9 |
+| Al-Fatihah Closing (`صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ…`) | `1:7` (`1:7`) | 2,960 | 40.15 | 3 | 9 | 20 |
+| Muqatta'at (`الٓمٓ`) | `2:2` (`2:1`) | 3,072 | 41.29 | 3 | 1 | 3 |
+| Ayat an-Nur / Light Verse | `24:36` (`24:35`) | 6,173 | 82.59 | 6 | 48 | 29 |
+| Ayat al-Kursi / Throne Verse | `2:256` (`2:255`) | 6,177 | 83.34 | 6 | 50 | 29 |
 | **Ayat al-Dayn / Verse of Debt** | **`2:283` (`2:282`)** | **6,236** | **100.00** | **6** | **128** | **35** |
 
 ---
 
-## 5. Top 25 Easiest Unique Verses
+## 5. Top 15 Easiest Unique Verses (v2.0.0)
 
-| Unique Rank | Alislam Key (Std) | Score | Arabic Text (Uthmani) | Detected Canonical Rules |
-|---:|---|---:|---|---|
-| 1 | `90:14` (`90:13`) | 5.17 | فَكُّ رَقَبَةٍ | `harakah_fathah`, `harakah_dammah`, `harakah_shaddah`, `harakah_tanwin` |
-| 2 | `20:31` (`20:30`) | 8.38 | هَٰرُونَ أَخِى | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_dagger_alif`, `tajweed_madd_tabii` |
-| 3 | `106:2` (`106:1`) | 8.93 | لِإِيلَٰفِ قُرَيْشٍ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_tanwin`, `harakah_dagger_alif`, `tajweed_madd_tabii` |
-| 4 | `86:17` (`86:16`) | 9.20 | وَأَكِيدُ كَيْدًۭا | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_tanwin`, `tajweed_madd_tabii` |
-| 5 | `56:95` (`56:94`) | 9.33 | وَتَصْلِيَةُ جَحِيمٍ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_tanwin`, `tajweed_madd_tabii` |
-| 6 | `79:24` (`79:23`) | 9.88 | فَحَشَرَ فَنَادَىٰ | `harakah_fathah`, `harakah_dagger_alif`, `tajweed_madd_tabii` |
-| 7 | `74:20` (`74:19`) | 10.00 | فَقُتِلَ كَيْفَ قَدَّرَ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_shaddah`, `nahw_conditional` |
-| 8 | `103:2` (`103:1`) | 10.74 | وَٱلْعَصْرِ | `harakah_fathah`, `harakah_kasrah`, `harakah_sukun`, `harakah_hamzat_wasl`, `tajweed_lam_qamariyyah`, `sarf_definite_al` |
-| 9 | `101:12` (`101:11`) | 10.74 | نَارٌ حَامِيَةٌۢ | `harakah_fathah`, `harakah_kasrah`, `harakah_tanwin`, `tajweed_izhar`, `tajweed_madd_tabii` |
-| 10 | `80:16` (`80:15`) | 10.92 | بِأَيْدِى سَفَرَةٍۢ | `harakah_fathah`, `harakah_kasrah`, `harakah_sukun`, `harakah_tanwin`, `tajweed_madd_tabii`, `nahw_prepositions` |
-| 11 | `74:8` (`74:7`) | 10.93 | وَلِرَبِّكَ فَٱصْبِرْ | `harakah_fathah`, `harakah_kasrah`, `harakah_sukun`, `harakah_shaddah`, `harakah_hamzat_wasl`, `sarf_attached_pronouns` |
-| 12 | `80:10` (`80:9`) | 11.01 | وَهُوَ يَخْشَىٰ | `harakah_fathah`, `harakah_dammah`, `harakah_sukun`, `harakah_dagger_alif`, `tajweed_madd_tabii`, `sarf_verb_prefix_imperfect` |
-| 13 | `74:3` (`74:2`) | 11.11 | قُمْ فَأَنذِرْ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `tajweed_ikhfa` |
-| 14 | `85:19` (`85:18`) | 11.11 | فِرْعَوْنَ وَثَمُودَ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `tajweed_qalqalah`, `tajweed_madd_tabii` |
-| 15 | `101:2` (`101:1`) | 11.16 | ٱلْقَارِعَةُ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_hamzat_wasl`, `tajweed_lam_qamariyyah`, `tajweed_madd_tabii`, `sarf_definite_al` |
-| 16 | `80:17` (`80:16`) | 11.17 | كِرَامٍۭ بَرَرَةٍۢ | `harakah_fathah`, `harakah_kasrah`, `harakah_tanwin`, `tajweed_iqlab`, `tajweed_madd_tabii` |
-| 17 | `55:2` (`55:1`) | 11.19 | ٱلرَّحْمَٰنُ | `harakah_fathah`, `harakah_dammah`, `harakah_sukun`, `harakah_shaddah`, `harakah_dagger_alif`, `harakah_hamzat_wasl`, `tajweed_lam_shamsiyyah`, `tajweed_madd_tabii`, `sarf_definite_al` |
-| 18 | `56:23` (`56:22`) | 11.28 | وَحُورٌ عِينٌۭ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_tanwin`, `tajweed_izhar`, `tajweed_madd_tabii` |
-| 19 | `75:9` (`75:8`) | 11.37 | وَخَسَفَ ٱلْقَمَرُ | `harakah_fathah`, `harakah_dammah`, `harakah_sukun`, `harakah_hamzat_wasl`, `tajweed_lam_qamariyyah`, `sarf_definite_al` |
-| 20 | `89:3` (`89:2`) | 11.44 | وَلَيَالٍ عَشْرٍۢ | `harakah_fathah`, `harakah_sukun`, `harakah_tanwin`, `tajweed_izhar`, `tajweed_madd_tabii` |
-| 21 | `101:3` (`101:2`) | 11.63 | مَا ٱلْقَارِعَةُ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_hamzat_wasl`, `tajweed_lam_qamariyyah`, `tajweed_madd_tabii`, `sarf_definite_al` |
-| 22 | `74:23` (`74:22`) | 11.64 | ثُمَّ عَبَسَ وَبَسَرَ | `harakah_fathah`, `harakah_dammah`, `harakah_shaddah`, `tajweed_ghunnah` |
-| 23 | `30:3` (`30:2`) | 11.67 | غُلِبَتِ ٱلرُّومُ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_shaddah`, `harakah_hamzat_wasl`, `tajweed_lam_shamsiyyah`, `tajweed_madd_tabii`, `sarf_definite_al` |
-| 24 | `44:47` (`44:46`) | 11.68 | كَغَلْىِ ٱلْحَمِيمِ | `harakah_fathah`, `harakah_kasrah`, `harakah_sukun`, `harakah_hamzat_wasl`, `tajweed_lam_qamariyyah`, `tajweed_madd_tabii`, `sarf_definite_al` |
-| 25 | `69:30` (`69:29`) | 11.80 | هَلَكَ عَنِّى سُلْطَٰنِيَهْ | `harakah_fathah`, `harakah_kasrah`, `harakah_dammah`, `harakah_sukun`, `harakah_shaddah`, `harakah_dagger_alif`, `tajweed_ghunnah`, `tajweed_madd_tabii` |
+| Unique Rank | Alislam Key (Std) | Score | Arabic Text (Uthmani) |
+|---:|---|---:|---|
+| 1 | `20:31` (`20:30`) | 4.00 | هَٰرُونَ أَخِى |
+| 2 | `80:10` (`80:9`) | 5.00 | وَهُوَ يَخْشَىٰ |
+| 3 | `95:3` (`95:2`) | 5.84 | وَطُورِ سِينِينَ |
+| 4 | `79:24` (`79:23`) | 6.07 | فَحَشَرَ فَنَادَىٰ |
+| 5 | `90:14` (`90:13`) | 6.30 | فَكُّ رَقَبَةٍ |
+| 6 | `56:23` (`56:22`) | 6.41 | وَحُورٌ عِينٌۭ |
+| 7 | `74:22` (`74:21`) | 6.50 | ثُمَّ نَظَرَ |
+| 8 | `85:19` (`85:18`) | 6.57 | فِرْعَوْنَ وَثَمُودَ |
+| 9 | `86:17` (`86:16`) | 6.66 | وَأَكِيدُ كَيْدًۭا |
+| 10 | `101:12` (`101:11`) | 7.08 | نَارٌ حَامِيَةٌۢ |
+| 11 | `83:6` (`83:5`) | 7.27 | لِيَوْمٍ عَظِيمٍۢ |
+| 12 | `74:14` (`74:13`) | 7.48 | وَبَنِينَ شُهُودًۭا |
+| 13 | `92:22` (`92:21`) | 7.55 | وَلَسَوْفَ يَرْضَىٰ |
+| 14 | `56:95` (`56:94`) | 7.66 | وَتَصْلِيَةُ جَحِيمٍ |
+| 15 | `75:9` (`75:8`) | 7.78 | وَخَسَفَ ٱلْقَمَرُ |
 
 ---
 
-## 6. Top 15 Most Complex Unique Verses
-
-Ayat al-Dayn (`2:283` Alislam / `2:282` standard) stands uniquely at **#6,236 (`100.00`)** with 128 Arabic words, 16 pause marks, and 35 active canonical rules—including all 8 Nahw categories—with zero premature ceiling clipping on the next 14 passages:
+## 6. Top 10 Most Complex Unique Verses (v2.0.0)
 
 | Unique Rank | Alislam Key (Std) | Score | Words | Pause Marks | Rules | Arabic Snippet |
 |---:|---|---:|---:|---:|---:|---|
 | **6,236** | **`2:283`** (`2:282`) | **100.00** | 128 | 16 | 35 | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰٓ أَجَلٍۢ مُّسَمًّى… |
-| 6,235 | `33:54` (`33:53`) | 99.12 | 69 | 6 | 34 | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَدْخُلُوا۟ بُيُوتَ ٱلنَّبِىِّ إِلَّآ أَن يُؤْذَنَ… |
-| 6,234 | `5:42` (`5:41`) | 98.41 | 67 | 8 | 33 | ۞ يَٰٓأَيُّهَا ٱلرَّسُولُ لَا يَحْزُنكَ ٱلَّذِينَ يُسَٰرِعُونَ فِى ٱلْكُفْرِ… |
-| 6,233 | `73:21` (`73:20`) | 98.30 | 78 | 12 | 30 | ۞ إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِن ثُلُثَىِ ٱلَّيْلِ وَنِصْفَهُۥ… |
-| 6,232 | `4:13` (`4:12`) | 97.77 | 88 | 11 | 28 | ۞ وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌۭ… |
-| 6,231 | `24:32` (`24:31`) | 97.40 | 78 | 4 | 29 | وَقُل لِّلْمُؤْمِنَٰتِ يَغْضُضْنَ مِنْ أَبْصَٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ… |
-| 6,230 | `2:234` (`2:233`) | 97.33 | 64 | 9 | 33 | ۞ وَٱلْوَٰلِدَٰتُ يُرْضِعْنَ أَوْلَٰدَهُنَّ حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ… |
-| 6,229 | `2:103` (`2:102`) | 96.61 | 74 | 8 | 30 | وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَٰطِينُ عَلَىٰ مُلْكِ سُلَيْمَٰنَ ۖ وَمَا كَفَرَ… |
-| 6,228 | `4:12` (`4:11`) | 95.94 | 71 | 10 | 30 | يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَٰدِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ… |
-| 6,227 | `3:155` (`3:154`) | 95.48 | 75 | 8 | 31 | ثُمَّ أَنزَلَ عَلَيْكُم مِّنۢ بَعْدِ ٱلْغَمِّ أَمَنَةًۭ نُّعَاسًۭا يَغْشَىٰ طَآئِفَةًۭ… |
-| 6,226 | `2:197` (`2:196`) | 95.48 | 73 | 8 | 30 | وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ ۚ فَإِنْ أُحْصِرْتُمْ فَمَا ٱسْتَيْسَرَ… |
-| 6,225 | `60:11` (`60:10`) | 94.65 | 55 | 9 | 31 | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا جَآءَكُمُ ٱلْمُؤْمِنَٰتُ مُهَٰجِرَٰتٍۢ… |
-| 6,224 | `24:62` (`24:61`) | 93.79 | 76 | 3 | 29 | لَّيْسَ عَلَى ٱلْأَعْمَىٰ حَرَجٌۭ وَلَا عَلَى ٱلْأَعْرَجِ حَرَجٌۭ وَلَا عَلَى ٱلْمَرِيضِ… |
-| 6,223 | `2:188` (`2:187`) | 93.29 | 65 | 8 | 29 | أُحِلَّ لَكُمْ لَيْلَةَ ٱلصِّيَامِ ٱلرَّفَثُ إِلَىٰ نِسَآئِكُمْ ۚ هُنَّ لِبَاسٌۭ لَّكُمْ… |
-| 6,222 | `4:26` (`4:25`) | 92.67 | 58 | 7 | 29 | وَمَن لَّمْ يَسْتَطِعْ مِنكُمْ طَوْلًا أَن يَنكِحَ ٱلْمُحْصَنَٰتِ ٱلْمُؤْمِنَٰتِ… |
+| 6,235 | `2:234` (`2:233`) | 94.37 | 64 | 8 | 33 | ۞ وَٱلْوَٰلِدَٰتُ يُرْضِعْنَ أَوْلَٰدَهُنَّ حَوْلَيْنِ كَامِلَيْنِ… |
+| 6,234 | `33:54` (`33:53`) | 94.11 | 69 | 6 | 34 | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَدْخُلُوا۟ بُيُوتَ ٱلنَّبِىِّ… |
+| 6,233 | `5:42` (`5:41`) | 94.06 | 67 | 7 | 33 | ۞ يَٰٓأَيُّهَا ٱلرَّسُولُ لَا يَحْزُنكَ ٱلَّذِينَ يُسَٰرِعُونَ… |
+| 6,232 | `60:11` (`60:10`) | 92.72 | 55 | 9 | 31 | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا جَآءَكُمُ ٱلْمُؤْمِنَٰتُ… |
+| 6,231 | `2:197` (`2:196`) | 92.65 | 73 | 8 | 31 | وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ ۚ فَإِنْ أُحْصِرْتُمْ… |
+| 6,230 | `4:12` (`4:11`) | 92.54 | 71 | 10 | 30 | يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَٰدِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ… |
+| 6,229 | `3:155` (`3:154`) | 92.41 | 75 | 8 | 30 | ثُمَّ أَنزَلَ عَلَيْكُم مِّنۢ بَعْدِ ٱلْغَمِّ أَمَنَةًۭ نُّعَاسًۭا… |
+| 6,228 | `2:62` (`2:61`) | 92.23 | 59 | 5 | 33 | وَإِذْ قُلْتُمْ يَٰمُوسَىٰ لَن نَّصْبِرَ عَلَىٰ طَعَامٍۢ وَٰحِدٍۢ… |
+| 6,227 | `2:103` (`2:102`) | 91.94 | 74 | 8 | 30 | وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَٰطِينُ عَلَىٰ مُلْكِ سُلَيْمَٰنَ… |
 
 ---
 
-## 7. Easiest vs. Hardest Surahs by Average Complexity
-
-Average complexity is computed over each Surah's unique non-repeated-Bismillah verses (so repeated Bismillah prefixes do not distort per-Surah difficulty). Remarkably, **all 10 easiest Surahs are short Meccan Juz 'Amma Surahs**, while **all 10 hardest Surahs are legislative Medinan Surahs**:
+## 7. Easiest vs. Hardest Surahs by Average Complexity (v2.0.0)
 
 ### 10 Easiest Surahs
 
 | # | Surah | Arabic | Period | Alislam Verses | Avg Score | Min | Max |
 |---:|---|---|---|---:|---:|---:|---:|
-| 112 | Al-Ikhlas | الإخلاص | Meccan | 5 | **17.01** | 13.69 | 20.20 |
-| 94 | Ash-Sharh | الشرح | Meccan | 9 | **18.43** | 12.79 | 22.89 |
-| 114 | An-Nas | الناس | Meccan | 7 | **18.55** | 13.44 | 23.89 |
-| 101 | Al-Qari'ah | القارعة | Meccan | 12 | **18.78** | 10.74 | 25.92 |
-| 88 | Al-Ghashiyah | الغاشية | Meccan | 27 | **18.99** | 12.33 | 26.01 |
-| 102 | At-Takathur | التكاثر | Meccan | 9 | **19.27** | 15.21 | 25.28 |
-| 80 | 'Abasa | عبس | Meccan | 43 | **19.43** | 10.92 | 28.24 |
-| 93 | Ad-Duha | الضحى | Meccan | 12 | **19.73** | 12.14 | 25.75 |
-| 113 | Al-Falaq | الفلق | Meccan | 6 | **20.00** | 15.82 | 26.21 |
-| 81 | At-Takwir | التكوير | Meccan | 30 | **20.43** | 14.56 | 32.50 |
+| 112 | Al-Ikhlas | الإخلاص | Meccan | 5 | **14.99** | 11.45 | 22.17 |
+| 114 | An-Nas | الناس | Meccan | 7 | **16.61** | 9.97 | 24.06 |
+| 102 | At-Takathur | التكاثر | Meccan | 9 | **17.35** | 11.32 | 23.61 |
+| 101 | Al-Qari'ah | القارعة | Meccan | 12 | **18.93** | 7.08 | 27.88 |
+| 1 | Al-Fatihah | الفاتحة | Meccan | 7 | **20.31** | 10.61 | 40.15 |
+| 100 | Al-'Adiyat | العاديات | Meccan | 12 | **21.03** | 10.71 | 35.17 |
+| 94 | Ash-Sharh | الشرح | Meccan | 9 | **21.14** | 11.53 | 34.97 |
+| 88 | Al-Ghashiyah | الغاشية | Meccan | 27 | **21.55** | 8.71 | 35.33 |
+| 107 | Al-Ma'un | الماعون | Meccan | 8 | **21.92** | 14.38 | 27.59 |
+| 113 | Al-Falaq | الفلق | Meccan | 6 | **22.35** | 15.17 | 25.53 |
 
 ### 10 Most Complex Surahs
 
 | # | Surah | Arabic | Period | Alislam Verses | Avg Score | Min | Max |
 |---:|---|---|---|---:|---:|---:|---:|
-| 60 | Al-Mumtahanah | الممتحنة | Medinan | 14 | **64.93** | 47.24 | 94.65 |
-| 5 | Al-Ma'idah | المائدة | Medinan | 121 | **59.22** | 30.45 | 98.41 |
-| 65 | At-Talaq | الطلاق | Medinan | 13 | **58.94** | 20.38 | 81.44 |
-| 58 | Al-Mujadila | المجادلة | Medinan | 23 | **58.64** | 36.01 | 88.35 |
-| 2 | Al-Baqarah | البقرة | Medinan | 287 | **55.59** | 25.25 | 100.00 |
-| 4 | An-Nisa | النساء | Medinan | 177 | **55.53** | 20.46 | 97.77 |
-| 49 | Al-Hujurat | الحجرات | Medinan | 19 | **55.43** | 33.10 | 80.16 |
-| 9 | At-Tawbah | التوبة | Medinan | 129 | **55.04** | 32.25 | 83.88 |
-| 13 | Ar-Ra'd | الرعد | Medinan | 44 | **54.93** | 22.62 | 83.03 |
-| 66 | At-Tahrim | التحريم | Medinan | 13 | **54.59** | 41.06 | 83.01 |
+| 60 | Al-Mumtahanah | الممتحنة | Medinan | 14 | **64.29** | 46.06 | 92.72 |
+| 5 | Al-Ma'idah | المائدة | Medinan | 121 | **59.62** | 29.56 | 94.06 |
+| 58 | Al-Mujadila | المجادلة | Medinan | 23 | **59.15** | 37.95 | 86.92 |
+| 65 | At-Talaq | الطلاق | Medinan | 13 | **58.53** | 22.20 | 82.08 |
+| 49 | Al-Hujurat | الحجرات | Medinan | 19 | **57.36** | 40.67 | 78.49 |
+| 57 | Al-Hadid | الحديد | Medinan | 30 | **56.83** | 40.72 | 76.56 |
+| 66 | At-Tahrim | التحريم | Medinan | 13 | **56.54** | 45.77 | 82.02 |
+| 2 | Al-Baqarah | البقرة | Medinan | 287 | **56.50** | 24.61 | 100.00 |
+| 4 | An-Nisa | النساء | Medinan | 177 | **56.35** | 22.43 | 92.54 |
+| 59 | Al-Hashr | الحشر | Medinan | 25 | **56.25** | 42.34 | 80.85 |
 
 ---
 

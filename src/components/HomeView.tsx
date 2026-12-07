@@ -123,12 +123,12 @@ export function HomeView({
 
   const lastSnapshot = lastStudiedVerseKey ? verseSnapshots[lastStudiedVerseKey] : null;
   const firstStarterVerse = quickStartVerses[0] ?? null;
-  const activePreviewArabic = lastSnapshot?.arabicText || firstStarterVerse?.arabicText || 'فَكُّ رَقَبَةٍ';
+  const activePreviewArabic = lastSnapshot?.arabicText || firstStarterVerse?.arabicText || 'هَٰرُونَ أَخِى';
   const activePreviewMeta = lastSnapshot
     ? `Surah ${lastSnapshot.surahName} · ${lastSnapshot.alislamKey}`
     : firstStarterVerse
       ? `Surah ${firstStarterVerse.surahName} · ${firstStarterVerse.alislamKey}`
-      : 'Al-Balad · 90:14';
+      : 'Taha · 20:31';
   const activePreviewMeaning =
     !lastSnapshot && firstStarterVerse?.translationEn
       ? firstStarterVerse.translationEn

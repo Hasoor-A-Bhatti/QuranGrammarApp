@@ -336,7 +336,7 @@ export function CurriculumPathView({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Arabic, English, Surah, key (90:14)..."
+              placeholder="Search Arabic, English, Surah, key (20:31)..."
               className="w-full rounded-2xl bg-[#faf7f0]/90 py-2.5 pl-10 pr-9 text-sm text-stone-900 placeholder-stone-400 outline-none ring-1 ring-stone-900/[0.09] focus:bg-[#fffdf9] focus:ring-2 focus:ring-[#1e4d3b]/35 transition"
             />
             {searchQuery && (

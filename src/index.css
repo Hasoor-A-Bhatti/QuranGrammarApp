@@ -58,31 +58,33 @@
   background-size: 220px 220px;
 }
 
-/* Organic Warm Frosted Glassmorphism — engineered for calm aesthetics & WCAG AAA reading usability */
+/* Organic Warm Frosted Glassmorphism with Apple G2 Continuous Corners */
 @layer components {
   .glass-panel {
+    position: relative;
     background: linear-gradient(
       160deg,
-      rgba(255, 253, 248, 0.78) 0%,
-      rgba(250, 246, 238, 0.62) 55%,
-      rgba(246, 241, 231, 0.72) 100%
+      rgba(255, 253, 248, 0.80) 0%,
+      rgba(250, 246, 238, 0.64) 55%,
+      rgba(246, 241, 231, 0.74) 100%
     );
     backdrop-filter: blur(26px) saturate(145%);
     -webkit-backdrop-filter: blur(26px) saturate(145%);
-    border: 1px solid rgba(255, 252, 245, 0.86);
+    border: 1px solid rgba(255, 252, 245, 0.88);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
       inset 0 -1px 0 rgba(41, 33, 22, 0.04),
-      0 14px 36px -14px rgba(41, 33, 22, 0.1),
+      0 14px 36px -14px rgba(41, 33, 22, 0.10),
       0 1px 3px rgba(41, 33, 22, 0.04);
   }
 
   /* High-opacity vellum glass for primary reading & calligraphy surfaces (zero legibility compromise) */
   .glass-vellum {
+    position: relative;
     background: linear-gradient(
       175deg,
-      rgba(255, 254, 250, 0.92) 0%,
-      rgba(252, 249, 242, 0.86) 100%
+      rgba(255, 254, 250, 0.93) 0%,
+      rgba(252, 249, 242, 0.87) 100%
     );
     backdrop-filter: blur(18px) saturate(130%);
     -webkit-backdrop-filter: blur(18px) saturate(130%);
@@ -90,6 +92,10 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.96),
       0 6px 22px -10px rgba(41, 33, 22, 0.07);
+    transition:
+      background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-dock {
@@ -107,30 +113,66 @@
   }
 
   .glass-card {
+    position: relative;
     background: linear-gradient(
       160deg,
-      rgba(255, 253, 248, 0.78) 0%,
-      rgba(251, 247, 239, 0.60) 100%
+      rgba(255, 253, 248, 0.80) 0%,
+      rgba(251, 247, 239, 0.62) 100%
     );
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    border: 1px solid rgba(255, 252, 245, 0.84);
+    backdrop-filter: blur(22px) saturate(142%);
+    -webkit-backdrop-filter: blur(22px) saturate(142%);
+    border: 1px solid rgba(255, 252, 245, 0.86);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -0.5px 0 rgba(41, 33, 22, 0.04),
       0 8px 24px -10px rgba(41, 33, 22, 0.08),
       0 1px 3px rgba(41, 33, 22, 0.04);
+    transition:
+      background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-card:hover {
     background: linear-gradient(
       160deg,
-      rgba(255, 254, 250, 0.88) 0%,
-      rgba(252, 249, 242, 0.74) 100%
+      rgba(255, 254, 250, 0.90) 0%,
+      rgba(252, 249, 242, 0.76) 100%
     );
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -0.5px 0 rgba(41, 33, 22, 0.05),
       0 14px 32px -12px rgba(41, 33, 22, 0.11),
       0 2px 6px rgba(41, 33, 22, 0.05);
+  }
+
+  /* Native CSS Apple G2 continuous curvature (superellipse 1.65 ≈ iOS/macOS 60% corner smoothing) */
+  @supports (corner-shape: squircle) {
+    .glass-card,
+    .glass-panel,
+    .glass-vellum,
+    .glass-dock,
+    .glass-control,
+    .g2-squircle {
+      corner-shape: squircle;
+      corner-shape: superellipse(1.65);
+    }
+  }
+
+  /* Cross-browser Apple G2 fallback (Safari / Firefox): crisp SVG G2 hairline rim + specular highlight */
+  .supports-g2-clip [data-g2-clipped='true'] {
+    border-color: transparent;
+  }
+
+  .supports-g2-clip [data-g2-clipped='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--g2-border-svg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: 2;
   }
 
   .glass-pill {
