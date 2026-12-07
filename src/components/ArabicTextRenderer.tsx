@@ -33,7 +33,7 @@ const FONT_SCALE_CLASSES: Record<ArabicFontScale, string> = {
 };
 
 /**
- * Luminous dark-obsidian highlight styling for Harakat, Tajweed, and Waqf modes.
+ * Strict 3-Colour (Blue, Pure White, Bright Orange) Highlighting for Harakat, Tajweed & Waqf.
  */
 function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): string {
   if (mode === 'clean') {
@@ -42,45 +42,45 @@ function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): s
 
   if (mode === 'waqf') {
     if (word.isStandaloneSign) {
-      return 'text-sky-300 bg-sky-400/20 ring-1 ring-sky-400/45 px-1.5 rounded-xl font-bold';
+      return 'text-[#ff8659] bg-[#ff5a1f]/20 ring-1 ring-[#ff5a1f]/50 px-1.5 rounded-xl font-bold';
     }
     if (word.hasWaqf) {
-      return 'text-sky-200 bg-sky-400/12 underline decoration-sky-400/80 decoration-2 underline-offset-8 px-1 rounded-lg';
+      return 'text-[#93c5fd] bg-[#3b82f6]/18 underline decoration-[#3b82f6] decoration-2 underline-offset-8 px-1 rounded-lg';
     }
-    return 'text-zinc-300';
+    return 'text-white/75';
   }
 
   if (mode === 'tajweed') {
     if (word.isStandaloneSign) {
-      return 'text-sky-300 px-1';
+      return 'text-[#93c5fd] px-1';
     }
     if (word.hasGhunnah) {
-      return 'text-rose-200 bg-rose-500/20 px-1 rounded-lg';
+      return 'text-[#ff8659] bg-[#ff5a1f]/20 px-1 rounded-lg';
     }
     if (word.hasQalqalah || word.hasIqlab) {
-      return 'text-amber-200 bg-amber-500/22 px-1 rounded-lg';
+      return 'text-[#93c5fd] bg-[#3b82f6]/20 px-1 rounded-lg';
     }
     if (word.hasMadd) {
-      return 'text-violet-200 bg-violet-500/22 px-1 rounded-lg';
+      return 'text-white bg-white/15 px-1 rounded-lg';
     }
     return 'text-white';
   }
 
   // mode === 'harakat'
   if (word.isStandaloneSign) {
-    return 'text-sky-300 px-1';
+    return 'text-[#93c5fd] px-1';
   }
   if (word.hasShaddah) {
-    return 'text-rose-300 decoration-rose-400/85 underline decoration-2 underline-offset-[10px]';
+    return 'text-[#ff8659] decoration-[#ff5a1f] underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasMadd) {
-    return 'text-violet-300 decoration-violet-400/85 underline decoration-2 underline-offset-[10px]';
+    return 'text-[#93c5fd] decoration-[#3b82f6] underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasTanwin) {
-    return 'text-emerald-300 decoration-emerald-400/85 underline decoration-2 underline-offset-[10px]';
+    return 'text-white decoration-white/80 underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasHamzatWasl) {
-    return 'text-teal-300 decoration-teal-400/85 underline decoration-dotted decoration-2 underline-offset-[10px]';
+    return 'text-[#93c5fd] decoration-[#60a5fa] underline decoration-dotted decoration-2 underline-offset-[10px]';
   }
   return 'text-white';
 }
@@ -142,14 +142,14 @@ export function ArabicTextRenderer({
           let stateCls = '';
           if (isCurrentSpoken) {
             stateCls = isRepeatingPhrase
-              ? 'bg-amber-400/28 text-white ring-2 ring-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.45)] scale-[1.03]'
-              : 'bg-emerald-400/25 text-white ring-2 ring-emerald-400 shadow-[0_0_24px_rgba(52,211,153,0.45)] scale-[1.03]';
+              ? 'bg-[#3b82f6]/28 text-white ring-2 ring-[#3b82f6] shadow-[0_0_24px_rgba(59,130,246,0.45)] scale-[1.03]'
+              : 'bg-[#ff5a1f]/28 text-white ring-2 ring-[#ff5a1f] shadow-[0_0_24px_rgba(255,90,31,0.5)] scale-[1.03]';
           } else if (isSelected) {
             stateCls = syncActive
-              ? 'ring-2 ring-white/45 bg-white/12'
-              : 'bg-emerald-400/20 text-white ring-1 ring-emerald-400/60';
+              ? 'ring-2 ring-white/50 bg-white/14'
+              : 'bg-[#ff5a1f]/20 text-white ring-1 ring-[#ff5a1f]/65';
           } else if (interactive) {
-            stateCls = 'hover:bg-white/[0.08]';
+            stateCls = 'hover:bg-white/[0.1]';
           }
 
           const opacityCls = isUpcomingSpoken && !isSelected ? 'opacity-35' : 'opacity-100';
@@ -191,46 +191,42 @@ export function ArabicTextRenderer({
       </div>
 
       {showLegend && highlightMode !== 'clean' && (
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-zinc-300">
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white/80">
           {highlightMode === 'harakat' && (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/18 border border-rose-400/30 px-2.5 py-1 text-rose-300">
-                <span className="h-2 w-2 rounded-full bg-rose-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5a1f]/18 border border-[#ff5a1f]/35 px-2.5 py-1 text-[#ff8659]">
+                <span className="h-2 w-2 rounded-full bg-[#ff5a1f]" />
                 Shaddah
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/18 border border-violet-400/30 px-2.5 py-1 text-violet-300">
-                <span className="h-2 w-2 rounded-full bg-violet-400" />
-                Madd / Dagger Alif
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/35 px-2.5 py-1 text-[#93c5fd]">
+                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+                Madd / Hamzat al-Wasl
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/18 border border-emerald-400/30 px-2.5 py-1 text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/25 px-2.5 py-1 text-white">
+                <span className="h-2 w-2 rounded-full bg-white" />
                 Tanwin
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/18 border border-teal-400/30 px-2.5 py-1 text-teal-300">
-                <span className="h-2 w-2 rounded-full bg-teal-400" />
-                Hamzat al-Wasl
               </span>
             </>
           )}
           {highlightMode === 'tajweed' && (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/18 border border-rose-400/30 px-2.5 py-1 text-rose-300">
-                <span className="h-2 w-2 rounded-full bg-rose-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5a1f]/18 border border-[#ff5a1f]/35 px-2.5 py-1 text-[#ff8659]">
+                <span className="h-2 w-2 rounded-full bg-[#ff5a1f]" />
                 Ghunnah (نّ / مّ)
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/18 border border-amber-400/30 px-2.5 py-1 text-amber-300">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/35 px-2.5 py-1 text-[#93c5fd]">
+                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
                 Qalqalah / Iqlab
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/18 border border-violet-400/30 px-2.5 py-1 text-violet-300">
-                <span className="h-2 w-2 rounded-full bg-violet-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/25 px-2.5 py-1 text-white">
+                <span className="h-2 w-2 rounded-full bg-white" />
                 Elongation (Madd)
               </span>
             </>
           )}
           {highlightMode === 'waqf' && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/18 border border-sky-400/30 px-2.5 py-1 text-sky-300">
-              <span className="h-2 w-2 rounded-full bg-sky-400" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5a1f]/18 border border-[#ff5a1f]/35 px-2.5 py-1 text-[#ff8659]">
+              <span className="h-2 w-2 rounded-full bg-[#ff5a1f]" />
               Pause &amp; Section Signs (ۖ ۗ ۚ ۙ ۘ ۛ ۩ ۞)
             </span>
           )}

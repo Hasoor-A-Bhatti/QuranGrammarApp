@@ -254,12 +254,13 @@ export function CurriculumPathView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 space-y-6 sm:space-y-8">
-      {/* Neon Pill Course Tier Switcher */}
+      {/* Pure Apple Glass Course Tier Switcher */}
       <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
         {([1, 2, 3, 4, 5, 6] as TierNumber[]).map((tNum) => {
           const summary = curriculumIndex?.tiers.find((x) => x.tier === tNum);
           const theme = getTierTheme(tNum, summary?.colorToken);
           const active = selectedTier === tNum;
+          const isWhiteActive = active && theme.solidHex === '#ffffff';
 
           return (
             <button
@@ -275,7 +276,11 @@ export function CurriculumPathView({
             >
               <span
                 className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                  active ? 'bg-black/25 text-white' : theme.badge
+                  active
+                    ? isWhiteActive
+                      ? 'bg-[#0b1528]/15 text-[#0b1528]'
+                      : 'bg-white/20 text-white'
+                    : theme.badge
                 }`}
               >
                 {tNum}
@@ -286,18 +291,15 @@ export function CurriculumPathView({
         })}
       </div>
 
-      {/* Vivid Electric Aurora Unit Hero Banner */}
-      <section
-        className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white"
-        style={{ backgroundImage: tierTheme.jewelGradient }}
-      >
-        <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.12} />
+      {/* Pure Apple Liquid Glass Unit Hero Banner */}
+      <section className="jewel-stage rounded-[28px] p-5 sm:p-8 text-white">
+        <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
 
         {activeTierSummary?.arabicTitle && (
           <span
             aria-hidden="true"
             dir="rtl"
-            className="pointer-events-none select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.09]"
+            className="pointer-events-none select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.06]"
           >
             {activeTierSummary.arabicTitle.split(' ')[0]}
           </span>
@@ -306,10 +308,12 @@ export function CurriculumPathView({
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-black/25 backdrop-blur-md border border-white/20 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span
+                className={`rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider ${tierTheme.badgeSolid}`}
+              >
                 Tier {selectedTier}
               </span>
-              <span className="text-xs font-semibold text-white/85 tabular-nums">
+              <span className="text-xs font-semibold text-white/80 tabular-nums">
                 {lessonsInTier.length} lessons · {tierTotal.toLocaleString()} verses
               </span>
             </div>
@@ -326,7 +330,7 @@ export function CurriculumPathView({
             </div>
 
             {activeTierSummary?.description && (
-              <p className="text-sm font-medium text-white/85 leading-relaxed line-clamp-1">
+              <p className="text-sm font-medium text-white/75 leading-relaxed line-clamp-1">
                 {activeTierSummary.description}
               </p>
             )}
@@ -337,8 +341,8 @@ export function CurriculumPathView({
               percent={tierPct}
               size={74}
               strokeWidth={6}
-              progressColor="#ffffff"
-              trackColor="rgba(255,255,255,0.2)"
+              progressColor={tierTheme.accentHex}
+              trackColor="rgba(255,255,255,0.18)"
               label={`${tierPct}%`}
               sublabel={`${tierDone}/${tierTotal}`}
             />
@@ -346,7 +350,7 @@ export function CurriculumPathView({
         </div>
       </section>
 
-      {/* Glowing Constellation Skill Path (Lessons 1–6) */}
+      {/* Pure Liquid Glass Lesson Cards (Lessons 1–6) */}
       {lessonsInTier.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-2 px-1">
@@ -357,7 +361,7 @@ export function CurriculumPathView({
               <button
                 type="button"
                 onClick={() => setSelectedLessonId('')}
-                className="text-xs font-bold text-sky-300 hover:text-sky-200 transition cursor-pointer"
+                className="text-xs font-bold text-[#60a5fa] hover:text-[#93c5fd] transition cursor-pointer"
               >
                 Show all 6
               </button>
@@ -384,13 +388,12 @@ export function CurriculumPathView({
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
-                    {/* Glowing 3D Constellation Orb Node */}
+                    {/* Flat Solid Circular Orb Node */}
                     <div
-                      className="duo-node h-12 w-12 shrink-0 text-white"
+                      className="duo-node h-12 w-12 shrink-0"
                       style={{
-                        backgroundColor: isMastered ? '#facc15' : tierTheme.solidHex,
-                        borderBottomColor: isMastered ? '#ca8a04' : tierTheme.lipHex,
-                        color: isMastered ? '#09090b' : '#ffffff',
+                        backgroundColor: isMastered ? '#ff5a1f' : tierTheme.solidHex,
+                        color: tierTheme.solidHex === '#ffffff' && !isMastered ? '#0b1528' : '#ffffff',
                         boxShadow: active || isMastered ? tierTheme.glowShadow : 'none',
                       }}
                     >
@@ -412,28 +415,28 @@ export function CurriculumPathView({
                         >
                           Lesson {ls.lessonNumber}
                         </span>
-                        <span className="text-[11px] font-semibold text-zinc-400 tabular-nums">
+                        <span className="text-[11px] font-semibold text-white/60 tabular-nums">
                           {ls.verseCount} verses
                         </span>
                       </div>
 
-                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-emerald-300 transition-colors">
+                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#ff7643] transition-colors">
                         {ls.title}
                       </h3>
-                      <p dir="rtl" lang="ar" className="font-arabic text-base text-zinc-400 line-clamp-1">
+                      <p dir="rtl" lang="ar" className="font-arabic text-base text-white/60 line-clamp-1">
                         {ls.arabicTitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 pt-2 border-t border-white/[0.07]">
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-white/[0.10]">
                     <div className="duo-progress-track h-2 flex-1">
                       <div
                         className={`duo-progress-fill ${tierTheme.bar}`}
                         style={{ width: `${Math.max(lPct, lDone > 0 ? 6 : 0)}%` }}
                       />
                     </div>
-                    <span className="text-[11px] font-bold tabular-nums shrink-0 text-zinc-300">
+                    <span className="text-[11px] font-bold tabular-nums shrink-0 text-white/75">
                       {lDone}/{ls.verseCount}
                     </span>
                   </div>
@@ -444,18 +447,18 @@ export function CurriculumPathView({
 
           {/* Expanded Frosted Apple Liquid Glass Lesson Grammar Brief */}
           {activeLesson && (
-            <GlassCard className="rounded-[26px] p-5 sm:p-6 space-y-4" tint={0.22} blur={8}>
+            <GlassCard className="rounded-[26px] p-5 sm:p-6 space-y-4" tint={0.2} blur={8}>
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span className="inline-flex items-center gap-1.5 text-base font-extrabold text-white">
-                    <BookOpen className="h-4 w-4 text-orange-400" />
+                    <BookOpen className="h-4 w-4 text-[#ff5a1f]" />
                     Lesson {activeLesson.lessonNumber}: {activeLesson.title}
                   </span>
-                  <span dir="rtl" lang="ar" className="font-arabic text-xl text-zinc-300">
+                  <span dir="rtl" lang="ar" className="font-arabic text-xl text-white/75">
                     {activeLesson.arabicTitle}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-medium text-zinc-200 max-w-3xl">
+                <p className="text-xs sm:text-sm font-medium text-white/80 max-w-3xl">
                   {activeLesson.objective}
                 </p>
               </div>
@@ -466,7 +469,7 @@ export function CurriculumPathView({
                     <span
                       key={pat}
                       dir="rtl"
-                      className="rounded-xl bg-black/35 px-3 py-1.5 font-arabic text-base text-white border border-white/18"
+                      className="rounded-xl bg-white/10 px-3 py-1.5 font-arabic text-base text-white border border-white/20"
                     >
                       {pat}
                     </span>
@@ -478,7 +481,7 @@ export function CurriculumPathView({
                 {activeLesson.keyGrammarPoints.map((pt, idx) => (
                   <li
                     key={pt}
-                    className="rounded-2xl bg-black/30 border border-white/12 p-3.5 text-xs font-medium leading-relaxed text-zinc-100 flex items-start gap-2.5"
+                    className="rounded-2xl bg-[#0b1528]/55 border border-white/15 p-3.5 text-xs font-medium leading-relaxed text-white/90 flex items-start gap-2.5"
                   >
                     <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${tierTheme.badgeSolid}`}>
                       {idx + 1}
@@ -492,25 +495,25 @@ export function CurriculumPathView({
         </section>
       )}
 
-      {/* Dark Smoked Glass Filter Toolbar */}
+      {/* Pure Liquid Glass Filter Toolbar */}
       <section className="surface-card rounded-[24px] p-4 sm:p-5 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-5 relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Arabic, English, Surah, 112:3..."
               aria-label="Search verses"
-              className="duo-input h-12 w-full pl-10 pr-9 text-sm placeholder:font-medium placeholder:text-zinc-500"
+              className="duo-input h-12 w-full pl-10 pr-9 text-sm placeholder:font-medium placeholder:text-white/45"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear verse search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/60 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -552,7 +555,7 @@ export function CurriculumPathView({
           <div className="md:col-span-2 flex items-center justify-start md:justify-end px-1">
             <Switch
               size="sm"
-              color={tierTheme.accentHex}
+              color="#ff5a1f"
               checked={hideCompleted}
               onChange={(next) => {
                 triggerHaptic('selection');
@@ -579,7 +582,7 @@ export function CurriculumPathView({
               </span>
             )}
             {ruleFilter && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/18 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/40 px-3 py-1 text-xs font-bold text-[#93c5fd]">
                 Rule: {ruleMap.get(ruleFilter)?.title || formatRuleIdFallback(ruleFilter)}
                 <button
                   type="button"
@@ -592,7 +595,7 @@ export function CurriculumPathView({
               </span>
             )}
             {surahFilter && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/18 border border-sky-400/30 px-3 py-1 text-xs font-bold text-sky-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/25 px-3 py-1 text-xs font-bold text-white">
                 Surah {surahFilter}
                 <button
                   type="button"
@@ -607,7 +610,7 @@ export function CurriculumPathView({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-bold text-rose-400 hover:text-rose-300 cursor-pointer ml-1"
+              className="text-xs font-bold text-[#ff7643] hover:text-[#ff8659] cursor-pointer ml-1"
             >
               Reset
             </button>
@@ -615,23 +618,23 @@ export function CurriculumPathView({
         )}
       </section>
 
-      {/* Illuminated Obsidian-Glass Verse Cards */}
+      {/* Pure Crystal Glass Verse Cards */}
       {loadingTier ? (
-        <div className="surface-card rounded-[24px] p-12 flex flex-col items-center justify-center gap-3 text-zinc-400">
-          <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
+        <div className="surface-card rounded-[24px] p-12 flex flex-col items-center justify-center gap-3 text-white/65">
+          <Loader2 className="h-6 w-6 animate-spin text-[#ff5a1f]" />
           <p className="text-sm font-bold">Loading Tier {selectedTier}...</p>
         </div>
       ) : tierError ? (
         <div className="surface-card rounded-[24px] p-8 text-center space-y-3">
           <p className="text-base font-extrabold text-white">Could not load Tier {selectedTier}</p>
-          <p className="text-xs text-zinc-400">{tierError}</p>
+          <p className="text-xs text-white/60">{tierError}</p>
         </div>
       ) : pageVerses.length === 0 ? (
         <div className="surface-card rounded-[24px] p-10 text-center space-y-4">
           <p className="text-base font-extrabold text-white">
             No matching verses in Tier {selectedTier}
           </p>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-white/60">
             Try switching lessons or clearing your filters.
           </p>
           {hasActiveFilters && (
@@ -639,7 +642,7 @@ export function CurriculumPathView({
               <GlassButton
                 size="md"
                 material="tinted"
-                className="bg-sky-500 text-white"
+                className="bg-[#2563eb] text-white"
                 onClick={clearAllFilters}
               >
                 Clear Filters
@@ -649,7 +652,7 @@ export function CurriculumPathView({
         </div>
       ) : (
         <div className="space-y-3.5">
-          <div className="px-1.5 text-xs font-bold text-zinc-400 tabular-nums">
+          <div className="px-1.5 text-xs font-bold text-white/60 tabular-nums">
             {filteredVerses.length.toLocaleString()} verses
           </div>
 
@@ -674,10 +677,10 @@ export function CurriculumPathView({
                 role="button"
                 tabIndex={0}
                 className={`group surface-card surface-card-interactive rounded-[24px] p-4 sm:p-5 cursor-pointer ${
-                  isCompleted ? 'border-emerald-400/40 bg-emerald-950/25' : ''
+                  isCompleted ? 'border-[#ff5a1f]/55' : ''
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.07]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.10]">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center rounded-lg bg-white/10 text-white px-2.5 py-0.5 text-xs font-extrabold tabular-nums">
                       #{displayRank}
@@ -687,10 +690,10 @@ export function CurriculumPathView({
                         L{verse.lessonNumber}
                       </span>
                     )}
-                    <span className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    <span className="text-sm font-bold text-white group-hover:text-[#ff7643] transition-colors">
                       {verse.surahName}
                     </span>
-                    <span className="text-xs font-medium text-zinc-400 tabular-nums">
+                    <span className="text-xs font-medium text-white/60 tabular-nums">
                       {verse.alislamKey}
                     </span>
                   </div>
@@ -698,10 +701,10 @@ export function CurriculumPathView({
                   {(isBookmarked || isCompleted) && (
                     <div className="flex items-center gap-2">
                       {isBookmarked && (
-                        <Bookmark className="h-4 w-4 fill-orange-400 text-orange-400" />
+                        <Bookmark className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
                       )}
                       {isCompleted && (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                        <CheckCircle2 className="h-4 w-4 text-[#ff5a1f]" />
                       )}
                     </div>
                   )}
@@ -715,7 +718,7 @@ export function CurriculumPathView({
                     align="right"
                   />
                   {verse.translationEn && (
-                    <p className="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm font-medium text-white/75 leading-relaxed line-clamp-2">
                       {verse.translationEn}
                     </p>
                   )}
@@ -741,7 +744,7 @@ export function CurriculumPathView({
                       );
                     })}
                     {verse.detectedRuleIds.length > 3 && (
-                      <span className="text-[11px] font-semibold text-zinc-500 px-1">
+                      <span className="text-[11px] font-semibold text-white/50 px-1">
                         +{verse.detectedRuleIds.length - 3}
                       </span>
                     )}
@@ -753,11 +756,11 @@ export function CurriculumPathView({
 
           {totalPages > 1 && (
             <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400 tabular-nums">
+              <div className="flex items-center gap-2 text-xs font-semibold text-white/60 tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-zinc-600">·</span>
+                <span className="text-white/35">·</span>
                 <span>
                   {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}

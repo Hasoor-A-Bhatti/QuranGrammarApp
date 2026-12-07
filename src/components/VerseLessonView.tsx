@@ -387,9 +387,9 @@ export function VerseLessonView({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
-        <Loader2 className="h-5 w-5 animate-spin text-emerald-400" />
-        <p className="text-sm font-medium text-zinc-300">Loading verse...</p>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-white/60">
+        <Loader2 className="h-5 w-5 animate-spin text-[#ff5a1f]" />
+        <p className="text-sm font-medium text-white/80">Loading verse...</p>
       </div>
     );
   }
@@ -401,16 +401,19 @@ export function VerseLessonView({
           <h1 className="text-xl font-bold text-white">
             Verse Unavailable
           </h1>
-          <p className="text-sm text-zinc-400">{error || 'This verse could not be loaded.'}</p>
+          <p className="text-sm text-white/60">{error || 'This verse could not be loaded.'}</p>
           <div className="flex justify-center">
-            <button
-              type="button"
-              className="btn-3d btn-3d-dark px-4 py-2.5 text-xs"
+            <GlassButton
+              size="md"
+              material="clear"
+              tint={0.26}
+              className="!text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white"
+              icon={<ArrowLeft />}
+              iconPosition="start"
               onClick={() => onBackToPath(tier)}
             >
-              <ArrowLeft className="h-4 w-4" />
               Back to Path
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
@@ -422,11 +425,11 @@ export function VerseLessonView({
   const isBookmarked = bookmarkedSet.has(verse.alislamKey);
 
   const dimensionRows = [
-    { key: 'reading', label: 'Reading & Harakat', value: verse.dimensions.reading, color: 'bg-gradient-to-r from-emerald-400 to-teal-300' },
-    { key: 'tajweed', label: 'Tajweed Articulation', value: verse.dimensions.tajweed, color: 'bg-gradient-to-r from-amber-400 to-orange-400' },
-    { key: 'waqf', label: 'Waqf & Phrasing', value: verse.dimensions.waqf, color: 'bg-gradient-to-r from-sky-400 to-blue-400' },
-    { key: 'morphology', label: 'Morphology (Sarf)', value: verse.dimensions.morphology, color: 'bg-gradient-to-r from-violet-400 to-purple-400' },
-    { key: 'syntax', label: 'Syntax (Nahw)', value: verse.dimensions.syntax, color: 'bg-gradient-to-r from-rose-400 to-pink-400' },
+    { key: 'reading', label: 'Reading & Harakat', value: verse.dimensions.reading, color: 'bg-[#ff5a1f]' },
+    { key: 'tajweed', label: 'Tajweed Articulation', value: verse.dimensions.tajweed, color: 'bg-[#3b82f6]' },
+    { key: 'waqf', label: 'Waqf & Phrasing', value: verse.dimensions.waqf, color: 'bg-white' },
+    { key: 'morphology', label: 'Morphology (Sarf)', value: verse.dimensions.morphology, color: 'bg-[#ff5a1f]' },
+    { key: 'syntax', label: 'Syntax (Nahw)', value: verse.dimensions.syntax, color: 'bg-[#3b82f6]' },
   ];
 
   const effectiveTotalSec =
@@ -452,10 +455,10 @@ export function VerseLessonView({
         }}
       />
 
-      {/* Luminous Neon Lesson Progress Bar */}
+      {/* Lesson Progress Bar */}
       {lesson && lessonProgress && (
         <div className="space-y-1.5 px-0.5 pt-2">
-          <div className="flex items-center justify-between text-xs font-extrabold text-zinc-400 tabular-nums">
+          <div className="flex items-center justify-between text-xs font-extrabold text-white/60 tabular-nums">
             <span>Lesson {lesson.lessonNumber}</span>
             <span className="text-white">
               {lessonProgress.index} / {lessonProgress.total}
@@ -472,7 +475,7 @@ export function VerseLessonView({
         </div>
       )}
 
-      {/* Bold 3D Tactile Lesson Action Toolbar */}
+      {/* Apple Liquid Glass Lesson Action Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div className="flex items-center gap-2">
           <GlassButton
@@ -533,7 +536,7 @@ export function VerseLessonView({
             tint={isBookmarked ? undefined : 0.26}
             className={
               isBookmarked
-                ? '!px-3 sm:!px-3.5 bg-orange-500 text-white'
+                ? '!px-3 sm:!px-3.5 bg-[#2563eb] text-white'
                 : '!px-3 sm:!px-3.5 !text-white data-[glass-tone=dark]:!text-white data-[glass-tone=light]:!text-white'
             }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
@@ -556,8 +559,8 @@ export function VerseLessonView({
             material="tinted"
             className={
               isCompleted
-                ? '!px-3.5 sm:!px-4 bg-emerald-500 text-white'
-                : '!px-3.5 sm:!px-4 bg-sky-500 text-white'
+                ? '!px-3.5 sm:!px-4 bg-[#ff5a1f] text-white'
+                : '!px-3.5 sm:!px-4 bg-white text-[#0b1528]'
             }
             icon={<CheckCircle2 />}
             iconPosition="start"
@@ -577,21 +580,16 @@ export function VerseLessonView({
         </div>
       </div>
 
-      {/* Luminous Obsidian Verse Reading Sheet */}
+      {/* Pure Apple Liquid Glass Verse Reading Sheet */}
       <section className="surface-card rounded-[24px] overflow-hidden">
-        {/* Vivid Electric Aurora Surah Crown Header */}
-        <div
-          className="jewel-stage !border-x-0 !border-t-0 !border-b border-white/15 px-5 sm:px-7 py-5 text-white"
-          style={{
-            backgroundImage: tierTheme.jewelGradient,
-          }}
-        >
-          <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.14} />
+        {/* Pure Translucent Glass Surah Header (Zero Gradients) */}
+        <div className="relative overflow-hidden border-b border-white/15 bg-white/[0.04] px-5 sm:px-7 py-5 text-white">
+          <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.09} />
           <span
             dir="rtl"
             lang="ar"
             aria-hidden="true"
-            className="pointer-events-none select-none font-arabic text-7xl sm:text-8xl leading-none text-white/[0.09] absolute -right-2 -bottom-4"
+            className="pointer-events-none select-none font-arabic text-7xl sm:text-8xl leading-none text-white/[0.08] absolute -right-2 -bottom-4"
           >
             {verse.surahArabicName}
           </span>
@@ -600,22 +598,22 @@ export function VerseLessonView({
               <h1 className="font-editorial text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 {verse.surahName}
               </h1>
-              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/95">
+              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/90">
                 {verse.surahArabicName}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-xs font-extrabold text-white/90 tabular-nums shrink-0">
-              <span className="rounded-xl bg-black/25 border border-white/15 px-2.5 py-0.5 text-white">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-white/80 tabular-nums shrink-0">
+              <span className="rounded-xl bg-[#0b1528]/55 border border-white/20 px-2.5 py-0.5 text-white">
                 {verse.alislamKey}
               </span>
               {verse.standardKey !== verse.alislamKey && (
-                <span className="text-white/80">Std {verse.standardKey}</span>
+                <span className="text-white/60">Std {verse.standardKey}</span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="p-4 sm:p-7 space-y-5 bg-[#0e101c]/55">
+        <div className="p-4 sm:p-7 space-y-5 bg-[#0b1528]/35">
 
         {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (iPhone-safe wrap) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -648,14 +646,14 @@ export function VerseLessonView({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold border ${
                     syncState.isRepeatingPhrase
-                      ? 'bg-amber-400/18 text-amber-300 border-amber-400/35'
-                      : 'bg-emerald-400/18 text-emerald-300 border-emerald-400/35'
+                      ? 'bg-[#3b82f6]/20 text-[#93c5fd] border-[#3b82f6]/40'
+                      : 'bg-[#ff5a1f]/20 text-[#ff8659] border-[#ff5a1f]/40'
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       isPlaying ? 'animate-pulse' : ''
-                    } ${syncState.isRepeatingPhrase ? 'bg-amber-400' : 'bg-emerald-400'}`}
+                    } ${syncState.isRepeatingPhrase ? 'bg-[#3b82f6]' : 'bg-[#ff5a1f]'}`}
                   />
                   {syncState.isRepeatingPhrase ? 'Repeating' : 'Following'}
                 </span>
@@ -679,7 +677,7 @@ export function VerseLessonView({
           </div>
 
           {(verse.translationEn || (verse.wordTranslations && verse.wordTranslations.length > 0)) && (
-            <div className="pt-4 border-t border-white/[0.08] space-y-3">
+            <div className="pt-4 border-t border-white/15 space-y-3">
               {verse.wordTranslations && verse.wordTranslations.length > 0 && (
                 <div className="flex flex-wrap items-baseline gap-x-1 gap-y-1.5 leading-relaxed">
                   {analyzedWords
@@ -704,13 +702,13 @@ export function VerseLessonView({
                         !isCurrentSpoken &&
                         !isPastSpoken;
 
-                      let phraseCls = 'text-zinc-300 hover:bg-white/[0.08]';
+                      let phraseCls = 'text-white/80 hover:bg-white/10';
                       if (isCurrentSpoken) {
                         phraseCls = syncState.isRepeatingPhrase
-                          ? 'bg-amber-400/22 text-white font-semibold ring-1 ring-amber-400/60'
-                          : 'bg-emerald-400/22 text-white font-semibold ring-1 ring-emerald-400/60';
+                          ? 'bg-[#3b82f6]/25 text-white font-semibold ring-1 ring-[#3b82f6]'
+                          : 'bg-[#ff5a1f]/25 text-white font-semibold ring-1 ring-[#ff5a1f]';
                       } else if (isSelectedWord) {
-                        phraseCls = 'bg-white/15 text-white font-semibold ring-1 ring-white/30';
+                        phraseCls = 'bg-white/15 text-white font-semibold ring-1 ring-white/35';
                       }
 
                       return (
@@ -735,7 +733,7 @@ export function VerseLessonView({
               )}
 
               {verse.translationEn && (
-                <p className="text-[15px] leading-relaxed text-zinc-300">
+                <p className="text-[15px] leading-relaxed text-white/80">
                   {verse.translationEn}
                 </p>
               )}
@@ -743,8 +741,8 @@ export function VerseLessonView({
           )}
         </div>
 
-        {/* Smoked Obsidian Glass Audio Recitation Bar */}
-        <div className="rounded-2xl bg-black/35 border border-white/12 p-3.5 sm:p-4 space-y-3">
+        {/* Pure Smoked Apple Glass Audio Recitation Bar */}
+        <div className="rounded-2xl bg-black/30 backdrop-blur-xl border border-white/18 p-3.5 sm:p-4 space-y-3">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 shrink-0">
               <button
@@ -754,7 +752,7 @@ export function VerseLessonView({
                   void toggleAudio();
                 }}
                 aria-label={isPlaying ? 'Pause recitation' : 'Play verse recitation'}
-                className="btn-3d btn-3d-green h-11 w-11 !p-0"
+                className="btn-3d btn-3d-orange bg-[#ff5a1f] text-white h-11 w-11 !p-0"
               >
                 {audioLoading ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
@@ -778,17 +776,17 @@ export function VerseLessonView({
 
             <div className="min-w-0 flex-1 px-1">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-white truncate">
-                <Volume2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                <Volume2 className="h-4 w-4 text-[#ff7643] shrink-0" />
                 <span className="truncate">Mishary Alafasy</span>
                 {isPlaying && (
                   <span className="inline-flex items-end gap-0.5 h-3 ml-0.5 shrink-0" aria-hidden="true">
-                    <span className="w-0.5 bg-emerald-400 rounded-full eq-bar-1" />
-                    <span className="w-0.5 bg-emerald-400 rounded-full eq-bar-2" />
-                    <span className="w-0.5 bg-emerald-400 rounded-full eq-bar-3" />
+                    <span className="w-0.5 bg-[#ff5a1f] rounded-full eq-bar-1" />
+                    <span className="w-0.5 bg-[#ff5a1f] rounded-full eq-bar-2" />
+                    <span className="w-0.5 bg-[#ff5a1f] rounded-full eq-bar-3" />
                   </span>
                 )}
               </div>
-              <div className="text-[11px] font-bold text-zinc-400 tabular-nums">
+              <div className="text-[11px] font-bold text-white/60 tabular-nums">
                 {formatSeconds(currentTime)} / {formatSeconds(effectiveTotalSec)}
               </div>
             </div>
@@ -801,7 +799,7 @@ export function VerseLessonView({
               }}
               title="Toggle slow speed for reading practice"
               className={`btn-3d h-11 px-3 text-xs shrink-0 ${
-                playbackRate === 0.75 ? 'btn-3d-blue' : 'btn-3d-dark'
+                playbackRate === 0.75 ? 'btn-3d-blue bg-[#2563eb] text-white' : 'btn-3d-dark'
               }`}
             >
               <Gauge className="h-4 w-4" />
@@ -812,7 +810,7 @@ export function VerseLessonView({
           <div className="px-0.5 [&>div]:!max-w-none">
             <RangeSlider
               size="sm"
-              color="#34d399"
+              color="#ff5a1f"
               label=""
               showValue={false}
               min={0}
@@ -827,7 +825,7 @@ export function VerseLessonView({
           </div>
 
           {audioError && (
-            <p className="text-xs font-bold text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-xl px-3 py-1.5">
+            <p className="text-xs font-bold text-[#ff8659] bg-[#ff5a1f]/15 border border-[#ff5a1f]/40 rounded-xl px-3 py-1.5">
               {audioError}
             </p>
           )}
@@ -838,17 +836,17 @@ export function VerseLessonView({
       {/* Word Breakdown Inspector */}
       {selectedWord && (
         <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/15">
             <h2 className="text-base font-bold text-white">
               Word {selectedWord.index + 1}{' '}
-              <span className="text-zinc-400 font-medium">of {analyzedWords.length}</span>
+              <span className="text-white/60 font-medium">of {analyzedWords.length}</span>
             </h2>
 
             {/* Unified 32px Control Row */}
             <div className="flex flex-wrap items-center gap-2.5">
               <Switch
                 size="sm"
-                color="#34d399"
+                color="#ff5a1f"
                 checked={autoFollowInspector}
                 onChange={setAutoFollowInspector}
                 label="Auto-Follow"
@@ -860,7 +858,7 @@ export function VerseLessonView({
                   className="btn-3d btn-3d-dark h-8 px-3 text-xs"
                   onClick={() => void seekAndPlayWord(selectedWord, true)}
                 >
-                  <Volume2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <Volume2 className="h-3.5 w-3.5 text-[#ff7643]" />
                   Play Word
                 </button>
               )}
@@ -903,7 +901,7 @@ export function VerseLessonView({
                       </span>
                     )}
                     {verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1] && (
-                      <span className="rounded-full bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                      <span className="rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 px-2.5 py-0.5 text-xs font-semibold text-[#93c5fd]">
                         {verse.wordTransliterations[selectedWord.spokenWordIndex - 1]}
                       </span>
                     )}
@@ -952,14 +950,14 @@ export function VerseLessonView({
                   title={alphabetEntry?.makhraj}
                   className={`rounded-2xl p-3 ring-1 flex flex-col justify-between gap-2 ${
                     cluster.isWaqfSign
-                      ? 'bg-sky-500/12 ring-sky-400/35'
+                      ? 'bg-[#3b82f6]/18 ring-[#3b82f6]/45'
                       : cluster.isHamzatWasl
-                        ? 'bg-teal-500/12 ring-teal-400/35'
-                        : 'surface-vellum ring-white/[0.08]'
+                        ? 'bg-[#ff5a1f]/18 ring-[#ff5a1f]/45'
+                        : 'surface-vellum ring-white/15'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10px] font-semibold text-zinc-500 tabular-nums">
+                    <span className="text-[10px] font-semibold text-white/45 tabular-nums">
                       {idx + 1}
                     </span>
                     <span
@@ -975,7 +973,7 @@ export function VerseLessonView({
                     <div className="text-xs font-semibold text-white truncate">
                       {alphabetEntry?.name || cluster.baseName}
                     </div>
-                    <div className="text-[11px] text-zinc-400">
+                    <div className="text-[11px] text-white/60">
                       {alphabetEntry?.transliteration || cluster.transliteration || '—'}
                     </div>
 
@@ -986,14 +984,14 @@ export function VerseLessonView({
                             key={`${dIdx}-${d.name}`}
                             className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold border ${
                               d.kind === 'shaddah'
-                                ? 'bg-rose-500/18 text-rose-300 border-rose-400/25'
+                                ? 'bg-[#ff5a1f]/20 text-[#ff8659] border-[#ff5a1f]/40'
                                 : d.kind === 'madd'
-                                  ? 'bg-violet-500/18 text-violet-300 border-violet-400/25'
+                                  ? 'bg-[#3b82f6]/20 text-[#93c5fd] border-[#3b82f6]/40'
                                   : d.kind === 'tanwin'
-                                    ? 'bg-emerald-500/18 text-emerald-300 border-emerald-400/25'
+                                    ? 'bg-[#ff5a1f]/16 text-[#ff8659] border-[#ff5a1f]/35'
                                     : d.kind === 'waqf'
-                                      ? 'bg-sky-500/18 text-sky-300 border-sky-400/25'
-                                      : 'bg-white/[0.08] text-zinc-200 border-white/[0.12]'
+                                      ? 'bg-[#3b82f6]/20 text-[#93c5fd] border-[#3b82f6]/40'
+                                      : 'bg-white/10 text-white/80 border-white/20'
                             }`}
                           >
                             {d.name}
@@ -1012,17 +1010,17 @@ export function VerseLessonView({
       {/* Lesson Context Card */}
       {lesson && (
         <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-3.5">
-          <div className="pb-3 border-b border-white/[0.08] space-y-0.5">
+          <div className="pb-3 border-b border-white/15 space-y-0.5">
             <div className="flex flex-wrap items-baseline gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white">
-                <BookOpen className="h-4 w-4 text-emerald-400" />
+                <BookOpen className="h-4 w-4 text-[#ff7643]" />
                 Lesson {lesson.lessonNumber}: {lesson.title}
               </span>
-              <span dir="rtl" lang="ar" className="font-arabic text-base text-zinc-400">
+              <span dir="rtl" lang="ar" className="font-arabic text-base text-white/60">
                 {lesson.arabicTitle}
               </span>
             </div>
-            <p className="text-xs text-zinc-300 leading-relaxed">{lesson.objective}</p>
+            <p className="text-xs text-white/80 leading-relaxed">{lesson.objective}</p>
           </div>
 
           {lesson.patterns.length > 0 && (
@@ -1031,7 +1029,7 @@ export function VerseLessonView({
                 <span
                   key={pat}
                   dir="rtl"
-                  className="rounded-lg bg-white/[0.08] px-2.5 py-1 font-arabic text-sm text-zinc-100 border border-white/[0.12]"
+                  className="rounded-lg bg-white/10 px-2.5 py-1 font-arabic text-sm text-white border border-white/20"
                 >
                   {pat}
                 </span>
@@ -1039,7 +1037,7 @@ export function VerseLessonView({
             </div>
           )}
 
-          <ul className="space-y-1 text-xs sm:text-[13px] text-zinc-300 list-disc pl-4 marker:text-zinc-500">
+          <ul className="space-y-1 text-xs sm:text-[13px] text-white/80 list-disc pl-4 marker:text-white/45">
             {lesson.keyGrammarPoints.map((pt) => (
               <li key={pt} className="leading-relaxed">
                 {pt}
@@ -1052,7 +1050,7 @@ export function VerseLessonView({
       {/* Complexity Breakdown + Active Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-5">
-          <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/15">
             <h2 className="text-base font-bold text-white">
               Complexity
             </h2>
@@ -1067,8 +1065,8 @@ export function VerseLessonView({
               return (
                 <div key={dim.key} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-medium">
-                    <span className="text-zinc-300">{dim.label}</span>
-                    <span className="text-zinc-400 tabular-nums">{dim.value.toFixed(0)}</span>
+                    <span className="text-white/80">{dim.label}</span>
+                    <span className="text-white/60 tabular-nums">{dim.value.toFixed(0)}</span>
                   </div>
                   <div className="duo-progress-track h-2 w-full">
                     <div
@@ -1081,7 +1079,7 @@ export function VerseLessonView({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-xs text-zinc-400 tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15 text-xs text-white/60 tabular-nums">
             <span>{verse.metrics.wordCount} words</span>
             <span>·</span>
             <span>{verse.metrics.letterCount} letters</span>
@@ -1094,18 +1092,18 @@ export function VerseLessonView({
 
         {/* Active Rules in This Verse */}
         <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
-          <div className="pb-3 border-b border-white/[0.08]">
+          <div className="pb-3 border-b border-white/15">
             <h2 className="text-base font-bold text-white">
               Rules ({verse.detectedRuleIds.length})
             </h2>
           </div>
 
           {verse.detectedRuleIds.length === 0 ? (
-            <div className="py-8 text-center text-sm text-zinc-400">
+            <div className="py-8 text-center text-sm text-white/60">
               Basic letter &amp; vowel reading.
             </div>
           ) : (
-            <div className="divide-y divide-white/[0.08] max-h-[420px] overflow-y-auto pr-1">
+            <div className="divide-y divide-white/12 max-h-[420px] overflow-y-auto pr-1">
               {verse.detectedRuleIds.map((ruleId) => {
                 const rule = ruleMap.get(ruleId);
                 const mastered = masteredRuleSet.has(ruleId);
@@ -1121,17 +1119,17 @@ export function VerseLessonView({
                       className="text-left group flex-1 min-w-0 cursor-pointer space-y-0.5"
                     >
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                        <span className="text-sm font-semibold text-white group-hover:text-[#ff7643] transition-colors">
                           {rule?.title || formatRuleIdFallback(ruleId)}
                         </span>
                         {rule?.arabicTitle && (
-                          <span dir="rtl" className="font-arabic text-base text-zinc-400">
+                          <span dir="rtl" className="font-arabic text-base text-white/60">
                             {rule.arabicTitle}
                           </span>
                         )}
                       </div>
                       {rule?.shortSummary && (
-                        <p className="text-xs leading-relaxed text-zinc-400 line-clamp-2">
+                        <p className="text-xs leading-relaxed text-white/60 line-clamp-2">
                           {rule.shortSummary}
                         </p>
                       )}
@@ -1150,8 +1148,8 @@ export function VerseLessonView({
                       aria-pressed={mastered}
                       className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                         mastered
-                          ? 'bg-emerald-500 text-white shadow-[0_4px_14px_rgba(16,185,129,0.4)]'
-                          : 'apple-pill-btn text-zinc-200'
+                          ? 'bg-[#ff5a1f] text-white shadow-[0_4px_14px_rgba(255,90,31,0.45)]'
+                          : 'apple-pill-btn text-white/80 hover:text-white'
                       }`}
                     >
                       <Check className="h-3 w-3" />
@@ -1165,7 +1163,7 @@ export function VerseLessonView({
         </div>
       </section>
 
-      {/* Bold 3D Next Verse & External Reference Footer */}
+      {/* Next Verse & External Reference Footer */}
       <section className="pt-2 flex flex-wrap items-center justify-between gap-3">
         <a
           href={verse.alislamUrl}
@@ -1197,7 +1195,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="bg-emerald-500 text-white"
+            className="bg-[#ff5a1f] text-white"
             icon={<ArrowRight />}
             disabled={!adjacent.next}
             onClick={() => {

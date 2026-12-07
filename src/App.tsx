@@ -1,6 +1,7 @@
 import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CurriculumPathView } from './components/CurriculumPathView';
+import { GeometricPattern } from './components/GeometricPattern';
 import { HomeView } from './components/HomeView';
 import { GlassToaster } from './components/liquid-glass/glass-toast';
 import { ProgressView } from './components/ProgressView';
@@ -15,7 +16,6 @@ import type {
   CurriculumIndex,
   TierNumber,
 } from './types/grammar';
-import { getTierTheme } from './utils/theme';
 
 interface RouteState {
   tab: NavTab;
@@ -231,12 +231,11 @@ function AppShell() {
 
   const activeTierForGlow: TierNumber =
     route.tab === 'path' || route.tab === 'verse' ? route.tier : 1;
-  const glowTheme = getTierTheme(activeTierForGlow);
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#10172a] pt-safe pb-safe text-zinc-300">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-[0_0_32px_rgba(16,185,129,0.55)] text-white">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#0b1528] pt-safe pb-safe text-white/75">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ff5a1f] shadow-[0_8px_28px_rgba(255,90,31,0.5)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
         <p className="text-base font-bold tracking-tight text-white">Loading Qawa&apos;id...</p>
@@ -245,34 +244,16 @@ function AppShell() {
   }
 
   return (
-    <div className="relative flex h-[100dvh] overflow-hidden text-zinc-50 bg-[#10172a]">
-      {/* Apple Silk Aurora Wallpaper Backdrop (refracted live through macOS Tahoe / iOS 26 Liquid Glass) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="aurora-drift absolute -inset-[12%] transition-all duration-1000"
-          style={{
-            backgroundImage: [
-              `radial-gradient(56% 50% at 14% 12%, ${glowTheme.orbPrimary}80 0%, transparent 62%)`,
-              'radial-gradient(52% 48% at 86% 16%, #3b82f67a 0%, transparent 60%)',
-              `radial-gradient(58% 52% at 82% 84%, ${glowTheme.orbSecondary}73 0%, transparent 64%)`,
-              'radial-gradient(54% 48% at 20% 88%, #8b5cf670 0%, transparent 64%)',
-              'linear-gradient(145deg, rgba(24, 38, 72, 0.58) 0%, rgba(16, 23, 42, 0.34) 48%, rgba(12, 19, 38, 0.62) 100%)',
-            ].join(', '),
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              'radial-gradient(85% 42% at 50% 44%, rgba(56, 189, 248, 0.16) 0%, transparent 68%)',
-          }}
-        />
+    <div className="relative flex h-[100dvh] overflow-hidden text-white bg-[#0b1528]">
+      {/* Pure Flat Deep Blue Canvas + Crisp White Geometric Hairline Lattice (refracted live by Apple Liquid Glass, ZERO colour gradients) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0b1528]" aria-hidden="true">
+        <GeometricPattern variant="rosette" color="#ffffff" opacity={0.075} />
         <div
           className="absolute inset-0 opacity-[0.045]"
           style={{
             backgroundImage:
               'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
+            backgroundSize: '48px 48px',
           }}
         />
       </div>
