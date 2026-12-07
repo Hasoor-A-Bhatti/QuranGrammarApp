@@ -263,7 +263,7 @@ function AppShell() {
       {/* Full-Viewport Consumer Language Studio Scroll Surface with Floating Liquid Glass Top Chrome */}
       <main
         ref={mainScrollRef}
-        className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] md:pb-14"
+        className="ios-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-clip overscroll-contain pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] md:pb-14"
       >
         <TopNav
           activeTab={route.tab}
@@ -359,8 +359,14 @@ function AppShell() {
       {/* Mobile Floating iOS 26 Liquid Glass Capsule Dock */}
       <MobileNav activeTab={route.tab} onSelectTab={navigateTab} />
 
-      {/* Root Liquid Glass Notifications */}
-      <GlassToaster side="bottom" align="end" offset={16} gather={false} />
+      {/* Root Liquid Glass Notifications (lifts cleanly above MobileNav on iPhone) */}
+      <GlassToaster
+        side="top"
+        align="center"
+        offset={14}
+        gather={false}
+        className="mt-[env(safe-area-inset-top,0px)]"
+      />
     </div>
   );
 }

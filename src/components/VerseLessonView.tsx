@@ -40,6 +40,7 @@ import {
   type AnalyzedArabicWord,
 } from '../utils/arabicAnalysis';
 import { getColorTheme, getTierTheme } from '../utils/theme';
+import { triggerHaptic } from '../utils/nativeIos';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern } from './GeometricPattern';
 import {
@@ -330,6 +331,7 @@ export function VerseLessonView({
 
   const handleSelectWord = useCallback(
     (word: AnalyzedArabicWord) => {
+      triggerHaptic('selection');
       setSelectedWordIndex(word.index);
       if (isPlaying) {
         void seekAndPlayWord(word, true);
@@ -433,11 +435,12 @@ export function VerseLessonView({
     duration > 0 ? duration : verse.audioDurationMs ? verse.audioDurationMs / 1000 : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-3 pb-10 space-y-6">
+    <div className="mx-auto max-w-4xl px-3.5 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-10 space-y-5 sm:space-y-6">
       <audio
         ref={audioRef}
         src={verse.audioUrl}
-        preload="none"
+        playsInline
+        preload="metadata"
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onEnded={() => {
@@ -473,31 +476,31 @@ export function VerseLessonView({
         </div>
       )}
 
-      {/* Floating macOS Liquid Glass Toolbar (clears TopNav cleanly on scroll) */}
-      <div className="sticky top-[62px] z-20 flex flex-wrap items-center justify-between gap-2.5 py-1">
-        <div className="flex items-center gap-2">
+      {/* Floating macOS/iOS Liquid Glass Toolbar (clears TopNav + Dynamic Island cleanly) */}
+      <div className="sticky top-[calc(3.6rem+env(safe-area-inset-top,0px))] md:top-[62px] z-20 flex flex-wrap items-center justify-between gap-2 py-1">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <GlassButton
             size="md"
             material="clear"
-            tint={0.82}
-            className="!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
+            tint={0.84}
+            className="!px-3 sm:!px-4 !text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
             icon={<ArrowLeft />}
             iconPosition="start"
             onClick={() => onBackToPath(verse.tier)}
           >
-            Tier {verse.tier}
+            T{verse.tier}
           </GlassButton>
 
-          <span className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums ${tierTheme.badge}`}>
+          <span className={`rounded-full px-2.5 sm:px-3 py-1 text-xs font-bold tabular-nums ${tierTheme.badge}`}>
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <GlassButtonGroup
             size="md"
             material="clear"
-            tint={0.82}
+            tint={0.84}
             className="!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900"
           >
             <GlassButtonGroupItem
@@ -522,33 +525,40 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material={isBookmarked ? 'tinted' : 'clear'}
-            tint={isBookmarked ? undefined : 0.82}
+            tint={isBookmarked ? undefined : 0.84}
             className={
               isBookmarked
-                ? 'bg-amber-500 text-white'
-                : '!text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900'
+                ? '!px-3 sm:!px-4 bg-amber-500 text-white'
+                : '!px-3 sm:!px-4 !text-slate-900 data-[glass-tone=dark]:!text-slate-900 data-[glass-tone=light]:!text-slate-900'
             }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
             iconPosition="start"
             aria-pressed={isBookmarked}
+            aria-label={isBookmarked ? 'Remove saved verse' : 'Save verse'}
             onClick={() => {
+              triggerHaptic('light');
               toggleVerseBookmarked(verse);
               toast(isBookmarked ? 'Removed from saved' : 'Verse saved', {
                 description: `${verse.surahName} ${verse.alislamKey}`,
               });
             }}
           >
-            {isBookmarked ? 'Saved' : 'Save'}
+            <span className="hidden sm:inline">{isBookmarked ? 'Saved' : 'Save'}</span>
           </GlassButton>
 
           <GlassButton
             size="md"
             material="tinted"
-            className={isCompleted ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}
+            className={
+              isCompleted
+                ? '!px-3.5 sm:!px-5 bg-emerald-600 text-white'
+                : '!px-3.5 sm:!px-5 bg-slate-900 text-white'
+            }
             icon={<CheckCircle2 />}
             iconPosition="start"
             aria-pressed={isCompleted}
             onClick={() => {
+              triggerHaptic(!isCompleted ? 'success' : 'light');
               toggleVerseCompleted(verse);
               if (!isCompleted) {
                 toast.success('Verse marked studied', {
@@ -557,7 +567,7 @@ export function VerseLessonView({
               }
             }}
           >
-            {isCompleted ? 'Studied' : 'Mark Studied'}
+            {isCompleted ? 'Studied' : 'Done'}
           </GlassButton>
         </div>
       </div>
@@ -596,23 +606,27 @@ export function VerseLessonView({
 
         <div className="p-5 sm:p-7 space-y-5 bg-white">
 
-        {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (40px row) */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <GlassTabs
-            aria-label="Highlight mode"
-            size="md"
-            value={highlightMode}
-            onValueChange={(v) => setHighlightMode(v as HighlightMode)}
-            options={HIGHLIGHT_MODE_OPTIONS}
-          />
+        {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (iPhone-safe wrap) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="overflow-x-auto no-scrollbar max-w-full">
+            <GlassTabs
+              aria-label="Highlight mode"
+              size="sm"
+              value={highlightMode}
+              onValueChange={(v) => setHighlightMode(v as HighlightMode)}
+              options={HIGHLIGHT_MODE_OPTIONS}
+            />
+          </div>
 
-          <GlassTabs
-            aria-label="Arabic font size"
-            size="md"
-            value={arabicFontScale}
-            onValueChange={(v) => setArabicFontScale(v as ArabicFontScale)}
-            options={FONT_SCALE_OPTIONS}
-          />
+          <div className="self-start sm:self-auto">
+            <GlassTabs
+              aria-label="Arabic font size"
+              size="sm"
+              value={arabicFontScale}
+              onValueChange={(v) => setArabicFontScale(v as ArabicFontScale)}
+              options={FONT_SCALE_OPTIONS}
+            />
+          </div>
         </div>
 
         {/* Unified High-Contrast Arabic + Synced English Reading Surface */}
@@ -725,15 +739,18 @@ export function VerseLessonView({
           )}
         </div>
 
-        {/* Native Apple Music-Style Recitation Bar with WebGL2 RangeSlider */}
-        <div className="rounded-2xl bg-white/90 border border-slate-900/[0.07] p-3.5 sm:p-4 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="flex flex-wrap items-center gap-3">
+        {/* Native Apple Music-Style Recitation Bar with WebGL2 RangeSlider (iPhone-optimized) */}
+        <div className="rounded-2xl bg-slate-50/95 border border-slate-900/[0.07] p-3.5 sm:p-4 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 shrink-0">
               <GlassButton
                 size="md"
                 material="tinted"
                 className="w-10 !px-0 bg-emerald-600 text-white"
-                onClick={toggleAudio}
+                onClick={() => {
+                  triggerHaptic('light');
+                  void toggleAudio();
+                }}
                 aria-label={isPlaying ? 'Pause recitation' : 'Play verse recitation'}
                 icon={
                   audioLoading ? (
@@ -749,7 +766,7 @@ export function VerseLessonView({
               <GlassButton
                 size="md"
                 material="tinted"
-                className="w-10 !px-0 bg-slate-100 text-slate-700"
+                className="w-10 !px-0 bg-white text-slate-700"
                 onClick={replayAudio}
                 aria-label="Replay verse"
                 title="Replay verse"
@@ -757,39 +774,20 @@ export function VerseLessonView({
               />
             </div>
 
-            <div className="min-w-[180px] flex-1 space-y-1">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                <span className="inline-flex items-center gap-1.5 truncate">
-                  <Volume2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                  Mishary Rashid Alafasy
-                  {isPlaying && (
-                    <span className="inline-flex items-end gap-0.5 h-3 ml-1" aria-hidden="true">
-                      <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-1" />
-                      <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-2" />
-                      <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-3" />
-                    </span>
-                  )}
-                </span>
-                <span className="text-[11px] text-slate-500 tabular-nums shrink-0">
-                  {formatSeconds(currentTime)} / {formatSeconds(effectiveTotalSec)}
-                </span>
+            <div className="min-w-0 flex-1 px-1">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 truncate">
+                <Volume2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <span className="truncate">Mishary Alafasy</span>
+                {isPlaying && (
+                  <span className="inline-flex items-end gap-0.5 h-3 ml-0.5 shrink-0" aria-hidden="true">
+                    <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-1" />
+                    <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-2" />
+                    <span className="w-0.5 bg-emerald-600 rounded-full eq-bar-3" />
+                  </span>
+                )}
               </div>
-
-              <div className="[&>div]:!max-w-none">
-                <RangeSlider
-                  size="sm"
-                  color="#059669"
-                  label=""
-                  showValue={false}
-                  min={0}
-                  max={Math.max(effectiveTotalSec, 1)}
-                  step={0.05}
-                  value={Math.min(currentTime, Math.max(effectiveTotalSec, 1))}
-                  onChange={(nextTime) => {
-                    if (audioRef.current) audioRef.current.currentTime = nextTime;
-                    setCurrentTime(nextTime);
-                  }}
-                />
+              <div className="text-[11px] font-medium text-slate-500 tabular-nums">
+                {formatSeconds(currentTime)} / {formatSeconds(effectiveTotalSec)}
               </div>
             </div>
 
@@ -798,8 +796,8 @@ export function VerseLessonView({
               material="tinted"
               className={
                 playbackRate === 0.75
-                  ? 'bg-emerald-600 text-white shrink-0'
-                  : 'bg-slate-100 text-slate-700 shrink-0'
+                  ? '!px-3 bg-emerald-600 text-white shrink-0'
+                  : '!px-3 bg-white text-slate-700 shrink-0'
               }
               icon={<Gauge />}
               iconPosition="start"
@@ -808,6 +806,23 @@ export function VerseLessonView({
             >
               {playbackRate === 0.75 ? '0.75×' : '1.0×'}
             </GlassButton>
+          </div>
+
+          <div className="px-0.5 [&>div]:!max-w-none">
+            <RangeSlider
+              size="sm"
+              color="#059669"
+              label=""
+              showValue={false}
+              min={0}
+              max={Math.max(effectiveTotalSec, 1)}
+              step={0.05}
+              value={Math.min(currentTime, Math.max(effectiveTotalSec, 1))}
+              onChange={(nextTime) => {
+                if (audioRef.current) audioRef.current.currentTime = nextTime;
+                setCurrentTime(nextTime);
+              }}
+            />
           </div>
 
           {audioError && (

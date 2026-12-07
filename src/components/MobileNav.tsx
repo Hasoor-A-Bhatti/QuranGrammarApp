@@ -1,4 +1,5 @@
 import { Award, BookOpen, Compass, Sparkles } from 'lucide-react';
+import { triggerHaptic } from '../utils/nativeIos';
 import { GlassLens } from './liquid-glass';
 import type { NavTab } from './TopNav';
 
@@ -21,7 +22,7 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="md:hidden fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-30 mx-auto max-w-md select-none"
+      className="md:hidden fixed inset-x-3.5 bottom-[calc(0.625rem+env(safe-area-inset-bottom,0px))] z-30 mx-auto max-w-[390px] select-none"
     >
       <div
         role="radiogroup"
@@ -38,24 +39,27 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => onSelectTab(id)}
-              className="relative flex flex-col items-center justify-center gap-0.5 rounded-full py-2 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+              onClick={() => {
+                triggerHaptic('selection');
+                onSelectTab(id);
+              }}
+              className="relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full py-1.5 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.97] transition-transform"
             >
               {active && (
                 <span
                   data-glass-highlight=""
-                  className="pointer-events-none absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.12)] [[data-glass-moving]_&]:opacity-0"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(15,23,42,0.14)] [[data-glass-moving]_&]:opacity-0"
                 />
               )}
               <span
-                className={`relative z-20 flex flex-col items-center gap-0.5 transition-colors ${
+                className={`relative z-20 flex flex-col items-center gap-1 transition-colors ${
                   active
                     ? 'text-emerald-700 [[data-glass-traveling]_&]:text-slate-600'
                     : 'text-slate-600'
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" />
-                <span className="text-[10.5px] font-semibold leading-none">
+                <Icon className="h-[19px] w-[19px]" />
+                <span className="text-[10.5px] font-semibold leading-none tracking-tight">
                   {label}
                 </span>
               </span>

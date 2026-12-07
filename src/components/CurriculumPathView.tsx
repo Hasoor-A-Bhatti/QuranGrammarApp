@@ -23,6 +23,7 @@ import type {
   TierNumber,
 } from '../types/grammar';
 import { normalizeArabicForSearch } from '../utils/arabicAnalysis';
+import { triggerHaptic } from '../utils/nativeIos';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
@@ -273,9 +274,9 @@ export function CurriculumPathView({
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-10 space-y-7">
+    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
       {/* Compact Course Tier Switcher */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
         {([1, 2, 3, 4, 5, 6] as TierNumber[]).map((tNum) => {
           const summary = curriculumIndex?.tiers.find((x) => x.tier === tNum);
           const theme = getTierTheme(tNum, summary?.colorToken);
@@ -285,8 +286,11 @@ export function CurriculumPathView({
             <button
               key={tNum}
               type="button"
-              onClick={() => onChangeTier(tNum)}
-              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              onClick={() => {
+                triggerHaptic('selection');
+                onChangeTier(tNum);
+              }}
+              className={`snap-start shrink-0 min-h-[40px] inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                 active
                   ? theme.pillActive
                   : 'apple-pill-btn text-slate-700 hover:text-slate-900'
@@ -307,7 +311,7 @@ export function CurriculumPathView({
 
       {/* Jewel Architectural Course Header */}
       <section
-        className="jewel-stage rounded-[28px] p-6 sm:p-8 text-white"
+        className="jewel-stage rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 text-white"
         style={{ backgroundImage: tierTheme.jewelGradient }}
       >
         <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.14} />
@@ -386,7 +390,10 @@ export function CurriculumPathView({
                 <button
                   key={ls.id}
                   type="button"
-                  onClick={() => setSelectedLessonId(active ? '' : ls.id)}
+                  onClick={() => {
+                    triggerHaptic('selection');
+                    setSelectedLessonId(active ? '' : ls.id);
+                  }}
                   className={`group surface-card surface-card-interactive rounded-[22px] p-4 text-left flex flex-col justify-between gap-3 cursor-pointer ${
                     active
                       ? `${tierTheme.cardTint} ring-2 ${tierTheme.ring} -translate-y-0.5`

@@ -135,44 +135,44 @@ export function HomeView({
   const t1FirstLesson = curriculumIndex?.tiers.find((t) => t.tier === 1)?.lessons?.[0] ?? null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-10 space-y-10">
+    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-7 sm:space-y-10">
       {/* 1. Active Course Stage — Deep Architectural Jewel Canvas + Real WebGL2 Liquid Glass Controls */}
       <section
-        className="jewel-stage rounded-[30px] p-6 sm:p-9 lg:p-10 text-white"
+        className="jewel-stage rounded-[26px] sm:rounded-[30px] p-5 sm:p-9 lg:p-10 text-white"
         style={{ backgroundImage: activeTheme.jewelGradient }}
       >
         <GeometricPattern variant={activeTheme.patternVariant} color="#ffffff" opacity={0.14} />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
           {/* Left: Current Course & Lesson Briefing */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white ring-1 ring-white/25">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-white ring-1 ring-white/25">
                 <Sparkles className="h-3 w-3 text-amber-300" />
                 {useSnapshot ? `Continue · Tier ${activeTierNum}` : 'Start Course · Tier 1'}
               </span>
               {activeLesson?.textbookRefs?.[0] && (
-                <span className="rounded-full bg-black/20 px-3 py-1 text-[11px] font-medium text-white/85 ring-1 ring-white/15">
+                <span className="rounded-full bg-black/20 px-2.5 sm:px-3 py-1 text-[10.5px] sm:text-[11px] font-medium text-white/85 ring-1 ring-white/15">
                   {activeLesson.textbookRefs.join(' · ')}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-3.5 sm:gap-5">
               <MasteryRing
                 percent={activeTierPct}
-                size={74}
-                strokeWidth={6}
+                size={64}
+                strokeWidth={5.5}
                 progressColor="#6ee7b7"
                 trackColor="rgba(255,255,255,0.18)"
                 label={`${activeTierPct}%`}
                 sublabel={`T${activeTierNum}`}
               />
               <div className="min-w-0 space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-200/90">
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-200/90 truncate">
                   {activeTierSummary?.title || 'Reading, Script & First Sentences'}
                 </p>
-                <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-[1.15] text-white">
+                <h1 className="text-[21px] sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-[1.15] text-white">
                   {activeLesson
                     ? `Lesson ${activeLesson.lessonNumber}: ${activeLesson.title}`
                     : 'First Complete Verses & Harakat'}
@@ -294,7 +294,7 @@ export function HomeView({
               >
                 {/* Jewel Cover Art Header */}
                 <div
-                  className="relative h-36 p-5 flex flex-col justify-between text-white overflow-hidden"
+                  className="relative h-28 sm:h-36 p-4 sm:p-5 flex flex-col justify-between text-white overflow-hidden"
                   style={{ backgroundImage: theme.jewelGradient }}
                 >
                   <GeometricPattern

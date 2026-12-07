@@ -136,10 +136,10 @@ export function ProgressView({
   const progressJewel = getTierTheme(2);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-10 space-y-7">
+    <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
       {/* Jewel Progress Header + Native Apple LiquidGlass Alert Dialog for Reset */}
       <section
-        className="jewel-stage rounded-[28px] p-6 sm:p-8 text-white"
+        className="jewel-stage rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 text-white"
         style={{ backgroundImage: progressJewel.jewelGradient }}
       >
         <GeometricPattern variant="arch" color="#ffffff" opacity={0.14} />
