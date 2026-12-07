@@ -233,34 +233,29 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#eef2f7] pt-safe pb-safe text-slate-600">
-        <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
-        <p className="text-sm font-semibold text-slate-700">Loading Qawa&apos;id...</p>
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f7f7f7] pt-safe pb-safe text-[#4b5563]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#58cc02] border-b-4 border-[#46a302] text-white">
+          <Loader2 className="h-7 w-7 animate-spin" />
+        </div>
+        <p className="text-base font-extrabold tracking-tight text-[#1f2937]">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
     <div
-      className="relative flex h-[100dvh] flex-col overflow-hidden text-slate-900 bg-[#f3f5f8]"
+      className="relative flex h-[100dvh] flex-col overflow-hidden text-[#1f2937] bg-[#f7f7f7]"
     >
-      {/* Serene Translucent Illuminated Qur'an Manuscript Backdrop (1503 CE Topkapı Mushaf, PD) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <img
-          src="/images/quran-backdrop.jpg"
-          alt=""
-          className="h-full w-full object-cover object-center opacity-[0.17] scale-[1.02] select-none"
-        />
-        {/* Soft atmospheric ivory-pearl veil + tier-reactive radial wash (DOM-snapshottable for WebGL2 LiquidGlass) */}
-        <div
-          className="absolute inset-0 transition-colors duration-700"
-          style={{
-            backgroundImage: `radial-gradient(65% 55% at 12% 0%, ${glowTheme.orbPrimary}1a 0%, transparent 62%), radial-gradient(58% 52% at 90% 18%, ${glowTheme.orbSecondary}14 0%, transparent 60%), linear-gradient(180deg, rgba(244, 246, 249, 0.72) 0%, rgba(244, 246, 249, 0.56) 48%, rgba(244, 246, 249, 0.78) 100%)`,
-          }}
-        />
-      </div>
+      {/* Subtle Vibrant Tier-Reactive Ambient Wash (gives WebGL2 Liquid Glass rich colour to refract) */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 transition-colors duration-700"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `radial-gradient(65% 48% at 10% 0%, ${glowTheme.orbPrimary}18 0%, transparent 60%), radial-gradient(58% 48% at 92% 16%, ${glowTheme.orbSecondary}14 0%, transparent 58%)`,
+        }}
+      />
 
-      {/* Full-Viewport Consumer Language Studio Scroll Surface with Floating Liquid Glass Top Chrome */}
+      {/* Full-Viewport Language Studio Scroll Surface with Sticky Apple Liquid Glass Top Bar */}
       <main
         ref={mainScrollRef}
         className="ios-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-clip overscroll-contain pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] md:pb-14"
@@ -271,22 +266,21 @@ function AppShell() {
           totalVerses={curriculumIndex?.uniqueCurriculumVerses ?? 1382}
           onSelectTab={navigateTab}
         />
-
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-amber-50/90 px-4 py-3 ring-1 ring-amber-400/35 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs text-amber-950">
-                <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <div className="rounded-2xl bg-[#fff5ec] border-2 border-[#ffb88a] border-b-4 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-xs text-[#9a3412]">
+                <AlertCircle className="h-4 w-4 text-[#ff5a00] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold">Some curriculum datasets are still preparing:</div>
-                  <div className="text-amber-800">{dataWarnings.join(' • ')}</div>
+                  <div className="font-extrabold">Some curriculum datasets are still preparing:</div>
+                  <div className="font-semibold text-[#c2410c]">{dataWarnings.join(' • ')}</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => loadCoreData(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 transition cursor-pointer"
+                className="btn-3d btn-3d-orange px-3.5 py-1.5 text-xs"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Retry

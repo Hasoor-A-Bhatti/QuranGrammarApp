@@ -135,6 +135,9 @@ function supportsNativeCornerShape(): boolean {
 }
 
 function isGlassOrScrollable(el: HTMLElement): boolean {
+  if (el.hasAttribute('data-g2-skip')) {
+    return true;
+  }
   if (el.hasAttribute('data-glass-host') || el.closest('[data-glass-host]') === el) {
     return true;
   }
@@ -252,6 +255,17 @@ export function initAppleG2Curves(): () => void {
 
   scanRoot(document.body);
 
+  let disposed = false;
+  if (document.fonts?.ready) {
+    void document.fonts.ready.then(() => {
+      if (!disposed) {
+        document.querySelectorAll<HTMLElement>(CARD_SELECTOR).forEach((el) => {
+          if (!isGlassOrScrollable(el)) schedule(el);
+        });
+      }
+    });
+  }
+
   const mutationObserver = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
@@ -268,6 +282,7 @@ export function initAppleG2Curves(): () => void {
   });
 
   return () => {
+    disposed = true;
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     resizeObserver.disconnect();
     mutationObserver.disconnect();

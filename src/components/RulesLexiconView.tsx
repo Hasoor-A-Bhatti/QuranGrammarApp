@@ -20,7 +20,6 @@ import type {
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
 import { GlassButton } from './liquid-glass';
-import { GlassInput } from './liquid-glass/glass-input';
 import { toast } from './liquid-glass/glass-toast';
 
 interface RulesLexiconViewProps {
@@ -134,28 +133,27 @@ export function RulesLexiconView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
-      {/* Jewel Grammar Reference Header */}
+      {/* Bold Saturated Purple Grammar Reference Header */}
       <section
-        className="jewel-stage rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 text-white"
-        style={{ backgroundImage: grammarJewel.jewelGradient }}
+        className="jewel-stage rounded-[24px] p-5 sm:p-8 text-white"
+        style={{
+          backgroundImage: grammarJewel.jewelGradient,
+          borderBottomColor: grammarJewel.lipHex,
+        }}
       >
         <GeometricPattern variant="lattice" color="#ffffff" opacity={0.14} />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <span className="inline-block rounded-full bg-white/18 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/25">
-              Grammar Reference · Alan Jones &amp; Haywood
-            </span>
+          <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                Rules &amp; Arabic Alphabet
+              <h1 className="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Grammar &amp; Alphabet
               </h1>
-              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/85">
+              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/95">
                 القَوَاعِد وَالحُرُوف
               </span>
             </div>
-            <p className="text-sm text-white/80">
-              {rulesCatalog.alphabet.length} Arabic letters and {rulesCatalog.rules.length} reading,
-              Tajweed, morphology, and syntax rules.
+            <p className="text-sm font-semibold text-white/90 tabular-nums">
+              {rulesCatalog.alphabet.length} letters · {rulesCatalog.rules.length} rules
             </p>
           </div>
 
@@ -164,23 +162,23 @@ export function RulesLexiconView({
             size={76}
             strokeWidth={6}
             progressColor="#ffffff"
-            trackColor="rgba(255,255,255,0.2)"
+            trackColor="rgba(0,0,0,0.22)"
             label={`${masteredRuleSet.size}/${rulesCatalog.rules.length}`}
             sublabel="Rules"
           />
         </div>
       </section>
 
-      {/* Category Tabs + LiquidGlass Search */}
-      <div className="surface-card rounded-[24px] p-4 sm:p-5 space-y-4">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+      {/* Bold 3D Category Pills + Tactile Search */}
+      <div className="surface-card rounded-[22px] p-4 sm:p-5 space-y-4">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           <button
             type="button"
             onClick={() => setActiveCategory('all')}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`shrink-0 rounded-2xl px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
               activeCategory === 'all'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'apple-pill-btn text-slate-700 hover:text-slate-900'
+                ? 'bg-[#1f2937] text-white border-2 border-[#1f2937] border-b-4 border-b-black'
+                : 'apple-pill-btn text-[#374151] hover:text-[#111827]'
             }`}
           >
             All Rules ({rulesCatalog.rules.length})
@@ -199,14 +197,14 @@ export function RulesLexiconView({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`shrink-0 flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-                  active ? theme.pillActive : 'apple-pill-btn text-slate-700 hover:text-slate-900'
+                className={`shrink-0 flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  active ? theme.pillActive : 'apple-pill-btn text-[#374151] hover:text-[#111827]'
                 }`}
               >
                 <span>{cat.title}</span>
                 <span
                   className={`text-[11px] tabular-nums ${
-                    active ? 'text-white/80' : 'text-slate-400'
+                    active ? 'text-white/85' : 'text-[#9ca3af]'
                   }`}
                 >
                   {count}
@@ -216,29 +214,26 @@ export function RulesLexiconView({
           })}
         </div>
 
-        <GlassInput
-          size="lg"
-          value={searchQuery}
-          onValueChange={setSearchQuery}
-          start={<Search className="h-4 w-4 text-slate-400" />}
-          placeholder="Search any letter, harakah, Tajweed rule, Waqf sign, or grammar term..."
-          clearLabel="Clear rule search"
-          aria-label="Search rules and alphabet"
-        />
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9ca3af]" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search letters or rules..."
+            aria-label="Search rules and alphabet"
+            className="duo-input h-12 w-full pl-10 pr-4 text-sm placeholder:font-semibold placeholder:text-[#9ca3af]"
+          />
+        </div>
       </div>
 
       {/* 28-Letter Interactive Arabic Alphabet */}
       {showAlphabetSection && filteredAlphabet.length > 0 && (
         <section className="space-y-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">
-                Arabic Script &amp; Letter Forms
-              </h2>
-              <p className="text-xs text-slate-500">
-                Select a letter to inspect its four joining shapes, makhraj, and Quranic example
-              </p>
-            </div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-xl font-bold text-slate-900">
+              Arabic Alphabet
+            </h2>
             <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800">
                 <Sun className="h-3 w-3" /> Sun (شمسية)
@@ -424,11 +419,6 @@ export function RulesLexiconView({
                           <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${theme.badge}`}>
                             T{rule.tier}
                           </span>
-                          {rule.textbookRef && (
-                            <span className="rounded-full bg-slate-900/[0.05] px-2.5 py-0.5 text-[10px] font-medium text-slate-600">
-                              {rule.textbookRef}
-                            </span>
-                          )}
                           {rule.symbol && (
                             <span
                               dir="rtl"
@@ -531,7 +521,7 @@ export function RulesLexiconView({
                                   className="surface-vellum rounded-2xl p-4 space-y-1.5"
                                 >
                                   <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-                                    <span>Alislam {ex.alislamKey}</span>
+                                    <span className="tabular-nums">{ex.alislamKey}</span>
                                     {ex.highlight && (
                                       <span
                                         dir="rtl"

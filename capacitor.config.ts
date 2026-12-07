@@ -10,7 +10,7 @@ const config: CapacitorConfig = {
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     scrollEnabled: false,
-    backgroundColor: '#f3f5f8',
+    backgroundColor: '#f7f7f7',
   },
   plugins: {
     StatusBar: {

@@ -43,23 +43,23 @@ export function MobileNav({ activeTab, onSelectTab }: MobileNavProps) {
                 triggerHaptic('selection');
                 onSelectTab(id);
               }}
-              className="relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full py-1.5 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.97] transition-transform"
+              className="relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full py-1.5 px-1 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a] active:scale-[0.97] transition-transform"
             >
               {active && (
                 <span
                   data-glass-highlight=""
-                  className="pointer-events-none absolute inset-0 rounded-full bg-white shadow-[0_1px_4px_rgba(15,23,42,0.14)] [[data-glass-moving]_&]:opacity-0"
+                  className="pointer-events-none absolute inset-0 rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.14)] [[data-glass-moving]_&]:opacity-0"
                 />
               )}
               <span
                 className={`relative z-20 flex flex-col items-center gap-1 transition-colors ${
                   active
-                    ? 'text-emerald-700 [[data-glass-traveling]_&]:text-slate-600'
-                    : 'text-slate-600'
+                    ? 'text-[#0284c7] [[data-glass-traveling]_&]:text-[#52525b]'
+                    : 'text-[#52525b]'
                 }`}
               >
-                <Icon className="h-[19px] w-[19px]" />
-                <span className="text-[10.5px] font-semibold leading-none tracking-tight">
+                <Icon className="h-[19px] w-[19px] stroke-[2.2]" />
+                <span className="text-[10px] font-bold tracking-wide leading-none">
                   {label}
                 </span>
               </span>

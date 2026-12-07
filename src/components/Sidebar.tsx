@@ -144,7 +144,7 @@ export function Sidebar({
                 key={t.tier}
                 type="button"
                 onClick={() => onSelectTier(t.tier)}
-                className={`group flex w-full flex-col gap-1.5 rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer ${
+                className={`group flex w-full flex-col items-stretch gap-1.5 rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer ${
                   isSelected
                     ? `bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)] ring-1 ${theme.ring}`
                     : 'hover:bg-slate-900/[0.04]'
