@@ -134,15 +134,15 @@ export function RulesLexiconView({
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
       {/* Pure Apple WebGL2 Liquid Glass Grammar Reference Hero */}
       <GlassCard
-        tint={0.76}
-        blur={14}
-        className="relative rounded-[28px] p-5 sm:p-8 text-white"
+        material="tinted"
+        blur={8}
+        className="apple-stagger-item relative rounded-[28px] p-5 sm:p-8 bg-[#081024] text-white border border-white/22"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant="lattice" color="#ffffff" opacity={0.09} />
           <span
             dir="rtl"
-            className="select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
+            className="apple-calligraphy-float select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[200px] leading-none text-white/[0.07]"
           >
             قَوَاعِد
           </span>

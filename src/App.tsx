@@ -247,15 +247,15 @@ function AppShell() {
     <div className="relative flex h-[100dvh] overflow-hidden text-[#070b18] bg-[#f5f5f7]">
       {/* Apple.com Light Canvas (#F5F5F7) + Soft Royal Blue Light Shapes & Geometric Lattice for Live Glassmorphism Refraction */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f5f5f7]" aria-hidden="true">
-        {/* Soft sculptural royal-blue & white glass-backdrop pools (gives translucent cards & full-screen glass menu rich light to refract) */}
+        {/* Subtle drifting royal-blue ambient pools behind the light canvas */}
         <div
-          className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[#3b82f6]/[0.16] blur-[90px]"
+          className="apple-orb-drift absolute -top-24 -left-24 h-[400px] w-[400px] rounded-full bg-[#3b82f6]/[0.10] blur-[95px]"
         />
         <div
-          className="absolute top-[28%] -right-28 h-[460px] w-[460px] rounded-full bg-[#60a5fa]/[0.18] blur-[100px]"
+          className="apple-orb-drift-slow absolute top-[28%] -right-28 h-[440px] w-[440px] rounded-full bg-[#60a5fa]/[0.11] blur-[105px]"
         />
         <div
-          className="absolute -bottom-24 left-[18%] h-[400px] w-[400px] rounded-full bg-[#3b82f6]/[0.14] blur-[95px]"
+          className="apple-orb-drift absolute -bottom-24 left-[18%] h-[380px] w-[380px] rounded-full bg-[#3b82f6]/[0.09] blur-[95px]"
         />
         <GeometricPattern variant="rosette" color="#070b18" opacity={0.08} />
         <div
@@ -314,65 +314,70 @@ function AppShell() {
           </div>
         )}
 
-        {route.tab === 'home' && (
-          <HomeView
-            curriculumIndex={curriculumIndex}
-            rulesCatalog={rulesCatalog}
-            onOpenTier={(tier) => openTier(tier)}
-            onOpenVerse={openVerse}
-            onOpenRule={openRule}
-            onOpenProgress={() => navigateTab('progress')}
-          />
-        )}
+        <div
+          key={`${route.tab}-${route.tab === 'verse' ? route.alislamKey : ''}`}
+          className="apple-view-enter"
+        >
+          {route.tab === 'home' && (
+            <HomeView
+              curriculumIndex={curriculumIndex}
+              rulesCatalog={rulesCatalog}
+              onOpenTier={(tier) => openTier(tier)}
+              onOpenVerse={openVerse}
+              onOpenRule={openRule}
+              onOpenProgress={() => navigateTab('progress')}
+            />
+          )}
 
-        {route.tab === 'path' && (
-          <CurriculumPathView
-            curriculumIndex={curriculumIndex}
-            rulesCatalog={rulesCatalog}
-            selectedTier={route.tier}
-            initialRuleFilter={route.pathRuleFilter}
-            initialSurahFilter={route.pathSurahFilter}
-            onChangeTier={(nextTier) =>
-              openTier(nextTier, {
-                rule: route.pathRuleFilter,
-                surah: route.pathSurahFilter,
-              })
-            }
-            onChangeFilters={(filters) => openTier(route.tier, filters)}
-            onOpenVerse={openVerse}
-            onOpenRule={(ruleId) => openRule(ruleId)}
-          />
-        )}
+          {route.tab === 'path' && (
+            <CurriculumPathView
+              curriculumIndex={curriculumIndex}
+              rulesCatalog={rulesCatalog}
+              selectedTier={route.tier}
+              initialRuleFilter={route.pathRuleFilter}
+              initialSurahFilter={route.pathSurahFilter}
+              onChangeTier={(nextTier) =>
+                openTier(nextTier, {
+                  rule: route.pathRuleFilter,
+                  surah: route.pathSurahFilter,
+                })
+              }
+              onChangeFilters={(filters) => openTier(route.tier, filters)}
+              onOpenVerse={openVerse}
+              onOpenRule={(ruleId) => openRule(ruleId)}
+            />
+          )}
 
-        {route.tab === 'verse' && route.alislamKey && (
-          <VerseLessonView
-            tier={route.tier}
-            alislamKey={route.alislamKey}
-            rulesCatalog={rulesCatalog}
-            onBackToPath={(tier) => openTier(tier)}
-            onOpenVerse={openVerse}
-            onOpenRule={(ruleId) => openRule(ruleId)}
-          />
-        )}
+          {route.tab === 'verse' && route.alislamKey && (
+            <VerseLessonView
+              tier={route.tier}
+              alislamKey={route.alislamKey}
+              rulesCatalog={rulesCatalog}
+              onBackToPath={(tier) => openTier(tier)}
+              onOpenVerse={openVerse}
+              onOpenRule={(ruleId) => openRule(ruleId)}
+            />
+          )}
 
-        {route.tab === 'rules' && (
-          <RulesLexiconView
-            rulesCatalog={rulesCatalog}
-            selectedRuleId={route.ruleId}
-            onSelectRuleId={(ruleId) => openRule(ruleId || undefined)}
-            onPracticeRuleInPath={(ruleId, tier) => openTier(tier, { rule: ruleId })}
-          />
-        )}
+          {route.tab === 'rules' && (
+            <RulesLexiconView
+              rulesCatalog={rulesCatalog}
+              selectedRuleId={route.ruleId}
+              onSelectRuleId={(ruleId) => openRule(ruleId || undefined)}
+              onPracticeRuleInPath={(ruleId, tier) => openTier(tier, { rule: ruleId })}
+            />
+          )}
 
-        {route.tab === 'progress' && (
-          <ProgressView
-            curriculumIndex={curriculumIndex}
-            rulesCatalog={rulesCatalog}
-            onOpenTier={(tier, filters) => openTier(tier, filters)}
-            onOpenVerse={openVerse}
-            onOpenRule={(ruleId) => openRule(ruleId)}
-          />
-        )}
+          {route.tab === 'progress' && (
+            <ProgressView
+              curriculumIndex={curriculumIndex}
+              rulesCatalog={rulesCatalog}
+              onOpenTier={(tier, filters) => openTier(tier, filters)}
+              onOpenVerse={openVerse}
+              onOpenRule={(ruleId) => openRule(ruleId)}
+            />
+          )}
+        </div>
       </main>
 
       {/* Root Liquid Glass Notifications */}

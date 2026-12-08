@@ -11,7 +11,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLearning } from '../context/LearningContext';
 import {
   buildRuleMap,
@@ -293,16 +293,17 @@ export function CurriculumPathView({
 
       {/* Pure Apple WebGL2 Liquid Glass Unit Hero Banner */}
       <GlassCard
-        tint={0.76}
-        blur={14}
-        className="relative rounded-[28px] p-5 sm:p-8 text-white"
+        material="tinted"
+        blur={8}
+        style={{ '--stagger-i': 0 } as CSSProperties}
+        className="apple-stagger-item relative rounded-[28px] p-5 sm:p-8 bg-[#081024] text-white border border-white/22"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
           {activeTierSummary?.arabicTitle && (
             <span
               dir="rtl"
-              className="select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.06]"
+              className="apple-calligraphy-float select-none font-arabic absolute -top-2 -right-2 text-[120px] sm:text-[170px] leading-none text-white/[0.06]"
             >
               {activeTierSummary.arabicTitle.split(' ')[0]}
             </span>
@@ -373,7 +374,7 @@ export function CurriculumPathView({
           </div>
 
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {lessonsInTier.map((ls) => {
+            {lessonsInTier.map((ls, lsIdx) => {
               const active = selectedLessonId === ls.id;
               const lDone = completedByLesson[ls.id] || 0;
               const lPct = ls.verseCount > 0 ? Math.min(100, Math.round((lDone / ls.verseCount) * 100)) : 0;
@@ -395,8 +396,8 @@ export function CurriculumPathView({
                       setSelectedLessonId(active ? '' : ls.id);
                     }
                   }}
-                  style={{ backgroundColor: 'rgba(10, 18, 40, 0.74)' }}
-                  className={`group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
+                  style={{ backgroundColor: 'rgba(8, 15, 34, 0.90)', '--stagger-i': lsIdx + 1 } as CSSProperties}
+                  className={`apple-stagger-item group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
                     active ? `ring-2 ${tierTheme.ring} border-white/40` : ''
                   }`}
                 >
@@ -461,9 +462,9 @@ export function CurriculumPathView({
           {/* Expanded Frosted Apple Liquid Glass Lesson Grammar Brief */}
           {activeLesson && (
             <GlassCard
-              tint={0.74}
-              blur={12}
-              className="rounded-[26px] p-5 sm:p-6 space-y-4 text-white"
+              material="tinted"
+              blur={8}
+              className="apple-view-enter rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#0a132a] text-white border border-white/20"
             >
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -514,9 +515,9 @@ export function CurriculumPathView({
 
       {/* Pure Apple WebGL2 Liquid Glass Filter Toolbar */}
       <GlassCard
-        tint={0.74}
-        blur={12}
-        className="rounded-[24px] p-4 sm:p-5 space-y-3 text-white"
+        material="tinted"
+        blur={8}
+        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#0a132a] text-white border border-white/20"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-5 relative">

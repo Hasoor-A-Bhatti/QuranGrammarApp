@@ -7,6 +7,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useEffect } from 'react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
@@ -156,7 +157,7 @@ export function Sidebar({
           aria-label="Primary navigation"
           className="rounded-[24px] bg-white/[0.07] border border-white/[0.16] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28)]"
         >
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+          {NAV_ITEMS.map(({ id, label, icon: Icon }, navIdx) => {
             const active =
               activeTab === id || (activeTab === 'verse' && id === 'path');
             return (
@@ -165,11 +166,14 @@ export function Sidebar({
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => handleSelectTab(id)}
-                className={`flex w-full items-center gap-3.5 rounded-[18px] transition-all cursor-pointer ${
+                style={isMobileDrawer && mobileOpen ? ({ '--menu-i': navIdx } as CSSProperties) : undefined}
+                className={`flex w-full items-center gap-3.5 rounded-[18px] active:scale-[0.98] transition-all cursor-pointer ${
+                  isMobileDrawer && mobileOpen ? 'apple-menu-item' : ''
+                } ${
                   isMobileDrawer ? 'px-4 py-3 text-[15.5px]' : 'px-3.5 py-2.5 text-[14px]'
                 } ${
                   active
-                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.58),0_8px_24px_-6px_rgba(59,130,246,0.55)]'
+                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.52),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
                     : 'border border-transparent text-white/80 hover:bg-white/[0.09] hover:text-white font-semibold'
                 }`}
               >
@@ -207,7 +211,7 @@ export function Sidebar({
         }`}
       >
         <div className="rounded-[24px] bg-white/[0.06] border border-white/[0.15] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24)]">
-          {tierList.map((t) => {
+          {tierList.map((t, tierIdx) => {
             const totalForTier = showRepeatedBismillah
               ? t.verseCount
               : t.uniqueVerseCount || t.verseCount;
@@ -224,18 +228,21 @@ export function Sidebar({
                 key={t.tier}
                 type="button"
                 onClick={() => handleSelectTier(t.tier)}
-                className={`group flex w-full flex-col items-stretch gap-1.5 rounded-[18px] text-left transition-all cursor-pointer ${
+                style={isMobileDrawer && mobileOpen ? ({ '--menu-i': tierIdx + 4 } as CSSProperties) : undefined}
+                className={`group flex w-full flex-col items-stretch gap-1.5 rounded-[18px] text-left active:scale-[0.98] transition-all cursor-pointer ${
+                  isMobileDrawer && mobileOpen ? 'apple-menu-item' : ''
+                } ${
                   isMobileDrawer ? 'px-3 py-2.5' : 'px-2.5 py-2'
                 } ${
                   isSelected
-                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.55),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
+                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.5),0_8px_22px_-6px_rgba(59,130,246,0.48)]'
                     : 'border border-transparent hover:bg-white/[0.09]'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   {/* Pure White T1–T6 Glass Badges */}
                   <span
-                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#070b18] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] ${
+                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#070b18] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-105 ${
                       isMobileDrawer ? 'h-8 w-8' : 'h-7 w-7'
                     }`}
                   >

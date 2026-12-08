@@ -129,17 +129,18 @@ export function HomeView({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 space-y-7 sm:space-y-10">
-      {/* 1. Pure Apple WebGL2 Liquid Glass Hero + Nested Focal Verse GlassCard */}
+      {/* 1. Deep Obsidian Navy Apple WebGL2 Liquid Glass Hero + Nested Focal Verse Card */}
       <GlassCard
-        tint={0.76}
-        blur={14}
-        className="relative rounded-[30px] p-5 sm:p-8 lg:p-10 text-white"
+        material="tinted"
+        blur={8}
+        style={{ '--stagger-i': 0 } as CSSProperties}
+        className="apple-stagger-item relative rounded-[30px] p-5 sm:p-8 lg:p-10 bg-[#081024] text-white border border-white/22"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant={activeTheme.patternVariant} color="#ffffff" opacity={0.07} />
           <span
             dir="rtl"
-            className="select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[210px] leading-none text-white/[0.06]"
+            className="apple-calligraphy-float select-none font-arabic absolute -top-4 -right-2 text-[140px] sm:text-[210px] leading-none text-white/[0.06]"
           >
             {activeTierSummary?.arabicTitle?.split(' ')[0] || 'قَوَاعِد'}
           </span>
@@ -189,10 +190,8 @@ export function HomeView({
 
               <GlassButton
                 size="lg"
-                material="clear"
-                tint={0.36}
-                style={{ '--glass-tint': '#13244e' } as CSSProperties}
-                className="bg-white/12 border border-white/25 !text-white"
+                material="tinted"
+                className="bg-[#142347] !text-white"
                 icon={<Compass />}
                 iconPosition="start"
                 onClick={() => {
@@ -208,10 +207,9 @@ export function HomeView({
           {/* Right: Signature Apple Liquid Glass WebGL2 Focal Verse Stage */}
           <div className="lg:col-span-5">
             <GlassCard
-              tint={0.62}
-              blur={12}
-              optics={{ tintColor: '#13244e', borderAlpha: 0.58 }}
-              className="rounded-[28px] p-5 text-white"
+              material="tinted"
+              blur={8}
+              className="apple-card-hover rounded-[28px] p-5 bg-[#101c3a] text-white border border-white/20"
             >
               <button
                 type="button"
@@ -220,7 +218,7 @@ export function HomeView({
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-2 font-bold text-white">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3b82f6] text-white shadow-[0_0_16px_rgba(59,130,246,0.55)]">
+                    <span className="apple-pulse-glow flex h-6 w-6 items-center justify-center rounded-full bg-[#3b82f6] text-white">
                       <Play className="h-3 w-3 fill-current ml-0.5" />
                     </span>
                     {useSnapshot ? 'Resume Verse' : 'First Verse'}
@@ -273,7 +271,7 @@ export function HomeView({
         </div>
 
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory -mx-3.5 px-3.5 md:mx-0 md:px-0 pb-2 md:pb-0">
-          {(curriculumIndex?.tiers ?? []).map((tier) => {
+          {(curriculumIndex?.tiers ?? []).map((tier, tierIdx) => {
             const theme = getTierTheme(tier.tier, tier.colorToken);
             const total = tier.uniqueVerseCount || tier.verseCount;
             const done = completedByTier[tier.tier] || 0;
@@ -283,10 +281,11 @@ export function HomeView({
             return (
               <GlassCard
                 key={tier.tier}
-                tint={0.74}
-                blur={12}
+                material="tinted"
+                blur={8}
                 role="button"
                 tabIndex={0}
+                style={{ '--stagger-i': tierIdx + 1 } as CSSProperties}
                 onClick={() => {
                   triggerHaptic('selection');
                   onOpenTier(tier.tier);
@@ -298,7 +297,7 @@ export function HomeView({
                     onOpenTier(tier.tier);
                   }
                 }}
-                className="group relative snap-start shrink-0 w-[80vw] max-w-[305px] md:w-full md:max-w-none rounded-[28px] p-5 text-left flex flex-col items-stretch justify-between min-h-[230px] text-white hover:-translate-y-1 active:scale-[0.98] transition-transform cursor-pointer"
+                className="apple-stagger-item apple-card-hover group relative bg-[#081024] snap-start shrink-0 w-[80vw] max-w-[305px] md:w-full md:max-w-none rounded-[28px] p-5 text-left flex flex-col items-stretch justify-between min-h-[230px] text-white border border-white/22 cursor-pointer"
               >
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
                   <GeometricPattern variant={theme.patternVariant} color="#ffffff" opacity={0.07} />
@@ -375,9 +374,10 @@ export function HomeView({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Up Next Verses */}
         <GlassCard
-          tint={0.74}
-          blur={12}
-          className="lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 text-white"
+          material="tinted"
+          blur={8}
+          style={{ '--stagger-i': 3 } as CSSProperties}
+          className="apple-stagger-item lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#0a132a] text-white border border-white/20"
         >
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.10]">
             <h2 className="text-lg font-extrabold tracking-tight text-white">
@@ -457,9 +457,10 @@ export function HomeView({
         {/* Right: Apple WebGL2 Liquid Glass Grammar Spotlight */}
         <div className="lg:col-span-5">
           <GlassCard
-            tint={0.74}
-            blur={12}
-            className="rounded-[28px] p-5 sm:p-6 space-y-4 text-white"
+            material="tinted"
+            blur={8}
+            style={{ '--stagger-i': 4 } as CSSProperties}
+            className="apple-stagger-item rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#0a132a] text-white border border-white/20"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#93c5fd]">

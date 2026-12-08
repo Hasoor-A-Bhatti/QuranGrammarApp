@@ -42,48 +42,48 @@ export type GlassCardProps = {
 // colour split, no light. The drop shadow is CSS (SHADOW, below), two soft layers under the card,
 // so it reads the same at every card size.
 const CARD_OPTICS: GlassOptics = {
-  tintColor: '#081024',
+  tintColor: '#070e21',
   bendMode: 'bezel',
   borderColor: '#ffffff',
-  borderAlpha: 0.52,
-  borderWidth: 1.25,
+  borderAlpha: 0.3,
+  borderWidth: 1.0,
   outlineColor: '#070b18',
-  outlineAlpha: 0.2,
-  outlineWidth: 0.5,
-  frostMix: 0.84,
-  frostEdge: 0.45,
-  saturation: 2.05,
-  refraction: 2.35,
-  bendDepth: 0.28,
-  dispersion: 0.45,
-  zoom: 1.025,
-  rimShine: 1.0,
-  light: 1.0,
-  rim: 1.38,
-  rimWidth: 1.3,
-  bevel: 1.3,
-  fresnel: 1.3,
-  inner: 0.88,
-  reflection: 1.0,
-  caustic: 0.6,
-  mirror: 0.82,
+  outlineAlpha: 0.16,
+  outlineWidth: 0.45,
+  frostMix: 0.85,
+  frostEdge: 0.5,
+  saturation: 1.55,
+  refraction: 1.7,
+  bendDepth: 0.22,
+  dispersion: 0.22,
+  zoom: 1.015,
+  rimShine: 0.52,
+  light: 0.62,
+  rim: 0.85,
+  rimWidth: 1.05,
+  bevel: 1.0,
+  fresnel: 0.52,
+  inner: 0.65,
+  reflection: 0.36,
+  caustic: 0.25,
+  mirror: 0.28,
   cursorLight: true,
-  shadow: 1.08,
-  shadowSoftness: 1.38,
-  shadowOffset: 1.1,
+  shadow: 0.98,
+  shadowSoftness: 1.3,
+  shadowOffset: 1.05,
   shadowFlush: true,
 }
-const SHADOW = '0 18px 42px rgba(7, 11, 24, 0.16), 0 8px 22px rgba(59, 130, 246, 0.10)'
-const TINT = 0.74
-/** Dark glass: its own tint colour and cover, a white line just inside the rim and a faint obsidian outline on the very edge. */
-const DARK = { tintColor: '#081024', tint: 0.74, borderColor: '#ffffff', borderAlpha: 0.52, outlineColor: '#070b18', outlineAlpha: 0.2 }
-const BLUR = 12
+const SHADOW = '0 18px 40px rgba(7, 11, 24, 0.18), 0 6px 18px rgba(7, 11, 24, 0.08)'
+const TINT = 0.88
+/** Dark glass: deep obsidian navy tint with a crisp subtle specular rim line. */
+const DARK = { tintColor: '#070e21', tint: 0.88, borderColor: '#ffffff', borderAlpha: 0.3, outlineColor: '#070b18', outlineAlpha: 0.16 }
+const BLUR = 8
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2):
-// the same obsidian-navy translucent frost and crisp specular rim in CSS.
+// rich obsidian-navy frost with a refined specular rim.
 const fallback: Record<GlassMaterial, string> = {
   clear:
-    'border border-white/25 bg-[#081024]/78 text-white backdrop-blur-2xl backdrop-saturate-200',
+    'border border-white/22 bg-[#080f22]/92 text-white backdrop-blur-xl backdrop-saturate-180',
   tinted: '',
 }
 

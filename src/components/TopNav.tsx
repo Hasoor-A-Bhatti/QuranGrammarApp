@@ -29,7 +29,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
   const totalXp = completedVerseKeys.length * 10 + masteredRuleIds.length * 25;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#f5f5f7]/62 backdrop-blur-3xl backdrop-saturate-200 border-b border-white/70 shadow-[0_1px_0_rgba(7,11,24,0.06)] pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
+    <header className="sticky top-0 z-30 bg-[#f5f5f7]/76 backdrop-blur-2xl backdrop-saturate-180 border-b border-[#070b18]/8 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Mobile Apple Liquid Glass Menu Trigger + Brand / Desktop Section Title */}
         <div className="flex items-center gap-2.5 min-w-0">
