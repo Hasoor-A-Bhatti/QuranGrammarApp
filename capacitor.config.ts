@@ -10,7 +10,7 @@ const config: CapacitorConfig = {
     preferredContentMode: 'mobile',
     allowsLinkPreview: false,
     scrollEnabled: false,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f8fafc',
   },
   plugins: {
     StatusBar: {
@@ -21,7 +21,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 1200,
       launchAutoHide: true,
-      backgroundColor: '#081024',
+      backgroundColor: '#050816',
       showSpinner: false,
     },
     Keyboard: {

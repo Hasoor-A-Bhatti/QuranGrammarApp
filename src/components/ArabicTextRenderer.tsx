@@ -33,7 +33,7 @@ const FONT_SCALE_CLASSES: Record<ArabicFontScale, string> = {
 };
 
 /**
- * Strict 3-Colour (Dark Blue #081024, Lighter Blue #3B82F6, White #FFFFFF) Highlighting.
+ * Strict 3-Colour (Dark Blue #050816, Lighter Blue #7C3AED, White #FFFFFF) Highlighting.
  */
 function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): string {
   if (mode === 'clean') {
@@ -42,23 +42,23 @@ function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): s
 
   if (mode === 'waqf') {
     if (word.isStandaloneSign) {
-      return 'text-[#3b82f6] bg-white/10 ring-1 ring-[#3b82f6] px-1.5 rounded-xl font-bold';
+      return 'text-[#7c3aed] bg-white/10 ring-1 ring-[#7c3aed] px-1.5 rounded-xl font-bold';
     }
     if (word.hasWaqf) {
-      return 'text-white bg-[#3b82f6]/25 underline decoration-[#3b82f6] decoration-2 underline-offset-8 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/25 underline decoration-[#7c3aed] decoration-2 underline-offset-8 px-1 rounded-lg';
     }
     return 'text-white/75';
   }
 
   if (mode === 'tajweed') {
     if (word.isStandaloneSign) {
-      return 'text-[#3b82f6] px-1';
+      return 'text-[#7c3aed] px-1';
     }
     if (word.hasGhunnah) {
-      return 'text-white bg-[#3b82f6]/25 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/25 px-1 rounded-lg';
     }
     if (word.hasQalqalah || word.hasIqlab) {
-      return 'text-white bg-[#3b82f6]/25 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/25 px-1 rounded-lg';
     }
     if (word.hasMadd) {
       return 'text-white bg-white/15 px-1 rounded-lg';
@@ -68,19 +68,19 @@ function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): s
 
   // mode === 'harakat'
   if (word.isStandaloneSign) {
-    return 'text-[#3b82f6] px-1';
+    return 'text-[#7c3aed] px-1';
   }
   if (word.hasShaddah) {
-    return 'text-white decoration-[#3b82f6] underline decoration-2 underline-offset-[10px]';
+    return 'text-white decoration-[#7c3aed] underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasMadd) {
-    return 'text-white decoration-[#3b82f6] underline decoration-2 underline-offset-[10px]';
+    return 'text-white decoration-[#7c3aed] underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasTanwin) {
     return 'text-white decoration-white/80 underline decoration-2 underline-offset-[10px]';
   }
   if (word.hasHamzatWasl) {
-    return 'text-white decoration-[#3b82f6] underline decoration-dotted decoration-2 underline-offset-[10px]';
+    return 'text-white decoration-[#7c3aed] underline decoration-dotted decoration-2 underline-offset-[10px]';
   }
   return 'text-white';
 }
@@ -142,12 +142,12 @@ export function ArabicTextRenderer({
           let stateCls = '';
           if (isCurrentSpoken) {
             stateCls = isRepeatingPhrase
-              ? 'bg-[#3b82f6]/28 text-white ring-2 ring-[#3b82f6] shadow-[0_0_24px_rgba(59,130,246,0.45)] scale-[1.03]'
-              : 'bg-[#3b82f6]/28 text-white ring-2 ring-[#3b82f6] shadow-[0_0_24px_rgba(59,130,246,0.5)] scale-[1.03]';
+              ? 'bg-[#7c3aed]/28 text-white ring-2 ring-[#7c3aed] shadow-[0_0_24px_rgba(124,58,237,0.45)] scale-[1.03]'
+              : 'bg-[#7c3aed]/28 text-white ring-2 ring-[#7c3aed] shadow-[0_0_24px_rgba(124,58,237,0.5)] scale-[1.03]';
           } else if (isSelected) {
             stateCls = syncActive
               ? 'ring-2 ring-white/50 bg-white/14'
-              : 'bg-[#3b82f6]/20 text-white ring-1 ring-[#3b82f6]/65';
+              : 'bg-[#7c3aed]/20 text-white ring-1 ring-[#7c3aed]/65';
           } else if (interactive) {
             stateCls = 'hover:bg-white/[0.1]';
           }
@@ -195,11 +195,11 @@ export function ArabicTextRenderer({
           {highlightMode === 'harakat' && (
             <>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
-                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+                <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
                 Shaddah
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
-                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+                <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
                 Madd / Hamzat al-Wasl
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
@@ -211,11 +211,11 @@ export function ArabicTextRenderer({
           {highlightMode === 'tajweed' && (
             <>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
-                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+                <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
                 Ghunnah (نّ / مّ)
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
-                <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+                <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
                 Qalqalah / Iqlab
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
@@ -226,7 +226,7 @@ export function ArabicTextRenderer({
           )}
           {highlightMode === 'waqf' && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-2.5 py-1 text-white">
-              <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+              <span className="h-2 w-2 rounded-full bg-[#7c3aed]" />
               Pause &amp; Section Signs (ۖ ۗ ۚ ۙ ۘ ۛ ۩ ۞)
             </span>
           )}

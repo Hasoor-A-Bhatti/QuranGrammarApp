@@ -10,8 +10,6 @@ import {
   ExternalLink,
   Gauge,
   Loader2,
-  Pause,
-  Play,
   RotateCcw,
   Volume2,
 } from 'lucide-react';
@@ -43,6 +41,7 @@ import { getColorTheme, getTierTheme } from '../utils/theme';
 import { triggerHaptic } from '../utils/nativeIos';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern } from './GeometricPattern';
+import { AppleSoundWave, PlayPauseMorphButton } from './amicro';
 import {
   GlassButton,
   GlassButtonGroup,
@@ -388,7 +387,7 @@ export function VerseLessonView({
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-white/60">
-        <Loader2 className="h-5 w-5 animate-spin text-[#3b82f6]" />
+        <Loader2 className="h-5 w-5 animate-spin text-[#7c3aed]" />
         <p className="text-sm font-medium text-white/80">Loading verse...</p>
       </div>
     );
@@ -406,7 +405,7 @@ export function VerseLessonView({
             <GlassButton
               size="md"
               material="tinted"
-              className="bg-[#3b82f6] !text-white"
+              className="bg-[#7c3aed] !text-white"
               icon={<ArrowLeft />}
               iconPosition="start"
               onClick={() => onBackToPath(tier)}
@@ -424,11 +423,11 @@ export function VerseLessonView({
   const isBookmarked = bookmarkedSet.has(verse.alislamKey);
 
   const dimensionRows = [
-    { key: 'reading', label: 'Reading & Harakat', value: verse.dimensions.reading, color: 'bg-[#3b82f6]' },
-    { key: 'tajweed', label: 'Tajweed Articulation', value: verse.dimensions.tajweed, color: 'bg-[#3b82f6]' },
+    { key: 'reading', label: 'Reading & Harakat', value: verse.dimensions.reading, color: 'bg-[#7c3aed]' },
+    { key: 'tajweed', label: 'Tajweed Articulation', value: verse.dimensions.tajweed, color: 'bg-[#7c3aed]' },
     { key: 'waqf', label: 'Waqf & Phrasing', value: verse.dimensions.waqf, color: 'bg-white' },
-    { key: 'morphology', label: 'Morphology (Sarf)', value: verse.dimensions.morphology, color: 'bg-[#3b82f6]' },
-    { key: 'syntax', label: 'Syntax (Nahw)', value: verse.dimensions.syntax, color: 'bg-[#3b82f6]' },
+    { key: 'morphology', label: 'Morphology (Sarf)', value: verse.dimensions.morphology, color: 'bg-[#7c3aed]' },
+    { key: 'syntax', label: 'Syntax (Nahw)', value: verse.dimensions.syntax, color: 'bg-[#7c3aed]' },
   ];
 
   const effectiveTotalSec =
@@ -457,15 +456,15 @@ export function VerseLessonView({
       {/* Lesson Progress Bar */}
       {lesson && lessonProgress && (
         <div className="space-y-1.5 px-0.5 pt-2">
-          <div className="flex items-center justify-between text-xs font-extrabold text-[#081024]/65 tabular-nums">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[#050816]/65 tabular-nums">
             <span>Lesson {lesson.lessonNumber}</span>
-            <span className="text-[#081024]">
+            <span className="text-[#050816]">
               {lessonProgress.index} / {lessonProgress.total}
             </span>
           </div>
-          <div className="duo-progress-track h-3.5 w-full !bg-[#081024]/12">
+          <div className="duo-progress-track h-3.5 w-full !bg-[#050816]/12">
             <div
-              className="duo-progress-fill bg-[#3b82f6]"
+              className="duo-progress-fill bg-[#7c3aed]"
               style={{
                 width: `${Math.max(6, Math.round((lessonProgress.index / lessonProgress.total) * 100))}%`,
               }}
@@ -480,7 +479,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="!px-3.5 bg-[#081024] !text-white"
+            className="!px-3.5 bg-[#050816] !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             onClick={() => {
@@ -491,7 +490,7 @@ export function VerseLessonView({
             Tier {verse.tier}
           </GlassButton>
 
-          <span className="rounded-full bg-[#081024] border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
+          <span className="rounded-full bg-[#050816] border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
@@ -500,7 +499,7 @@ export function VerseLessonView({
           <GlassButtonGroup
             size="md"
             material="tinted"
-            className="bg-[#081024] !text-white"
+            className="bg-[#050816] !text-white"
           >
             <GlassButtonGroupItem
               disabled={!adjacent.prev}
@@ -532,8 +531,8 @@ export function VerseLessonView({
             material="tinted"
             className={
               isBookmarked
-                ? '!px-3 sm:!px-3.5 bg-[#3b82f6] text-white'
-                : '!px-3 sm:!px-3.5 bg-[#081024] !text-white'
+                ? '!px-3 sm:!px-3.5 bg-[#7c3aed] text-white'
+                : '!px-3 sm:!px-3.5 bg-[#050816] !text-white'
             }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
             iconPosition="start"
@@ -555,8 +554,8 @@ export function VerseLessonView({
             material="tinted"
             className={
               isCompleted
-                ? '!px-3.5 sm:!px-4 bg-[#3b82f6] text-white'
-                : '!px-3.5 sm:!px-4 bg-[#081024] text-white'
+                ? '!px-3.5 sm:!px-4 bg-[#7c3aed] text-white'
+                : '!px-3.5 sm:!px-4 bg-[#050816] text-white'
             }
             icon={<CheckCircle2 />}
             iconPosition="start"
@@ -609,7 +608,7 @@ export function VerseLessonView({
           </div>
         </div>
 
-        <div className="p-4 sm:p-7 space-y-5 bg-[#081024]">
+        <div className="p-4 sm:p-7 space-y-5 bg-[#050816]">
 
         {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (iPhone-safe wrap) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -649,7 +648,7 @@ export function VerseLessonView({
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       isPlaying ? 'animate-pulse' : ''
-                    } ${syncState.isRepeatingPhrase ? 'bg-[#3b82f6]' : 'bg-[#3b82f6]'}`}
+                    } ${syncState.isRepeatingPhrase ? 'bg-[#7c3aed]' : 'bg-[#7c3aed]'}`}
                   />
                   {syncState.isRepeatingPhrase ? 'Repeating' : 'Following'}
                 </span>
@@ -701,8 +700,8 @@ export function VerseLessonView({
                       let phraseCls = 'text-white/80 hover:bg-white/10';
                       if (isCurrentSpoken) {
                         phraseCls = syncState.isRepeatingPhrase
-                          ? 'bg-[#3b82f6]/25 text-white font-semibold ring-1 ring-[#3b82f6]'
-                          : 'bg-[#3b82f6]/25 text-white font-semibold ring-1 ring-[#3b82f6]';
+                          ? 'bg-[#7c3aed]/25 text-white font-semibold ring-1 ring-[#7c3aed]'
+                          : 'bg-[#7c3aed]/25 text-white font-semibold ring-1 ring-[#7c3aed]';
                       } else if (isSelectedWord) {
                         phraseCls = 'bg-white/15 text-white font-semibold ring-1 ring-white/35';
                       }
@@ -741,23 +740,24 @@ export function VerseLessonView({
         <div className="rounded-2xl bg-black/30 backdrop-blur-xl border border-white/18 p-3.5 sm:p-4 space-y-3">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('light');
-                  void toggleAudio();
-                }}
-                aria-label={isPlaying ? 'Pause recitation' : 'Play verse recitation'}
-                className="btn-3d btn-3d-orange bg-[#3b82f6] text-white h-11 w-11 !p-0"
-              >
-                {audioLoading ? (
+              {audioLoading ? (
+                <button
+                  type="button"
+                  disabled
+                  aria-label="Loading recitation"
+                  className="btn-3d btn-3d-orange bg-[#7c3aed] text-white h-11 w-11 !p-0"
+                >
                   <Loader2 className="h-5 w-5 animate-spin" />
-                ) : isPlaying ? (
-                  <Pause className="h-5 w-5" />
-                ) : (
-                  <Play className="h-5 w-5 fill-current ml-0.5" />
-                )}
-              </button>
+                </button>
+              ) : (
+                <PlayPauseMorphButton
+                  isPlaying={isPlaying}
+                  onClick={() => {
+                    triggerHaptic('light');
+                    void toggleAudio();
+                  }}
+                />
+              )}
 
               <button
                 type="button"
@@ -771,15 +771,11 @@ export function VerseLessonView({
             </div>
 
             <div className="min-w-0 flex-1 px-1">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-white truncate">
-                <Volume2 className="h-4 w-4 text-[#3b82f6] shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-extrabold text-white truncate">
+                <Volume2 className="h-4 w-4 text-[#7c3aed] shrink-0" />
                 <span className="truncate">Mishary Alafasy</span>
                 {isPlaying && (
-                  <span className="inline-flex items-end gap-0.5 h-3 ml-0.5 shrink-0" aria-hidden="true">
-                    <span className="w-0.5 bg-[#3b82f6] rounded-full eq-bar-1" />
-                    <span className="w-0.5 bg-[#3b82f6] rounded-full eq-bar-2" />
-                    <span className="w-0.5 bg-[#3b82f6] rounded-full eq-bar-3" />
-                  </span>
+                  <AppleSoundWave active={isPlaying} colorClass="bg-[#7c3aed]" className="shrink-0" />
                 )}
               </div>
               <div className="text-[11px] font-bold text-white/60 tabular-nums">
@@ -795,7 +791,7 @@ export function VerseLessonView({
               }}
               title="Toggle slow speed for reading practice"
               className={`btn-3d h-11 px-3 text-xs shrink-0 ${
-                playbackRate === 0.75 ? 'btn-3d-blue bg-[#3b82f6] text-white' : 'btn-3d-dark'
+                playbackRate === 0.75 ? 'btn-3d-blue bg-[#7c3aed] text-white' : 'btn-3d-dark'
               }`}
             >
               <Gauge className="h-4 w-4" />
@@ -806,7 +802,7 @@ export function VerseLessonView({
           <div className="px-0.5 [&>div]:!max-w-none">
             <RangeSlider
               size="sm"
-              color="#3b82f6"
+              color="#7c3aed"
               label=""
               showValue={false}
               min={0}
@@ -842,7 +838,7 @@ export function VerseLessonView({
             <div className="flex flex-wrap items-center gap-2.5">
               <Switch
                 size="sm"
-                color="#3b82f6"
+                color="#7c3aed"
                 checked={autoFollowInspector}
                 onChange={setAutoFollowInspector}
                 label="Auto-Follow"
@@ -854,7 +850,7 @@ export function VerseLessonView({
                   className="btn-3d btn-3d-dark h-8 px-3 text-xs"
                   onClick={() => void seekAndPlayWord(selectedWord, true)}
                 >
-                  <Volume2 className="h-3.5 w-3.5 text-[#3b82f6]" />
+                  <Volume2 className="h-3.5 w-3.5 text-[#7c3aed]" />
                   Play Word
                 </button>
               )}
@@ -897,7 +893,7 @@ export function VerseLessonView({
                       </span>
                     )}
                     {verse.wordTransliterations?.[selectedWord.spokenWordIndex - 1] && (
-                      <span className="rounded-full bg-[#3b82f6] px-2.5 py-0.5 text-xs font-semibold text-white">
+                      <span className="rounded-full bg-[#7c3aed] px-2.5 py-0.5 text-xs font-semibold text-white">
                         {verse.wordTransliterations[selectedWord.spokenWordIndex - 1]}
                       </span>
                     )}
@@ -946,9 +942,9 @@ export function VerseLessonView({
                   title={alphabetEntry?.makhraj}
                   className={`rounded-2xl p-3 ring-1 flex flex-col justify-between gap-2 ${
                     cluster.isWaqfSign
-                      ? 'bg-[#3b82f6]/18 ring-[#3b82f6]/45'
+                      ? 'bg-[#7c3aed]/18 ring-[#7c3aed]/45'
                       : cluster.isHamzatWasl
-                        ? 'bg-[#3b82f6]/18 ring-[#3b82f6]/45'
+                        ? 'bg-[#7c3aed]/18 ring-[#7c3aed]/45'
                         : 'surface-vellum ring-white/15'
                   }`}
                 >
@@ -983,7 +979,7 @@ export function VerseLessonView({
                               d.kind === 'madd' ||
                               d.kind === 'tanwin' ||
                               d.kind === 'waqf'
-                                ? 'bg-[#3b82f6] text-white border-white/20'
+                                ? 'bg-[#7c3aed] text-white border-white/20'
                                 : 'bg-white/10 text-white/80 border-white/20'
                             }`}
                           >
@@ -1006,7 +1002,7 @@ export function VerseLessonView({
           <div className="pb-3 border-b border-white/15 space-y-0.5">
             <div className="flex flex-wrap items-baseline gap-2">
               <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white">
-                <BookOpen className="h-4 w-4 text-[#3b82f6]" />
+                <BookOpen className="h-4 w-4 text-[#7c3aed]" />
                 Lesson {lesson.lessonNumber}: {lesson.title}
               </span>
               <span dir="rtl" lang="ar" className="font-arabic text-base text-white/60">
@@ -1112,7 +1108,7 @@ export function VerseLessonView({
                       className="text-left group flex-1 min-w-0 cursor-pointer space-y-0.5"
                     >
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-sm font-semibold text-white group-hover:text-[#3b82f6] transition-colors">
+                        <span className="text-sm font-semibold text-white group-hover:text-[#7c3aed] transition-colors">
                           {rule?.title || formatRuleIdFallback(ruleId)}
                         </span>
                         {rule?.arabicTitle && (
@@ -1141,7 +1137,7 @@ export function VerseLessonView({
                       aria-pressed={mastered}
                       className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                         mastered
-                          ? 'bg-[#3b82f6] text-white shadow-[0_4px_14px_rgba(59,130,246,0.45)]'
+                          ? 'bg-[#7c3aed] text-white shadow-[0_4px_14px_rgba(124,58,237,0.45)]'
                           : 'apple-pill-btn text-white/80 hover:text-white'
                       }`}
                     >
@@ -1172,7 +1168,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="bg-[#081024] !text-white"
+            className="bg-[#050816] !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             disabled={!adjacent.prev}
@@ -1187,7 +1183,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="bg-[#3b82f6] text-white"
+            className="bg-[#7c3aed] text-white"
             icon={<ArrowRight />}
             disabled={!adjacent.next}
             onClick={() => {

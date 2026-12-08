@@ -1,5 +1,6 @@
-import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MorphLoader } from './components/amicro';
 import { CurriculumPathView } from './components/CurriculumPathView';
 import { GeometricPattern } from './components/GeometricPattern';
 import { HomeView } from './components/HomeView';
@@ -234,25 +235,23 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-white pt-safe pb-safe text-[#081024]/75">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3b82f6] shadow-[0_8px_28px_rgba(59,130,246,0.45)] text-white">
-          <Loader2 className="h-7 w-7 animate-spin" />
-        </div>
-        <p className="text-base font-bold tracking-tight text-[#081024]">Loading Qawa&apos;id...</p>
+      <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#f8fafc] pt-safe pb-safe text-[#050816]/75">
+        <MorphLoader size={48} />
+        <p className="text-base font-bold tracking-tight text-[#050816]">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-[100dvh] overflow-hidden text-[#081024] bg-white">
-      {/* Pure White Canvas (#FFFFFF) + Subtle Dark Blue (#081024) Geometric Lattice */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white" aria-hidden="true">
-        <GeometricPattern variant="rosette" color="#081024" opacity={0.055} />
+    <div className="relative flex h-[100dvh] overflow-hidden text-[#050816] bg-[#f8fafc]">
+      {/* Slate-White Canvas (#F8FAFC) + Subtle Super Dark Blue (#050816) Geometric Lattice */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f8fafc]" aria-hidden="true">
+        <GeometricPattern variant="rosette" color="#050816" opacity={0.055} />
         <div
           className="absolute inset-0 opacity-[0.032]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #081024 1px, transparent 1px), linear-gradient(to bottom, #081024 1px, transparent 1px)',
+              'linear-gradient(to right, #050816 1px, transparent 1px), linear-gradient(to bottom, #050816 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />
@@ -284,9 +283,9 @@ function AppShell() {
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-[#081024] border border-white/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-[#050816] border border-white/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 text-xs text-white">
-                <AlertCircle className="h-4 w-4 text-[#3b82f6] shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 text-[#7c3aed] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Some curriculum datasets are still preparing:</div>
                   <div className="text-white/75">{dataWarnings.join(' • ')}</div>

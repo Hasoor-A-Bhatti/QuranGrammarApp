@@ -7,7 +7,9 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
+import { amicroPresets } from './amicro';
 import { useEffect } from 'react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
@@ -121,7 +123,7 @@ export function Sidebar({
             <BrandMark className={isMobileDrawer ? 'h-9 w-9 shrink-0' : 'h-8 w-8 shrink-0'} />
             <div className="min-w-0 flex items-baseline gap-2">
               <span
-                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#3b82f6] transition-colors ${
+                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#7c3aed] transition-colors ${
                   isMobileDrawer ? 'text-[20px]' : 'text-[17px]'
                 }`}
               >
@@ -130,7 +132,7 @@ export function Sidebar({
               <span
                 dir="rtl"
                 lang="ar"
-                className="font-arabic text-base font-bold text-[#3b82f6] leading-none"
+                className="font-arabic text-base font-bold text-[#7c3aed] leading-none"
               >
                 قَوَاعِد
               </span>
@@ -167,22 +169,29 @@ export function Sidebar({
                 aria-current={active ? 'page' : undefined}
                 onClick={() => handleSelectTab(id)}
                 style={isMobileDrawer && mobileOpen ? ({ '--menu-i': navIdx } as CSSProperties) : undefined}
-                className={`flex w-full items-center gap-3.5 rounded-[18px] active:scale-[0.98] transition-all cursor-pointer ${
+                className={`relative flex w-full items-center gap-3.5 rounded-[18px] active:scale-[0.98] transition-colors cursor-pointer ${
                   isMobileDrawer && mobileOpen ? 'apple-menu-item' : ''
                 } ${
                   isMobileDrawer ? 'px-4 py-3 text-[15.5px]' : 'px-3.5 py-2.5 text-[14px]'
                 } ${
                   active
-                    ? 'bg-[#3b82f6] border border-white/25 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
-                    : 'border border-transparent text-white/80 hover:bg-white/[0.09] hover:text-white font-semibold'
+                    ? 'text-white font-bold'
+                    : 'text-white/75 hover:bg-white/[0.08] hover:text-white font-semibold'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId={isMobileDrawer ? 'sidebar-nav-mobile' : 'sidebar-nav-desktop'}
+                    transition={amicroPresets.snappy}
+                    className="absolute inset-0 rounded-[18px] bg-[#7c3aed] border border-white/25 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(124,58,237,0.55)]"
+                  />
+                )}
                 <Icon
-                  className={`${isMobileDrawer ? 'h-5 w-5' : 'h-[17px] w-[17px]'} shrink-0 ${
+                  className={`relative z-10 ${isMobileDrawer ? 'h-5 w-5' : 'h-[17px] w-[17px]'} shrink-0 ${
                     active ? 'text-white' : 'text-white/60'
                   }`}
                 />
-                <span>{label}</span>
+                <span className="relative z-10">{label}</span>
               </button>
             );
           })}
@@ -199,7 +208,7 @@ export function Sidebar({
           Courses
         </span>
         {completedVerseKeys.length > 0 && (
-          <span className="text-[11px] font-bold text-[#3b82f6] tabular-nums">
+          <span className="text-[11px] font-bold text-[#7c3aed] tabular-nums">
             {completedVerseKeys.length} studied
           </span>
         )}
@@ -229,20 +238,20 @@ export function Sidebar({
                 type="button"
                 onClick={() => handleSelectTier(t.tier)}
                 style={isMobileDrawer && mobileOpen ? ({ '--menu-i': tierIdx + 4 } as CSSProperties) : undefined}
-                className={`group flex w-full flex-col items-stretch gap-1.5 rounded-[18px] text-left active:scale-[0.98] transition-all cursor-pointer ${
+                className={`relative group flex w-full flex-col items-stretch gap-1.5 rounded-[18px] text-left active:scale-[0.98] transition-all cursor-pointer ${
                   isMobileDrawer && mobileOpen ? 'apple-menu-item' : ''
                 } ${
                   isMobileDrawer ? 'px-3 py-2.5' : 'px-2.5 py-2'
                 } ${
                   isSelected
-                    ? 'bg-[#3b82f6] border border-white/25 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(59,130,246,0.48)]'
+                    ? 'bg-[#7c3aed] border border-white/25 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(124,58,237,0.5)]'
                     : 'border border-transparent hover:bg-white/[0.09]'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   {/* Pure White T1–T6 Glass Badges */}
                   <span
-                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#081024] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-105 ${
+                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#050816] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-105 ${
                       isMobileDrawer ? 'h-8 w-8' : 'h-7 w-7'
                     }`}
                   >
@@ -266,7 +275,7 @@ export function Sidebar({
                   <div className="flex items-center gap-2 pl-10">
                     <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.16]">
                       <div
-                        className="h-full rounded-full transition-all duration-500 bg-[#3b82f6]"
+                        className="h-full rounded-full transition-all duration-500 bg-white"
                         style={{ width: `${Math.max(4, pct)}%` }}
                       />
                     </div>
@@ -290,12 +299,12 @@ export function Sidebar({
           aria-label="View learning progress"
         >
           <span className="inline-flex items-center gap-1.5 text-white tabular-nums">
-            <Flame className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
+            <Flame className="h-4 w-4 fill-[#7c3aed] text-[#7c3aed]" />
             <span>{completedVerseKeys.length}</span>
             <span className="font-semibold text-white/65">studied</span>
           </span>
           <span className="inline-flex items-center gap-1 text-white tabular-nums">
-            <Zap className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
+            <Zap className="h-4 w-4 fill-[#7c3aed] text-[#7c3aed]" />
             <span>{totalXp} XP</span>
           </span>
         </button>

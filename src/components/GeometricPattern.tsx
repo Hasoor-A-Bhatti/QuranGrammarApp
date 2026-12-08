@@ -99,7 +99,7 @@ export function MasteryRing({
   size = 76,
   strokeWidth = 7,
   trackColor = 'rgba(255,255,255,0.18)',
-  progressColor = '#3b82f6',
+  progressColor = '#7c3aed',
   label,
   sublabel,
   dark = true,

@@ -1,10 +1,10 @@
 /**
- * Bespoke Rub el Hizb geometric emblem — flat Bright Orange (#3B82F6) & Pure White.
+ * Bespoke Rub el Hizb geometric emblem — flat Purplish Violet (#7C3AED) & Pure White.
  */
 export function BrandMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-[#3b82f6] text-white shadow-[0_4px_16px_rgba(59,130,246,0.45)] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-[#7c3aed] text-white shadow-[0_4px_18px_rgba(124,58,237,0.48)] ${className}`}
       aria-hidden="true"
     >
       <svg
