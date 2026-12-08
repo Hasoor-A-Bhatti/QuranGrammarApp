@@ -5,7 +5,6 @@ import {
   BookOpen,
   CheckCircle2,
   RotateCcw,
-  Search,
   Trash2,
 } from 'lucide-react';
 import { useMemo, useState, type CSSProperties } from 'react';
@@ -19,8 +18,9 @@ import type {
 } from '../types/grammar';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { DitherProgressDonut, type DitherTierSlice } from './amicro';
-import { GlassButton, GlassCard } from './liquid-glass';
+import { DitherProgressDonut, SearchExpand, type DitherTierSlice } from './amicro';
+import { GlassButton, GlassCard, GlassSlideToConfirm } from './liquid-glass';
+import { GlassSelect } from './liquid-glass/glass-select';
 import {
   GlassDialog,
   GlassDialogClose,
@@ -185,17 +185,24 @@ export function ProgressView({
                   This clears all studied verses, saved bookmarks, and mastered rules stored on this
                   device.
                 </GlassDialogDescription>
-                <GlassDialogFooter>
-                  <GlassDialogClose variant="quiet">Cancel</GlassDialogClose>
-                  <GlassDialogClose
-                    variant="destructive"
-                    onClick={() => {
+                <div className="py-2">
+                  <GlassSlideToConfirm
+                    size="sm"
+                    fillClassName="bg-[#7c3aed] text-white"
+                    pendingLabel="Clearing"
+                    successLabel="Cleared"
+                    hint
+                    shimmer
+                    onConfirm={() => {
                       resetProgress();
                       toast('Local progress cleared');
                     }}
                   >
-                    Reset Progress
-                  </GlassDialogClose>
+                    Slide to reset all progress
+                  </GlassSlideToConfirm>
+                </div>
+                <GlassDialogFooter>
+                  <GlassDialogClose variant="quiet">Cancel</GlassDialogClose>
                 </GlassDialogFooter>
               </GlassDialogContent>
             </GlassDialog>
@@ -447,31 +454,23 @@ export function ProgressView({
           </h2>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <div className="sm:w-64 relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
-              <input
-                type="search"
+            <div className="sm:w-64">
+              <SearchExpand
                 value={surahQuery}
-                onChange={(e) => setSurahQuery(e.target.value)}
+                onChange={setSurahQuery}
                 placeholder="Filter Surah..."
-                aria-label="Filter Surahs"
-                className="duo-input h-11 w-full pl-10 pr-3.5 text-sm text-white placeholder:font-semibold placeholder:text-white/45"
+                ariaLabel="Filter Surahs"
+                defaultExpanded
               />
             </div>
 
             <div className="sm:w-52">
-              <select
-                aria-label="Sort Surahs"
+              <GlassSelect
                 value={surahSort}
-                onChange={(e) => setSurahSort((e.target.value as SurahSortKey) || 'avgAsc')}
-                className="duo-input h-11 w-full px-3.5 text-sm text-white cursor-pointer"
-              >
-                {SURAH_SORT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(next) => setSurahSort((next as SurahSortKey) || 'avgAsc')}
+                placeholder="Sort Surahs"
+                options={SURAH_SORT_OPTIONS}
+              />
             </div>
           </div>
         </div>

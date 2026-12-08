@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Compass,
   Play,
-  Sparkles,
 } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useLearning } from '../context/LearningContext';
@@ -20,7 +19,7 @@ import { getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
 import { BlurText, CourseCarousel3D, TiltGlassWrapper } from './amicro';
-import { GlassActionButton, GlassButton, GlassCard } from './liquid-glass';
+import { GlassActionButton, GlassBadge, GlassButton, GlassCard } from './liquid-glass';
 
 interface HomeViewProps {
   curriculumIndex: CurriculumIndex | null;
@@ -155,10 +154,12 @@ export function HomeView({
           {/* Left: Story Briefing + Morphing Actions */}
           <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center justify-between sm:justify-start gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7c3aed] px-3.5 py-1 text-xs font-bold tracking-wide text-white shadow-[0_6px_20px_-4px_rgba(124,58,237,0.58)]">
-                <Sparkles className="h-3.5 w-3.5 text-white" />
-                Tier {activeTierNum}
-              </span>
+              <GlassBadge
+                speed={0.3}
+                className="!h-[26px] !w-[76px] !bg-[#7c3aed] text-white"
+              >
+                {`Tier ${activeTierNum}`}
+              </GlassBadge>
               <span className="text-xs font-semibold text-white/75 tabular-nums">
                 {activeTierDone} / {activeTierTotal} verses
               </span>
@@ -360,9 +361,14 @@ export function HomeView({
             className="apple-stagger-item rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#050816] text-white border border-white/22"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                <BookOpen className="h-3.5 w-3.5 text-[#7c3aed]" />
-                Grammar Spotlight
+              <GlassBadge
+                speed={0.26}
+                className="!h-[26px] !w-[92px] !bg-[#7c3aed] text-white"
+              >
+                Spotlight
+              </GlassBadge>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/60">
+                Grammar
               </span>
             </div>
 

@@ -19,7 +19,7 @@ import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from './glass-popu
 export type GlassSelectOption = { value: string; label: ReactNode; disabled?: boolean }
 
 export type GlassSelectProps = {
-  label: ReactNode
+  label?: ReactNode
   options: GlassSelectOption[]
   value?: string | null
   defaultValue?: string | null
@@ -46,15 +46,16 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       disabled={disabled}
       name={name}
     >
-      <div className={`flex w-64 flex-col gap-2 ${className}`}>
-        <SelectLabel className="text-sm font-medium text-neutral-900 dark:text-white">{label}</SelectLabel>
+      <div className={`flex flex-col gap-1.5 ${className}`}>
+        {label && <SelectLabel className="text-xs font-bold text-white/75">{label}</SelectLabel>}
         <SelectTrigger
           data-glass-host=""
-          className="flex h-12 w-full cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 pr-4 pl-5 text-[15px] font-medium text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+          style={{ '--glass-tint': '#050816' } as CSSProperties}
+          className="flex h-11 w-full cursor-pointer items-center justify-between rounded-2xl border border-white/22 bg-white/[0.08] pr-3.5 pl-4 text-sm font-semibold text-white outline-none select-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <GlassPopupAnchor popup={popup} />
           <SelectValue />
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-60">
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-70">
             <path d="m6 9 6 6 6-6" />
           </svg>
         </SelectTrigger>
@@ -62,8 +63,9 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       <SelectContent
         data-glass-popup=""
         data-glass-skip=""
-        sideOffset={12}
-        className="rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+        sideOffset={10}
+        style={{ '--glass-tint': '#050816' } as CSSProperties}
+        className="z-50 rounded-3xl border border-white/22 bg-[#050816]/95 p-1.5 text-sm text-white shadow-[0_24px_56px_-12px_rgba(5,8,22,0.75)] outline-none backdrop-blur-2xl"
       >
         <GlassPopupSurface popup={popup} />
         <SelectList className="max-h-72 overflow-y-auto rounded-[18px] outline-none">
@@ -73,7 +75,7 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
               value={o.value}
               disabled={o.disabled}
               style={{ '--glass-i': i } as CSSProperties}
-              className="relative flex h-10 cursor-pointer items-center rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12"
+              className="relative flex h-10 cursor-pointer items-center rounded-2xl px-3.5 font-medium text-white outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-[#7c3aed] data-[selected]:font-bold"
             >
               {o.label}
             </SelectItem>

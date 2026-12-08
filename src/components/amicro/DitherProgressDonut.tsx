@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import type { TierNumber } from '../../types/grammar';
+import { GlassTabs } from '../liquid-glass';
 
 export interface DitherTierSlice {
   tier: TierNumber;
@@ -214,30 +215,18 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
           </h2>
         </div>
 
-        <div className="inline-flex rounded-full bg-white/[0.08] border border-white/15 p-1">
-          {(['curriculum', 'studied'] as const).map((tab) => {
-            const active = mode === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setMode(tab)}
-                className={`relative rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
-                  active ? 'text-white' : 'text-white/60 hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="dither-donut-tab"
-                    className="absolute inset-0 rounded-full bg-[#7c3aed]"
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                  />
-                )}
-                <span className="relative z-10 capitalize">{tab}</span>
-              </button>
-            );
-          })}
-        </div>
+        <GlassTabs<'curriculum' | 'studied'>
+          aria-label="Dither matrix view"
+          size="sm"
+          value={mode}
+          onValueChange={setMode}
+          highlightClassName="bg-[#7c3aed]"
+          className="!bg-white/[0.08] !border-white/15 !shadow-none"
+          options={[
+            { value: 'curriculum', label: 'Curriculum' },
+            { value: 'studied', label: 'Studied' },
+          ]}
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">

@@ -47,7 +47,7 @@ export function GlassTabs<T extends string>({
   onValueChange,
   name,
   size = 'md',
-  highlightClassName = 'bg-white dark:bg-neutral-700',
+  highlightClassName = 'bg-[#7c3aed]',
   className = '',
   ...aria
 }: GlassTabsProps<T>) {
@@ -60,7 +60,7 @@ export function GlassTabs<T extends string>({
       }}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08] ${className}`}
+      className={`relative isolate inline-flex items-center gap-1 rounded-full bg-[#050816] border border-white/18 p-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.26),0_10px_24px_-10px_rgba(5,8,22,0.45)] ${className}`}
     >
       <GlassLens value={value} />
       {options.map((o) => {
@@ -70,10 +70,10 @@ export function GlassTabs<T extends string>({
             key={o.value}
             value={o.value}
             aria-label={o['aria-label']}
-            className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${sizes[size]} ${
+            className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-bold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] [&_svg]:shrink-0 ${sizes[size]} ${
               selected
-                ? 'text-neutral-900 dark:text-white [[data-glass-traveling]_&]:text-neutral-500 dark:[[data-glass-traveling]_&]:text-neutral-400'
-                : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+                ? 'text-white [[data-glass-traveling]_&]:text-white/70'
+                : 'text-white/65 hover:text-white'
             }`}
           >
             {selected && (

@@ -12,6 +12,7 @@ import type { TierNumber, TierSummary } from '../../types/grammar';
 import { triggerHaptic } from '../../utils/nativeIos';
 import { getTierTheme } from '../../utils/theme';
 import { GeometricPattern } from '../GeometricPattern';
+import { GlassTabs } from '../liquid-glass';
 import { amicroPresets } from './presets';
 
 export type CarouselMode = 'coverflow' | 'arc' | 'grid';
@@ -169,41 +170,22 @@ export function CourseCarousel3D({
           </span>
         </div>
 
-        {/* Morphing Mode Switcher Pill */}
-        <div
-          role="tablist"
+        {/* WebGL2 Travelling Liquid Glass Lens Mode Switcher */}
+        <GlassTabs<CarouselMode>
           aria-label="Course carousel style"
-          className="inline-flex items-center rounded-full bg-[#050816] border border-white/15 p-1 shadow-[0_10px_28px_-10px_rgba(5,8,22,0.45)]"
-        >
-          {MODE_OPTIONS.map(({ id, label, icon: Icon }) => {
-            const active = mode === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  triggerHaptic('selection');
-                  setMode(id);
-                }}
-                className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors cursor-pointer ${
-                  active ? 'text-white' : 'text-white/60 hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="amicro-carousel-mode-pill"
-                    transition={shouldReduceMotion ? { duration: 0 } : amicroPresets.snappy}
-                    className="absolute inset-0 rounded-full bg-[#7c3aed] shadow-[0_4px_14px_rgba(124,58,237,0.5)]"
-                  />
-                )}
-                <Icon className="relative z-10 h-3.5 w-3.5" />
-                <span className="relative z-10">{label}</span>
-              </button>
-            );
-          })}
-        </div>
+          size="sm"
+          value={mode}
+          onValueChange={(next) => {
+            triggerHaptic('selection');
+            setMode(next);
+          }}
+          highlightClassName="bg-[#7c3aed]"
+          options={MODE_OPTIONS.map(({ id, label, icon: Icon }) => ({
+            value: id,
+            label,
+            icon: <Icon className="h-3.5 w-3.5" />,
+          }))}
+        />
       </div>
 
       {/* Mode 1 & 2: Interactive 3D CoverFlow / 3D Arc Stage */}

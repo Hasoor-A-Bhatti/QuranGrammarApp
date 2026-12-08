@@ -47,6 +47,7 @@ import {
   GlassButtonGroup,
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
+  GlassSlideToConfirm,
   GlassTabs,
 } from './liquid-glass';
 import { RangeSlider } from './liquid-glass/controls/RangeSlider';
@@ -1151,6 +1152,29 @@ export function VerseLessonView({
           )}
         </div>
       </section>
+
+      {/* WebGL2 Liquid Glass Slide-to-Confirm Verse Completion */}
+      {!isCompleted && (
+        <section className="rounded-[28px] bg-[#050816] border border-white/22 p-3.5 sm:p-4 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_20px_48px_-16px_rgba(5,8,22,0.38)]">
+          <GlassSlideToConfirm
+            size="md"
+            fillClassName="bg-[#7c3aed] text-white"
+            pendingLabel="Saving"
+            successLabel="Studied +10 XP"
+            hint
+            shimmer
+            onConfirm={() => {
+              triggerHaptic('success');
+              toggleVerseCompleted(verse);
+              toast.success('Verse marked studied (+10 XP)', {
+                description: `${verse.surahName} ${verse.alislamKey}`,
+              });
+            }}
+          >
+            Slide to complete verse (+10 XP)
+          </GlassSlideToConfirm>
+        </section>
+      )}
 
       {/* Next Verse & External Reference Footer */}
       <section className="pt-2 flex flex-wrap items-center justify-between gap-3">
