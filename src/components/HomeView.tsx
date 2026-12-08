@@ -7,7 +7,7 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLearning } from '../context/LearningContext';
 import { fetchTierData } from '../data/curriculumService';
 import type {
@@ -131,9 +131,9 @@ export function HomeView({
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 space-y-7 sm:space-y-10">
       {/* 1. Pure Apple WebGL2 Liquid Glass Hero + Nested Focal Verse GlassCard */}
       <GlassCard
-        material="tinted"
-        blur={10}
-        className="relative rounded-[30px] p-5 sm:p-8 lg:p-10 bg-[#090f22] text-white border border-white/28"
+        tint={0.76}
+        blur={14}
+        className="relative rounded-[30px] p-5 sm:p-8 lg:p-10 text-white"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant={activeTheme.patternVariant} color="#ffffff" opacity={0.07} />
@@ -189,8 +189,10 @@ export function HomeView({
 
               <GlassButton
                 size="lg"
-                material="tinted"
-                className="bg-[#18274a] !text-white"
+                material="clear"
+                tint={0.36}
+                style={{ '--glass-tint': '#13244e' } as CSSProperties}
+                className="bg-white/12 border border-white/25 !text-white"
                 icon={<Compass />}
                 iconPosition="start"
                 onClick={() => {
@@ -206,9 +208,10 @@ export function HomeView({
           {/* Right: Signature Apple Liquid Glass WebGL2 Focal Verse Stage */}
           <div className="lg:col-span-5">
             <GlassCard
-              material="tinted"
-              className="rounded-[28px] p-5 bg-[#132042] text-white border border-white/20"
-              blur={8}
+              tint={0.62}
+              blur={12}
+              optics={{ tintColor: '#13244e', borderAlpha: 0.58 }}
+              className="rounded-[28px] p-5 text-white"
             >
               <button
                 type="button"
@@ -280,8 +283,8 @@ export function HomeView({
             return (
               <GlassCard
                 key={tier.tier}
-                material="tinted"
-                blur={10}
+                tint={0.74}
+                blur={12}
                 role="button"
                 tabIndex={0}
                 onClick={() => {
@@ -295,7 +298,7 @@ export function HomeView({
                     onOpenTier(tier.tier);
                   }
                 }}
-                className="group relative bg-[#090f22] snap-start shrink-0 w-[80vw] max-w-[305px] md:w-full md:max-w-none rounded-[28px] p-5 text-left flex flex-col items-stretch justify-between min-h-[230px] text-white border border-white/28 hover:-translate-y-1 active:scale-[0.98] transition-transform cursor-pointer"
+                className="group relative snap-start shrink-0 w-[80vw] max-w-[305px] md:w-full md:max-w-none rounded-[28px] p-5 text-left flex flex-col items-stretch justify-between min-h-[230px] text-white hover:-translate-y-1 active:scale-[0.98] transition-transform cursor-pointer"
               >
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
                   <GeometricPattern variant={theme.patternVariant} color="#ffffff" opacity={0.07} />
@@ -372,9 +375,9 @@ export function HomeView({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Up Next Verses */}
         <GlassCard
-          material="tinted"
-          blur={10}
-          className="lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#0b1226] text-white border border-white/24"
+          tint={0.74}
+          blur={12}
+          className="lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 text-white"
         >
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.10]">
             <h2 className="text-lg font-extrabold tracking-tight text-white">
@@ -454,9 +457,9 @@ export function HomeView({
         {/* Right: Apple WebGL2 Liquid Glass Grammar Spotlight */}
         <div className="lg:col-span-5">
           <GlassCard
-            material="tinted"
-            className="rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#0b1226] text-white border border-white/18"
-            blur={8}
+            tint={0.74}
+            blur={12}
+            className="rounded-[28px] p-5 sm:p-6 space-y-4 text-white"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#93c5fd]">

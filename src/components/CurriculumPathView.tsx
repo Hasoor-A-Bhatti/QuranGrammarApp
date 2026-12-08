@@ -293,9 +293,9 @@ export function CurriculumPathView({
 
       {/* Pure Apple WebGL2 Liquid Glass Unit Hero Banner */}
       <GlassCard
-        material="tinted"
-        blur={10}
-        className="relative rounded-[28px] p-5 sm:p-8 bg-[#090f22] text-white border border-white/28"
+        tint={0.76}
+        blur={14}
+        className="relative rounded-[28px] p-5 sm:p-8 text-white"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
@@ -395,8 +395,8 @@ export function CurriculumPathView({
                       setSelectedLessonId(active ? '' : ls.id);
                     }
                   }}
-                  style={{ backgroundColor: '#0b1226' }}
-                  className={`group surface-card bg-[#0b1226] surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
+                  style={{ backgroundColor: 'rgba(10, 18, 40, 0.74)' }}
+                  className={`group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
                     active ? `ring-2 ${tierTheme.ring} border-white/40` : ''
                   }`}
                 >
@@ -461,9 +461,9 @@ export function CurriculumPathView({
           {/* Expanded Frosted Apple Liquid Glass Lesson Grammar Brief */}
           {activeLesson && (
             <GlassCard
-              material="tinted"
-              className="rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#0b1226] text-white border border-white/18"
-              blur={8}
+              tint={0.74}
+              blur={12}
+              className="rounded-[26px] p-5 sm:p-6 space-y-4 text-white"
             >
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -514,9 +514,9 @@ export function CurriculumPathView({
 
       {/* Pure Apple WebGL2 Liquid Glass Filter Toolbar */}
       <GlassCard
-        material="tinted"
-        blur={10}
-        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#0b1226] text-white border border-white/24"
+        tint={0.74}
+        blur={12}
+        className="rounded-[24px] p-4 sm:p-5 space-y-3 text-white"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-5 relative">

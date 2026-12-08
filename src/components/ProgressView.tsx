@@ -131,9 +131,9 @@ export function ProgressView({
     <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 pb-10 space-y-5 sm:space-y-7">
       {/* Pure Apple WebGL2 Liquid Glass Progress Hero */}
       <GlassCard
-        material="tinted"
-        blur={10}
-        className="relative rounded-[28px] p-5 sm:p-8 bg-[#090f22] text-white border border-white/28"
+        tint={0.76}
+        blur={14}
+        className="relative rounded-[28px] p-5 sm:p-8 text-white"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant="arch" color="#ffffff" opacity={0.09} />
@@ -203,7 +203,7 @@ export function ProgressView({
 
       {/* Real WebGL2 Liquid Glass Summary Strip — Strict 3-Colour Accents */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
+        <GlassCard tint={0.74} blur={12} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 text-white">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
             <CheckCircle2 className="h-4 w-4" />
             Verses Read
@@ -216,7 +216,7 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-2 bg-[#0b1226] text-white border border-white/24">
+        <GlassCard tint={0.74} blur={12} className="rounded-[24px] p-4 sm:p-5 space-y-2 text-white">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
             <Award className="h-4 w-4" />
             Completion
@@ -232,7 +232,7 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
+        <GlassCard tint={0.74} blur={12} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 text-white">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
             <Bookmark className="h-4 w-4" />
             Saved Verses
@@ -242,7 +242,7 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0b1226] text-white border border-white/24">
+        <GlassCard tint={0.74} blur={12} className="rounded-[24px] p-4 sm:p-5 space-y-1.5 text-white">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
             <BookOpen className="h-4 w-4" />
             Rules Mastered

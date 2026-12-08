@@ -245,11 +245,21 @@ function AppShell() {
 
   return (
     <div className="relative flex h-[100dvh] overflow-hidden text-[#070b18] bg-[#f5f5f7]">
-      {/* Apple.com Light Canvas (#F5F5F7) + Crisp Obsidian Navy Architectural Hairlines for Live Glass Refraction */}
+      {/* Apple.com Light Canvas (#F5F5F7) + Soft Royal Blue Light Shapes & Geometric Lattice for Live Glassmorphism Refraction */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f5f5f7]" aria-hidden="true">
-        <GeometricPattern variant="rosette" color="#070b18" opacity={0.085} />
+        {/* Soft sculptural royal-blue & white glass-backdrop pools (gives translucent cards & full-screen glass menu rich light to refract) */}
         <div
-          className="absolute inset-0 opacity-[0.048]"
+          className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[#3b82f6]/[0.16] blur-[90px]"
+        />
+        <div
+          className="absolute top-[28%] -right-28 h-[460px] w-[460px] rounded-full bg-[#60a5fa]/[0.18] blur-[100px]"
+        />
+        <div
+          className="absolute -bottom-24 left-[18%] h-[400px] w-[400px] rounded-full bg-[#3b82f6]/[0.14] blur-[95px]"
+        />
+        <GeometricPattern variant="rosette" color="#070b18" opacity={0.08} />
+        <div
+          className="absolute inset-0 opacity-[0.042]"
           style={{
             backgroundImage:
               'linear-gradient(to right, #070b18 1px, transparent 1px), linear-gradient(to bottom, #070b18 1px, transparent 1px)',

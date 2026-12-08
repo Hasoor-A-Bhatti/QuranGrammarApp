@@ -491,7 +491,7 @@ export function VerseLessonView({
             Tier {verse.tier}
           </GlassButton>
 
-          <span className="rounded-full bg-[#0b1226]/90 border border-white/15 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums">
+          <span className="rounded-full bg-[#0a132c]/76 backdrop-blur-2xl border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>

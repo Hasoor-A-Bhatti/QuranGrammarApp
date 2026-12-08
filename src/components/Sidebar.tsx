@@ -11,9 +11,7 @@ import { useEffect } from 'react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
 import { triggerHaptic } from '../utils/nativeIos';
-import { getTierTheme } from '../utils/theme';
 import { BrandMark } from './BrandMark';
-import { GlassButton } from './liquid-glass';
 
 export type NavTab = 'home' | 'path' | 'rules' | 'progress' | 'verse';
 
@@ -108,12 +106,12 @@ export function Sidebar({
       className={`surface-sidebar flex min-h-0 flex-1 flex-col overflow-hidden ${
         isMobileDrawer
           ? 'h-full w-full rounded-none border-0 pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]'
-          : 'rounded-[28px]'
+          : 'rounded-[30px]'
       }`}
     >
       {/* Top Brand Header */}
-      <div className={isMobileDrawer ? 'px-5 pt-4 pb-4' : 'p-4 pb-3.5'}>
-        <div className="mb-5 flex items-center justify-between gap-2">
+      <div className={isMobileDrawer ? 'px-5 pt-4 pb-3' : 'p-4 pb-3'}>
+        <div className="mb-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleSelectTab('home')}
@@ -122,7 +120,7 @@ export function Sidebar({
             <BrandMark className={isMobileDrawer ? 'h-9 w-9 shrink-0' : 'h-8 w-8 shrink-0'} />
             <div className="min-w-0 flex items-baseline gap-2">
               <span
-                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#60a5fa] transition-colors ${
+                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#93c5fd] transition-colors ${
                   isMobileDrawer ? 'text-[20px]' : 'text-[17px]'
                 }`}
               >
@@ -139,23 +137,25 @@ export function Sidebar({
           </button>
 
           {isMobileDrawer && (
-            <GlassButton
-              size="md"
-              material="tinted"
-              pull={false}
-              icon={<X className="h-5 w-5" />}
+            <button
+              type="button"
               aria-label="Close menu"
               onClick={() => {
                 triggerHaptic('selection');
                 onCloseMobile();
               }}
-              className="!px-2.5 bg-[#162242] !text-white shrink-0"
-            />
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.14] hover:bg-white/[0.22] active:scale-95 backdrop-blur-2xl border border-white/30 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.55),0_6px_18px_rgba(0,0,0,0.3)] transition cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
           )}
         </div>
 
-        {/* Primary Apple Glass Navigation */}
-        <nav className={isMobileDrawer ? 'space-y-1.5' : 'space-y-1'} aria-label="Primary navigation">
+        {/* Grouped iOS 26 Frosted Glass Navigation Tray */}
+        <nav
+          aria-label="Primary navigation"
+          className="rounded-[24px] bg-white/[0.07] border border-white/[0.16] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28)]"
+        >
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active =
               activeTab === id || (activeTab === 'verse' && id === 'path');
@@ -165,17 +165,17 @@ export function Sidebar({
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => handleSelectTab(id)}
-                className={`flex w-full items-center gap-3.5 rounded-2xl transition-all cursor-pointer ${
-                  isMobileDrawer ? 'px-4 py-3.5 text-[16px]' : 'px-3.5 py-2.5 text-[14px]'
+                className={`flex w-full items-center gap-3.5 rounded-[18px] transition-all cursor-pointer ${
+                  isMobileDrawer ? 'px-4 py-3 text-[15.5px]' : 'px-3.5 py-2.5 text-[14px]'
                 } ${
                   active
-                    ? 'bg-white/[0.16] text-white font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] ring-1 ring-white/30'
-                    : 'text-white/75 hover:bg-white/[0.08] hover:text-white font-semibold'
+                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.58),0_8px_24px_-6px_rgba(59,130,246,0.55)]'
+                    : 'border border-transparent text-white/80 hover:bg-white/[0.09] hover:text-white font-semibold'
                 }`}
               >
                 <Icon
                   className={`${isMobileDrawer ? 'h-5 w-5' : 'h-[17px] w-[17px]'} shrink-0 ${
-                    active ? 'text-[#3b82f6]' : 'text-white/55'
+                    active ? 'text-white' : 'text-white/60'
                   }`}
                 />
                 <span>{label}</span>
@@ -185,111 +185,110 @@ export function Sidebar({
         </nav>
       </div>
 
-      {/* Crisp White Glass Divider */}
-      <div className={isMobileDrawer ? 'mx-5 border-t border-white/[0.14]' : 'mx-4 border-t border-white/[0.12]'} />
-
-      {/* Courses (T1–T6) Quick-Jump List */}
+      {/* Courses (T1–T6) Grouped Glass Tray */}
       <div
         className={`flex items-center justify-between ${
-          isMobileDrawer ? 'px-6 pt-4 pb-2' : 'px-5 pt-3.5 pb-1.5'
+          isMobileDrawer ? 'px-6 pt-2 pb-2' : 'px-5 pt-1.5 pb-1.5'
         }`}
       >
-        <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">
           Courses
         </span>
         {completedVerseKeys.length > 0 && (
-          <span className="text-[11px] font-bold text-[#60a5fa] tabular-nums">
+          <span className="text-[11px] font-bold text-[#93c5fd] tabular-nums">
             {completedVerseKeys.length} studied
           </span>
         )}
       </div>
 
       <div
-        className={`ios-scroll flex-1 overflow-y-auto overscroll-contain space-y-1.5 ${
-          isMobileDrawer ? 'px-5 pb-4' : 'px-3 pb-3'
+        className={`ios-scroll flex-1 overflow-y-auto overscroll-contain ${
+          isMobileDrawer ? 'px-5 pb-3' : 'px-3.5 pb-3'
         }`}
       >
-        {tierList.map((t) => {
-          const theme = getTierTheme(t.tier, t.colorToken);
-          const totalForTier = showRepeatedBismillah
-            ? t.verseCount
-            : t.uniqueVerseCount || t.verseCount;
-          const done = completedByTier[t.tier] || 0;
-          const pct =
-            totalForTier > 0
-              ? Math.min(100, Math.round((done / totalForTier) * 100))
-              : 0;
-          const isSelected =
-            (activeTab === 'path' || activeTab === 'verse') && activeTier === t.tier;
+        <div className="rounded-[24px] bg-white/[0.06] border border-white/[0.15] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24)]">
+          {tierList.map((t) => {
+            const totalForTier = showRepeatedBismillah
+              ? t.verseCount
+              : t.uniqueVerseCount || t.verseCount;
+            const done = completedByTier[t.tier] || 0;
+            const pct =
+              totalForTier > 0
+                ? Math.min(100, Math.round((done / totalForTier) * 100))
+                : 0;
+            const isSelected =
+              (activeTab === 'path' || activeTab === 'verse') && activeTier === t.tier;
 
-          return (
-            <button
-              key={t.tier}
-              type="button"
-              onClick={() => handleSelectTier(t.tier)}
-              className={`group flex w-full flex-col items-stretch gap-1.5 rounded-2xl text-left transition-all cursor-pointer ${
-                isMobileDrawer ? 'px-3.5 py-3' : 'px-3 py-2.5'
-              } ${
-                isSelected
-                  ? 'bg-white/[0.15] ring-1 ring-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]'
-                  : 'hover:bg-white/[0.08]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`flex shrink-0 items-center justify-center rounded-xl text-[11px] font-extrabold ${
-                    isMobileDrawer ? 'h-8 w-8' : 'h-7 w-7'
-                  } ${theme.iconBg}`}
-                >
-                  T{t.tier}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div
-                    className={`truncate font-semibold text-white group-hover:text-white ${
-                      isMobileDrawer ? 'text-[14.5px]' : 'text-[13px]'
+            return (
+              <button
+                key={t.tier}
+                type="button"
+                onClick={() => handleSelectTier(t.tier)}
+                className={`group flex w-full flex-col items-stretch gap-1.5 rounded-[18px] text-left transition-all cursor-pointer ${
+                  isMobileDrawer ? 'px-3 py-2.5' : 'px-2.5 py-2'
+                } ${
+                  isSelected
+                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.55),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
+                    : 'border border-transparent hover:bg-white/[0.09]'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {/* Pure White T1–T6 Glass Badges */}
+                  <span
+                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#070b18] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] ${
+                      isMobileDrawer ? 'h-8 w-8' : 'h-7 w-7'
                     }`}
                   >
-                    {t.title}
-                  </div>
-                  <div className="text-[11.5px] text-white/55 tabular-nums">
-                    {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
-                  </div>
-                </div>
-              </div>
-
-              {done > 0 && (
-                <div className="flex items-center gap-2 pl-10">
-                  <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.14]">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${theme.bar}`}
-                      style={{ width: `${Math.max(4, pct)}%` }}
-                    />
-                  </div>
-                  <span className="text-[10.5px] font-bold text-white/65 tabular-nums">
-                    {pct}%
+                    T{t.tier}
                   </span>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`truncate font-semibold text-white ${
+                        isMobileDrawer ? 'text-[14.5px]' : 'text-[13px]'
+                      }`}
+                    >
+                      {t.title}
+                    </div>
+                    <div className="text-[11.5px] text-white/60 tabular-nums">
+                      {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
+                    </div>
+                  </div>
                 </div>
-              )}
-            </button>
-          );
-        })}
+
+                {done > 0 && (
+                  <div className="flex items-center gap-2 pl-10">
+                    <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.16]">
+                      <div
+                        className="h-full rounded-full transition-all duration-500 bg-[#60a5fa]"
+                        style={{ width: `${Math.max(4, pct)}%` }}
+                      />
+                    </div>
+                    <span className="text-[10.5px] font-bold text-white/70 tabular-nums">
+                      {pct}%
+                    </span>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Bottom Telemetry Glass Footer */}
-      <div className={isMobileDrawer ? 'p-5 pt-2' : 'p-3 pt-2'}>
+      {/* Bottom Frosted Telemetry Glass Capsule */}
+      <div className={isMobileDrawer ? 'p-5 pt-2' : 'p-3.5 pt-2'}>
         <button
           type="button"
           onClick={() => handleSelectTab('progress')}
-          className="flex w-full items-center justify-between gap-2 rounded-2xl bg-white/[0.09] hover:bg-white/[0.15] border border-white/[0.2] px-4 py-3 text-xs font-extrabold text-white transition cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+          className="flex w-full items-center justify-between gap-2 rounded-full bg-white/[0.1] hover:bg-white/[0.16] border border-white/[0.24] px-4 py-3 text-xs font-extrabold text-white transition cursor-pointer shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),0_10px_24px_-8px_rgba(0,0,0,0.4)]"
           aria-label="View learning progress"
         >
-          <span className="inline-flex items-center gap-1.5 text-[#60a5fa] tabular-nums">
-            <Flame className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
+          <span className="inline-flex items-center gap-1.5 text-white tabular-nums">
+            <Flame className="h-4 w-4 fill-[#60a5fa] text-[#60a5fa]" />
             <span>{completedVerseKeys.length}</span>
             <span className="font-semibold text-white/65">studied</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[#60a5fa] tabular-nums">
-            <Zap className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
+          <span className="inline-flex items-center gap-1 text-[#93c5fd] tabular-nums">
+            <Zap className="h-4 w-4 fill-[#60a5fa] text-[#60a5fa]" />
             <span>{totalXp} XP</span>
           </span>
         </button>
@@ -300,11 +299,11 @@ export function Sidebar({
   return (
     <>
       {/* Desktop / Large iPad: Persistent Floating Apple Liquid Glass Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-[276px] xl:w-[288px] shrink-0 flex-col p-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-20 select-none">
+      <aside className="hidden lg:flex lg:w-[278px] xl:w-[290px] shrink-0 flex-col p-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-20 select-none">
         {renderPanelContent(false)}
       </aside>
 
-      {/* Mobile / Tablet: Full-Screen Apple Liquid Glass Slide-Over Menu */}
+      {/* Mobile / Tablet: Full-Screen Frosted Apple Liquid Glass Slide-Over Menu */}
       <div
         className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
