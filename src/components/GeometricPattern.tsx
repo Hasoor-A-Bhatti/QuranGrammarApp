@@ -139,7 +139,7 @@ export function MasteryRing({
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
         <span
           className={`text-sm font-extrabold tabular-nums ${
-            dark ? 'text-white' : 'text-slate-900'
+            dark ? 'text-white' : 'text-[#050816]'
           }`}
         >
           {label ?? `${Math.round(clamped)}%`}
@@ -147,7 +147,7 @@ export function MasteryRing({
         {sublabel && (
           <span
             className={`mt-0.5 text-[9.5px] font-semibold uppercase tracking-wider ${
-              dark ? 'text-white/70' : 'text-slate-500'
+              dark ? 'text-white/80' : 'text-[#050816]/70'
             }`}
           >
             {sublabel}

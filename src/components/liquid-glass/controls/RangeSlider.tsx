@@ -184,9 +184,13 @@ export function RangeSlider({
   return (
     <Field data-theme={theme} className="flex w-full max-w-md flex-col gap-2">
       {(label || showValue) && (
-        <div className="flex items-center justify-between px-1 text-[13px] font-medium">
-          <FieldLabel className="text-neutral-900 dark:text-white">{label}</FieldLabel>
-          {showValue && <span className="text-neutral-500 tabular-nums">{Math.round(current)}</span>}
+        <div className="flex items-center justify-between px-1 text-[13px] font-semibold">
+          <FieldLabel className={theme === 'light' ? 'text-[#050816]' : 'text-white'}>{label}</FieldLabel>
+          {showValue && (
+            <span className={`tabular-nums ${theme === 'light' ? 'text-[#050816]/70' : 'text-white/75'}`}>
+              {Math.round(current)}
+            </span>
+          )}
         </div>
       )}
       <Slider
@@ -197,7 +201,7 @@ export function RangeSlider({
         step={step}
         largeStep={(max - min) / 10}
         name={name}
-        className="flex items-center gap-4 text-neutral-500"
+        className={`flex items-center gap-4 ${theme === 'light' ? 'text-[#050816]/70' : 'text-white/75'}`}
       >
         {startIcon !== 'none' && <Icon name={startIcon} size={Math.max(14, trackHeights[size] + 4)} className="relative z-10" />}
         <SliderTrack
@@ -206,7 +210,7 @@ export function RangeSlider({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
+          className="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#7c3aed]"
           style={{ height: areaH }}
         >
           <canvas

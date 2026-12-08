@@ -51,6 +51,18 @@ export async function initNativeIOS(): Promise<void> {
 }
 
 /**
+ * Dynamically syncs the native iOS StatusBar and Keyboard appearance with the active Light/Dark theme.
+ */
+export async function setNativeIOSTheme(mode: 'light' | 'dark'): Promise<void> {
+  if (!isNativeIOS()) return;
+  await Promise.allSettled([
+    // Style.Dark = light status bar text on #050816; Style.Light = dark text on #f8fafc
+    StatusBar.setStyle({ style: mode === 'dark' ? Style.Dark : Style.Light }),
+    Keyboard.setStyle({ style: mode === 'dark' ? KeyboardStyle.Dark : KeyboardStyle.Light }),
+  ]);
+}
+
+/**
  * Triggers a native iOS Taptic Engine haptic cue. Silent no-op on web browsers.
  */
 export function triggerHaptic(style: NativeHapticStyle = 'light'): void {

@@ -31,7 +31,7 @@ export function MorphingTabs<T extends string | number>({
 
   return (
     <div
-      className={`flex gap-1.5 overflow-x-auto no-scrollbar rounded-full bg-[#050816] border border-white/18 p-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_12px_28px_-10px_rgba(5,8,22,0.42)] ${className}`}
+      className={`glass-card-surface flex gap-1.5 overflow-x-auto no-scrollbar rounded-full border border-white/22 p-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_12px_28px_-10px_rgba(5,8,22,0.42)] ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value;
@@ -44,7 +44,7 @@ export function MorphingTabs<T extends string | number>({
               onChange(item.id);
             }}
             className={`relative shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              active ? 'text-white' : 'text-white/65 hover:text-white'
+              active ? 'text-white' : 'text-white/75 hover:text-white'
             }`}
           >
             {active && (

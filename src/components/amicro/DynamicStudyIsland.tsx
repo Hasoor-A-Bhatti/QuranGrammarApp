@@ -66,7 +66,7 @@ export function DynamicStudyIsland({
         }}
         aria-expanded={expanded}
         aria-label="Study status island"
-        className="inline-flex h-10 items-center gap-2.5 rounded-full bg-[#050816] border border-white/22 px-3.5 text-xs font-extrabold text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_10px_24px_-8px_rgba(5,8,22,0.42)] hover:border-[#7c3aed] transition-colors cursor-pointer select-none tabular-nums"
+        className="glass-card-surface inline-flex h-10 items-center gap-2.5 rounded-full border border-white/24 px-3.5 text-xs font-extrabold text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.36),0_10px_24px_-8px_rgba(5,8,22,0.42)] hover:border-[#7c3aed] transition-colors cursor-pointer select-none tabular-nums"
       >
         <span className="relative flex h-2 w-2 shrink-0">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7c3aed] opacity-75" />
@@ -80,7 +80,7 @@ export function DynamicStudyIsland({
         <span className="inline-flex items-center gap-1 text-white">
           <Zap className="h-3.5 w-3.5 fill-[#7c3aed] text-[#7c3aed]" />
           {totalXp}
-          <span className="hidden sm:inline text-white/70">XP</span>
+          <span className="hidden sm:inline text-white/80">XP</span>
         </span>
       </motion.button>
 
@@ -94,9 +94,9 @@ export function DynamicStudyIsland({
             transition={spring}
             role="dialog"
             aria-label="Study Telemetry"
-            className="absolute right-0 mt-2.5 w-[296px] sm:w-[320px] origin-top-right rounded-[26px] bg-[#050816]/95 backdrop-blur-3xl border border-white/25 p-4 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),0_26px_64px_-12px_rgba(5,8,22,0.65)]"
+            className="absolute right-0 mt-2.5 w-[296px] sm:w-[320px] origin-top-right rounded-[26px] bg-[#050816]/95 backdrop-blur-3xl border border-white/28 p-4 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),0_26px_64px_-12px_rgba(5,8,22,0.72)]"
           >
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/12">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#7c3aed] text-white shadow-[0_0_16px_rgba(124,58,237,0.55)]">
                   <Flame className="h-3.5 w-3.5 fill-current" />
@@ -105,7 +105,7 @@ export function DynamicStudyIsland({
                   <div className="text-xs font-extrabold tracking-tight text-white">
                     Study Telemetry
                   </div>
-                  <div className="text-[11px] font-medium text-white/60 tabular-nums">
+                  <div className="text-[11px] font-medium text-white/75 tabular-nums">
                     {pct}% curriculum mastered
                   </div>
                 </div>
@@ -114,37 +114,37 @@ export function DynamicStudyIsland({
                 type="button"
                 onClick={() => setExpanded(false)}
                 aria-label="Close telemetry"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition cursor-pointer"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-2 py-3.5">
-              <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-2.5 text-center">
+              <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-2.5 text-center">
                 <div className="text-base font-black text-white tabular-nums">{studiedCount}</div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/55">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/75">
                   Verses
                 </div>
               </div>
-              <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-2.5 text-center">
-                <div className="text-base font-black text-[#7c3aed] tabular-nums">{totalXp}</div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/55">
+              <div className="rounded-2xl bg-[#7c3aed] border border-white/25 p-2.5 text-center">
+                <div className="text-base font-black text-white tabular-nums">{totalXp}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/85">
                   XP
                 </div>
               </div>
-              <div className="rounded-2xl bg-white/[0.06] border border-white/12 p-2.5 text-center">
+              <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-2.5 text-center">
                 <div className="text-base font-black text-white tabular-nums">
                   {masteredRulesCount}
                 </div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/55">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/75">
                   Rules
                 </div>
               </div>
             </div>
 
             <div className="space-y-1.5 pb-3.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-white/70 tabular-nums">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-white/80 tabular-nums">
                 <span>Overall Mastery</span>
                 <span>
                   {studiedCount}/{totalVerses}

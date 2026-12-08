@@ -84,18 +84,11 @@ export type GlassDialogCloseProps = {
   className?: string
 } & Omit<ComponentProps<typeof DialogClose>, 'className' | 'render'>
 
-const DIM = 0.3
-/**
- * The pane's own glass, tuned over a page of text, and the glass of every surface that opens
- * over the page (GlassPopup's surfaces have the same values): Card's saturation with a 60% tint
- * (white, or black on a dark page), a 10.25 px frost that lets 11% of the sharp page through
- * and is a little heavier at the rim, a bend that stays close to the edge, and a 0.3 px line:
- * black at 8% on light glass, white at 79% on dark.
- */
-const TINT = 0.6
+const DIM = 0.45
+const TINT = 0.92
 const BLUR = 10.25
-const PANE: GlassOptics = { borderColor: '#000000', borderAlpha: 0.08, borderWidth: 0.3, frostMix: 0.89, frostEdge: 1.15, bendDepth: 0.7, bendCurve: 12 }
-const PANE_DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
+const PANE: GlassOptics = { tintColor: '#050816', borderColor: '#ffffff', borderAlpha: 0.28, borderWidth: 0.75, frostMix: 0.89, frostEdge: 1.15, bendDepth: 0.7, bendCurve: 12 }
+const PANE_DARK = { tintColor: '#050816', borderColor: '#ffffff', borderAlpha: 0.34 }
 /**
  * The pane's way in and out. It only fades and grows about its own middle, so the page the glass
  * pictured behind it is the page behind it at every size. In: up from 92% on a spring
@@ -114,17 +107,14 @@ const PANE_LAYOUT = 'flex-col gap-4 rounded-[38px] px-[22px] pt-[23px] pb-3.5'
 const WIDTH = { dialog: 'w-[min(28rem,calc(100%-2rem))]', alert: 'w-[min(20rem,calc(100%-2rem))]' }
 /** The buttons inside the pane: capsules as tall as a finger needs. */
 const ACTION =
-  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-40 data-[pending]:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0'
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c3aed] active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-40 data-[pending]:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0'
 /**
- * Apple's system colours (iOS 26): the main action in systemBlue, white words on it, and a
- * destructive answer in systemRed words on the soft button. Each has its dark-mode value.
+ * Strict 3-colour dialog button treatments (#050816, #ffffff, #7c3aed).
  */
 const LOOK = {
-  quiet: 'bg-current/10 hover:bg-current/15',
-  solid: 'bg-[#0088ff] text-white hover:brightness-95 group-data-[glass-tone=dark]/glass:bg-[#0091ff] group-data-[glass-tone=dark]/glass:hover:brightness-110',
-  // The soft button's grey under red words (`current` would be red here): the pane's ink at 10%.
-  destructive:
-    'bg-neutral-900/10 text-[#ff383c] hover:bg-neutral-900/15 group-data-[glass-tone=dark]/glass:bg-white/10 group-data-[glass-tone=dark]/glass:text-[#ff4245] group-data-[glass-tone=dark]/glass:hover:bg-white/15',
+  quiet: 'bg-white/12 text-white border border-white/22 hover:bg-white/18',
+  solid: 'bg-[#7c3aed] text-white border border-white/25 hover:brightness-110',
+  destructive: 'bg-[#7c3aed] text-white border border-white/25 hover:brightness-110',
 }
 
 /** The parts the dialog is made of: a dialog's, or an alert dialog's. The glass is the same. */
@@ -206,7 +196,7 @@ export function GlassDialogContent({ children, className = '', dim = DIM, tint =
             tint={tint}
             blur={blur}
             optics={glass}
-            className={`group/glass ${place} inset-0 m-auto flex h-fit ${within} ${WIDTH[parts === ALERT ? 'alert' : 'dialog']} ${PANE_LAYOUT} overflow-visible! text-[15px] outline-none ${MOTION} ${className}`}
+            className={`group/glass ${place} inset-0 m-auto flex h-fit ${within} ${WIDTH[parts === ALERT ? 'alert' : 'dialog']} ${PANE_LAYOUT} overflow-visible! bg-[#050816] text-[15px] text-white border border-white/24 outline-none ${MOTION} ${className}`}
           />
         }
         {...rest}
@@ -234,13 +224,13 @@ export function GlassDialogIcon({ className = '', ...rest }: { className?: strin
  */
 export function GlassDialogTitle({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof DialogTitle>, 'className' | 'render'>) {
   const { Title: DialogTitle } = useContext(Parts)
-  return <DialogTitle className={`text-[17px] leading-[22px] font-semibold text-pretty ${className}`} {...rest} />
+  return <DialogTitle className={`text-[17px] leading-[22px] font-bold text-white text-pretty ${className}`} {...rest} />
 }
 
 /** Says what the title cannot (a `p`): short, in whole sentences, and only when it adds something. */
 export function GlassDialogDescription({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof DialogDescription>, 'className' | 'render'>) {
   const { Description: DialogDescription } = useContext(Parts)
-  return <DialogDescription className={`-mt-2.5 text-[15px] leading-5 text-pretty opacity-70 ${className}`} {...rest} />
+  return <DialogDescription className={`-mt-2.5 text-[15px] leading-5 text-white/80 text-pretty ${className}`} {...rest} />
 }
 
 /**

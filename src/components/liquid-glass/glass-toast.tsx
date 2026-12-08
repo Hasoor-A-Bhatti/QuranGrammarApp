@@ -85,13 +85,14 @@ export type GlassToastProps = {
  * and is a little heavier at the rim, a bend that stays close to the edge, and a 0.3 px line:
  * black at 8% on light glass, white at 79% on dark. No light of its own: a toast is a surface.
  */
-const TINT = 0.6
+const TINT = 0.92
 const BLUR = 10.25
 const OPTICS: GlassOptics = {
+  tintColor: '#050816',
   bendMode: 'radial',
-  borderColor: '#000000',
-  borderAlpha: 0.08,
-  borderWidth: 0.3,
+  borderColor: '#ffffff',
+  borderAlpha: 0.28,
+  borderWidth: 0.75,
   frostMix: 0.89,
   frostEdge: 1.15,
   saturation: 1.5,
@@ -104,7 +105,7 @@ const OPTICS: GlassOptics = {
   cursorLight: false,
   shadow: 0,
 }
-const DARK = { tintColor: '#000000', borderColor: '#ffffff', borderAlpha: 0.79 }
+const DARK = { tintColor: '#050816', borderColor: '#ffffff', borderAlpha: 0.34 }
 /**
  * The toasts travel over a page that stays where it is: back as a newer one arrives, apart as
  * the stack opens, aside under a swipe. Each takes its picture of that page this many px wider
@@ -198,7 +199,7 @@ function springEasing({ mass, stiffness, damping }: { mass: number; stiffness: n
 // The look before the glass draws (first paint, and the permanent look without WebGL2).
 // Text follows the glass's own tone once it draws, so it reads on any backdrop.
 const FALLBACK =
-  'border border-black/8 bg-white/(--glass-toast-tint) text-neutral-900 backdrop-blur-(--glass-toast-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-black/(--glass-toast-tint) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+  'border border-white/24 bg-[#050816]/95 text-white backdrop-blur-(--glass-toast-blur) backdrop-saturate-150'
 /**
  * A toast's place in the stack, from what UI SDK measures (`--toast-index`, `--toast-offset`,
  * `--toast-height`, `--toast-front-height`, and the region's `--toast-count` and
@@ -228,7 +229,7 @@ const MOTION =
   '[transition:translate_.45s_cubic-bezier(.22,1,.36,1),scale_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1),opacity_.25s_ease-out] data-[arriving]:[transition:opacity_.2s_ease-out_var(--glass-toast-wait),scale_var(--glass-toast-time,.6s)_var(--glass-toast-spring,linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1))_var(--glass-toast-wait),translate_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1)] data-[starting-style]:opacity-0 data-[starting-style]:[transition:none] data-[starting-style]:data-[front]:[scale:var(--glass-toast-from,0.8)] data-[ending-style]:opacity-0 motion-safe:data-[ending-style]:[scale:calc((1-(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*0.05)*var(--glass-toast-leave-scale,1.03))] data-[ending-style]:[transition:opacity_var(--glass-toast-leave,.15s)_ease-out,scale_var(--glass-toast-leave,.15s)_ease-out,translate_.3s_cubic-bezier(.32,.72,0,1)] data-[ending-style]:data-[swipe-direction=left]:[translate:-110%_var(--y)] data-[ending-style]:data-[swipe-direction=right]:[translate:110%_var(--y)] data-[ending-style]:data-[swipe-direction=up]:[translate:0_calc(var(--y)-100%)] data-[ending-style]:data-[swipe-direction=down]:[translate:0_calc(var(--y)+100%)] data-[swiping]:[transition:none] motion-reduce:[transition-property:opacity]! motion-reduce:[transition-delay:0s]!'
 /** The buttons on a toast: the action is a soft pill in the toast's own tone, the cancel plain text. */
 const BUTTON =
-  'inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale,opacity] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] motion-reduce:active:scale-100 data-[pending]:opacity-60'
+  'inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale,opacity] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c3aed] active:scale-[0.97] motion-reduce:active:scale-100 data-[pending]:opacity-60'
 
 type Glass = { tint: number; blur: number; optics: GlassOptics; side: 'top' | 'bottom'; gather: boolean; moved: (host: HTMLElement | null) => void; seen: (region: HTMLElement) => void }
 const GlassContext = createContext<Glass | null>(null)
@@ -536,11 +537,11 @@ function ToastHead({ shown, side, lift, title, less, clear, moved, onLess, onCle
         ))}
       </span>
       {/* The name in the tone of the toasts' glass (the page's own colour before it draws, and without WebGL2). */}
-      <div className={`relative flex h-full items-center gap-2 pr-1.5 pl-4 group-has-[[data-glass-toast][data-glass-tone=dark]]/toaster:text-white group-has-[[data-glass-toast][data-glass-tone=light]]/toaster:text-neutral-900 ${fade}`}>
+      <div className={`relative flex h-full items-center gap-2 pr-1.5 pl-4 text-white ${fade}`}>
         <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{title}</span>
         <Reaching.Provider value={clearing}>
           {less !== undefined && (
-            <GlassButton size="sm" tint={1} pull={false} aria-label={less} onClick={onLess} className={`${pill} ${clearing ? 'px-2.5!' : 'px-3.5!'}`}>
+            <GlassButton size="sm" material="tinted" pull={false} aria-label={less} onClick={onLess} className={`bg-[#050816] border border-white/25 text-white ${pill} ${clearing ? 'px-2.5!' : 'px-3.5!'}`}>
               <Face word={less} at="rest">
                 <svg {...icon}>
                   {/* Towards the pile: the list folds up at the top of the screen, down at the bottom. */}
@@ -551,7 +552,7 @@ function ToastHead({ shown, side, lift, title, less, clear, moved, onLess, onCle
           )}
           <GlassButton
             size="sm"
-            tint={1}
+            material="tinted"
             pull={false}
             aria-label={clear}
             onClick={onClear}
@@ -559,7 +560,7 @@ function ToastHead({ shown, side, lift, title, less, clear, moved, onLess, onCle
             onPointerLeave={() => setClearing(false)}
             onFocus={(event: FocusEvent<HTMLElement>) => event.target.matches(':focus-visible') && setClearing(true)}
             onBlur={() => setClearing(false)}
-            className={`${pill} ${clearing ? 'px-3.5!' : 'px-2.5!'}`}
+            className={`bg-[#7c3aed] border border-white/25 text-white ${pill} ${clearing ? 'px-3.5!' : 'px-2.5!'}`}
           >
             <Face word={clear} at="reach">
               <svg {...icon}>
@@ -664,7 +665,7 @@ export function GlassToast({ children, icon, className = '', ...rest }: GlassToa
       data-glass-host=""
       data-glass-toast=""
       data-arriving={arriving ? '' : undefined}
-      className={`group/toast ${side === 'top' ? FROM_TOP : FROM_BOTTOM} ${PLACE} ${MOTION} ${corners} ${FALLBACK} text-sm outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${className}`}
+      className={`group/toast ${side === 'top' ? FROM_TOP : FROM_BOTTOM} ${PLACE} ${MOTION} ${corners} ${FALLBACK} text-sm outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c3aed] ${className}`}
       {...rest}
     >
       {/* The glass layer must be the host's first child. */}
@@ -703,12 +704,12 @@ function ToastContent({ icon, children }: { icon: ReactNode; children: ReactNode
 
 /** The toast's title (a `div`); its `title` when it has no children. Put it in a column with the description. */
 export function GlassToastTitle({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastTitle>, 'className' | 'render'>) {
-  return <ToastTitle className={`leading-snug font-semibold ${className}`} {...rest} />
+  return <ToastTitle className={`leading-snug font-bold text-white ${className}`} {...rest} />
 }
 
 /** More detail under the title (a `div`); the toast's `description` when it has no children. */
 export function GlassToastDescription({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastDescription>, 'className' | 'render'>) {
-  return <ToastDescription className={`leading-snug opacity-70 ${className}`} {...rest} />
+  return <ToastDescription className={`leading-snug text-white/80 ${className}`} {...rest} />
 }
 
 /**
@@ -734,7 +735,7 @@ function ToastCorner() {
   return (
     <ToastClose
       aria-label="Close"
-      className="absolute -top-1.5 -left-1.5 z-[1] grid size-5.5 cursor-pointer place-items-center rounded-full bg-white text-neutral-600 opacity-0 shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.12)] outline-none transition-[opacity,scale] duration-150 group-hover/toast:opacity-100 group-focus-visible/toast:opacity-100 group-has-[:focus-visible]/toast:opacity-100 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.92] motion-reduce:active:scale-100 group-[:not([data-front])]/toast:[visibility:var(--glass-toast-behind)] group-data-[ending-style]/toast:invisible! group-data-[glass-tone=dark]/toast:bg-neutral-800 group-data-[glass-tone=dark]/toast:text-neutral-300 group-data-[glass-tone=dark]/toast:shadow-[0_0_0_0.5px_rgb(255_255_255/0.2),0_2px_6px_rgb(0_0_0/0.3)] group-data-[glass-tone=dark]/toast:hover:text-white [@media(hover:none)]:opacity-100"
+      className="absolute -top-1.5 -left-1.5 z-[1] grid size-5.5 cursor-pointer place-items-center rounded-full bg-[#050816] text-white/85 opacity-0 shadow-[0_0_0_1px_rgb(255_255_255/0.25),0_2px_6px_rgb(5_8_22/0.4)] outline-none transition-[opacity,scale] duration-150 group-hover/toast:opacity-100 group-focus-visible/toast:opacity-100 group-has-[:focus-visible]/toast:opacity-100 hover:bg-[#7c3aed] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c3aed] active:scale-[0.92] motion-reduce:active:scale-100 group-[:not([data-front])]/toast:[visibility:var(--glass-toast-behind)] group-data-[ending-style]/toast:invisible! [@media(hover:none)]:opacity-100"
     >
       <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.75} strokeLinecap="round" className="pointer-events-none size-2.5">
         <path d="M6 6l12 12M18 6L6 18" />

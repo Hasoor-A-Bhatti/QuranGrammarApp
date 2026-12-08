@@ -60,7 +60,7 @@ export function GlassTabs<T extends string>({
       }}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex items-center gap-1 rounded-full bg-[#050816] border border-white/18 p-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.26),0_10px_24px_-10px_rgba(5,8,22,0.45)] ${className}`}
+      className={`glass-card-surface relative isolate inline-flex items-center gap-1 rounded-full border border-white/22 p-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_10px_24px_-10px_rgba(5,8,22,0.45)] ${className}`}
     >
       <GlassLens value={value} />
       {options.map((o) => {
@@ -72,8 +72,8 @@ export function GlassTabs<T extends string>({
             aria-label={o['aria-label']}
             className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-bold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] [&_svg]:shrink-0 ${sizes[size]} ${
               selected
-                ? 'text-white [[data-glass-traveling]_&]:text-white/70'
-                : 'text-white/65 hover:text-white'
+                ? 'text-white [[data-glass-traveling]_&]:text-white/80'
+                : 'text-white/75 hover:text-white'
             }`}
           >
             {selected && (

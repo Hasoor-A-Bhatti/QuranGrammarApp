@@ -196,8 +196,22 @@ export function Switch({
     <div data-theme={theme} className={`inline-flex items-center gap-3 ${labelSide === 'left' ? 'flex-row-reverse' : ''}`}>
       {control}
       <label htmlFor={id} className="relative flex cursor-pointer flex-col select-none">
-        <span className="text-[13px] font-medium text-neutral-900 dark:text-white">{label}</span>
-        {description && <span className="text-[12px] text-neutral-500">{description}</span>}
+        <span
+          className={`text-[13px] font-semibold ${
+            theme === 'light' ? 'text-[#050816]' : 'text-white'
+          }`}
+        >
+          {label}
+        </span>
+        {description && (
+          <span
+            className={`text-[12px] ${
+              theme === 'light' ? 'text-[#050816]/70' : 'text-white/75'
+            }`}
+          >
+            {description}
+          </span>
+        )}
       </label>
     </div>
   )

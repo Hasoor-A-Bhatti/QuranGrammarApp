@@ -174,8 +174,8 @@ const CSS = `
 ${TEMPO_CSS}
 ${[...RIDE, '--glass-list-lit'].map((name) => `@property ${name}{syntax:'*';inherits:false}`).join('\n')}
 [data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent}
-[data-glass-popup][data-glass-off]{background:rgb(255 255 255 / .86);border:1px solid rgb(0 0 0 / .1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-:is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14)}
+[data-glass-popup][data-glass-off]{background:rgb(5 8 22 / .95);border:1px solid rgb(255 255 255 / .22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+:is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(5 8 22 / .95);border-color:rgb(255 255 255 / .24)}
 [data-glass-popup]:not([data-glass-off]) :is([role=listbox],[role=menu],[data-glass-list]){opacity:var(--glass-out,0)}
 [data-glass-popup]:not([data-glass-off]) :is([role=option],[role=menuitem],[data-glass-item]){--glass-in:clamp(0,calc((var(--glass-items,0) - var(--glass-i,0) * var(--glass-gap)) / var(--glass-fade)),1);opacity:calc(var(--glass-base,1) * var(--glass-in));translate:0 calc((1 - var(--glass-in)) * 6px)}
 [data-glass-popup] :is([role=option],[role=menuitem],[data-glass-item])[data-disabled]{--glass-base:.4}
@@ -998,6 +998,15 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
     cover = TINT
     cardCover = light ? CARD.tint : CARD.darkTint
     cardTint = light ? [1, 1, 1] : CARD.dark
+    const customTint = getComputedStyle(host).getPropertyValue('--glass-tint').trim()
+    if (customTint) {
+      const ct = engine.resolveColor(customTint)
+      tint = [ct[0], ct[1], ct[2]]
+      cover = 0.9
+      cardCover = 0.95
+      cardTint = tint
+      light = 0.2126 * tint[0] + 0.7152 * tint[1] + 0.0722 * tint[2] > 0.5
+    }
     if ('glassFill' in host.dataset) {
       // A control painted in its own CSS background (`data-glass-fill`, as a tinted
       // GlassButtonGroup is): the glass takes that colour whole, and the surface follows it.

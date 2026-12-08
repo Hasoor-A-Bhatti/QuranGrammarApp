@@ -123,7 +123,7 @@ export function CourseCarousel3D({
           <h3 className="text-[17px] sm:text-[18px] font-extrabold tracking-tight leading-snug text-white">
             {tier.title}
           </h3>
-          <p className="text-xs font-medium leading-relaxed text-white/65 line-clamp-2">
+          <p className="text-xs font-medium leading-relaxed text-white/75 line-clamp-2">
             {tier.description}
           </p>
         </div>
@@ -162,10 +162,10 @@ export function CourseCarousel3D({
       {/* Header + Amicro Morphing Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
         <div className="flex items-center gap-3">
-          <h2 className="font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#050816]">
+          <h2 className="canvas-ink font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight">
             Courses
           </h2>
-          <span className="hidden sm:inline-flex items-center rounded-full bg-[#050816] px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+          <span className="hidden sm:inline-flex items-center rounded-full glass-card-surface border border-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
             {safeIndex + 1} / {tiers.length}
           </span>
         </div>
@@ -261,8 +261,8 @@ export function CourseCarousel3D({
                     }}
                     className={`absolute w-[285px] sm:w-[328px] min-h-[246px] rounded-[28px] p-5 bg-[#050816] text-white text-left flex flex-col justify-between cursor-pointer select-none border transition-shadow ${
                       isCenter
-                        ? 'border-white/35 shadow-[inset_0_1.5px_0.5px_rgba(255,255,255,0.48),0_28px_64px_-14px_rgba(5,8,22,0.58),0_0_0_1px_rgba(124,58,237,0.45)]'
-                        : 'border-white/16 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.25),0_18px_38px_-14px_rgba(5,8,22,0.4)]'
+                        ? 'border-white/35 shadow-[inset_0_1.5px_0.5px_rgba(255,255,255,0.48),0_28px_64px_-14px_rgba(5,8,22,0.58),0_0_0_1px_rgba(124,58,237,0.5)]'
+                        : 'border-white/22 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.25),0_18px_38px_-14px_rgba(5,8,22,0.4)]'
                     }`}
                   >
                     {renderCardBody(tier, isCenter)}
@@ -273,7 +273,7 @@ export function CourseCarousel3D({
           </motion.div>
 
           {/* Amicro Signature Morphing Dot & Prev/Next Control Pill */}
-          <div className="mt-1 inline-flex items-center gap-2.5 rounded-full bg-[#050816] border border-white/20 px-2.5 py-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_14px_30px_-10px_rgba(5,8,22,0.45)]">
+          <div className="mt-1 inline-flex items-center gap-2.5 rounded-full glass-card-surface backdrop-blur-2xl border border-white/22 px-2.5 py-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_14px_30px_-10px_rgba(5,8,22,0.45)]">
             <button
               type="button"
               onClick={toPrev}

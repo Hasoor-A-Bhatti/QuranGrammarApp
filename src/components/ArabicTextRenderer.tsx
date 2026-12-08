@@ -42,23 +42,23 @@ function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): s
 
   if (mode === 'waqf') {
     if (word.isStandaloneSign) {
-      return 'text-[#7c3aed] bg-white/10 ring-1 ring-[#7c3aed] px-1.5 rounded-xl font-bold';
+      return 'text-white bg-[#7c3aed] ring-1 ring-white/30 px-1.5 rounded-xl font-bold';
     }
     if (word.hasWaqf) {
-      return 'text-white bg-[#7c3aed]/25 underline decoration-[#7c3aed] decoration-2 underline-offset-8 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/35 underline decoration-[#7c3aed] decoration-2 underline-offset-8 px-1 rounded-lg';
     }
-    return 'text-white/75';
+    return 'text-white/80';
   }
 
   if (mode === 'tajweed') {
     if (word.isStandaloneSign) {
-      return 'text-[#7c3aed] px-1';
+      return 'text-white bg-[#7c3aed] px-1.5 rounded-lg';
     }
     if (word.hasGhunnah) {
-      return 'text-white bg-[#7c3aed]/25 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/35 px-1 rounded-lg';
     }
     if (word.hasQalqalah || word.hasIqlab) {
-      return 'text-white bg-[#7c3aed]/25 px-1 rounded-lg';
+      return 'text-white bg-[#7c3aed]/35 px-1 rounded-lg';
     }
     if (word.hasMadd) {
       return 'text-white bg-white/15 px-1 rounded-lg';
@@ -68,7 +68,7 @@ function getWordHighlightClass(word: AnalyzedArabicWord, mode: HighlightMode): s
 
   // mode === 'harakat'
   if (word.isStandaloneSign) {
-    return 'text-[#7c3aed] px-1';
+    return 'text-white bg-[#7c3aed] px-1.5 rounded-lg';
   }
   if (word.hasShaddah) {
     return 'text-white decoration-[#7c3aed] underline decoration-2 underline-offset-[10px]';
@@ -152,7 +152,7 @@ export function ArabicTextRenderer({
             stateCls = 'hover:bg-white/[0.1]';
           }
 
-          const opacityCls = isUpcomingSpoken && !isSelected ? 'opacity-35' : 'opacity-100';
+          const opacityCls = isUpcomingSpoken && !isSelected ? 'opacity-55' : 'opacity-100';
 
           if (interactive && onSelectWord) {
             return (

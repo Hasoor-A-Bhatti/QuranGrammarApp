@@ -41,12 +41,14 @@ import { getColorTheme, getTierTheme } from '../utils/theme';
 import { triggerHaptic } from '../utils/nativeIos';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern } from './GeometricPattern';
-import { AppleSoundWave, PlayPauseMorphButton } from './amicro';
+import { AppleSoundWave, BlurText, MorphLoader, PlayPauseMorphButton } from './amicro';
 import {
+  GlassBadge,
   GlassButton,
   GlassButtonGroup,
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
+  GlassCard,
   GlassSlideToConfirm,
   GlassTabs,
 } from './liquid-glass';
@@ -387,9 +389,15 @@ export function VerseLessonView({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-white/60">
-        <Loader2 className="h-5 w-5 animate-spin text-[#7c3aed]" />
-        <p className="text-sm font-medium text-white/80">Loading verse...</p>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
+        <GlassCard
+          material="tinted"
+          blur={8}
+          className="glass-card-surface rounded-[26px] p-12 flex flex-col items-center justify-center gap-4 text-white border border-white/22"
+        >
+          <MorphLoader size={42} />
+          <p className="text-sm font-bold text-white/80">Loading verse...</p>
+        </GlassCard>
       </div>
     );
   }
@@ -401,7 +409,7 @@ export function VerseLessonView({
           <h1 className="text-xl font-bold text-white">
             Verse Unavailable
           </h1>
-          <p className="text-sm text-white/60">{error || 'This verse could not be loaded.'}</p>
+          <p className="text-sm text-white/75">{error || 'This verse could not be loaded.'}</p>
           <div className="flex justify-center">
             <GlassButton
               size="md"
@@ -457,13 +465,13 @@ export function VerseLessonView({
       {/* Lesson Progress Bar */}
       {lesson && lessonProgress && (
         <div className="space-y-1.5 px-0.5 pt-2">
-          <div className="flex items-center justify-between text-xs font-extrabold text-[#050816]/65 tabular-nums">
+          <div className="canvas-ink-muted flex items-center justify-between text-xs font-extrabold tabular-nums">
             <span>Lesson {lesson.lessonNumber}</span>
-            <span className="text-[#050816]">
+            <span className="canvas-ink">
               {lessonProgress.index} / {lessonProgress.total}
             </span>
           </div>
-          <div className="duo-progress-track h-3.5 w-full !bg-[#050816]/12">
+          <div className="duo-progress-track canvas-track h-3.5 w-full">
             <div
               className="duo-progress-fill bg-[#7c3aed]"
               style={{
@@ -480,7 +488,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="!px-3.5 bg-[#050816] !text-white"
+            className="!px-3.5 glass-card-surface !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             onClick={() => {
@@ -491,7 +499,7 @@ export function VerseLessonView({
             Tier {verse.tier}
           </GlassButton>
 
-          <span className="rounded-full bg-[#050816] border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
+          <span className="rounded-full glass-card-surface border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
             #{verse.uniqueRank ?? verse.rank}
           </span>
         </div>
@@ -500,7 +508,7 @@ export function VerseLessonView({
           <GlassButtonGroup
             size="md"
             material="tinted"
-            className="bg-[#050816] !text-white"
+            className="glass-card-surface !text-white"
           >
             <GlassButtonGroupItem
               disabled={!adjacent.prev}
@@ -533,7 +541,7 @@ export function VerseLessonView({
             className={
               isBookmarked
                 ? '!px-3 sm:!px-3.5 bg-[#7c3aed] text-white'
-                : '!px-3 sm:!px-3.5 bg-[#050816] !text-white'
+                : '!px-3 sm:!px-3.5 glass-card-surface !text-white'
             }
             icon={<Bookmark className={isBookmarked ? 'fill-current' : ''} />}
             iconPosition="start"
@@ -556,7 +564,7 @@ export function VerseLessonView({
             className={
               isCompleted
                 ? '!px-3.5 sm:!px-4 bg-[#7c3aed] text-white'
-                : '!px-3.5 sm:!px-4 bg-[#050816] text-white'
+                : '!px-3.5 sm:!px-4 glass-card-surface text-white'
             }
             icon={<CheckCircle2 />}
             iconPosition="start"
@@ -576,8 +584,13 @@ export function VerseLessonView({
         </div>
       </div>
 
-      {/* Pure Apple Liquid Glass Verse Reading Sheet */}
-      <section className="surface-card rounded-[24px] overflow-hidden">
+      {/* Pure Apple WebGL2 Liquid Glass Verse Reading Sheet */}
+      <GlassCard
+        material="tinted"
+        blur={9}
+        className="glass-card-surface relative rounded-[28px] text-white border border-white/22"
+      >
+        <div className="overflow-hidden rounded-[inherit]">
         {/* Pure Translucent Glass Surah Header (Zero Gradients) */}
         <div className="relative overflow-hidden border-b border-white/15 bg-white/[0.04] px-5 sm:px-7 py-5 text-white">
           <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.09} />
@@ -590,26 +603,41 @@ export function VerseLessonView({
             {verse.surahArabicName}
           </span>
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="flex flex-wrap items-baseline gap-2.5 min-w-0">
-              <h1 className="font-editorial text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                {verse.surahName}
-              </h1>
-              <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/90">
-                {verse.surahArabicName}
-              </span>
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <GlassBadge
+                  speed={0.3}
+                  className="!h-[24px] !w-[74px] !bg-[#7c3aed] text-white"
+                >
+                  {`Tier ${verse.tier}`}
+                </GlassBadge>
+                {lesson && (
+                  <span className="text-xs font-semibold text-white/75 tabular-nums">
+                    Lesson {lesson.lessonNumber}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-baseline gap-2.5 min-w-0">
+                <h1 className="font-editorial text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  <BlurText key={verse.alislamKey} text={verse.surahName} />
+                </h1>
+                <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/90">
+                  {verse.surahArabicName}
+                </span>
+              </div>
             </div>
             <div className="flex items-center gap-2 text-xs font-extrabold text-white/80 tabular-nums shrink-0">
               <span className="rounded-xl bg-white/10 border border-white/20 px-2.5 py-0.5 text-white">
                 {verse.alislamKey}
               </span>
               {verse.standardKey !== verse.alislamKey && (
-                <span className="text-white/60">Std {verse.standardKey}</span>
+                <span className="text-white/75">Std {verse.standardKey}</span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="p-4 sm:p-7 space-y-5 bg-[#050816]">
+        <div className="p-4 sm:p-7 space-y-5 bg-white/[0.02]">
 
         {/* Display Controls — Dual LiquidGlass Segmented Lens Tabs (iPhone-safe wrap) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -718,7 +746,7 @@ export function VerseLessonView({
                               : word.text
                           }
                           className={`inline-flex items-center rounded-lg px-2 py-0.5 text-sm font-medium transition-all duration-150 cursor-pointer ${phraseCls} ${
-                            isUpcomingSpoken && !isSelectedWord ? 'opacity-40' : 'opacity-100'
+                            isUpcomingSpoken && !isSelectedWord ? 'opacity-55' : 'opacity-100'
                           }`}
                         >
                           {phrase}
@@ -737,8 +765,8 @@ export function VerseLessonView({
           )}
         </div>
 
-        {/* Pure Smoked Apple Glass Audio Recitation Bar */}
-        <div className="rounded-2xl bg-black/30 backdrop-blur-xl border border-white/18 p-3.5 sm:p-4 space-y-3">
+        {/* Pure Obsidian Glass Audio Recitation Bar */}
+        <div className="surface-vellum rounded-2xl p-3.5 sm:p-4 space-y-3">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 shrink-0">
               {audioLoading ? (
@@ -746,7 +774,7 @@ export function VerseLessonView({
                   type="button"
                   disabled
                   aria-label="Loading recitation"
-                  className="btn-3d btn-3d-orange bg-[#7c3aed] text-white h-11 w-11 !p-0"
+                  className="btn-3d btn-3d-purple bg-[#7c3aed] text-white h-11 w-11 !p-0"
                 >
                   <Loader2 className="h-5 w-5 animate-spin" />
                 </button>
@@ -779,7 +807,7 @@ export function VerseLessonView({
                   <AppleSoundWave active={isPlaying} colorClass="bg-[#7c3aed]" className="shrink-0" />
                 )}
               </div>
-              <div className="text-[11px] font-bold text-white/60 tabular-nums">
+              <div className="text-[11px] font-bold text-white/75 tabular-nums">
                 {formatSeconds(currentTime)} / {formatSeconds(effectiveTotalSec)}
               </div>
             </div>
@@ -792,7 +820,7 @@ export function VerseLessonView({
               }}
               title="Toggle slow speed for reading practice"
               className={`btn-3d h-11 px-3 text-xs shrink-0 ${
-                playbackRate === 0.75 ? 'btn-3d-blue bg-[#7c3aed] text-white' : 'btn-3d-dark'
+                playbackRate === 0.75 ? 'btn-3d-purple bg-[#7c3aed] text-white' : 'btn-3d-dark'
               }`}
             >
               <Gauge className="h-4 w-4" />
@@ -803,6 +831,7 @@ export function VerseLessonView({
           <div className="px-0.5 [&>div]:!max-w-none">
             <RangeSlider
               size="sm"
+              theme="dark"
               color="#7c3aed"
               label=""
               showValue={false}
@@ -824,21 +853,27 @@ export function VerseLessonView({
           )}
         </div>
         </div>
-      </section>
+        </div>
+      </GlassCard>
 
-      {/* Word Breakdown Inspector */}
+      {/* WebGL2 Liquid Glass Word Breakdown Inspector */}
       {selectedWord && (
-        <section className="surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
+        <GlassCard
+          material="tinted"
+          blur={8}
+          className="glass-card-surface rounded-[26px] p-5 sm:p-6 space-y-4 text-white border border-white/22"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/15">
             <h2 className="text-base font-bold text-white">
               Word {selectedWord.index + 1}{' '}
-              <span className="text-white/60 font-medium">of {analyzedWords.length}</span>
+              <span className="text-white/75 font-medium">of {analyzedWords.length}</span>
             </h2>
 
             {/* Unified 32px Control Row */}
             <div className="flex flex-wrap items-center gap-2.5">
               <Switch
                 size="sm"
+                theme="dark"
                 color="#7c3aed"
                 checked={autoFollowInspector}
                 onChange={setAutoFollowInspector}
@@ -846,38 +881,41 @@ export function VerseLessonView({
               />
 
               {selectedWord.spokenWordIndex !== null && (
-                <button
-                  type="button"
-                  className="btn-3d btn-3d-dark h-8 px-3 text-xs"
+                <GlassButton
+                  size="sm"
+                  material="tinted"
+                  className="bg-[#7c3aed] !text-white"
+                  icon={<Volume2 />}
+                  iconPosition="start"
                   onClick={() => void seekAndPlayWord(selectedWord, true)}
                 >
-                  <Volume2 className="h-3.5 w-3.5 text-[#7c3aed]" />
                   Play Word
-                </button>
+                </GlassButton>
               )}
 
-              <div className="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
+              <GlassButtonGroup
+                size="sm"
+                material="tinted"
+                className="glass-card-surface !text-white"
+              >
+                <GlassButtonGroupItem
                   disabled={selectedWord.index <= 0}
                   onClick={() => setSelectedWordIndex((i) => Math.max(0, i - 1))}
                   aria-label="Previous word"
-                  className="btn-3d btn-3d-dark h-8 w-8 !p-0"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
+                  <ChevronLeft />
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
                   disabled={selectedWord.index >= analyzedWords.length - 1}
                   onClick={() =>
                     setSelectedWordIndex((i) => Math.min(analyzedWords.length - 1, i + 1))
                   }
                   aria-label="Next word"
-                  className="btn-3d btn-3d-dark h-8 w-8 !p-0"
                 >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
+                  <ChevronRight />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </div>
           </div>
 
@@ -950,7 +988,7 @@ export function VerseLessonView({
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10px] font-semibold text-white/45 tabular-nums">
+                    <span className="text-[10px] font-semibold text-white/70 tabular-nums">
                       {idx + 1}
                     </span>
                     <span
@@ -966,7 +1004,7 @@ export function VerseLessonView({
                     <div className="text-xs font-semibold text-white truncate">
                       {alphabetEntry?.name || cluster.baseName}
                     </div>
-                    <div className="text-[11px] text-white/60">
+                    <div className="text-[11px] text-white/75">
                       {alphabetEntry?.transliteration || cluster.transliteration || '—'}
                     </div>
 
@@ -994,7 +1032,7 @@ export function VerseLessonView({
               );
             })}
           </div>
-        </section>
+        </GlassCard>
       )}
 
       {/* Lesson Context Card */}
@@ -1006,7 +1044,7 @@ export function VerseLessonView({
                 <BookOpen className="h-4 w-4 text-[#7c3aed]" />
                 Lesson {lesson.lessonNumber}: {lesson.title}
               </span>
-              <span dir="rtl" lang="ar" className="font-arabic text-base text-white/60">
+              <span dir="rtl" lang="ar" className="font-arabic text-base text-white/75">
                 {lesson.arabicTitle}
               </span>
             </div>
@@ -1027,7 +1065,7 @@ export function VerseLessonView({
             </div>
           )}
 
-          <ul className="space-y-1 text-xs sm:text-[13px] text-white/80 list-disc pl-4 marker:text-white/45">
+          <ul className="space-y-1 text-xs sm:text-[13px] text-white/85 list-disc pl-4 marker:text-[#7c3aed]">
             {lesson.keyGrammarPoints.map((pt) => (
               <li key={pt} className="leading-relaxed">
                 {pt}
@@ -1055,8 +1093,8 @@ export function VerseLessonView({
               return (
                 <div key={dim.key} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-medium">
-                    <span className="text-white/80">{dim.label}</span>
-                    <span className="text-white/60 tabular-nums">{dim.value.toFixed(0)}</span>
+                    <span className="text-white/85">{dim.label}</span>
+                    <span className="text-white/75 tabular-nums">{dim.value.toFixed(0)}</span>
                   </div>
                   <div className="duo-progress-track h-2 w-full">
                     <div
@@ -1069,7 +1107,7 @@ export function VerseLessonView({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15 text-xs text-white/60 tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15 text-xs text-white/75 tabular-nums">
             <span>{verse.metrics.wordCount} words</span>
             <span>·</span>
             <span>{verse.metrics.letterCount} letters</span>
@@ -1089,7 +1127,7 @@ export function VerseLessonView({
           </div>
 
           {verse.detectedRuleIds.length === 0 ? (
-            <div className="py-8 text-center text-sm text-white/60">
+            <div className="py-8 text-center text-sm text-white/75">
               Basic letter &amp; vowel reading.
             </div>
           ) : (
@@ -1109,17 +1147,17 @@ export function VerseLessonView({
                       className="text-left group flex-1 min-w-0 cursor-pointer space-y-0.5"
                     >
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-sm font-semibold text-white group-hover:text-[#7c3aed] transition-colors">
+                        <span className="text-sm font-semibold text-white group-hover:underline decoration-[#7c3aed] decoration-2 underline-offset-4 transition-colors">
                           {rule?.title || formatRuleIdFallback(ruleId)}
                         </span>
                         {rule?.arabicTitle && (
-                          <span dir="rtl" className="font-arabic text-base text-white/60">
+                          <span dir="rtl" className="font-arabic text-base text-white/75">
                             {rule.arabicTitle}
                           </span>
                         )}
                       </div>
                       {rule?.shortSummary && (
-                        <p className="text-xs leading-relaxed text-white/60 line-clamp-2">
+                        <p className="text-xs leading-relaxed text-white/75 line-clamp-2">
                           {rule.shortSummary}
                         </p>
                       )}
@@ -1155,7 +1193,7 @@ export function VerseLessonView({
 
       {/* WebGL2 Liquid Glass Slide-to-Confirm Verse Completion */}
       {!isCompleted && (
-        <section className="rounded-[28px] bg-[#050816] border border-white/22 p-3.5 sm:p-4 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_20px_48px_-16px_rgba(5,8,22,0.38)]">
+        <section className="rounded-[28px] glass-card-surface backdrop-blur-2xl border border-white/22 p-3.5 sm:p-4 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_20px_48px_-16px_rgba(5,8,22,0.38)]">
           <GlassSlideToConfirm
             size="md"
             fillClassName="bg-[#7c3aed] text-white"
@@ -1192,7 +1230,7 @@ export function VerseLessonView({
           <GlassButton
             size="md"
             material="tinted"
-            className="bg-[#050816] !text-white"
+            className="glass-card-surface !text-white"
             icon={<ArrowLeft />}
             iconPosition="start"
             disabled={!adjacent.prev}

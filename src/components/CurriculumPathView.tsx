@@ -28,7 +28,7 @@ import { triggerHaptic } from '../utils/nativeIos';
 import { getColorTheme, getTierTheme } from '../utils/theme';
 import { ArabicTextRenderer } from './ArabicTextRenderer';
 import { GeometricPattern, MasteryRing } from './GeometricPattern';
-import { MorphLoader, MorphingTabs, SearchExpand } from './amicro';
+import { BlurText, MorphLoader, MorphingTabs, SearchExpand } from './amicro';
 import {
   GlassBadge,
   GlassButton,
@@ -37,6 +37,7 @@ import {
   GlassButtonGroupSeparator,
   GlassCard,
 } from './liquid-glass';
+import { GlassSelect } from './liquid-glass/glass-select';
 import { Switch } from './liquid-glass/controls/Switch';
 
 interface CurriculumPathViewProps {
@@ -172,6 +173,28 @@ export function CurriculumPathView({
       .sort((a, b) => b.count - a.count);
   }, [tierData, selectedLessonId, ruleMap]);
 
+  const ruleOptions = useMemo(
+    () => [
+      { value: '__all__', label: 'All Rules' },
+      ...availableRulesInTier.map((r) => ({
+        value: r.id,
+        label: `${r.label} (${r.count})`,
+      })),
+    ],
+    [availableRulesInTier]
+  );
+
+  const surahOptions = useMemo(
+    () => [
+      { value: '__all__', label: 'All Surahs' },
+      ...(curriculumIndex?.surahs ?? []).map((s) => ({
+        value: String(s.number),
+        label: `${s.number}. ${s.name}`,
+      })),
+    ],
+    [curriculumIndex]
+  );
+
   const filteredVerses = useMemo<SortedVerse[]>(() => {
     if (!tierData) return [];
 
@@ -271,7 +294,7 @@ export function CurriculumPathView({
         material="tinted"
         blur={8}
         style={{ '--stagger-i': 0 } as CSSProperties}
-        className="apple-stagger-item relative rounded-[28px] p-5 sm:p-8 bg-[#050816] text-white border border-white/22"
+        className="apple-stagger-item glass-card-surface relative rounded-[28px] p-5 sm:p-8 text-white border border-white/22"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
           <GeometricPattern variant={tierTheme.patternVariant} color="#ffffff" opacity={0.07} />
@@ -301,7 +324,10 @@ export function CurriculumPathView({
 
             <div className="flex flex-wrap items-baseline gap-3">
               <h1 className="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                {activeTierSummary?.title || `Tier ${selectedTier}`}
+                <BlurText
+                  key={selectedTier}
+                  text={activeTierSummary?.title || `Tier ${selectedTier}`}
+                />
               </h1>
               {activeTierSummary?.arabicTitle && (
                 <span dir="rtl" lang="ar" className="font-arabic text-2xl text-white/95">
@@ -335,14 +361,14 @@ export function CurriculumPathView({
       {lessonsInTier.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-2 px-1">
-            <h2 className="text-lg font-extrabold tracking-tight text-[#050816]">
+            <h2 className="canvas-ink text-lg font-extrabold tracking-tight">
               Lessons
             </h2>
             {selectedLessonId && (
               <button
                 type="button"
                 onClick={() => setSelectedLessonId('')}
-                className="text-xs font-bold text-[#7c3aed] hover:opacity-80 transition cursor-pointer"
+                className="rounded-full bg-[#7c3aed] px-3 py-1 text-xs font-bold text-white hover:brightness-110 transition cursor-pointer"
               >
                 Show all 6
               </button>
@@ -372,7 +398,7 @@ export function CurriculumPathView({
                       setSelectedLessonId(active ? '' : ls.id);
                     }
                   }}
-                  style={{ backgroundColor: '#050816', '--stagger-i': lsIdx + 1 } as CSSProperties}
+                  style={{ '--stagger-i': lsIdx + 1 } as CSSProperties}
                   className={`apple-stagger-item group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
                     active ? `ring-2 ${tierTheme.ring} border-white/40` : ''
                   }`}
@@ -405,15 +431,15 @@ export function CurriculumPathView({
                         >
                           Lesson {ls.lessonNumber}
                         </span>
-                        <span className="text-[11px] font-semibold text-white/60 tabular-nums">
+                        <span className="text-[11px] font-semibold text-white/75 tabular-nums">
                           {ls.verseCount} verses
                         </span>
                       </div>
 
-                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#7c3aed] transition-colors">
+                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:underline decoration-[#7c3aed] decoration-2 underline-offset-4 transition-colors">
                         {ls.title}
                       </h3>
-                      <p dir="rtl" lang="ar" className="font-arabic text-base text-white/60 line-clamp-1">
+                      <p dir="rtl" lang="ar" className="font-arabic text-base text-white/75 line-clamp-1">
                         {ls.arabicTitle}
                       </p>
                     </div>
@@ -440,7 +466,7 @@ export function CurriculumPathView({
             <GlassCard
               material="tinted"
               blur={8}
-              className="apple-view-enter rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#050816] text-white border border-white/22"
+              className="apple-view-enter glass-card-surface rounded-[26px] p-5 sm:p-6 space-y-4 text-white border border-white/22"
             >
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -493,10 +519,10 @@ export function CurriculumPathView({
       <GlassCard
         material="tinted"
         blur={8}
-        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#050816] text-white border border-white/22"
+        className="glass-card-surface rounded-[24px] p-4 sm:p-5 space-y-3 text-white border border-white/22"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <SearchExpand
               value={searchQuery}
               onChange={setSearchQuery}
@@ -507,40 +533,29 @@ export function CurriculumPathView({
           </div>
 
           <div className="md:col-span-3">
-            <select
-              aria-label="Filter by grammar rule"
+            <GlassSelect
+              ariaLabel="Filter by grammar rule"
               value={ruleFilter || '__all__'}
-              onChange={(e) => handleRuleChange(e.target.value)}
-              className="duo-input h-12 w-full px-3.5 text-sm cursor-pointer"
-            >
-              <option value="__all__">All Rules</option>
-              {availableRulesInTier.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.label} ({r.count})
-                </option>
-              ))}
-            </select>
+              onValueChange={(next) => handleRuleChange(next ?? '__all__')}
+              placeholder="All Rules"
+              options={ruleOptions}
+            />
           </div>
 
-          <div className="md:col-span-2">
-            <select
-              aria-label="Filter by Surah"
+          <div className="md:col-span-3">
+            <GlassSelect
+              ariaLabel="Filter by Surah"
               value={surahFilter || '__all__'}
-              onChange={(e) => handleSurahChange(e.target.value)}
-              className="duo-input h-12 w-full px-3.5 text-sm cursor-pointer"
-            >
-              <option value="__all__">All Surahs</option>
-              {(curriculumIndex?.surahs ?? []).map((s) => (
-                <option key={s.number} value={String(s.number)}>
-                  {s.number}. {s.name}
-                </option>
-              ))}
-            </select>
+              onValueChange={(next) => handleSurahChange(next ?? '__all__')}
+              placeholder="All Surahs"
+              options={surahOptions}
+            />
           </div>
 
           <div className="md:col-span-2 flex items-center justify-start md:justify-end px-1">
             <Switch
               size="sm"
+              theme="dark"
               color="#7c3aed"
               checked={hideCompleted}
               onChange={(next) => {
@@ -596,7 +611,7 @@ export function CurriculumPathView({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-bold text-[#7c3aed] hover:text-white cursor-pointer ml-1"
+              className="rounded-full bg-[#7c3aed] px-3 py-1 text-xs font-bold text-white hover:brightness-110 transition cursor-pointer ml-1"
             >
               Reset
             </button>
@@ -613,14 +628,14 @@ export function CurriculumPathView({
       ) : tierError ? (
         <div className="surface-card rounded-[24px] p-8 text-center space-y-3">
           <p className="text-base font-extrabold text-white">Could not load Tier {selectedTier}</p>
-          <p className="text-xs text-white/60">{tierError}</p>
+          <p className="text-xs text-white/75">{tierError}</p>
         </div>
       ) : pageVerses.length === 0 ? (
         <div className="surface-card rounded-[24px] p-10 text-center space-y-4">
           <p className="text-base font-extrabold text-white">
             No matching verses in Tier {selectedTier}
           </p>
-          <p className="text-xs text-white/60">
+          <p className="text-xs text-white/75">
             Try switching lessons or clearing your filters.
           </p>
           {hasActiveFilters && (
@@ -638,7 +653,7 @@ export function CurriculumPathView({
         </div>
       ) : (
         <div className="space-y-3.5">
-          <div className="px-1.5 text-xs font-bold text-[#050816]/65 tabular-nums">
+          <div className="canvas-ink-muted px-1.5 text-xs font-bold tabular-nums">
             {filteredVerses.length.toLocaleString()} verses
           </div>
 
@@ -676,10 +691,10 @@ export function CurriculumPathView({
                         L{verse.lessonNumber}
                       </span>
                     )}
-                    <span className="text-sm font-bold text-white group-hover:text-[#7c3aed] transition-colors">
+                    <span className="text-sm font-bold text-white group-hover:underline decoration-[#7c3aed] decoration-2 underline-offset-4 transition-colors">
                       {verse.surahName}
                     </span>
-                    <span className="text-xs font-medium text-white/60 tabular-nums">
+                    <span className="text-xs font-medium text-white/75 tabular-nums">
                       {verse.alislamKey}
                     </span>
                   </div>
@@ -730,7 +745,7 @@ export function CurriculumPathView({
                       );
                     })}
                     {verse.detectedRuleIds.length > 3 && (
-                      <span className="text-[11px] font-semibold text-white/50 px-1">
+                      <span className="text-[11px] font-semibold text-white/75 px-1">
                         +{verse.detectedRuleIds.length - 3}
                       </span>
                     )}
@@ -742,11 +757,11 @@ export function CurriculumPathView({
 
           {totalPages > 1 && (
             <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#050816]/65 tabular-nums">
+              <div className="canvas-ink-muted flex items-center gap-2 text-xs font-semibold tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-[#050816]/30">·</span>
+                <span className="opacity-45">·</span>
                 <span>
                   {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}
@@ -757,7 +772,7 @@ export function CurriculumPathView({
               <GlassButtonGroup
                 size="md"
                 material="tinted"
-                className="bg-[#050816] !text-white"
+                className="glass-card-surface !text-white"
               >
                 <GlassButtonGroupItem
                   disabled={safePage <= 1}

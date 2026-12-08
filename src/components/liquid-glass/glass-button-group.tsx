@@ -144,14 +144,14 @@ const TOUCH_HOLD = 1200
 // back to about one item's.
 const STACKED = { shadowOffset: 0.35, shadowSoftness: 0.35 }
 
-// Tinted glass with no `bg-*` class of your own is white, in light and dark.
-const WHITE = 'bg-white text-neutral-900'
+// Tinted glass with no `bg-*` or custom dark surface class of your own is white, in light and dark.
+const WHITE = 'bg-white text-[#050816]'
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2).
 const fallback: Record<GlassMaterial, string> = {
   // Text follows the glass's own tone once it draws, so it reads on any backdrop.
   clear:
-    'border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
+    'border border-white/22 bg-[#050816] text-white shadow-sm backdrop-blur-md data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-[#050816]',
   tinted: '',
 }
 
@@ -179,7 +179,10 @@ export function GlassButtonGroup({
       </Frame>
     )
   }
-  const white = material === 'tinted' && !/(^|\s)!?bg-/.test(className) ? WHITE : ''
+  const white =
+    material === 'tinted' && !/(^|\s)(!?bg-|glass-card-surface|surface-card|surface-sidebar)/.test(className)
+      ? WHITE
+      : ''
   // Any `rounded-*` class of your own replaces the group's corners.
   const corners = /(^|\s)!?rounded-/.test(className) ? '' : vertical ? bodies[size].stacked : 'rounded-full'
   return (
@@ -205,7 +208,7 @@ export function GlassButtonGroupItem({ children, asChild = false, reveal, classN
   const { size } = useContext(GroupContext)
   const bar = useContext(Bar)
   // No fill of its own, under the pointer either: the glass answers for the whole group.
-  const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${items[size]} outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`
+  const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full ${items[size]} outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:shrink-0`
   // An icon whose word comes in beside it (`reveal`): square at rest, with its padding once open
   // (or wherever the page keeps the word shown, `--glass-open`).
   // The body grows with it and the bodies beside it are pushed along, so their glass follows.

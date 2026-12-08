@@ -238,7 +238,7 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
             aria-label="Tier mastery dither chart"
           />
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/75">
               {activeSlice ? `Tier ${activeSlice.tier}` : mode === 'studied' ? 'Studied' : 'Total'}
             </span>
             <span className="text-2xl font-black text-white">
@@ -252,7 +252,7 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
                 }
               />
             </span>
-            <span className="text-[10.5px] font-semibold text-white/60">verses</span>
+            <span className="text-[10.5px] font-semibold text-white/75">verses</span>
           </div>
         </div>
 
@@ -284,7 +284,7 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
                     <div className="text-xs font-bold text-white truncate">
                       T{s.tier} · {s.label}
                     </div>
-                    <div className="text-[11px] font-semibold text-white/55 tabular-nums">
+                    <div className="text-[11px] font-semibold text-white/75 tabular-nums">
                       {s.done}/{s.total} verses
                     </div>
                   </div>

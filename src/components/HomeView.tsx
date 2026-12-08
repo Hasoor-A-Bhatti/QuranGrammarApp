@@ -135,7 +135,7 @@ export function HomeView({
         material="tinted"
         blur={9}
         style={{ '--stagger-i': 0 } as CSSProperties}
-        className="apple-stagger-item relative rounded-[30px] p-5 sm:p-8 lg:p-10 bg-[#050816] text-white border border-white/22"
+        className="apple-stagger-item glass-card-surface relative rounded-[30px] p-5 sm:p-8 lg:p-10 text-white border border-white/22"
       >
         <div
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
@@ -214,7 +214,7 @@ export function HomeView({
               <GlassCard
                 material="tinted"
                 blur={9}
-                className="rounded-[28px] p-5 bg-[#050816] text-white border border-white/25"
+                className="glass-card-surface rounded-[28px] p-5 text-white border border-white/25"
               >
                 <button
                   type="button"
@@ -273,21 +273,21 @@ export function HomeView({
           material="tinted"
           blur={9}
           style={{ '--stagger-i': 2 } as CSSProperties}
-          className="apple-stagger-item lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#050816] text-white border border-white/22"
+          className="apple-stagger-item glass-card-surface lg:col-span-7 rounded-[28px] p-5 sm:p-6 space-y-4 text-white border border-white/22"
         >
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.10]">
             <h2 className="text-lg font-extrabold tracking-tight text-white">Up Next</h2>
             <button
               type="button"
               onClick={() => onOpenTier(1)}
-              className="text-xs font-bold text-[#7c3aed] hover:text-white transition cursor-pointer shrink-0"
+              className="rounded-full bg-[#7c3aed] px-3 py-1 text-xs font-bold text-white hover:brightness-110 transition cursor-pointer shrink-0"
             >
               View all →
             </button>
           </div>
 
           {quickStartVerses.length === 0 ? (
-            <div className="py-8 text-center text-sm font-medium text-white/60">
+            <div className="py-8 text-center text-sm font-medium text-white/75">
               Loading starter verses...
             </div>
           ) : (
@@ -320,15 +320,15 @@ export function HomeView({
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="truncate text-sm font-bold text-white group-hover:text-[#7c3aed] transition-colors">
+                          <span className="truncate text-sm font-bold text-white group-hover:underline decoration-[#7c3aed] decoration-2 underline-offset-4 transition-colors">
                             {verse.surahName}
                           </span>
-                          <span className="text-xs font-medium text-white/60 tabular-nums">
+                          <span className="text-xs font-medium text-white/75 tabular-nums">
                             {verse.alislamKey}
                           </span>
                         </div>
                         {verse.translationEn && (
-                          <p className="mt-0.5 text-xs text-white/60 line-clamp-1">
+                          <p className="mt-0.5 text-xs text-white/75 line-clamp-1">
                             {verse.translationEn}
                           </p>
                         )}
@@ -343,7 +343,7 @@ export function HomeView({
                       >
                         {verse.arabicText}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-white/45 group-hover:text-[#7c3aed] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-4 w-4 text-white/70 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </button>
                 );
@@ -358,7 +358,7 @@ export function HomeView({
             material="tinted"
             blur={9}
             style={{ '--stagger-i': 3 } as CSSProperties}
-            className="apple-stagger-item rounded-[28px] p-5 sm:p-6 space-y-4 bg-[#050816] text-white border border-white/22"
+            className="apple-stagger-item glass-card-surface rounded-[28px] p-5 sm:p-6 space-y-4 text-white border border-white/22"
           >
             <div className="flex items-center justify-between gap-2">
               <GlassBadge
@@ -367,7 +367,7 @@ export function HomeView({
               >
                 Spotlight
               </GlassBadge>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-white/60">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/75">
                 Grammar
               </span>
             </div>

@@ -78,7 +78,7 @@ export function SearchExpand({
             setExpanded(true);
             setTimeout(() => inputRef.current?.focus(), 50);
           }}
-          className={`flex items-center justify-center text-white/60 hover:text-white transition-colors cursor-pointer shrink-0 ${
+          className={`flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer shrink-0 ${
             expanded ? '' : 'h-full w-full'
           }`}
           aria-label={ariaLabel}
@@ -103,7 +103,7 @@ export function SearchExpand({
                 onKeyDown={handleKeyDown}
                 placeholder={placeholder}
                 aria-label={ariaLabel}
-                className="w-full bg-transparent text-sm font-semibold text-white placeholder:font-medium placeholder:text-white/45 outline-none border-none"
+                className="w-full bg-transparent text-sm font-semibold text-white placeholder:font-medium placeholder:text-white/65 outline-none border-none"
               />
               {value && (
                 <motion.button
@@ -116,7 +116,7 @@ export function SearchExpand({
                     inputRef.current?.focus();
                   }}
                   aria-label="Clear search"
-                  className="rounded-full p-1 text-white/60 hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
+                  className="rounded-full p-1 text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer shrink-0"
                 >
                   <X className="h-4 w-4" />
                 </motion.button>

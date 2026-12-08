@@ -3,13 +3,17 @@ import {
   BookOpen,
   Compass,
   Flame,
+  Moon,
   Sparkles,
+  Sun,
   X,
   Zap,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
+import { useAppTheme } from '../context/ThemeContext';
 import { amicroPresets } from './amicro';
+import { Switch } from './liquid-glass/controls/Switch';
 import { useEffect } from 'react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
@@ -59,6 +63,7 @@ export function Sidebar({
     completedVerseKeys,
     masteredRuleIds,
   } = useLearning();
+  const { isDark, setTheme } = useAppTheme();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -123,7 +128,7 @@ export function Sidebar({
             <BrandMark className={isMobileDrawer ? 'h-9 w-9 shrink-0' : 'h-8 w-8 shrink-0'} />
             <div className="min-w-0 flex items-baseline gap-2">
               <span
-                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#7c3aed] transition-colors ${
+                className={`font-editorial font-extrabold tracking-tight text-white transition-colors ${
                   isMobileDrawer ? 'text-[20px]' : 'text-[17px]'
                 }`}
               >
@@ -132,7 +137,7 @@ export function Sidebar({
               <span
                 dir="rtl"
                 lang="ar"
-                className="font-arabic text-base font-bold text-[#7c3aed] leading-none"
+                className="font-arabic text-base font-bold text-white/80 leading-none"
               >
                 قَوَاعِد
               </span>
@@ -188,7 +193,7 @@ export function Sidebar({
                 )}
                 <Icon
                   className={`relative z-10 ${isMobileDrawer ? 'h-5 w-5' : 'h-[17px] w-[17px]'} shrink-0 ${
-                    active ? 'text-white' : 'text-white/60'
+                    active ? 'text-white' : 'text-white/75'
                   }`}
                 />
                 <span className="relative z-10">{label}</span>
@@ -204,11 +209,11 @@ export function Sidebar({
           isMobileDrawer ? 'px-6 pt-2 pb-2' : 'px-5 pt-1.5 pb-1.5'
         }`}
       >
-        <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-white/70">
           Courses
         </span>
         {completedVerseKeys.length > 0 && (
-          <span className="text-[11px] font-bold text-[#7c3aed] tabular-nums">
+          <span className="rounded-full bg-[#7c3aed] px-2 py-0.5 text-[10.5px] font-bold text-white tabular-nums">
             {completedVerseKeys.length} studied
           </span>
         )}
@@ -265,7 +270,11 @@ export function Sidebar({
                     >
                       {t.title}
                     </div>
-                    <div className="text-[11.5px] text-white/60 tabular-nums">
+                    <div
+                      className={`text-[11.5px] tabular-nums ${
+                        isSelected ? 'text-white/85' : 'text-white/75'
+                      }`}
+                    >
                       {totalForTier > 0 ? `${totalForTier.toLocaleString()} verses` : 'Loading...'}
                     </div>
                   </div>
@@ -279,7 +288,7 @@ export function Sidebar({
                         style={{ width: `${Math.max(4, pct)}%` }}
                       />
                     </div>
-                    <span className="text-[10.5px] font-bold text-white/70 tabular-nums">
+                    <span className="text-[10.5px] font-bold text-white/85 tabular-nums">
                       {pct}%
                     </span>
                   </div>
@@ -290,8 +299,29 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Bottom Frosted Telemetry Glass Capsule */}
-      <div className={isMobileDrawer ? 'p-5 pt-2' : 'p-3.5 pt-2'}>
+      {/* Bottom Frosted Dark Mode Switch + Telemetry Glass Capsule */}
+      <div className={isMobileDrawer ? 'p-5 pt-2 space-y-2.5' : 'p-3.5 pt-2 space-y-2'}>
+        <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.07] border border-white/[0.16] px-3.5 py-2.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24)]">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+            {isDark ? (
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#7c3aed] text-white">
+                <Moon className="h-3.5 w-3.5 text-white fill-white" />
+              </span>
+            ) : (
+              <Sun className="h-4 w-4 text-white" />
+            )}
+            <span>{isDark ? 'Obsidian Dark' : 'Dark Mode'}</span>
+          </span>
+          <Switch
+            size="sm"
+            theme="dark"
+            color="#7c3aed"
+            checked={isDark}
+            onChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+            label=""
+          />
+        </div>
+
         <button
           type="button"
           onClick={() => handleSelectTab('progress')}
@@ -301,7 +331,7 @@ export function Sidebar({
           <span className="inline-flex items-center gap-1.5 text-white tabular-nums">
             <Flame className="h-4 w-4 fill-[#7c3aed] text-[#7c3aed]" />
             <span>{completedVerseKeys.length}</span>
-            <span className="font-semibold text-white/65">studied</span>
+            <span className="font-semibold text-white/75">studied</span>
           </span>
           <span className="inline-flex items-center gap-1 text-white tabular-nums">
             <Zap className="h-4 w-4 fill-[#7c3aed] text-[#7c3aed]" />
