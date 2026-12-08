@@ -228,7 +228,7 @@ export function HomeView({
                       </span>
                       {useSnapshot ? 'Resume Verse' : 'First Verse'}
                     </span>
-                    <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white/85 tabular-nums">
+                    <span className="rounded-full bg-[#050816] border border-white/25 px-2.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
                       {activePreviewMeta}
                     </span>
                   </div>
@@ -247,7 +247,7 @@ export function HomeView({
                     <p className="text-xs sm:text-[13.5px] font-medium text-white/80 line-clamp-1">
                       {activePreviewMeaning || 'Open interactive verse study'}
                     </p>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-bold text-white shrink-0 group-hover:bg-[#7c3aed] group-hover:border-[#7c3aed] transition">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#050816] shrink-0 group-hover:bg-[#7c3aed] group-hover:text-white transition">
                       Open <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export function HomeView({
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold tabular-nums mt-0.5 ${
                           isDone
                             ? 'bg-[#7c3aed] text-white shadow-[0_0_14px_rgba(124,58,237,0.55)]'
-                            : 'bg-white/10 text-white border border-white/25'
+                            : 'bg-white text-[#050816]'
                         }`}
                       >
                         {isDone ? (
@@ -398,7 +398,7 @@ export function HomeView({
                   <span
                     key={pat}
                     dir="rtl"
-                    className="rounded-xl bg-white/10 px-3 py-1.5 font-arabic text-base text-white border border-white/20"
+                    className="rounded-xl bg-[#050816] px-3 py-1.5 font-arabic text-base text-white border border-white/22"
                   >
                     {pat}
                   </span>

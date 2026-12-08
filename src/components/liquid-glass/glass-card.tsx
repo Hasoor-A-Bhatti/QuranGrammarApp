@@ -45,45 +45,45 @@ const CARD_OPTICS: GlassOptics = {
   tintColor: '#050816',
   bendMode: 'bezel',
   borderColor: '#ffffff',
-  borderAlpha: 0.34,
-  borderWidth: 1.05,
+  borderAlpha: 0.22,
+  borderWidth: 1.0,
   outlineColor: '#050816',
-  outlineAlpha: 0.18,
+  outlineAlpha: 0.16,
   outlineWidth: 0.45,
-  frostMix: 0.85,
-  frostEdge: 0.48,
-  saturation: 1.65,
-  refraction: 1.85,
-  bendDepth: 0.24,
-  dispersion: 0.26,
-  zoom: 1.018,
-  rimShine: 0.58,
-  light: 0.66,
-  rim: 0.92,
-  rimWidth: 1.1,
-  bevel: 1.08,
-  fresnel: 0.58,
-  inner: 0.68,
-  reflection: 0.4,
-  caustic: 0.28,
-  mirror: 0.32,
+  frostMix: 0.9,
+  frostEdge: 0.5,
+  saturation: 1.35,
+  refraction: 1.5,
+  bendDepth: 0.2,
+  dispersion: 0.16,
+  zoom: 1.01,
+  rimShine: 0.4,
+  light: 0.38,
+  rim: 0.65,
+  rimWidth: 0.95,
+  bevel: 0.85,
+  fresnel: 0.22,
+  inner: 0.28,
+  reflection: 0.14,
+  caustic: 0.14,
+  mirror: 0.08,
   cursorLight: true,
-  shadow: 1.0,
-  shadowSoftness: 1.32,
+  shadow: 0.95,
+  shadowSoftness: 1.28,
   shadowOffset: 1.05,
   shadowFlush: true,
 }
 const SHADOW = '0 20px 44px rgba(5, 8, 22, 0.22), 0 6px 18px rgba(124, 58, 237, 0.08)'
-const TINT = 0.9
-/** Dark glass: strict Super Dark Blue (#050816) tint with crisp white specular rim. */
-const DARK = { tintColor: '#050816', tint: 0.9, borderColor: '#ffffff', borderAlpha: 0.34, outlineColor: '#050816', outlineAlpha: 0.18 }
-const BLUR = 9
+const TINT = 0.96
+/** Dark glass: crisp deep Obsidian Navy (#050816) with subtle specular edge (no milky grey haze). */
+const DARK = { tintColor: '#050816', tint: 0.96, borderColor: '#ffffff', borderAlpha: 0.22, outlineColor: '#050816', outlineAlpha: 0.16 }
+const BLUR = 6
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2):
-// strict Super Dark Blue (#050816) with refined specular white rim.
+// crisp deep Obsidian Navy (#050816) with refined specular white rim.
 const fallback: Record<GlassMaterial, string> = {
   clear:
-    'border border-white/22 bg-[#050816] text-white backdrop-blur-xl backdrop-saturate-180',
+    'border border-white/20 bg-[#050816] text-white',
   tinted: '',
 }
 

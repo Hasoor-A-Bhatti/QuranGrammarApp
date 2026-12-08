@@ -11,7 +11,6 @@ import { Sidebar, type NavTab } from './components/Sidebar';
 import { TopNav } from './components/TopNav';
 import { VerseLessonView } from './components/VerseLessonView';
 import { LearningProvider } from './context/LearningContext';
-import { ThemeProvider, useAppTheme } from './context/ThemeContext';
 import { fetchArabicRules, fetchCurriculumIndex } from './data/curriculumService';
 import type {
   ArabicRulesCatalog,
@@ -126,7 +125,6 @@ function buildPathHash(tier: TierNumber, filters?: { rule?: string | null; surah
 }
 
 function AppShell() {
-  const { isDark } = useAppTheme();
   const [curriculumIndex, setCurriculumIndex] = useState<CurriculumIndex | null>(null);
   const [rulesCatalog, setRulesCatalog] = useState<ArabicRulesCatalog | null>(null);
   const [loading, setLoading] = useState(true);
@@ -237,11 +235,7 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div
-        className={`flex h-full flex-col items-center justify-center gap-4 pt-safe pb-safe transition-colors duration-300 ${
-          isDark ? 'bg-[#050816] text-white' : 'bg-[#f8fafc] text-[#050816]'
-        }`}
-      >
+      <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#f8fafc] pt-safe pb-safe text-[#050816]">
         <MorphLoader size={48} />
         <p className="text-base font-bold tracking-tight">Loading Qawa&apos;id...</p>
       </div>
@@ -249,29 +243,18 @@ function AppShell() {
   }
 
   return (
-    <div
-      className={`relative flex h-[100dvh] overflow-hidden transition-colors duration-300 ${
-        isDark ? 'bg-[#050816] text-white' : 'bg-[#f8fafc] text-[#050816]'
-      }`}
-    >
-      {/* Dual-Mode Strict 3-Colour Canvas: Slate-White (#F8FAFC) in Light Mode ↔ Dark Obsidian Navy (#050816) in Dark Mode */}
+    <div className="relative flex h-[100dvh] overflow-hidden bg-[#f8fafc] text-[#050816]">
+      {/* Slate-White Canvas (#F8FAFC) + Subtle Obsidian Navy (#050816) Geometric Lattice */}
       <div
-        className={`pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-300 ${
-          isDark ? 'bg-[#050816]' : 'bg-[#f8fafc]'
-        }`}
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f8fafc]"
         aria-hidden="true"
       >
-        <GeometricPattern
-          variant="rosette"
-          color={isDark ? '#ffffff' : '#050816'}
-          opacity={0.055}
-        />
+        <GeometricPattern variant="rosette" color="#050816" opacity={0.055} />
         <div
           className="absolute inset-0 opacity-[0.032]"
           style={{
-            backgroundImage: isDark
-              ? 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)'
-              : 'linear-gradient(to right, #050816 1px, transparent 1px), linear-gradient(to bottom, #050816 1px, transparent 1px)',
+            backgroundImage:
+              'linear-gradient(to right, #050816 1px, transparent 1px), linear-gradient(to bottom, #050816 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />
@@ -403,10 +386,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <LearningProvider>
-        <AppShell />
-      </LearningProvider>
-    </ThemeProvider>
+    <LearningProvider>
+      <AppShell />
+    </LearningProvider>
   );
 }

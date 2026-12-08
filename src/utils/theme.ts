@@ -33,13 +33,13 @@ export interface ColorTheme {
 }
 
 const VIOLET_THEME: ColorTheme = {
-  badge: 'bg-white/10 text-white border border-white/20',
+  badge: 'bg-[#050816] text-white border border-white/25',
   badgeSolid: 'bg-[#7c3aed] text-white',
   pillActive: 'bg-[#7c3aed] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(124,58,237,0.5)]',
   ring: 'ring-[#7c3aed]',
   text: 'text-[#7c3aed]',
   bar: 'bg-[#7c3aed]',
-  softBg: 'bg-white/10',
+  softBg: 'bg-[#050816]',
   cardTint: 'card-tint-sky',
   iconBg: 'bg-[#7c3aed] text-white shadow-[0_6px_18px_-4px_rgba(124,58,237,0.48)]',
   orbPrimary: '#7c3aed',
@@ -58,13 +58,13 @@ const VIOLET_LATTICE_THEME: ColorTheme = {
 };
 
 const WHITE_THEME: ColorTheme = {
-  badge: 'bg-white/10 text-white border border-white/20',
+  badge: 'bg-[#050816] text-white border border-white/25',
   badgeSolid: 'bg-white text-[#050816]',
   pillActive: 'bg-[#7c3aed] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(124,58,237,0.5)]',
   ring: 'ring-white/60',
   text: 'text-white',
   bar: 'bg-white',
-  softBg: 'bg-white/10',
+  softBg: 'bg-[#050816]',
   cardTint: 'card-tint-white',
   iconBg: 'bg-white text-[#050816] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
   orbPrimary: '#7c3aed',

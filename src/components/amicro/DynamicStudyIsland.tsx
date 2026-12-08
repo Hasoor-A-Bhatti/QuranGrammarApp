@@ -94,7 +94,7 @@ export function DynamicStudyIsland({
             transition={spring}
             role="dialog"
             aria-label="Study Telemetry"
-            className="absolute right-0 mt-2.5 w-[296px] sm:w-[320px] origin-top-right rounded-[26px] bg-[#050816]/95 backdrop-blur-3xl border border-white/28 p-4 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),0_26px_64px_-12px_rgba(5,8,22,0.72)]"
+            className="absolute right-0 mt-2.5 w-[296px] sm:w-[320px] origin-top-right rounded-[26px] bg-[#050816] border border-white/24 p-4 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_26px_64px_-12px_rgba(5,8,22,0.72)]"
           >
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
               <div className="flex items-center gap-2">
@@ -114,14 +114,14 @@ export function DynamicStudyIsland({
                 type="button"
                 onClick={() => setExpanded(false)}
                 aria-label="Close telemetry"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white transition cursor-pointer"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-[#050816] border border-white/22 hover:border-[#7c3aed] text-white transition cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-2 py-3.5">
-              <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-2.5 text-center">
+              <div className="rounded-2xl bg-[#050816] border border-white/18 p-2.5 text-center">
                 <div className="text-base font-black text-white tabular-nums">{studiedCount}</div>
                 <div className="text-[10px] font-semibold uppercase tracking-wide text-white/75">
                   Verses
@@ -129,11 +129,11 @@ export function DynamicStudyIsland({
               </div>
               <div className="rounded-2xl bg-[#7c3aed] border border-white/25 p-2.5 text-center">
                 <div className="text-base font-black text-white tabular-nums">{totalXp}</div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/85">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-white/90">
                   XP
                 </div>
               </div>
-              <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-2.5 text-center">
+              <div className="rounded-2xl bg-[#050816] border border-white/18 p-2.5 text-center">
                 <div className="text-base font-black text-white tabular-nums">
                   {masteredRulesCount}
                 </div>
@@ -168,7 +168,7 @@ export function DynamicStudyIsland({
                   setExpanded(false);
                   onOpenCourses();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 py-2 text-xs font-bold text-white transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white text-[#050816] hover:opacity-90 py-2 text-xs font-bold transition cursor-pointer"
               >
                 <Compass className="h-3.5 w-3.5" />
                 Courses

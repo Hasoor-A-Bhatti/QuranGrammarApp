@@ -221,7 +221,7 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
           value={mode}
           onValueChange={setMode}
           highlightClassName="bg-[#7c3aed]"
-          className="!bg-white/[0.08] !border-white/15 !shadow-none"
+          className="!bg-[#050816] !border-white/20 !shadow-none"
           options={[
             { value: 'curriculum', label: 'Curriculum' },
             { value: 'studied', label: 'Studied' },
@@ -270,8 +270,8 @@ export function DitherProgressDonut({ slices, onSelectTier }: DitherProgressDonu
                 onClick={() => onSelectTier?.(s.tier)}
                 className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition cursor-pointer ${
                   hoverIdx === idx
-                    ? 'bg-white/12 border-[#7c3aed]'
-                    : 'bg-white/[0.05] border-white/12 hover:border-white/25'
+                    ? 'bg-[#050816] border-[#7c3aed]'
+                    : 'bg-[#050816] border-white/18 hover:border-white/35'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">

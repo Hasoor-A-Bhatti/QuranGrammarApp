@@ -1,21 +1,10 @@
 import { useState } from 'react';
 import { motion, useReducedMotion, type PanInfo } from 'motion/react';
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  LayoutGrid,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { TierNumber, TierSummary } from '../../types/grammar';
 import { triggerHaptic } from '../../utils/nativeIos';
 import { getTierTheme } from '../../utils/theme';
 import { GeometricPattern } from '../GeometricPattern';
-import { GlassTabs } from '../liquid-glass';
-import { amicroPresets } from './presets';
-
-export type CarouselMode = 'coverflow' | 'arc' | 'grid';
 
 interface CourseCarousel3DProps {
   tiers: TierSummary[];
@@ -24,16 +13,9 @@ interface CourseCarousel3DProps {
   onOpenTier: (tier: TierNumber) => void;
 }
 
-const MODE_OPTIONS: { id: CarouselMode; label: string; icon: typeof Layers }[] = [
-  { id: 'coverflow', label: 'CoverFlow', icon: Layers },
-  { id: 'arc', label: 'Arc 3D', icon: Sparkles },
-  { id: 'grid', label: 'Grid', icon: LayoutGrid },
-];
-
 /**
- * Amicro 3D Course Carousel — combines Amicro's CardCoverFlow, CardCarousel (3D Arc Fan),
- * and Grid with a live Motion `layoutId` morphing switcher, swipe gestures, and
- * Super Dark Blue (#050816) Liquid Glass course cards.
+ * Amicro 3D Arc Course Carousel — interactive arc-based 3D motion carousel
+ * with swipe gestures, morphing dot indicators, and crisp Super Dark Blue (#050816) cards.
  */
 export function CourseCarousel3D({
   tiers,
@@ -46,7 +28,6 @@ export function CourseCarousel3D({
     tiers.findIndex((t) => t.tier === initialTier)
   );
   const [activeIndex, setActiveIndex] = useState(initialIndex >= 0 ? initialIndex : 0);
-  const [mode, setMode] = useState<CarouselMode>('coverflow');
   const shouldReduceMotion = useReducedMotion();
 
   if (tiers.length === 0) return null;
@@ -104,7 +85,7 @@ export function CourseCarousel3D({
             className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
               isCenter
                 ? 'bg-[#7c3aed] border-white/25 text-white shadow-[0_6px_18px_-4px_rgba(124,58,237,0.6)]'
-                : 'bg-white/10 border-white/20 text-white'
+                : 'bg-[#050816] border-white/25 text-white'
             }`}
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -129,12 +110,12 @@ export function CourseCarousel3D({
         </div>
 
         {/* Bottom Progress Strip */}
-        <div className="relative z-10 space-y-2 pt-3 border-t border-white/15">
-          <div className="flex items-center justify-between text-[11.5px] font-bold text-white/80 tabular-nums">
+        <div className="relative z-10 space-y-2 pt-3 border-t border-white/16">
+          <div className="flex items-center justify-between text-[11.5px] font-bold text-white/85 tabular-nums">
             <span>
               {lessonCount} lessons · {total.toLocaleString()} verses
             </span>
-            <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-[11px] text-white">
+            <span className="rounded-full bg-[#050816] border border-white/25 px-2.5 py-0.5 text-[11px] text-white">
               {done > 0 ? `${pct}%` : 'Start'}
             </span>
           </div>
@@ -146,7 +127,7 @@ export function CourseCarousel3D({
                 <span
                   key={idx}
                   className={`h-1.5 rounded-full transition-colors ${
-                    filled ? theme.bar : 'bg-white/15'
+                    filled ? theme.bar : 'bg-white/20'
                   }`}
                 />
               );
@@ -159,193 +140,129 @@ export function CourseCarousel3D({
 
   return (
     <section className="space-y-4">
-      {/* Header + Amicro Morphing Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
-        <div className="flex items-center gap-3">
-          <h2 className="canvas-ink font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight">
-            Courses
-          </h2>
-          <span className="hidden sm:inline-flex items-center rounded-full glass-card-surface border border-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
-            {safeIndex + 1} / {tiers.length}
-          </span>
-        </div>
-
-        {/* WebGL2 Travelling Liquid Glass Lens Mode Switcher */}
-        <GlassTabs<CarouselMode>
-          aria-label="Course carousel style"
-          size="sm"
-          value={mode}
-          onValueChange={(next) => {
-            triggerHaptic('selection');
-            setMode(next);
-          }}
-          highlightClassName="bg-[#7c3aed]"
-          options={MODE_OPTIONS.map(({ id, label, icon: Icon }) => ({
-            value: id,
-            label,
-            icon: <Icon className="h-3.5 w-3.5" />,
-          }))}
-        />
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3 px-0.5">
+        <h2 className="font-editorial text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#050816]">
+          Courses
+        </h2>
+        <span className="inline-flex items-center rounded-full bg-[#050816] border border-white/20 px-3 py-1 text-[11px] font-bold text-white tabular-nums">
+          {safeIndex + 1} / {tiers.length}
+        </span>
       </div>
 
-      {/* Mode 1 & 2: Interactive 3D CoverFlow / 3D Arc Stage */}
-      {mode !== 'grid' ? (
-        <div className="relative flex flex-col items-center">
-          <motion.div
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.18}
-            onDragEnd={handleDragEnd}
-            style={{ perspective: '1100px' }}
-            className="relative w-full h-[310px] sm:h-[330px] flex items-center justify-center overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
-          >
-            <div className="relative w-full h-full flex items-center justify-center [transform-style:preserve-3d]">
-              {tiers.map((tier, i) => {
-                const offset = i - safeIndex;
-                const absOffset = Math.abs(offset);
-                const isCenter = offset === 0;
-                const isPast = offset < 0;
+      {/* 3D Arc Stage */}
+      <div className="relative flex flex-col items-center">
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.18}
+          onDragEnd={handleDragEnd}
+          style={{ perspective: '1100px' }}
+          className="relative w-full h-[310px] sm:h-[330px] flex items-center justify-center overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        >
+          <div className="relative w-full h-full flex items-center justify-center [transform-style:preserve-3d]">
+            {tiers.map((tier, i) => {
+              const offset = i - safeIndex;
+              const absOffset = Math.abs(offset);
+              const isCenter = offset === 0;
 
-                // Amicro CoverFlow vs Arc 3D motion geometry
-                const animateTarget =
-                  mode === 'coverflow'
-                    ? {
-                        x: offset * 170,
-                        y: absOffset * 8,
-                        rotateY: isCenter ? 0 : isPast ? 34 : -34,
-                        rotateZ: 0,
-                        scale: isCenter ? 1 : Math.max(0.76, 1 - absOffset * 0.13),
-                        opacity: absOffset > 2 ? 0 : Math.max(0.32, 1 - absOffset * 0.34),
-                      }
-                    : {
-                        x: offset * 210,
-                        y: absOffset * absOffset * 18,
-                        rotateY: 0,
-                        rotateZ: offset * 9,
-                        scale: isCenter ? 1.02 : Math.max(0.78, 1 - absOffset * 0.12),
-                        opacity: absOffset > 2 ? 0 : Math.max(0.35, 1 - absOffset * 0.32),
-                      };
-
-                return (
-                  <motion.div
-                    key={tier.tier}
-                    role="button"
-                    tabIndex={isCenter ? 0 : -1}
-                    initial={false}
-                    animate={animateTarget}
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 230, damping: 26, mass: 0.9 }
+              return (
+                <motion.div
+                  key={tier.tier}
+                  role="button"
+                  tabIndex={isCenter ? 0 : -1}
+                  initial={false}
+                  animate={{
+                    x: offset * 210,
+                    y: absOffset * absOffset * 18,
+                    rotateZ: offset * 9,
+                    scale: isCenter ? 1.02 : Math.max(0.78, 1 - absOffset * 0.12),
+                    opacity: absOffset > 2 ? 0 : Math.max(0.42, 1 - absOffset * 0.28),
+                  }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 230, damping: 26, mass: 0.9 }
+                  }
+                  style={{ zIndex: 40 - absOffset }}
+                  onClick={() => {
+                    if (isCenter) {
+                      triggerHaptic('medium');
+                      onOpenTier(tier.tier);
+                    } else {
+                      triggerHaptic('selection');
+                      setActiveIndex(i);
                     }
-                    style={{ zIndex: 40 - absOffset }}
-                    onClick={() => {
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
                       if (isCenter) {
                         triggerHaptic('medium');
                         onOpenTier(tier.tier);
                       } else {
-                        triggerHaptic('selection');
                         setActiveIndex(i);
                       }
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        if (isCenter) {
-                          triggerHaptic('medium');
-                          onOpenTier(tier.tier);
-                        } else {
-                          setActiveIndex(i);
-                        }
-                      }
-                    }}
-                    className={`absolute w-[285px] sm:w-[328px] min-h-[246px] rounded-[28px] p-5 bg-[#050816] text-white text-left flex flex-col justify-between cursor-pointer select-none border transition-shadow ${
-                      isCenter
-                        ? 'border-white/35 shadow-[inset_0_1.5px_0.5px_rgba(255,255,255,0.48),0_28px_64px_-14px_rgba(5,8,22,0.58),0_0_0_1px_rgba(124,58,237,0.5)]'
-                        : 'border-white/22 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.25),0_18px_38px_-14px_rgba(5,8,22,0.4)]'
-                    }`}
-                  >
-                    {renderCardBody(tier, isCenter)}
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Amicro Signature Morphing Dot & Prev/Next Control Pill */}
-          <div className="mt-1 inline-flex items-center gap-2.5 rounded-full glass-card-surface backdrop-blur-2xl border border-white/22 px-2.5 py-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_14px_30px_-10px_rgba(5,8,22,0.45)]">
-            <button
-              type="button"
-              onClick={toPrev}
-              disabled={safeIndex === 0}
-              aria-label="Previous course tier"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-[#7c3aed] disabled:opacity-30 text-white transition cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-1.5 px-1">
-              {tiers.map((tier, i) => {
-                const active = i === safeIndex;
-                return (
-                  <button
-                    key={tier.tier}
-                    type="button"
-                    onClick={() => {
-                      triggerHaptic('selection');
-                      setActiveIndex(i);
-                    }}
-                    aria-label={`Select Tier ${tier.tier}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      active
-                        ? 'w-7 bg-[#7c3aed] shadow-[0_0_12px_rgba(124,58,237,0.65)]'
-                        : 'w-2 bg-white/30 hover:bg-white/60'
-                    }`}
-                  />
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={toNext}
-              disabled={safeIndex === tiers.length - 1}
-              aria-label="Next course tier"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-[#7c3aed] disabled:opacity-30 text-white transition cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+                    }
+                  }}
+                  className={`absolute w-[285px] sm:w-[328px] min-h-[246px] rounded-[28px] p-5 bg-[#050816] text-white text-left flex flex-col justify-between cursor-pointer select-none border transition-shadow ${
+                    isCenter
+                      ? 'border-white/35 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.34),0_28px_64px_-14px_rgba(5,8,22,0.55),0_0_0_1.5px_rgba(124,58,237,0.55)]'
+                      : 'border-white/18 shadow-[0_18px_38px_-14px_rgba(5,8,22,0.36)]'
+                  }`}
+                >
+                  {renderCardBody(tier, isCenter)}
+                </motion.div>
+              );
+            })}
           </div>
+        </motion.div>
+
+        {/* Amicro Signature Morphing Dot & Prev/Next Control Pill */}
+        <div className="mt-1 inline-flex items-center gap-2.5 rounded-full bg-[#050816] border border-white/20 px-2.5 py-1.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_14px_30px_-10px_rgba(5,8,22,0.42)]">
+          <button
+            type="button"
+            onClick={toPrev}
+            disabled={safeIndex === 0}
+            aria-label="Previous course tier"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#050816] border border-white/20 hover:bg-[#7c3aed] hover:border-[#7c3aed] disabled:opacity-35 text-white transition cursor-pointer disabled:cursor-not-allowed"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="flex items-center gap-1.5 px-1">
+            {tiers.map((tier, i) => {
+              const active = i === safeIndex;
+              return (
+                <button
+                  key={tier.tier}
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('selection');
+                    setActiveIndex(i);
+                  }}
+                  aria-label={`Select Tier ${tier.tier}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    active
+                      ? 'w-7 bg-[#7c3aed] shadow-[0_0_12px_rgba(124,58,237,0.65)]'
+                      : 'w-2 bg-white/35 hover:bg-white/70'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={toNext}
+            disabled={safeIndex === tiers.length - 1}
+            aria-label="Next course tier"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#050816] border border-white/20 hover:bg-[#7c3aed] hover:border-[#7c3aed] disabled:opacity-35 text-white transition cursor-pointer disabled:cursor-not-allowed"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
-      ) : (
-        /* Mode 3: Full 6-Tier Liquid Glass Grid */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tiers.map((tier, idx) => (
-            <motion.div
-              key={tier.tier}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...amicroPresets.smooth, delay: idx * 0.035 }}
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                triggerHaptic('selection');
-                onOpenTier(tier.tier);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  triggerHaptic('selection');
-                  onOpenTier(tier.tier);
-                }
-              }}
-              className="group surface-card surface-card-interactive relative rounded-[28px] p-5 text-left flex flex-col justify-between min-h-[234px] text-white cursor-pointer"
-            >
-              {renderCardBody(tier, false)}
-            </motion.div>
-          ))}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

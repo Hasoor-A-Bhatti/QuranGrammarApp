@@ -3,17 +3,13 @@ import {
   BookOpen,
   Compass,
   Flame,
-  Moon,
   Sparkles,
-  Sun,
   X,
   Zap,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
-import { useAppTheme } from '../context/ThemeContext';
 import { amicroPresets } from './amicro';
-import { Switch } from './liquid-glass/controls/Switch';
 import { useEffect } from 'react';
 import { useLearning } from '../context/LearningContext';
 import type { TierNumber, TierSummary } from '../types/grammar';
@@ -63,7 +59,6 @@ export function Sidebar({
     completedVerseKeys,
     masteredRuleIds,
   } = useLearning();
-  const { isDark, setTheme } = useAppTheme();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -152,17 +147,17 @@ export function Sidebar({
                 triggerHaptic('selection');
                 onCloseMobile();
               }}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.14] hover:bg-white/[0.22] active:scale-95 backdrop-blur-2xl border border-white/30 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.55),0_6px_18px_rgba(0,0,0,0.3)] transition cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#050816] hover:border-[#7c3aed] active:scale-95 border border-white/25 text-white shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28)] transition cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
           )}
         </div>
 
-        {/* Grouped iOS 26 Frosted Glass Navigation Tray */}
+        {/* Grouped Navigation Container */}
         <nav
           aria-label="Primary navigation"
-          className="rounded-[24px] bg-white/[0.07] border border-white/[0.16] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28)]"
+          className="rounded-[24px] bg-[#050816] border border-white/16 p-1.5 space-y-1"
         >
           {NAV_ITEMS.map(({ id, label, icon: Icon }, navIdx) => {
             const active =
@@ -224,7 +219,7 @@ export function Sidebar({
           isMobileDrawer ? 'px-5 pb-3' : 'px-3.5 pb-3'
         }`}
       >
-        <div className="rounded-[24px] bg-white/[0.06] border border-white/[0.15] p-1.5 space-y-1 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24)]">
+        <div className="rounded-[24px] bg-[#050816] border border-white/16 p-1.5 space-y-1">
           {tierList.map((t, tierIdx) => {
             const totalForTier = showRepeatedBismillah
               ? t.verseCount
@@ -299,33 +294,12 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Bottom Frosted Dark Mode Switch + Telemetry Glass Capsule */}
-      <div className={isMobileDrawer ? 'p-5 pt-2 space-y-2.5' : 'p-3.5 pt-2 space-y-2'}>
-        <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/[0.07] border border-white/[0.16] px-3.5 py-2.5 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24)]">
-          <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-            {isDark ? (
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#7c3aed] text-white">
-                <Moon className="h-3.5 w-3.5 text-white fill-white" />
-              </span>
-            ) : (
-              <Sun className="h-4 w-4 text-white" />
-            )}
-            <span>{isDark ? 'Obsidian Dark' : 'Dark Mode'}</span>
-          </span>
-          <Switch
-            size="sm"
-            theme="dark"
-            color="#7c3aed"
-            checked={isDark}
-            onChange={(checked) => setTheme(checked ? 'dark' : 'light')}
-            label=""
-          />
-        </div>
-
+      {/* Bottom Telemetry Glass Capsule */}
+      <div className={isMobileDrawer ? 'p-5 pt-2' : 'p-3.5 pt-2'}>
         <button
           type="button"
           onClick={() => handleSelectTab('progress')}
-          className="flex w-full items-center justify-between gap-2 rounded-full bg-white/[0.1] hover:bg-white/[0.16] border border-white/[0.24] px-4 py-3 text-xs font-extrabold text-white transition cursor-pointer shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.42),0_10px_24px_-8px_rgba(0,0,0,0.4)]"
+          className="flex w-full items-center justify-between gap-2 rounded-full bg-[#050816] hover:border-[#7c3aed] border border-white/22 px-4 py-3 text-xs font-extrabold text-white transition cursor-pointer shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28)]"
           aria-label="View learning progress"
         >
           <span className="inline-flex items-center gap-1.5 text-white tabular-nums">

@@ -53,7 +53,7 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
           data-glass-host=""
           aria-label={ariaLabel}
           style={{ '--glass-tint': '#050816' } as CSSProperties}
-          className="flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border border-white/24 bg-white/[0.08] pr-3.5 pl-4 text-sm font-semibold text-white outline-none select-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border border-white/24 bg-[#050816] pr-3.5 pl-4 text-sm font-semibold text-white outline-none select-none focus-visible:ring-2 focus-visible:ring-[#7c3aed] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <GlassPopupAnchor popup={popup} />
           <span className="min-w-0 flex-1 truncate text-left text-white [&_[data-placeholder]]:text-white/70">
@@ -69,7 +69,7 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
         data-glass-skip=""
         sideOffset={10}
         style={{ '--glass-tint': '#050816' } as CSSProperties}
-        className="z-50 rounded-3xl border border-white/24 bg-[#050816]/95 p-1.5 text-sm text-white shadow-[0_24px_56px_-12px_rgba(5,8,22,0.75)] outline-none backdrop-blur-2xl"
+        className="z-50 rounded-3xl border border-white/24 bg-[#050816] p-1.5 text-sm text-white shadow-[0_24px_56px_-12px_rgba(5,8,22,0.75)] outline-none"
       >
         <GlassPopupSurface popup={popup} />
         <SelectList className="max-h-72 overflow-y-auto rounded-[18px] outline-none">

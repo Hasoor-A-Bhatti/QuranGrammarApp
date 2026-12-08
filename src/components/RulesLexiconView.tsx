@@ -196,7 +196,7 @@ export function RulesLexiconView({
           layoutId="rules-category-morph-pill"
           value={activeCategory}
           onChange={setActiveCategory}
-          className="!bg-white/[0.06] !border-white/15 !shadow-none"
+          className="!bg-[#050816] !border-white/20 !shadow-none"
           items={[
             { id: 'all' as CategoryTab, label: 'All Rules', badge: rulesCatalog.rules.length },
             ...sortedCategories.map((cat) => ({
@@ -258,14 +258,14 @@ export function RulesLexiconView({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    <span className="rounded-full bg-[#050816] border border-white/24 px-2.5 py-0.5 text-xs font-semibold text-white">
                       /{selectedLetter.transliteration}/
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                         selectedLetter.sunOrMoon === 'sun'
                           ? 'bg-[#7c3aed] border-white/20 text-white'
-                          : 'bg-white/10 border-white/25 text-white'
+                          : 'bg-[#050816] border-white/25 text-white'
                       }`}
                     >
                       {selectedLetter.sunOrMoon === 'sun' ? (
@@ -275,7 +275,7 @@ export function RulesLexiconView({
                       )}
                       {selectedLetter.sunOrMoon === 'sun' ? 'Sun Letter' : 'Moon Letter'}
                     </span>
-                    <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white/80">
+                    <span className="rounded-full bg-[#050816] border border-white/24 px-2.5 py-0.5 text-[11px] font-semibold text-white/85">
                       {selectedLetter.connectsNext ? 'Connects Both Sides' : 'Right-Joining Only'}
                     </span>
                   </div>
@@ -318,7 +318,7 @@ export function RulesLexiconView({
                   </div>
                   <p className="text-white/80 leading-relaxed">{selectedLetter.pronunciationTip}</p>
                 </div>
-                <div className="flex items-center justify-between rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2">
+                <div className="flex items-center justify-between rounded-xl bg-[#050816] border border-white/20 px-3.5 py-2">
                   <span className="text-[11px] font-medium text-white/75">
                     Quran Example ({selectedLetter.exampleRef})
                   </span>
@@ -421,7 +421,7 @@ export function RulesLexiconView({
                           {rule.symbol && (
                             <span
                               dir="rtl"
-                              className="rounded-md bg-white/10 border border-white/20 px-2 py-0.5 font-arabic text-base text-white"
+                              className="rounded-md bg-[#050816] border border-white/24 px-2 py-0.5 font-arabic text-base text-white"
                             >
                               {rule.symbol}
                             </span>
@@ -565,7 +565,7 @@ export function RulesLexiconView({
                                       key={relId}
                                       type="button"
                                       onClick={() => onSelectRuleId(relId)}
-                                      className="rounded-full bg-white/10 border border-white/20 px-2.5 py-1 text-[11px] font-medium text-white/85 hover:bg-white/18 hover:text-white transition cursor-pointer"
+                                      className="rounded-full bg-[#050816] border border-white/24 px-2.5 py-1 text-[11px] font-medium text-white hover:border-[#7c3aed] transition cursor-pointer"
                                     >
                                       {relRule?.title || relId}
                                     </button>

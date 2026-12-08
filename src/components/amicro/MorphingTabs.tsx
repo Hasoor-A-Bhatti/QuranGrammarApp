@@ -57,7 +57,7 @@ export function MorphingTabs<T extends string | number>({
             {item.badge !== undefined && (
               <span
                 className={`relative z-10 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-extrabold tabular-nums ${
-                  active ? 'bg-white text-[#050816]' : 'bg-white/12 text-white'
+                  active ? 'bg-white text-[#050816]' : 'bg-[#050816] border border-white/25 text-white'
                 }`}
               >
                 {item.badge}

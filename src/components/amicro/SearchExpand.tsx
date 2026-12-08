@@ -66,9 +66,9 @@ export function SearchExpand({
       <motion.div
         layout
         transition={spring}
-        className={`relative flex items-center bg-white/[0.08] backdrop-blur-xl border transition-colors ${
+        className={`relative flex items-center bg-[#050816] border transition-colors ${
           expanded
-            ? 'w-full h-12 rounded-2xl px-3.5 gap-2.5 border-white/25 focus-within:border-[#7c3aed] focus-within:bg-white/[0.12] focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.22)]'
+            ? 'w-full h-12 rounded-2xl px-3.5 gap-2.5 border-white/25 focus-within:border-[#7c3aed] focus-within:shadow-[0_0_0_3px_rgba(124,58,237,0.28)]'
             : 'h-12 w-12 rounded-full justify-center border-white/25 hover:border-[#7c3aed] cursor-pointer'
         }`}
       >
