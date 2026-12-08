@@ -29,7 +29,7 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
   const totalXp = completedVerseKeys.length * 10 + masteredRuleIds.length * 25;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#f5f5f7]/76 backdrop-blur-2xl backdrop-saturate-180 border-b border-[#070b18]/8 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
+    <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-2xl backdrop-saturate-180 border-b border-[#081024]/10 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2.5 px-3.5 sm:px-6 lg:px-8 select-none">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Mobile Apple Liquid Glass Menu Trigger + Brand / Desktop Section Title */}
         <div className="flex items-center gap-2.5 min-w-0">
@@ -57,14 +57,14 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
               aria-label="Qawa'id Home"
             >
               <BrandMark className="h-6 w-6 rounded-lg shrink-0" />
-              <span className="font-editorial text-[16px] font-extrabold tracking-tight text-[#070b18] truncate">
+              <span className="font-editorial text-[16px] font-extrabold tracking-tight text-[#081024] truncate">
                 Qawa&apos;id
               </span>
             </button>
           </div>
 
           <div className="hidden lg:flex items-center gap-2.5 min-w-0">
-            <h1 className="font-editorial text-[19px] font-extrabold tracking-tight text-[#070b18] truncate">
+            <h1 className="font-editorial text-[19px] font-extrabold tracking-tight text-[#081024] truncate">
               {SECTION_TITLES[activeTab]}
             </h1>
           </div>
@@ -84,11 +84,11 @@ export function TopNav({ activeTab, onSelectTab, onOpenSidebar }: TopNavProps) {
             aria-label="View learning progress"
           >
             <span className="inline-flex items-center gap-2.5 text-xs font-extrabold tabular-nums">
-              <span className="inline-flex items-center gap-1 text-[#60a5fa]">
+              <span className="inline-flex items-center gap-1 text-white">
                 <Flame className="h-3.5 w-3.5 fill-[#3b82f6] text-[#3b82f6]" />
                 {completedVerseKeys.length}
               </span>
-              <span className="inline-flex items-center gap-1 text-[#60a5fa]">
+              <span className="inline-flex items-center gap-1 text-white">
                 <Zap className="h-3.5 w-3.5 fill-[#3b82f6] text-[#3b82f6]" />
                 {totalXp}
                 <span className="hidden sm:inline">XP</span>

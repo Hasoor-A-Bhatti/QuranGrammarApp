@@ -121,7 +121,7 @@ export function Sidebar({
             <BrandMark className={isMobileDrawer ? 'h-9 w-9 shrink-0' : 'h-8 w-8 shrink-0'} />
             <div className="min-w-0 flex items-baseline gap-2">
               <span
-                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#93c5fd] transition-colors ${
+                className={`font-editorial font-extrabold tracking-tight text-white group-hover:text-[#3b82f6] transition-colors ${
                   isMobileDrawer ? 'text-[20px]' : 'text-[17px]'
                 }`}
               >
@@ -130,7 +130,7 @@ export function Sidebar({
               <span
                 dir="rtl"
                 lang="ar"
-                className="font-arabic text-base font-bold text-[#60a5fa] leading-none"
+                className="font-arabic text-base font-bold text-[#3b82f6] leading-none"
               >
                 قَوَاعِد
               </span>
@@ -173,7 +173,7 @@ export function Sidebar({
                   isMobileDrawer ? 'px-4 py-3 text-[15.5px]' : 'px-3.5 py-2.5 text-[14px]'
                 } ${
                   active
-                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.52),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
+                    ? 'bg-[#3b82f6] border border-white/25 text-white font-bold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(59,130,246,0.5)]'
                     : 'border border-transparent text-white/80 hover:bg-white/[0.09] hover:text-white font-semibold'
                 }`}
               >
@@ -199,7 +199,7 @@ export function Sidebar({
           Courses
         </span>
         {completedVerseKeys.length > 0 && (
-          <span className="text-[11px] font-bold text-[#93c5fd] tabular-nums">
+          <span className="text-[11px] font-bold text-[#3b82f6] tabular-nums">
             {completedVerseKeys.length} studied
           </span>
         )}
@@ -235,14 +235,14 @@ export function Sidebar({
                   isMobileDrawer ? 'px-3 py-2.5' : 'px-2.5 py-2'
                 } ${
                   isSelected
-                    ? 'bg-[#3b82f6]/35 border border-[#93c5fd]/60 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.5),0_8px_22px_-6px_rgba(59,130,246,0.48)]'
+                    ? 'bg-[#3b82f6] border border-white/25 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.45),0_8px_22px_-6px_rgba(59,130,246,0.48)]'
                     : 'border border-transparent hover:bg-white/[0.09]'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   {/* Pure White T1–T6 Glass Badges */}
                   <span
-                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#070b18] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-105 ${
+                    className={`flex shrink-0 items-center justify-center rounded-xl bg-white text-[#081024] text-[11px] font-extrabold shadow-[0_4px_14px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-105 ${
                       isMobileDrawer ? 'h-8 w-8' : 'h-7 w-7'
                     }`}
                   >
@@ -266,7 +266,7 @@ export function Sidebar({
                   <div className="flex items-center gap-2 pl-10">
                     <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.16]">
                       <div
-                        className="h-full rounded-full transition-all duration-500 bg-[#60a5fa]"
+                        className="h-full rounded-full transition-all duration-500 bg-[#3b82f6]"
                         style={{ width: `${Math.max(4, pct)}%` }}
                       />
                     </div>
@@ -290,12 +290,12 @@ export function Sidebar({
           aria-label="View learning progress"
         >
           <span className="inline-flex items-center gap-1.5 text-white tabular-nums">
-            <Flame className="h-4 w-4 fill-[#60a5fa] text-[#60a5fa]" />
+            <Flame className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
             <span>{completedVerseKeys.length}</span>
             <span className="font-semibold text-white/65">studied</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[#93c5fd] tabular-nums">
-            <Zap className="h-4 w-4 fill-[#60a5fa] text-[#60a5fa]" />
+          <span className="inline-flex items-center gap-1 text-white tabular-nums">
+            <Zap className="h-4 w-4 fill-[#3b82f6] text-[#3b82f6]" />
             <span>{totalXp} XP</span>
           </span>
         </button>

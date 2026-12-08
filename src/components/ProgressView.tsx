@@ -172,7 +172,7 @@ export function ProgressView({
               <GlassDialogTrigger
                 size="md"
                 material="tinted"
-                className="bg-[#162242] !text-white"
+                className="bg-white !text-[#081024]"
                 icon={<RotateCcw />}
                 iconPosition="start"
               >
@@ -204,8 +204,8 @@ export function ProgressView({
 
       {/* Real WebGL2 Liquid Glass Summary Strip — Strict 3-Colour Accents */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 1 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0a132a] text-white border border-white/20">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
+        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 1 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#081024] text-white border border-white/22">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#3b82f6]">
             <CheckCircle2 className="h-4 w-4" />
             Verses Read
           </div>
@@ -217,8 +217,8 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 2 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-2 bg-[#0a132a] text-white border border-white/20">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
+        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 2 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-2 bg-[#081024] text-white border border-white/22">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#3b82f6]">
             <Award className="h-4 w-4" />
             Completion
           </div>
@@ -233,8 +233,8 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 3 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0a132a] text-white border border-white/20">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#60a5fa]">
+        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 3 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#081024] text-white border border-white/22">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#3b82f6]">
             <Bookmark className="h-4 w-4" />
             Saved Verses
           </div>
@@ -243,7 +243,7 @@ export function ProgressView({
           </div>
         </GlassCard>
 
-        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 4 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#0a132a] text-white border border-white/20">
+        <GlassCard material="tinted" blur={8} style={{ '--stagger-i': 4 } as CSSProperties} className="apple-stagger-item apple-card-hover rounded-[24px] p-4 sm:p-5 space-y-1.5 bg-[#081024] text-white border border-white/22">
           <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white">
             <BookOpen className="h-4 w-4" />
             Rules Mastered
@@ -318,7 +318,7 @@ export function ProgressView({
         <div className="lg:col-span-7 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/15">
             <h2 className="text-base font-bold text-white">Saved Verses</h2>
-            <span className="rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 px-2.5 py-0.5 text-xs font-semibold text-[#93c5fd] tabular-nums">
+            <span className="rounded-full bg-[#3b82f6] px-2.5 py-0.5 text-xs font-semibold text-white tabular-nums">
               {bookmarkedVerseKeys.length}
             </span>
           </div>
@@ -348,7 +348,7 @@ export function ProgressView({
                         </span>
                         {snap ? (
                           <>
-                            <span className="text-xs font-semibold text-white group-hover:text-[#60a5fa] transition-colors">
+                            <span className="text-xs font-semibold text-white group-hover:text-[#3b82f6] transition-colors">
                               {snap.surahName}
                             </span>
                             <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getTierTheme(snap.tier).badge}`}>
@@ -380,7 +380,7 @@ export function ProgressView({
                         toast('Bookmark removed');
                       }}
                       aria-label={`Remove bookmark ${key}`}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/50 hover:bg-[#3b82f6]/20 hover:text-[#60a5fa] transition cursor-pointer"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/50 hover:bg-white/10 hover:text-[#3b82f6] transition cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -394,7 +394,7 @@ export function ProgressView({
         <div className="lg:col-span-5 surface-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-white/15">
             <h2 className="text-base font-bold text-white">Mastered Rules</h2>
-            <span className="rounded-full bg-[#3b82f6]/20 border border-[#3b82f6]/40 px-2.5 py-0.5 text-xs font-semibold text-[#93c5fd] tabular-nums">
+            <span className="rounded-full bg-[#3b82f6] px-2.5 py-0.5 text-xs font-semibold text-white tabular-nums">
               {masteredRuleIds.length}
             </span>
           </div>
@@ -516,7 +516,7 @@ export function ProgressView({
                         </span>
                       </div>
                     </td>
-                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-[#60a5fa] tabular-nums hidden md:table-cell">
+                    <td className="py-2.5 pl-2 pr-4 text-right font-semibold text-[#3b82f6] tabular-nums hidden md:table-cell">
                       #{surah.easiestRank}
                     </td>
                   </tr>
@@ -531,7 +531,7 @@ export function ProgressView({
             <GlassButton
               size="md"
               material="tinted"
-              className="bg-[#162242] !text-white"
+              className="bg-[#3b82f6] !text-white"
               onClick={() => setShowAllSurahs((v) => !v)}
             >
               {showAllSurahs ? 'Show fewer Surahs' : `Show all ${sortedSurahs.length} Surahs`}

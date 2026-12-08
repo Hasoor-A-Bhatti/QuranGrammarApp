@@ -234,35 +234,25 @@ function AppShell() {
 
   if (loading && !curriculumIndex && !rulesCatalog) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#f5f5f7] pt-safe pb-safe text-[#070b18]/75">
+      <div className="flex h-full flex-col items-center justify-center gap-3 bg-white pt-safe pb-safe text-[#081024]/75">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3b82f6] shadow-[0_8px_28px_rgba(59,130,246,0.45)] text-white">
           <Loader2 className="h-7 w-7 animate-spin" />
         </div>
-        <p className="text-base font-bold tracking-tight text-[#070b18]">Loading Qawa&apos;id...</p>
+        <p className="text-base font-bold tracking-tight text-[#081024]">Loading Qawa&apos;id...</p>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-[100dvh] overflow-hidden text-[#070b18] bg-[#f5f5f7]">
-      {/* Apple.com Light Canvas (#F5F5F7) + Soft Royal Blue Light Shapes & Geometric Lattice for Live Glassmorphism Refraction */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f5f5f7]" aria-hidden="true">
-        {/* Subtle drifting royal-blue ambient pools behind the light canvas */}
+    <div className="relative flex h-[100dvh] overflow-hidden text-[#081024] bg-white">
+      {/* Pure White Canvas (#FFFFFF) + Subtle Dark Blue (#081024) Geometric Lattice */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-white" aria-hidden="true">
+        <GeometricPattern variant="rosette" color="#081024" opacity={0.055} />
         <div
-          className="apple-orb-drift absolute -top-24 -left-24 h-[400px] w-[400px] rounded-full bg-[#3b82f6]/[0.10] blur-[95px]"
-        />
-        <div
-          className="apple-orb-drift-slow absolute top-[28%] -right-28 h-[440px] w-[440px] rounded-full bg-[#60a5fa]/[0.11] blur-[105px]"
-        />
-        <div
-          className="apple-orb-drift absolute -bottom-24 left-[18%] h-[380px] w-[380px] rounded-full bg-[#3b82f6]/[0.09] blur-[95px]"
-        />
-        <GeometricPattern variant="rosette" color="#070b18" opacity={0.08} />
-        <div
-          className="absolute inset-0 opacity-[0.042]"
+          className="absolute inset-0 opacity-[0.032]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #070b18 1px, transparent 1px), linear-gradient(to bottom, #070b18 1px, transparent 1px)',
+              'linear-gradient(to right, #081024 1px, transparent 1px), linear-gradient(to bottom, #081024 1px, transparent 1px)',
             backgroundSize: '48px 48px',
           }}
         />
@@ -294,9 +284,9 @@ function AppShell() {
         {/* Defensive Banner if data JSONs are still being generated or unreachable */}
         {dataWarnings.length > 0 && (
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-4">
-            <div className="rounded-2xl bg-[#3b82f6]/16 border border-[#3b82f6]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-[#081024] border border-white/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-2.5 text-xs text-white">
-                <AlertCircle className="h-4 w-4 text-[#60a5fa] shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 text-[#3b82f6] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Some curriculum datasets are still preparing:</div>
                   <div className="text-white/75">{dataWarnings.join(' • ')}</div>

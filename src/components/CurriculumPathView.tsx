@@ -278,7 +278,7 @@ export function CurriculumPathView({
                 className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
                   active
                     ? isWhiteActive
-                      ? 'bg-[#070b18]/15 text-[#070b18]'
+                      ? 'bg-[#081024]/15 text-[#081024]'
                       : 'bg-white/20 text-white'
                     : theme.badge
                 }`}
@@ -359,14 +359,14 @@ export function CurriculumPathView({
       {lessonsInTier.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-2 px-1">
-            <h2 className="text-lg font-extrabold tracking-tight text-[#070b18]">
+            <h2 className="text-lg font-extrabold tracking-tight text-[#081024]">
               Lessons
             </h2>
             {selectedLessonId && (
               <button
                 type="button"
                 onClick={() => setSelectedLessonId('')}
-                className="text-xs font-bold text-[#2563eb] hover:text-[#3b82f6] transition cursor-pointer"
+                className="text-xs font-bold text-[#3b82f6] hover:opacity-80 transition cursor-pointer"
               >
                 Show all 6
               </button>
@@ -396,7 +396,7 @@ export function CurriculumPathView({
                       setSelectedLessonId(active ? '' : ls.id);
                     }
                   }}
-                  style={{ backgroundColor: 'rgba(8, 15, 34, 0.90)', '--stagger-i': lsIdx + 1 } as CSSProperties}
+                  style={{ backgroundColor: '#081024', '--stagger-i': lsIdx + 1 } as CSSProperties}
                   className={`apple-stagger-item group surface-card surface-card-interactive rounded-[24px] p-4 text-left flex flex-col w-full items-stretch justify-between gap-3.5 cursor-pointer ${
                     active ? `ring-2 ${tierTheme.ring} border-white/40` : ''
                   }`}
@@ -407,7 +407,7 @@ export function CurriculumPathView({
                       className="duo-node h-12 w-12 shrink-0"
                       style={{
                         backgroundColor: isMastered ? '#3b82f6' : tierTheme.solidHex,
-                        color: tierTheme.solidHex === '#ffffff' && !isMastered ? '#070b18' : '#ffffff',
+                        color: tierTheme.solidHex === '#ffffff' && !isMastered ? '#081024' : '#ffffff',
                         boxShadow: active || isMastered ? tierTheme.glowShadow : 'none',
                       }}
                     >
@@ -434,7 +434,7 @@ export function CurriculumPathView({
                         </span>
                       </div>
 
-                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#60a5fa] transition-colors">
+                      <h3 className="text-[15px] font-bold leading-snug text-white group-hover:text-[#3b82f6] transition-colors">
                         {ls.title}
                       </h3>
                       <p dir="rtl" lang="ar" className="font-arabic text-base text-white/60 line-clamp-1">
@@ -464,7 +464,7 @@ export function CurriculumPathView({
             <GlassCard
               material="tinted"
               blur={8}
-              className="apple-view-enter rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#0a132a] text-white border border-white/20"
+              className="apple-view-enter rounded-[26px] p-5 sm:p-6 space-y-4 bg-[#081024] text-white border border-white/22"
             >
               <div className="space-y-1 pb-3 border-b border-white/[0.10]">
                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -499,7 +499,7 @@ export function CurriculumPathView({
                 {activeLesson.keyGrammarPoints.map((pt, idx) => (
                   <li
                     key={pt}
-                    className="rounded-2xl bg-[#070b18]/55 border border-white/15 p-3.5 text-xs font-medium leading-relaxed text-white/90 flex items-start gap-2.5"
+                    className="rounded-2xl bg-white/[0.06] border border-white/15 p-3.5 text-xs font-medium leading-relaxed text-white/90 flex items-start gap-2.5"
                   >
                     <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${tierTheme.badgeSolid}`}>
                       {idx + 1}
@@ -517,7 +517,7 @@ export function CurriculumPathView({
       <GlassCard
         material="tinted"
         blur={8}
-        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#0a132a] text-white border border-white/20"
+        className="rounded-[24px] p-4 sm:p-5 space-y-3 bg-[#081024] text-white border border-white/22"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-5 relative">
@@ -604,7 +604,7 @@ export function CurriculumPathView({
               </span>
             )}
             {ruleFilter && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3b82f6]/18 border border-[#3b82f6]/40 px-3 py-1 text-xs font-bold text-[#93c5fd]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/25 px-3 py-1 text-xs font-bold text-white">
                 Rule: {ruleMap.get(ruleFilter)?.title || formatRuleIdFallback(ruleFilter)}
                 <button
                   type="button"
@@ -632,7 +632,7 @@ export function CurriculumPathView({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-xs font-bold text-[#60a5fa] hover:text-[#93c5fd] cursor-pointer ml-1"
+              className="text-xs font-bold text-[#3b82f6] hover:text-white cursor-pointer ml-1"
             >
               Reset
             </button>
@@ -664,7 +664,7 @@ export function CurriculumPathView({
               <GlassButton
                 size="md"
                 material="tinted"
-                className="bg-[#2563eb] text-white"
+                className="bg-[#3b82f6] text-white"
                 onClick={clearAllFilters}
               >
                 Clear Filters
@@ -674,7 +674,7 @@ export function CurriculumPathView({
         </div>
       ) : (
         <div className="space-y-3.5">
-          <div className="px-1.5 text-xs font-bold text-[#070b18]/65 tabular-nums">
+          <div className="px-1.5 text-xs font-bold text-[#081024]/65 tabular-nums">
             {filteredVerses.length.toLocaleString()} verses
           </div>
 
@@ -712,7 +712,7 @@ export function CurriculumPathView({
                         L{verse.lessonNumber}
                       </span>
                     )}
-                    <span className="text-sm font-bold text-white group-hover:text-[#60a5fa] transition-colors">
+                    <span className="text-sm font-bold text-white group-hover:text-[#3b82f6] transition-colors">
                       {verse.surahName}
                     </span>
                     <span className="text-xs font-medium text-white/60 tabular-nums">
@@ -778,11 +778,11 @@ export function CurriculumPathView({
 
           {totalPages > 1 && (
             <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#070b18]/65 tabular-nums">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#081024]/65 tabular-nums">
                 <span>
                   Page {safePage} of {totalPages}
                 </span>
-                <span className="text-[#070b18]/30">·</span>
+                <span className="text-[#081024]/30">·</span>
                 <span>
                   {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVerses.length)} of{' '}
@@ -793,7 +793,7 @@ export function CurriculumPathView({
               <GlassButtonGroup
                 size="md"
                 material="tinted"
-                className="bg-[#0b1226]/92 !text-white"
+                className="bg-[#081024] !text-white"
               >
                 <GlassButtonGroupItem
                   disabled={safePage <= 1}

@@ -1,11 +1,10 @@
 import type { ColorToken, TierNumber } from '../types/grammar';
 
 /**
- * Strict 3-Colour Palette:
- *   1. Deep & Bright Apple Blue  (#070B18 / #2563EB / #3B82F6)
- *   2. Pure White                (#FFFFFF / frosted white crystal)
- *   3. Bright Electric Orange    (#3B82F6)
- * Zero gradients on any glassified card or badge.
+ * Strict 3-Colour Palette (ZERO extra shades, ZERO gradients):
+ *   1. Dark Blue    (#081024)
+ *   2. Lighter Blue (#3B82F6)
+ *   3. Pure White   (#FFFFFF)
  */
 export interface ColorTheme {
   badge: string;
@@ -33,90 +32,75 @@ export interface ColorTheme {
   patternVariant: 'rosette' | 'lattice' | 'arch';
 }
 
-const ORANGE_THEME: ColorTheme = {
-  badge: 'bg-[#3b82f6]/18 text-[#93c5fd] border border-[#3b82f6]/40',
+const LIGHTER_BLUE_THEME: ColorTheme = {
+  badge: 'bg-white/10 text-white border border-white/25',
   badgeSolid: 'bg-[#3b82f6] text-white',
-  pillActive: 'bg-[#3b82f6] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(59,130,246,0.55)]',
-  ring: 'ring-[#3b82f6]/65',
-  text: 'text-[#60a5fa]',
+  pillActive: 'bg-[#3b82f6] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(59,130,246,0.5)]',
+  ring: 'ring-[#3b82f6]',
+  text: 'text-[#3b82f6]',
   bar: 'bg-[#3b82f6]',
-  softBg: 'bg-[#3b82f6]/14',
-  cardTint: 'card-tint-amber',
-  iconBg: 'bg-[#3b82f6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.5)]',
+  softBg: 'bg-white/10',
+  cardTint: 'card-tint-sky',
+  iconBg: 'bg-[#3b82f6] text-white shadow-[0_6px_18px_-4px_rgba(59,130,246,0.45)]',
   orbPrimary: '#3b82f6',
   orbSecondary: '#3b82f6',
   jewelGradient: 'none',
   solidHex: '#3b82f6',
-  lipHex: '#1d4ed8',
-  glowShadow: '0 8px 24px -4px rgba(59, 130, 246, 0.55)',
+  lipHex: '#3b82f6',
+  glowShadow: '0 8px 24px -4px rgba(59, 130, 246, 0.5)',
   accentHex: '#3b82f6',
   patternVariant: 'rosette',
 };
 
-const BLUE_THEME: ColorTheme = {
-  badge: 'bg-[#3b82f6]/18 text-[#93c5fd] border border-[#3b82f6]/40',
-  badgeSolid: 'bg-[#2563eb] text-white',
-  pillActive: 'bg-[#2563eb] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(37,99,235,0.55)]',
-  ring: 'ring-[#3b82f6]/65',
-  text: 'text-[#60a5fa]',
-  bar: 'bg-[#3b82f6]',
-  softBg: 'bg-[#3b82f6]/14',
-  cardTint: 'card-tint-sky',
-  iconBg: 'bg-[#2563eb] text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.5)]',
-  orbPrimary: '#3b82f6',
-  orbSecondary: '#3b82f6',
-  jewelGradient: 'none',
-  solidHex: '#2563eb',
-  lipHex: '#1d4ed8',
-  glowShadow: '0 8px 24px -4px rgba(59, 130, 246, 0.55)',
-  accentHex: '#3b82f6',
+const LIGHTER_BLUE_LATTICE_THEME: ColorTheme = {
+  ...LIGHTER_BLUE_THEME,
   patternVariant: 'lattice',
 };
 
 const WHITE_THEME: ColorTheme = {
-  badge: 'bg-white/12 text-white border border-white/25',
-  badgeSolid: 'bg-white text-[#070b18]',
-  pillActive: 'bg-white text-[#070b18] border border-white shadow-[0_6px_22px_-4px_rgba(255,255,255,0.38)]',
+  badge: 'bg-white/10 text-white border border-white/25',
+  badgeSolid: 'bg-white text-[#081024]',
+  pillActive: 'bg-[#3b82f6] text-white border border-white/25 shadow-[0_6px_22px_-4px_rgba(59,130,246,0.5)]',
   ring: 'ring-white/60',
   text: 'text-white',
   bar: 'bg-white',
   softBg: 'bg-white/10',
   cardTint: 'card-tint-white',
-  iconBg: 'bg-white text-[#070b18] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
+  iconBg: 'bg-white text-[#081024] shadow-[0_6px_18px_-4px_rgba(255,255,255,0.35)]',
   orbPrimary: '#3b82f6',
   orbSecondary: '#3b82f6',
   jewelGradient: 'none',
   solidHex: '#ffffff',
-  lipHex: '#cbd5e1',
+  lipHex: '#ffffff',
   glowShadow: '0 8px 24px -4px rgba(255, 255, 255, 0.35)',
   accentHex: '#ffffff',
   patternVariant: 'arch',
 };
 
-// Map every legacy semantic token cleanly onto the strict 3-colour Blue / White / Bright Orange system
+// Map every legacy semantic token strictly onto the 3-colour Dark Blue / Lighter Blue / White system
 const COLOR_THEMES: Record<ColorToken, ColorTheme> = {
-  emerald: ORANGE_THEME,
-  sky: BLUE_THEME,
-  amber: ORANGE_THEME,
+  emerald: LIGHTER_BLUE_THEME,
+  sky: LIGHTER_BLUE_LATTICE_THEME,
+  amber: LIGHTER_BLUE_THEME,
   violet: WHITE_THEME,
-  rose: ORANGE_THEME,
-  teal: BLUE_THEME,
+  rose: LIGHTER_BLUE_THEME,
+  teal: LIGHTER_BLUE_LATTICE_THEME,
 };
 
 export const TIER_DEFAULT_COLOR: Record<TierNumber, ColorToken> = {
-  1: 'amber',   // Bright Orange
-  2: 'sky',     // Cobalt Blue
-  3: 'violet',  // Pure White
-  4: 'amber',   // Bright Orange
-  5: 'sky',     // Cobalt Blue
-  6: 'violet',  // Pure White
+  1: 'amber',   // Lighter Blue (#3B82F6)
+  2: 'sky',     // Lighter Blue (#3B82F6)
+  3: 'violet',  // Pure White (#FFFFFF)
+  4: 'amber',   // Lighter Blue (#3B82F6)
+  5: 'sky',     // Lighter Blue (#3B82F6)
+  6: 'violet',  // Pure White (#FFFFFF)
 };
 
 export function getColorTheme(token?: string | null): ColorTheme {
   if (token && token in COLOR_THEMES) {
     return COLOR_THEMES[token as ColorToken];
   }
-  return BLUE_THEME;
+  return LIGHTER_BLUE_THEME;
 }
 
 export function getTierTheme(tier: number, _explicitToken?: string | null): ColorTheme {
